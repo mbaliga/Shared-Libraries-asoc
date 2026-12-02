@@ -44,7 +44,7 @@ export function evaluateCompatibility(def, profile) {
   if (def.minEngineVersion && cmp(def.minEngineVersion, profile.engineVersion) > 0) { lvl.unsupported = true; findings.push(finding('LOOP-COMPAT-ENGINE', 'ERROR', null, `engine ${def.minEngineVersion} or newer`, `this app has ${profile.engineVersion}`, 'update the app', { remediationType: 'UPDATE_APP' })); }
   if (def.maxEngineVersion && cmp(def.maxEngineVersion, profile.engineVersion) < 0) { lvl.unsupported = true; findings.push(finding('LOOP-COMPAT-ENGINE', 'ERROR', null, `engine up to ${def.maxEngineVersion}`, `this app has ${profile.engineVersion}`, 'ask the author for a version built for this engine', { remediationType: 'REBUILD_PACKAGE' })); }
   for (const n of def.nodes) {
-    perNode[n.nodeId] = 'ok'; const optional = !!(n.config && n.config.optional), name = (n.config && n.config.name) || n.nodeId, slot = n.implementation && n.implementation.slotId;
+    perNode[n.nodeId] = 'ok'; const fanOut = def.edges.filter((e) => e.fromNodeId === n.nodeId).length > 1; /* a step that decides where the loop goes cannot be left out */ const optional = !!(n.config && n.config.optional) && !fanOut, name = (n.config && n.config.name) || n.nodeId, slot = n.implementation && n.implementation.slotId;
     let missing = null;
     // axis 3: node type (category, then the typed slot the app has an executor for)
     if (!has(profile.categories, n.category)) missing = finding('LOOP-COMPAT-NODE', 'ERROR', n.nodeId, `node category ${n.category}`, `${profile.app} has no ${n.category} nodes`, 'use this loop in an app that has them', { remediationType: 'USE_OTHER_APP', unrecoverable: true });
