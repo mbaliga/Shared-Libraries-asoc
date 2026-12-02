@@ -32,7 +32,7 @@ input schema.
 ## Capabilities and MCP
 
 Loops never name MCP servers or tools. They ask for **capability IDs**: the frozen `fb.*` registry in `android-ide-core`
-(`schemas/loops/registries/capability-ids.v1.json`) and, for things only one app has, that app's own namespace (Forge: `forge.*`). An app's
+(`schemas/loops/registries/capability-ids.v1.json`) and, for things only one app has, that app's own namespace (Forge: `fb.forge.*`; the loop schema requires every capability ID to match `^fb\.[a-z0-9_]+(\.[a-z0-9_]+)+$`, so an app namespaces under `fb.<app>.`). An app's
 profile lists what it provides. `profileFromServers` builds that list from the MCP servers (or other providers) the person has connected,
 using the capability IDs **each server declares it provides**; tool names are never read as capabilities. Connect a server, rebuild the
 profile, evaluate again.

@@ -8,7 +8,7 @@ import { node, passthrough, edge, baseDef } from './helpers.js';
 const cats = ['DETERMINISTIC_TRANSFORMATION', 'MODEL_INFERENCE', 'VERIFIER', 'HUMAN_DECISION', 'ARTIFACT_IMPORT_EXPORT'];
 const slotNode = (id, category, slot, over = {}) => node(id, category, { implementation: { kind: 'TYPED_SLOT', slotId: slot }, ...over });
 const loop = (nodes, extra = {}) => baseDef({ loopId: 'x.loop', nodes: [passthrough('start'), ...nodes, passthrough('end')], edges: [edge('e0', 'start', nodes[0].nodeId), ...nodes.slice(1).map((n, i) => edge('e' + (i + 1), nodes[i].nodeId, n.nodeId)), edge('eN', nodes[nodes.length - 1].nodeId, 'end')], ...extra });
-const forge = profileFromServers({ app: 'forge', categories: cats, slots: ['t-start', 'forge-designer', 'forge-build', 'forge-check', 'forge-critic', 'forge-review'], capabilities: ['forge.ops.propose', 'forge.ops.apply', 'forge.check.run'], models: true });
+const forge = profileFromServers({ app: 'forge', categories: cats, slots: ['t-start', 'forge-designer', 'forge-build', 'forge-check', 'forge-critic', 'forge-review'], capabilities: ['fb.forge.ops_propose', 'fb.forge.ops_apply', 'fb.forge.check_run'], models: true });
 const ide = profileFromServers({ app: 'ide', categories: cats, slots: ['ide-plan', 'ide-edit'], capabilities: ['fb.repo.read', 'fb.repo.write_draft'], models: false });
 const L = (nodes, extra) => { const d = loop(nodes, extra); for (const n of d.nodes) if (n.nodeId === 'start' || n.nodeId === 'end') n.implementation = { kind: 'TYPED_SLOT', slotId: 'std-passthrough' }; return d; };
 forge.slots.push('std-passthrough'); ide.slots.push('std-passthrough');
@@ -18,7 +18,7 @@ test('the loops used here are valid engine loops, so every result below is about
 });
 
 test('a loop made for the app is COMPATIBLE; the outcome names exist and the axes covered are stated', () => {
-  const r = evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['forge.ops.propose'] }), slotNode('c', 'VERIFIER', 'forge-check', { requestedCapabilities: ['forge.check.run'] })]), forge);
+  const r = evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['fb.forge.ops_propose'] }), slotNode('c', 'VERIFIER', 'forge-check', { requestedCapabilities: ['fb.forge.check_run'] })]), forge);
   assert.equal(r.outcome, 'COMPATIBLE'); assert.ok(r.runnable); assert.deepEqual(r.findings, []); assert.ok(OUTCOMES.includes(r.outcome)); assert.ok(AXES_COVERED.includes('capability'));
 });
 
@@ -29,7 +29,7 @@ test('a loop made for another app: its steps cannot run here (UNSUPPORTED), per 
 });
 
 test('a step the app can run that asks for a capability it does not have: BLOCKED, and the remedy is to connect a provider', () => {
-  const d = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['forge.ops.propose', 'fb.repo.read'] })]);
+  const d = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['fb.forge.ops_propose', 'fb.repo.read'] })]);
   const r = evaluateCompatibility(d, forge); assert.equal(r.outcome, 'BLOCKED'); assert.equal(r.findings[0].code, 'LOOP-COMPAT-CAPABILITY'); assert.deepEqual(r.findings[0].capabilities, ['fb.repo.read']); assert.equal(r.findings[0].remediationType, 'CONNECT_PROVIDER');
   // connect a server that DECLARES it provides that capability, and the same loop is compatible
   const withServer = profileFromServers({ ...forge, app: 'forge', categories: cats, slots: forge.slots, capabilities: forge.capabilities, models: true, servers: [{ id: 'git-mcp', provides: ['fb.repo.read'], tools: ['read_file'] }] });

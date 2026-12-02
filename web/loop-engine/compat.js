@@ -7,7 +7,7 @@
    has no place for them yet): execution target, platform and distribution, device, resource and policy; a result from this module says
    `axes` so nothing reads as more than it is.
 
-   MCP. Loops never name MCP servers: they ask for capability IDs (registry: fb.*; an app may add its own, namespaced, e.g. forge.*). An app's
+   MCP. Loops never name MCP servers: they ask for capability IDs (registry: fb.*; an app may add its own under fb.<app>., e.g. fb.forge.ops_apply). An app's
    profile says which capabilities it provides; `profileFromServers` derives that from the MCP servers (or any tool providers) the person has
    connected, using the capability IDs each server DECLARES it provides, so a connected server enables exactly what it declares and nothing is
    guessed from tool names. Connect a server, rebuild the profile, evaluate again.
