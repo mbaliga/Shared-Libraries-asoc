@@ -40,6 +40,9 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `params.js` | `${key}` placeholders; refuse-to-start when one is unbound. | `LoopParams` |
 | `loop-config.js` | The canonical proposer/critic loop as an editable config <-> LoopDefinition. | `LoopConfig`, `LoopConfigBpmn` |
 | `digest.js` | Semantic digest (`sha256:…`): exclusion list, canonical JSON, NFC. | `semantic-digest.v1.json` |
+| `designer.js` | The designer core every app shares: step kinds a host registers, drafts (steps and wires over a definition), pure edit operations with undo, gateways built from wires, `validateLoop`. See `DESIGNER.md`. | `GraphEdit`, the phone presenters' rules |
+| `library.js` | The loops an app has (shipped, yours, imported), the **one loop file format** (`asoc.loops`), import with validation, and the run record. Storage is injected. | `LoopCatalog`, `LoopPackageCodec` (the `.floop` container is separate) |
+| `compat.js` | Can this app run this loop? Outcome levels per node against an app profile; MCP servers map to capability IDs. | `LOOP_COMPATIBILITY_CONTRACT.md` §3 (partial) |
 | `schemas/` + `schemas.js` | The copied schemas, registries and fixtures, and their embedded form. See `schemas/SOURCE.md`. | `schemas/loops/**`, `fixtures/loops/**` |
 
 `npm test` runs 125 tests with `node --test` (Node 20+). To refresh the schemas, re-copy them, update

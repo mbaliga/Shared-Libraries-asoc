@@ -52,7 +52,7 @@ should land once rather than be duplicated by a placeholder.
 |---|---|---|
 | orrery-kit | [`web/orrery-kit/`](web/orrery-kit/README.md) | `cells`, `sfx`, `rose`, `brands`, `Graph`, `gantt`, `ambience` — plain `<script>` files on `window.ASOC`. |
 | viz-kit | [`web/viz-kit/`](web/viz-kit/README.md) | `ASOC.viz`: thirty-five charts in one ink. |
-| loop-engine | [`web/loop-engine/`](web/loop-engine/README.md) | ES modules, no dependencies: loop definition validation, runner, run state machine, ledger, replay. `npm test` (125 tests). |
+| loop-engine | [`web/loop-engine/`](web/loop-engine/README.md) | ES modules, no dependencies: loop definition validation, runner, run state machine, ledger, replay, and the **designer core** (step kinds, drafts, edits with undo, library, one loop file format, compatibility against an app profile; [DESIGNER.md](web/loop-engine/DESIGNER.md)). `npm test` (143 tests). |
 | loop-studio | [`web/loop-studio/`](web/loop-studio/README.md) | ES module + demo: graph editor, inspector, validation and a mock-run panel over loop-engine. |
 
 One shared unit here is **not** a Gradle module and has no coordinate:
