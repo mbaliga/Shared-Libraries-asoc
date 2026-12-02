@@ -18,7 +18,7 @@ plugins {
     `maven-publish`
 }
 
-val feedbackGroup = "dev.aarso"
+val feedbackGroup = "com.asystemofcells"
 val feedbackArtifact = "feedback"
 
 // 0.1.0 — first cut: FeedbackDraft (pure), FeedbackOptIn (per-feature ledger, default OFF),
@@ -30,7 +30,7 @@ group = feedbackGroup
 version = feedbackVersion
 
 android {
-    namespace = "dev.aarso.feedback"
+    namespace = "com.asystemofcells.feedback"
     compileSdk = 36
 
     defaultConfig {

@@ -7,7 +7,7 @@ of a Kotlin Multiplatform `:cell-shell` (porting program item F3).
 
 **Status: additive, not yet adopted.** `:cell-shell` (Android, Compose) is untouched and still
 carries its own copies of these functions; see [MIGRATION.md](MIGRATION.md) for why and for the
-steps that make `:cell-shell` depend on this module. Package is `dev.aarso.cellshell.core`, chosen
+steps that make `:cell-shell` depend on this module. Package is `com.asystemofcells.cellshell.core`, chosen
 so both artefacts can sit on one classpath without duplicate classes.
 
 Not claimed: nothing here has been run on a device, and the Compose side was not rebuilt (no

@@ -29,12 +29,11 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Set up Android SDK
-        # The action's DEFAULT packages input still requests the legacy 'tools' package,
-        # which Google's repository no longer serves (sdkmanager exit 1 before Gradle ever
-        # runs). Only platform-tools here; the pinned platforms/build-tools install in our
-        # own step below. Same fix as android-ide-core's ci.yml (and release-play.yml).
         uses: android-actions/setup-android@v4
         with:
+          # v3 AND v4 default to installing the legacy 'tools' package, which
+          # Google's repo no longer serves (sdkmanager exit 1 at SDK setup,
+          # 2026-09-15 - see core CLAUDE.md's CI caveat, third infra class).
           packages: platform-tools
 
       - name: Install platform + build-tools
@@ -55,6 +54,10 @@ jobs:
 
       - name: Crash-recovery tests (:crash-recovery:test)
         run: ./gradlew --no-daemon :crash-recovery:test
+      # The Regular/asoc mode module's policy + store tests (2026-09-15 gap fix: the module
+      # landed with tests that were never wired into this step list).
+      - name: Interaction-mode tests (:interaction-mode:test)
+        run: ./gradlew --no-daemon :interaction-mode:test
 
       # The opt-in feedback utility. Its tests are the no-hidden-data promise in executable
       # form (the draft renders exactly what it was given), so they gate every push.
@@ -67,6 +70,18 @@ jobs:
       - name: Cell-shell tests (:cell-shell:test)
         run: ./gradlew --no-daemon :cell-shell:test
 
+      # Diagnostics: percentiles, verdicts, invariants, redaction, report rendering, journal
+      # round-trip. Pure JVM, same "fails fast, no Android toolchain needed" reasoning as
+      # :search-core above.
+      - name: Diagnostics-core tests (:diagnostics-core:test)
+        run: ./gradlew --no-daemon :diagnostics-core:test
+
+      # Benchmark math + report grammar: tok/s, TTFT, RSS-delta derivation, and a real
+      # JSON-Schema validation of the produced modelbench-report.v1 JSON. Pure JVM, same
+      # "fails fast, no Android toolchain needed" reasoning as :search-core above.
+      - name: Modelbench tests (:modelbench:test)
+        run: ./gradlew --no-daemon :modelbench:test
+
       # Guards the composite-build contract every consumer relies on: the release variant
       # must actually assemble, not just compile under test.
       - name: Assemble crash-recovery release (:crash-recovery:assembleRelease)
@@ -75,5 +90,28 @@ jobs:
       - name: Assemble cell-shell release (:cell-shell:assembleRelease)
         run: ./gradlew --no-daemon :cell-shell:assembleRelease
 
+      # diagnostics-android/-overlay have no test source of their own (the core is where the
+      # logic lives) — assembleRelease is the real gate: does the module actually build against
+      # a real Android SDK, which no JVM check can answer.
+      - name: Assemble diagnostics-android release (:diagnostics-android:assembleRelease)
+        run: ./gradlew --no-daemon :diagnostics-android:assembleRelease
+
+      - name: Assemble diagnostics-overlay release (:diagnostics-overlay:assembleRelease)
+        run: ./gradlew --no-daemon :diagnostics-overlay:assembleRelease
+
+      - name: Assemble diagnostics-noop release (:diagnostics-noop:assembleRelease)
+        run: ./gradlew --no-daemon :diagnostics-noop:assembleRelease
+
+      # :modelbench-ui has no test source of its own (the metrics/report logic it renders lives
+      # in :modelbench) — assembleRelease is the real gate: does the Compose UI actually build
+      # against a real Android SDK, which no JVM check can answer.
+      - name: Assemble modelbench-ui release (:modelbench-ui:assembleRelease)
+        run: ./gradlew --no-daemon :modelbench-ui:assembleRelease
+
+      # scripts/check-noop-parity.py asserts diagnostics-noop mirrors diagnostics-android
+      # function-for-function and parameter-for-parameter — signature drift must fail here, not
+      # later in someone's release build.
+      - name: Diagnostics noop/android API parity
+        run: python3 scripts/check-noop-parity.py
       - name: Assemble feedback release (:feedback:assembleRelease)
         run: ./gradlew --no-daemon :feedback:assembleRelease

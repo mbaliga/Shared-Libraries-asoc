@@ -11,14 +11,14 @@ edits public-API-adjacent Android sources. So the logic is currently **duplicate
 2. `cell-shell/build.gradle.kts`: `api(project(":cell-shell-core"))` (use `api` so consumers keep
    seeing the types).
 3. Delete the pure definitions from `cell-shell` and re-export them under the old names, e.g.
-   `typealias BandEdge = dev.aarso.cellshell.core.BandEdge`, `fun settleTarget(...) =
+   `typealias BandEdge = com.asystemofcells.cellshell.core.BandEdge`, `fun settleTarget(...) =
    core.settleTarget(...)`. Keep `internal` visibility where it was; keep `SpatialMotion.settleSpec`
    built from `SpatialMotionConstants` (`CubicBezierEasing(B1X, B1Y, B2X, B2Y)`, `SETTLE_MS`).
    `wheelFontWeight` becomes `FontWeight(core.wheelFontWeightValue(d))`.
 4. Run the existing `cell-shell` tests unchanged; they must pass. Then delete the duplicated
    tests only if you want a single copy.
 5. Public API check: `ScrubberStop`, `RoomEdge`, `ParkStyle`, `BandEdge` keep their
-   `dev.aarso.cellshell` names via typealias; verify with an API dump (binary-compat validator)
+   `com.asystemofcells.cellshell` names via typealias; verify with an API dump (binary-compat validator)
    or accept the one-time recompile for consumers.
 
 ## KMP step (owner-gated, OQ-17)

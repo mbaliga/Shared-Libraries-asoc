@@ -5,7 +5,7 @@
 // scrub mapping, wheel falloff, shake detection) so it can be tested on a bare JDK and later
 // become commonMain of a Kotlin Multiplatform :cell-shell (porting program item F3).
 //
-// Not yet a `kotlin("multiplatform")` module: converting needs the owner's approval (OQ-17,
+// Not yet a KMP-plugin module: converting needs the owner's approval (OQ-17,
 // "approval to convert :cell-shell not answered"). Moving the sources into commonMain later is
 // a directory move, nothing in them is JVM-specific.
 plugins {
@@ -13,7 +13,7 @@ plugins {
     `maven-publish`
 }
 
-val cellShellCoreGroup = "dev.aarso"
+val cellShellCoreGroup = "com.asystemofcells"
 val cellShellCoreArtifact = "cell-shell-core"
 val cellShellCoreVersion = "0.1.0"
 

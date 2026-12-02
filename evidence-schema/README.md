@@ -26,7 +26,7 @@ That reading of `pass`/`fail` is this schema's rule, derived from directive I-4 
 
 ## Validator
 
-`dev.aarso.evidence.PlatformEvidenceValidator.validate(json): List<String>` returns violations (empty means valid). It implements
+`com.asystemofcells.evidence.PlatformEvidenceValidator.validate(json): List<String>` returns violations (empty means valid). It implements
 only the JSON Schema keywords this schema uses and throws on an unsupported keyword in the schema, rather than ignoring it.
 It checks data shape only; it cannot tell whether any claim is true.
 

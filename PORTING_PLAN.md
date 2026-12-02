@@ -1,5 +1,7 @@
 # Shared Libraries (a system of cells) — multi-platform porting plan
 
+> Note (merge with main): the module group and Kotlin packages are now `com.asystemofcells` (they were `dev.aarso` when this plan was written); `dev.aarso` below describes the baseline the plan was written against.
+
 > Part of the constellation-wide porting program (`Personal-Tracker/PORTING_PROGRAM.md`, 2026-10-06).
 > Status: **PLAN — nothing in this document has been built.** Every claim about a target platform is
 > labelled with its evidence class (§0). This file is owned by the lead planning session; a platform
@@ -193,7 +195,7 @@ new workflow uploads artifacts (R6).
 
 ### Phase 3 — foundation additions (proposals; each needs its own owner step)
 
-`kmp-conventions/` (F5, an included build; delivery through `pluginManagement { includeBuild }` is unverified),
+`kmp-conventions/` (F5; on `main` it landed as ruled pin catalogs plus a standalone harness, not a Gradle plugin, so the earlier plugin idea was dropped at the merge),
 `platform-ports/` (F6 module, after OQ-22; `crash-recovery` and `feedback` do not depend on it), `ut/` (F7, after
 OQ-1 and OQ-24), `packaging/` (F10), `.github/workflows/kmp-matrix.yml` (F9, `workflow_call`; the desktop and iOS
 files above become its first callers), `native-engines/` (F8, only if the owner picks this repo as its home).
