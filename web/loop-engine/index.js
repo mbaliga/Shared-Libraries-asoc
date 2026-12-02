@@ -12,4 +12,7 @@ export { LoopRunDriver, IllegalTransitionError, evaluateVerification } from './r
 export { replayRun, compareRuns } from './replay.js';
 export { loopConfigToDefinition, definitionToLoopConfig, expert } from './loop-config.js';
 export { loopDefinitionSchema, loopRunSchema, validationRules } from './schemas.js';
+export * from './designer.js';
+export * from './library.js';
+export * from './compat.js';
 export const ENGINE_VERSION = '1.0.0';
