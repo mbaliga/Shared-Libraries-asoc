@@ -30,7 +30,8 @@ const finding = (code, severity, node, requirement, observed, remediation, extra
 
 /**
  * { outcome, findings, perNode: { nodeId: 'ok' | 'missing' | 'degraded' }, runnable: bool, axes } for a definition against a profile.
- * Optional nodes: `node.config.optional === true` means the loop is still meaningful without that node; a missing optional node makes the
+ * Optional nodes: `node.config.optional === true` means the loop is still meaningful without that node (and it has at most one way out: a
+ * step that decides where the loop goes is never optional); a missing optional node makes the
  * outcome DEGRADED (see `withoutUnavailable` for the loop that would run) instead of BLOCKED or UNSUPPORTED.
  */
 export function evaluateCompatibility(def, profile) {
@@ -84,6 +85,7 @@ export function withoutUnavailable(def, report) {
     }
     for (const a of ins) for (const b of outs.slice(0, 1)) out.edges.push({ edgeId: `${a.edgeId}-${b.edgeId}`, fromNodeId: a.fromNodeId, toNodeId: b.toNodeId, label: a.label, gatewayId: a.gatewayId || null });
     out.nodes = out.nodes.filter((n) => n.nodeId !== id);
+    const used = new Set(out.edges.map((e) => e.gatewayId).filter(Boolean)); out.gateways = (out.gateways || []).filter((g) => used.has(g.gatewayId));
   }
   return out;
 }

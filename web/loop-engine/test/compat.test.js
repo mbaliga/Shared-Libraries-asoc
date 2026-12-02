@@ -46,6 +46,13 @@ test('an optional step that is not available: DEGRADED, and the loop that would 
   assert.throws(() => withoutUnavailable(L([slotNode('p', 'MODEL_INFERENCE', 'ide-plan')]), evaluateCompatibility(L([slotNode('p', 'MODEL_INFERENCE', 'ide-plan')]), forge)), /required step/);
 });
 
+test('a step that decides where the loop goes is never optional, even when marked: leaving it out would leave the loop with no way back', () => {
+  const gate = slotNode('g', 'MODEL_INFERENCE', 'ide-gate', { config: { name: 'Gate', optional: true, systemPrompt: 'x' } });
+  const d = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer'), gate]); d.nodes.push(slotNode('z', 'MODEL_INFERENCE', 'forge-designer')); d.edges = d.edges.filter((e) => e.fromNodeId !== 'g'); d.edges.push(edge('x1', 'g', 'end', 'done', 'gw'), edge('x2', 'g', 'd', 'again', 'gw'));
+  d.gateways = [{ gatewayId: 'gw', exhaustive: false, outcomes: [{ label: 'done', conditionExpression: 'ok', priority: 1, targetNodeId: 'end' }], defaultOrTerminalFailurePath: { label: 'again', conditionExpression: null, priority: null, targetNodeId: 'd' } }];
+  const r = evaluateCompatibility(d, forge); assert.notEqual(r.outcome, 'DEGRADED'); assert.equal(r.perNode.g, 'missing');
+});
+
 test('no model set up for a required model slot: COMPATIBLE_WITH_BINDINGS, bind it and it is COMPATIBLE', () => {
   const d = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { bindingSlots: [{ slotId: 'designer-model', kind: 'MODEL', required: true }] });
   const r = evaluateCompatibility(d, { ...forge, models: false }); assert.equal(r.outcome, 'COMPATIBLE_WITH_BINDINGS'); assert.ok(r.runnable); assert.equal(r.findings[0].remediationType, 'BIND_SLOT');
