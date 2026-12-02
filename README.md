@@ -21,6 +21,13 @@ Cross-app libraries for the constellation. Each module is an independent Maven c
 | `:interaction-mode` | `com.asystemofcells:interaction-mode` | Android library | The shared "Regular" vs "asoc" interaction-mode choice — `InteractionMode`, `InteractionModeStore` + `PrefsInteractionModeStore`, and the pure `ModeDefaults` policy. No UI — the picker lives in Hyle. |
 | `:modelbench` | `com.asystemofcells:modelbench` | pure JVM | Local-model benchmarking domain: TTFT, prompt/decode tok/s, RSS delta, thermal hooks, `modelbench-report.v1` schema. No native code (engine adapters live with the engines). |
 | `:modelbench-ui` | `com.asystemofcells:modelbench-ui` | Android library | Two host-agnostic Compose screens (run list, run detail) over `:modelbench` reports. No material3, no navigation, no mode-reading — the embedding host owns all chrome. No consumer is wired yet. |
+| `:cell-shell-core` | `com.asystemofcells:cell-shell-core` | pure JVM | The platform-neutral maths and state behind `:cell-shell`, for hosts that are not Android. `:cell-shell` does not use it yet. |
+| `kmp-conventions/` | n/a | data + harness | The two ruled Kotlin/Compose pin catalogs and a standalone harness. Nothing applies them yet; see its README. |
+| `packaging/` | n/a | templates | Per-OS packaging templates (Linux, Windows, macOS, iOS/iPadOS, Ubuntu Touch) with a lint script (`python3 -I packaging/lint.py`). Templates only: none is known to build an installer. |
+
+CI lanes `desktop-linux.yml`, `desktop-macos.yml` and `desktop-windows.yml` run the pure-JVM tests on hosted VMs. That is CI (hosted VM) evidence, not device evidence.
+
+Multi-platform porting plan (Ubuntu Touch, Linux, iOS/iPadOS, macOS, Windows; a plan only, nothing built): [PORTING_PLAN.md](PORTING_PLAN.md). Device checklists: [`checklists/`](checklists/) (main's templates) and [`docs/device-checklists/`](docs/device-checklists/README.md).
 
 **Web modules** live under [`web/orrery-kit/`](web/orrery-kit/README.md): dependency-free browser files
 (`cells`, `sfx`, `rose`, `brands`, `Graph`, `gantt`) carved out of Orrery so that no app draws the same thing twice.

@@ -1,0 +1,17 @@
+name: Foundation checks
+# Checks for the packaging templates. Linux only, read-only, no artifact uploads.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  packaging-lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - run: python3 -I packaging/lint.py

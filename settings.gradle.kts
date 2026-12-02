@@ -100,3 +100,7 @@ include(":evidence-schema")
 // 2026-08-31 — so under the lockstep it could not take any of these at all. Shipping no
 // plugin sidesteps the whole constraint. See word-graph/README.md for the full reasoning,
 // which applies unchanged to the other two.
+
+// Platform-neutral cell-shell maths, extracted so non-Android hosts can reuse it. Pure JVM, no
+// android.* imports; :cell-shell does not depend on it yet (see cell-shell-core/MIGRATION.md).
+include(":cell-shell-core")
