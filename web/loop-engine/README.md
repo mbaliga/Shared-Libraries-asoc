@@ -81,7 +81,9 @@ Engine conventions that live in `additionalProperties` space (so the schema stay
 
 `input` = `{ objective, params, role, system, user, transcript, last, lastRole, outputs, round, stepIndex }` — the Kotlin
 runner's system/user/transcript, plus the latest output per node. `ctx` = `{ signal, params, node, round, attempt,
-now, emit, usage, outputs, reportUsage({ tokensIn, tokensOut, cost, toolCalls, estimated }) }`. A string result is
+now, emit, usage, outputs, idempotencyKey, reportUsage({ tokensIn, tokensOut, cost, toolCalls, estimated }) }`.
+`ctx.signal` is per attempt: it aborts on cancel and on timeout. `ctx.idempotencyKey` (IDEMPOTENT_WITH_KEY nodes) is
+the same for every attempt of one visit. A string result is
 trimmed (as in Kotlin); any other JSON value is kept as is. A `tokenCounter(node, input, output)` option, as in Kotlin,
 supplies counts when an executor reports none. Token totals are `null`, never a fabricated 0, when nothing counted.
 
@@ -121,9 +123,47 @@ permitted (a model node cannot start under a 0 token budget); `wallClockSeconds`
 | `authorize()` false, or executor throws `PolicyBoundaryError` | `STOPPED_POLICY` | `POLICY_BOUNDARY` |
 | executor throws | the node's `onFailureTerminalState` (or `terminalStateMapping.nodeFailureEscalations`) | `NODE_FAILURE_*` |
 | `SideEffectsPossibleError` / `TargetStateUnknownError` | `FAILED_SIDE_EFFECTS_POSSIBLE` / `TARGET_STATE_UNKNOWN` | `NODE_FAILURE_SIDE_EFFECTS_POSSIBLE` / `SIDE_EFFECT_OUTCOME_UNCONFIRMED` |
+| a node with an external side-effect class (`PERSISTENT_LOCAL`, `EXTERNAL_VISIBLE`, `DESTRUCTIVE`) fails and its mapping is `FAILED_SAFE` (unless it throws `NotDispatchedError`) | `FAILED_SIDE_EFFECTS_POSSIBLE` | `NODE_FAILURE_SIDE_EFFECTS_POSSIBLE` |
+| a failed or timed-out external attempt does not settle within its grace window | `TARGET_STATE_UNKNOWN` | `SIDE_EFFECT_OUTCOME_UNCONFIRMED` |
+| executor throws `BudgetExhaustedError(msg, dimension)` | `STOPPED_BUDGET` | that dimension's `BUDGET_*_EXHAUSTED` |
+| runtime dead end or gateway gap | `FAILED_SAFE` | `NODE_FAILURE_NO_SIDE_EFFECTS` |
+| visit cap (every node visit, passthrough included) | `STOPPED_BUDGET` | `BUDGET_STEPS_EXHAUSTED` |
+| a host seam (binding, authority) or an internal bug throws | the nearest legal terminal (`FAILED_SAFE`, or `CANCELLED` from the waiting states) | `NODE_FAILURE_NO_SIDE_EFFECTS` / `CANCELLATION_REQUESTED`, detail `internal error: ...` |
 | cancelled, in-flight work stopped | `CANCELLED` (via `CANCELLING`) | `CANCELLATION_REQUESTED` |
 | cancelled while an external-effect node could not be confirmed stopped | `TARGET_STATE_UNKNOWN` | `CANCELLATION_TARGET_UNCONFIRMED` |
 | preflight problem (validation, missing params, no executor) | `FAILED_SAFE` | `VALIDATION_FAILURE` |
+
+Classification uses the structured `result.stop` (`{kind, dimension?, state?, nodeId?}`, see `stopCategory`);
+`stoppedBecause` is the same stop as a string, kept for display and replay.
+
+### Liveness, retries, hooks and cancellation (WP-04)
+
+- **Liveness.** Every node visit counts, passthrough included: `visitCap` (default `hardCap*4`) and `nodeVisitCap`
+  (default `hardCap*2`). The wall clock and cancellation are checked on every hop, and the runner yields a macrotask
+  every `YIELD_EVERY_HOPS` (64) hops so timers (cancel, UI) fire. `round` counts passthrough visits too. Static
+  validation rejects a cycle made only of passthrough nodes (`LOOP-GRAPH-004`).
+- **Attempts.** A timeout aborts the attempt's `ctx.signal`; the attempt then gets `timeoutPolicy.graceSeconds` (else
+  the runner's `cancelGraceMs`) to settle. No retry is ever dispatched over a side-effecting attempt that is still
+  running; an external one ends `TARGET_STATE_UNKNOWN`.
+- **Retries.** Only `retryPolicy.retryableFailureClasses` are retried (empty = every class; an error's class is its
+  `failureClass`, else its string `code`; a timeout retries only with `onTimeout: RETRY`). `PURE` and
+  `IDEMPOTENT_WITH_KEY` retry (the latter with the same key); `NOT_IDEMPOTENT` asks the user first.
+- **Decisions.** `NOT_IDEMPOTENT` retries and `onTimeout: ESCALATE_TO_USER` put the run in `WAITING_USER` with a
+  `decision` event `{kind, nodeId, options: ['retry','fail']}`. The host answers with `opts.onDecision(request)` or
+  `handle.decide('retry'|'fail')`; with neither an `onDecision` nor a `decision` listener the answer is `fail` (ledger
+  `decision:unanswered`). Each answer is a `HUMAN_DECISION_SUPPLIED` intervention.
+- **Human and wait nodes.** `HUMAN_DECISION_SUPPLIED` / `WAIT_EVENT_SUPPLIED` are recorded only when the node returns
+  a result. A timed-out or dismissed node is recorded on the `WAITING_USER > RUNNING` event as
+  `metadata.humanDecision: 'TIMED_OUT' | 'DISMISSED'` (the schema's intervention kinds are a closed list).
+- **Hooks.** A throwing `onStep` or `emit` is logged (`hook:error`, `result.hookErrors`) and the run goes on; a
+  throwing `tokenCounter` stops `FAILED_SAFE`; a throwing `authorize` stops `STOPPED_POLICY`. The driver always
+  produces a terminal LoopRun.
+- **Cancellation.** `opts.signal` is routed through `handle.cancel()` (so it also wakes `SUSPENDED` and pending
+  decisions). `resolveBinding` / `resolveAuthority` race the cancel and go to `CANCELLING`. Cancellation is checked
+  before every dispatch and after every retry backoff.
+
+Scenario conformance vectors for all of this: `conformance/loops/scenario/wp04-*.json` (runner:
+`test/scenario-runner.js`).
 
 ## Validation rules implemented
 
@@ -150,7 +190,7 @@ gateway decision); `replayRun(def, recording)` reproduces the run without callin
 | Loop packages, catalog, install/import presenters, templates, sync, `authoring/*` phone presenters | Package/transfer/UI-presenter layers, not the engine. |
 | `RunLog` (council `RunResult` tree) | Superseded by `GraphRunLog`; needs the council types. |
 | Real subloop execution (`BOUNDED_SUBLOOP`) | Validated (`LOOP-BUDGET-002`) and runnable as an executor-driven node (the host may call `LoopRunDriver` recursively); no engine-managed recursion or budget reservation (§17) yet. |
-| `ESCALATE_TO_USER` on timeout, budget-extension approval, authority receipts | Need a host approval surface; timeouts treat it as `FAIL_SAFE`. |
+| Budget-extension approval, authority receipts | Need a host approval surface. (`ESCALATE_TO_USER` on timeout is implemented as a `WAITING_USER` decision.) |
 | Binding profiles and capability grants | `resolveBinding` / `resolveAuthority` are host seams, as in Kotlin. |
 | Verified-success tied to artifacts and inputs (§9) | Verifier results are tied to the run; artifact/input digests are not modelled. |
 
