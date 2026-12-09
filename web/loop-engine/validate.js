@@ -74,6 +74,21 @@ function cyclicComponents(nodeIds, succ) {
   return out;
 }
 
+/** LOOP-GRAPH-004 (runtime-01): a cycle made only of passthrough nodes executes no step, so no step budget or step cap
+ *  bounds it; the runtime visit cap would stop it, but the definition is rejected statically. Gateways are attached to
+ *  edges in v2, so "gateway hops" are the edges between passthrough nodes and are covered here. Own function so the
+ *  gateway rules (WP-03) and this rule do not touch the same code. */
+function passthroughOnlyCycles(def, succ, out) {
+  const pass = new Set((def.nodes || []).filter((n) => n?.config?.passthrough).map((n) => n.nodeId));
+  if (!pass.size) return;
+  const sub = new Map();
+  for (const [a, bs] of succ) if (pass.has(a)) sub.set(a, new Set([...bs].filter((b) => pass.has(b))));
+  for (const comp of cyclicComponents([...pass], sub)) {
+    const path = [...comp, comp[0]].join(' -> ');
+    out.push(finding('LOOP-GRAPH-004', `Cycle ${path} is made only of passthrough nodes: it executes no step, so no step budget bounds it.`, { objectType: 'edge', objectId: comp[0] }));
+  }
+}
+
 function plausibleSchema(s, path, out) {
   if (s === true || s === false) return;
   if (!s || typeof s !== 'object' || Array.isArray(s)) { out.push(`${path}: not an object`); return; }
@@ -205,6 +220,7 @@ function semantic(def, options, out) {
     if (!stepsBound) out.push(finding('LOOP-GRAPH-004', `Cycle ${path} has no statically visible bound (budgets.steps is missing or invalid).`, { objectType: 'edge', objectId: comp[0] }));
     else if (!comp.some(toTerminal)) out.push(finding('LOOP-GRAPH-004', `Cycle ${path} has no way out: no node on it can reach a terminal node.`, { objectType: 'edge', objectId: comp[0] }));
   }
+  passthroughOnlyCycles(def, succ, out);
 
   // ---- LOOP-SCHEMA-001 / 002
   const declared = def.inputSchema?.location === 'INLINE' && def.inputSchema.inlineSchema && typeof def.inputSchema.inlineSchema.properties === 'object'

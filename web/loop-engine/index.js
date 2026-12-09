@@ -15,4 +15,6 @@ export { loopDefinitionSchema, loopRunSchema, validationRules } from './schemas.
 export * from './designer.js';
 export * from './library.js';
 export * from './compat.js';
+export { NotDispatchedError, BudgetExhaustedError, EXTERNAL_SIDE_EFFECTS, YIELD_EVERY_HOPS, failureClassOf } from './graph-runner.js'; // WP-04
+export { stopCategory } from './run-driver.js'; // WP-04
 export const ENGINE_VERSION = '1.0.0';

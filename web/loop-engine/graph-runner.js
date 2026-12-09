@@ -18,10 +18,31 @@ import { conditionGatewayPolicy } from './gateway.js';
 export class PolicyBoundaryError extends Error { constructor(m) { super(m); this.name = 'PolicyBoundaryError'; } }
 export class SideEffectsPossibleError extends Error { constructor(m) { super(m); this.name = 'SideEffectsPossibleError'; } }
 export class TargetStateUnknownError extends Error { constructor(m) { super(m); this.name = 'TargetStateUnknownError'; } }
-export class TimeoutError extends Error { constructor(m) { super(m); this.name = 'TimeoutError'; } }
+export class TimeoutError extends Error { constructor(m) { super(m); this.name = 'TimeoutError'; this.failureClass = 'TIMEOUT'; } }
+/** An executor throws this to state positively that nothing was dispatched, so a failure of a side-effecting node
+ *  keeps the node's declared failure state instead of defaulting to FAILED_SIDE_EFFECTS_POSSIBLE. */
+export class NotDispatchedError extends Error { constructor(m) { super(m); this.name = 'NotDispatchedError'; } }
+/** An executor throws this when a budget it enforces itself ran out; `dimension` is one of steps|wall|tokens|cost|toolCalls. */
+export class BudgetExhaustedError extends Error { constructor(m, dimension) { super(m); this.name = 'BudgetExhaustedError'; this.dimension = dimension; } }
 
-const EXTERNAL = new Set(['PERSISTENT_LOCAL', 'EXTERNAL_VISIBLE', 'DESTRUCTIVE']);
+/** Side-effect classes whose effects are visible outside the run (the §9 FAILED_SIDE_EFFECTS_POSSIBLE /
+ *  TARGET_STATE_UNKNOWN rows apply to these). */
+export const EXTERNAL_SIDE_EFFECTS = Object.freeze(['PERSISTENT_LOCAL', 'EXTERNAL_VISIBLE', 'DESTRUCTIVE']);
+const EXTERNAL = new Set(EXTERNAL_SIDE_EFFECTS);
 const WAITING = new Set(['HUMAN_DECISION', 'WAIT_EVENT_GATE']);
+const BUDGET_DIMENSIONS = new Set(['steps', 'wall', 'tokens', 'cost', 'toolCalls']);
+/** How many node visits (any node, passthrough included) run between macrotask yields, so timers (cancel, UI) fire. */
+export const YIELD_EVERY_HOPS = 64;
+const macrotask = () => new Promise((res) => setTimeout(res, 0));
+
+/** The failure class of an error, for RetryPolicy.retryableFailureClasses: `failureClass`, else a string `code`,
+ *  else 'TIMEOUT' for a timeout, else 'UNCLASSIFIED'. */
+export function failureClassOf(e) {
+  if (!e) return 'UNCLASSIFIED';
+  if (typeof e.failureClass === 'string' && e.failureClass) return e.failureClass;
+  if (typeof e.code === 'string' && e.code) return e.code;
+  return e instanceof TimeoutError ? 'TIMEOUT' : 'UNCLASSIFIED';
+}
 
 export function isAbortError(e) { return !!e && (e.name === 'AbortError' || e.code === 'ABORT_ERR'); }
 
@@ -31,7 +52,9 @@ export function resolveExecutorKey(node, executors) {
   return null;
 }
 
-export const defaultControl = { enter() {}, async checkpoint() {}, isCancelled: () => false };
+/** Run-state hooks. `decide(request)` asks a human (via the driver) and resolves to 'retry' | 'fail' | 'cancelled';
+ *  without a driver there is nobody to ask, so the answer is 'fail'. */
+export const defaultControl = { enter() {}, async checkpoint() {}, isCancelled: () => false, async decide() { return 'fail'; } };
 
 /** limits derived from the definition's budgets, tightened by an optional per-run override
  *  { maxSteps, maxWallMs, maxTokensTotal, maxCost, maxToolCalls } (Kotlin LoopBudget). 0 for tokens/cost/toolCalls
@@ -58,7 +81,8 @@ export class GraphRunner {
    * @param {Function} [cfg.tokenCounter]  async (node, input, output) => {inputTokens,outputTokens,estimated}|null
    * @param {Function} [cfg.now]           injectable ms clock (budgets, durations deterministic under test)
    * @param {Function} [cfg.sleep]         async (ms, signal) for retry backoff
-   * @param {number}   [cfg.cancelGraceMs] how long to wait for an in-flight executor to settle after cancel
+   * @param {number}   [cfg.cancelGraceMs] how long to wait for an in-flight executor to settle after cancel; also the
+   *                                       default grace for a failed or timed-out attempt (timeoutPolicy.graceSeconds)
    */
   constructor({ executors = {}, gatewayPolicy = conditionGatewayPolicy, tokenCounter = null, now = Date.now, sleep = null, cancelGraceMs = 25 } = {}) {
     this.executors = executors; this.gatewayPolicy = gatewayPolicy; this.tokenCounter = tokenCounter; this.now = now;
@@ -73,16 +97,32 @@ export class GraphRunner {
    * Run `def` toward `objective`. Options mirror the Kotlin signature: hardCap (engine safety net, default 24, always
    * applies), params, budget (user intent, checked before dispatching each step), onStep (awaited once per completed
    * step, in order). Extras: signal (AbortSignal), control (run state hooks from LoopRunDriver), emit(type,data),
-   * authorize(node, ctx) -> boolean (false = STOPPED_POLICY).
+   * authorize(node, ctx) -> boolean (false = STOPPED_POLICY), visitCap (every node visit, passthrough included;
+   * default hardCap*4), nodeVisitCap (visits of any one node; default hardCap*2), idempotencyKeyBase (prefix of the
+   * per-visit ctx.idempotencyKey; LoopRunDriver passes the run id).
+   *
+   * Hooks never break the "returns, never throws" contract: a throwing onStep or emit is logged ('hook:error') and the
+   * run goes on; a throwing tokenCounter stops FAILED_SAFE; a throwing authorize stops STOPPED_POLICY.
    * @returns {Promise<GraphRunResult>}
    */
-  async run(def, objective, { hardCap = 24, params = {}, budget = null, onStep = null, signal = null, control = defaultControl, emit = () => {}, authorize = null } = {}) {
+  async run(def, objective, { hardCap = 24, params = {}, budget = null, onStep = null, signal = null, control = defaultControl, emit = () => {}, authorize = null, visitCap = null, nodeVisitCap = null, idempotencyKeyBase = 'run' } = {}) {
     const now = this.now;
     const runStart = now();
     const elapsed = () => now() - runStart;
     const steps = []; const attempts = []; const verifierResults = {}; const visits = {}; const outputs = {};
     const usage = { tokensIn: null, tokensOut: null, tokens: 0, cost: 0, toolCalls: 0 };
     const limits = effectiveLimits(def, budget);
+    const maxVisits = Number.isFinite(visitCap) ? visitCap : hardCap * 4;
+    const maxNodeVisits = Number.isFinite(nodeVisitCap) ? nodeVisitCap : hardCap * 2;
+    let hops = 0;
+    const ctl = { ...defaultControl, ...control };
+    const hookErrors = [];
+    const safeEmit = (type, data) => {
+      try { emit(type, data); } catch (e) {
+        hookErrors.push({ hook: 'emit', eventType: type, message: String(e?.message ?? e) });
+        if (type !== 'hook:error') { try { emit('hook:error', { hook: 'emit', eventType: type, message: String(e?.message ?? e) }); } catch { /* the observer itself is broken */ } }
+      }
+    };
 
     const finish = (stop, extra = {}) => {
       const ins = steps.map((s) => s.tokensIn).filter((x) => x != null);
@@ -93,7 +133,7 @@ export class GraphRunner {
         totalTokensOut: outs.length ? outs.reduce((a, b) => a + b, 0) : null,
         totalCost: usage.cost, toolCalls: usage.toolCalls, elapsedMs: elapsed(),
         get finalOutput() { return steps.length ? steps[steps.length - 1].output : ''; },
-        attempts, verifierResults, outputs, limits, ...extra,
+        attempts, verifierResults, outputs, limits, visits: { ...visits }, totalVisits: hops, hookErrors, ...extra,
       };
     };
 
@@ -109,7 +149,7 @@ export class GraphRunner {
     let transcript = 'Objective:\n' + resolvedObjective + '\n';
     let lastOutput = '';
     let lastRole = null;
-    const cancelled = () => !!(signal && signal.aborted) || control.isCancelled();
+    const cancelled = () => !!(signal && signal.aborted) || ctl.isCancelled();
 
     const budgetStop = (node) => {
       if (limits.steps != null && steps.length >= limits.steps) return 'steps';
@@ -123,12 +163,24 @@ export class GraphRunner {
     const snapshot = () => ({ steps: steps.length, tokens: usage.tokens, cost: usage.cost, toolCalls: usage.toolCalls, elapsedMs: elapsed(), limits });
 
     while (current) {
-      await control.checkpoint();
+      await ctl.checkpoint();
       if (cancelled()) return finish({ kind: 'cancelled', reason: 'cancelled' });
       const node = current;
 
+      // liveness (runtime-01): every visit counts, passthrough included, and the loop yields to the event loop
+      hops++;
+      if (hops % YIELD_EVERY_HOPS === 0) {
+        await macrotask();
+        if (cancelled()) return finish({ kind: 'cancelled', reason: 'cancelled' });
+      }
+      if (hops > maxVisits) return finish({ kind: 'cap', reason: `hit visit cap (${maxVisits} node visits)`, dimension: 'visits', nodeId: node.nodeId });
+      // wall clock is checked on every hop (a passthrough cycle cannot outrun it); arriving at a terminal is not a new step
+      if (!terminals.has(node.nodeId) && limits.wallMs != null && elapsed() >= limits.wallMs) return finish({ kind: 'budget', reason: 'budget:wall', dimension: 'wall' });
+
       if (node.config?.passthrough) {
-        emit('node:passed', { nodeId: node.nodeId });
+        visits[node.nodeId] = (visits[node.nodeId] || 0) + 1;
+        if (visits[node.nodeId] > maxNodeVisits) return finish({ kind: 'cap', reason: `hit per-node visit cap (${maxNodeVisits}) at '${node.nodeId}'`, dimension: 'visits', nodeId: node.nodeId });
+        safeEmit('node:passed', { nodeId: node.nodeId, round: visits[node.nodeId] });
       } else {
         if (steps.length >= hardCap) return finish({ kind: 'cap', reason: `hit step cap (${hardCap})`, dimension: 'steps' });
         const dim = budgetStop(node);
@@ -137,6 +189,7 @@ export class GraphRunner {
         if (!key) return finish({ kind: 'failure', reason: `no executor for node '${node.nodeId}'`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: 'no executor bound' });
 
         visits[node.nodeId] = (visits[node.nodeId] || 0) + 1;
+        if (visits[node.nodeId] > maxNodeVisits) return finish({ kind: 'cap', reason: `hit per-node visit cap (${maxNodeVisits}) at '${node.nodeId}'`, dimension: 'visits', nodeId: node.nodeId });
         const role = node.config?.role || node.config?.name || node.nodeId;
         const system = Params.substitute(node.config?.systemPrompt ?? node.explanation ?? '', params);
         const user = transcript + `\nProduce your contribution as ${role}.`;
@@ -145,17 +198,22 @@ export class GraphRunner {
           outputs: { ...outputs }, round: visits[node.nodeId], stepIndex: steps.length,
         };
 
-        if (authorize && !(await authorize(node, { steps, usage: snapshot() }))) {
-          return finish({ kind: 'policy', reason: `policy: node '${node.nodeId}' not authorised`, nodeId: node.nodeId });
+        if (authorize) {
+          let ok;
+          try { ok = await authorize(node, { steps, usage: snapshot() }); } catch (e) {
+            return finish({ kind: 'policy', reason: `policy: authorize failed at '${node.nodeId}': ${e?.message ?? e}`, nodeId: node.nodeId, hook: 'authorize' });
+          }
+          if (!ok) return finish({ kind: 'policy', reason: `policy: node '${node.nodeId}' not authorised`, nodeId: node.nodeId });
         }
 
-        emit('node:started', { nodeId: node.nodeId, category: node.category, stepIndex: steps.length, round: visits[node.nodeId], role });
+        safeEmit('node:started', { nodeId: node.nodeId, category: node.category, stepIndex: steps.length, round: visits[node.nodeId], role });
         const waiting = WAITING.has(node.category);
-        if (waiting) control.enter('WAITING_USER', `Waiting for ${node.category === 'HUMAN_DECISION' ? 'a decision' : 'an event'} at '${node.nodeId}'.`, node.nodeId);
+        if (waiting) ctl.enter('WAITING_USER', `Waiting for ${node.category === 'HUMAN_DECISION' ? 'a decision' : 'an event'} at '${node.nodeId}'.`, node.nodeId);
 
         const stepUsage = { tokensIn: null, tokensOut: null, cost: 0, toolCalls: null, estimated: null };
         const ctx = {
-          signal, params, objective: resolvedObjective, node, round: visits[node.nodeId], role, now, emit,
+          signal, params, objective: resolvedObjective, node, round: visits[node.nodeId], role, now, emit: safeEmit,
+          idempotencyKey: node.idempotencyMode === 'IDEMPOTENT_WITH_KEY' ? `${idempotencyKeyBase}:${node.nodeId}:${visits[node.nodeId]}` : null,
           get usage() { return snapshot(); }, outputs,
           reportUsage(u = {}) {
             if (u.tokensIn != null) stepUsage.tokensIn = (stepUsage.tokensIn ?? 0) + u.tokensIn;
@@ -166,24 +224,30 @@ export class GraphRunner {
           },
         };
 
-        const run = await this.#attempt(node, key, input, ctx, attempts, now, signal, control);
-        if (waiting && !run.cancelled) control.enter('RUNNING', `Node '${node.nodeId}' resolved; resuming.`, node.nodeId);
+        const run = await this.#attempt(node, key, input, ctx, attempts, now, signal, ctl, cancelled);
+        if (waiting && !run.cancelled) {
+          // HUMAN_DECISION_SUPPLIED only when the human/event node actually produced a result (runtime-14)
+          const outcome = run.error ? (run.timedOut ? 'TIMED_OUT' : 'DISMISSED') : 'SUPPLIED';
+          ctl.enter('RUNNING', run.error ? `Node '${node.nodeId}' ended without a decision (${outcome.toLowerCase()}); resuming to stop.` : `Node '${node.nodeId}' resolved; resuming.`, node.nodeId, { humanDecision: outcome, category: node.category });
+          if (run.error) safeEmit(outcome === 'TIMED_OUT' ? 'human:timedOut' : 'human:dismissed', { nodeId: node.nodeId, message: run.error.message });
+        }
         if (run.cancelled) return finish({ kind: 'cancelled', reason: 'cancelled', inFlight: { nodeId: node.nodeId, sideEffectClass: node.sideEffectClass, settled: run.settled } });
         if (run.error) {
           const e = run.error;
-          const mapped = def.terminalStateMapping?.nodeFailureEscalations?.find((x) => x.nodeId === node.nodeId)?.onFailure || node.onFailureTerminalState || 'FAILED_SAFE';
-          let state = mapped;
-          if (e instanceof PolicyBoundaryError) state = 'STOPPED_POLICY';
-          else if (e instanceof TargetStateUnknownError) state = 'TARGET_STATE_UNKNOWN';
-          else if (e instanceof SideEffectsPossibleError) state = 'FAILED_SIDE_EFFECTS_POSSIBLE';
-          emit('node:failed', { nodeId: node.nodeId, message: e.message, state });
-          return finish({ kind: state === 'STOPPED_POLICY' ? 'policy' : 'failure', reason: `node failed: ${node.nodeId}: ${e.message}`, nodeId: node.nodeId, state, message: e.message });
+          const state = failureState(def, node, e, run);
+          const kind = state === 'STOPPED_POLICY' ? 'policy' : 'failure';
+          const dimension = state === 'STOPPED_BUDGET' && BUDGET_DIMENSIONS.has(e?.dimension) ? e.dimension : undefined;
+          safeEmit('node:failed', { nodeId: node.nodeId, message: e.message, state });
+          return finish({ kind, reason: `node failed: ${node.nodeId}: ${e.message}`, nodeId: node.nodeId, state, message: e.message, dimension, dispatched: !run.notDispatched, settled: run.settled !== false });
         }
 
         const output = typeof run.output === 'string' ? run.output.trim() : run.output;
         let tIn = stepUsage.tokensIn, tOut = stepUsage.tokensOut, est = stepUsage.estimated;
         if (this.tokenCounter && tIn == null && tOut == null) {
-          const tk = await this.tokenCounter(node, input, output);
+          let tk;
+          try { tk = await this.tokenCounter(node, input, output); } catch (e) {
+            return finish({ kind: 'failure', reason: `token counter failed at '${node.nodeId}': ${e?.message ?? e}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: String(e?.message ?? e), hook: 'tokenCounter' });
+          }
           if (tk) { tIn = tk.inputTokens; tOut = tk.outputTokens; est = tk.estimated; }
         }
         if (tIn != null || tOut != null) usage.tokens += (tIn ?? 0) + (tOut ?? 0);
@@ -200,11 +264,16 @@ export class GraphRunner {
         if (node.category === 'VERIFIER') {
           const passed = output === true || (output && typeof output === 'object' && (output.passed === true || output.ok === true));
           verifierResults[node.nodeId] = { passed: !!passed, stepIndex: step.index, output };
-          emit('verifier', { nodeId: node.nodeId, passed: !!passed });
+          safeEmit('verifier', { nodeId: node.nodeId, passed: !!passed });
         }
-        emit('node:finished', { step });
-        emit('budget', snapshot());
-        if (onStep) await onStep(step);
+        safeEmit('node:finished', { step });
+        safeEmit('budget', snapshot());
+        if (onStep) {
+          try { await onStep(step); } catch (e) {
+            hookErrors.push({ hook: 'onStep', nodeId: node.nodeId, message: String(e?.message ?? e) });
+            safeEmit('hook:error', { hook: 'onStep', nodeId: node.nodeId, message: String(e?.message ?? e) });
+          }
+        }
         transcript += `\n${role}:\n${stepOutputText(output)}\n`;
         lastOutput = output; lastRole = role;
       }
@@ -222,33 +291,56 @@ export class GraphRunner {
       }
       if (!picked) {
         const reason = gateway ? `gateway gap: no outcome matched at '${gateway.gatewayId}'` : outgoing.length ? `ambiguous outgoing edges at '${node.nodeId}'` : 'no outgoing edge';
-        return finish({ kind: 'dead-end', reason });
+        return finish({ kind: 'dead-end', reason, nodeId: node.nodeId, gap: !!gateway });
       }
       if (gateway || outgoing.length > 1) {
-        emit('gateway', {
+        safeEmit('gateway', {
           nodeId: node.nodeId, gatewayId: gateway?.gatewayId ?? null, edgeId: picked.edge.edgeId, label: picked.outcome?.label ?? picked.edge.label ?? null,
           via: picked.via, alternatives: outgoing.filter((e) => e.edgeId !== picked.edge.edgeId).map((e) => e.edgeId), toNodeId: picked.edge.toNodeId,
         });
       }
       current = byId.get(picked.edge.toNodeId);
-      if (!current) return finish({ kind: 'dead-end', reason: `edge '${picked.edge.edgeId}' points at unknown node` });
+      if (!current) return finish({ kind: 'dead-end', reason: `edge '${picked.edge.edgeId}' points at unknown node`, nodeId: node.nodeId });
     }
     return finish({ kind: 'dead-end', reason: 'no outgoing edge' });
   }
 
-  /** Runs one node with timeout, retries and cancellation. */
-  async #attempt(node, key, input, ctx, attempts, now, signal, control) {
+  /** Runs one node with timeout, retries and cancellation (runtime-02/03/10/14).
+   *  - Each attempt gets its own AbortController linked to the run signal (ctx.signal), aborted on timeout.
+   *  - A failed or timed-out attempt is given `graceSeconds` (node.timeoutPolicy.graceSeconds, else cancelGraceMs) to
+   *    settle. A side-effecting attempt that does not settle is never retried over: an EXTERNAL node then ends
+   *    TARGET_STATE_UNKNOWN, any other side-effecting node fails with its declared state.
+   *  - Retries are gated on retryableFailureClasses (empty = every class) and idempotencyMode: PURE retries freely,
+   *    IDEMPOTENT_WITH_KEY retries with the same ctx.idempotencyKey, NOT_IDEMPOTENT asks the user (control.decide).
+   *  - onTimeout ESCALATE_TO_USER asks the user (retry / fail) instead of failing.
+   *  - Cancellation is checked before every dispatch and after every backoff sleep. */
+  async #attempt(node, key, input, ctx, attempts, now, signal, control, cancelled) {
     const exec = this.executors[key];
     const maxRetries = node.retryPolicy?.maxRetries ?? 0;
     const timeoutS = node.timeoutPolicy?.timeoutSeconds;
+    const onTimeout = node.timeoutPolicy?.onTimeout || 'FAIL_SAFE';
+    const graceMs = Number.isFinite(node.timeoutPolicy?.graceSeconds) ? node.timeoutPolicy.graceSeconds * 1000 : this.cancelGraceMs;
     const base = (node.retryPolicy?.baseDelaySeconds ?? 0) * 1000;
+    const retryClasses = Array.isArray(node.retryPolicy?.retryableFailureClasses) ? node.retryPolicy.retryableFailureClasses : [];
+    const idem = node.idempotencyMode || 'PURE';
+    const sideEffecting = !!node.sideEffectClass && node.sideEffectClass !== 'NONE';
+    const external = EXTERNAL.has(node.sideEffectClass);
     let lastError = null;
-    for (let n = 0; n <= maxRetries; n++) {
-      const rec = { nodeId: node.nodeId, attemptNumber: attempts.filter((a) => a.nodeId === node.nodeId).length + 1, startedAtMs: now(), nodeCategory: node.category, outcome: null, endedAtMs: null };
+    let retriesUsed = 0;
+    let lastTimedOut = false;
+    for (let n = 0; ; n++) {
+      if (cancelled()) return { cancelled: true, settled: true };
+      const rec = {
+        nodeId: node.nodeId, attemptNumber: attempts.filter((a) => a.nodeId === node.nodeId).length + 1, startedAtMs: now(), nodeCategory: node.category,
+        outcome: null, endedAtMs: null, idempotencyKeyUsed: ctx.idempotencyKey ?? null,
+      };
       attempts.push(rec);
       const started = now();
+      const attemptAc = new AbortController();
+      const linkAbort = () => attemptAc.abort(signal?.reason);
+      if (signal) { if (signal.aborted) linkAbort(); else signal.addEventListener('abort', linkAbort, { once: true }); }
       let timer; let settled = false;
-      const p = Promise.resolve().then(() => exec(node, input, { ...ctx, attempt: n + 1 })).finally(() => { settled = true; });
+      const p = Promise.resolve().then(() => exec(node, input, { ...ctx, signal: attemptAc.signal, attempt: n + 1 })).finally(() => { settled = true; });
       p.catch(() => {});
       const racers = [p.then((v) => ({ v }), (e) => ({ e }))];
       if (timeoutS > 0) racers.push(new Promise((res) => { timer = setTimeout(() => res({ e: new TimeoutError(`node '${node.nodeId}' timed out after ${timeoutS}s`), timeout: true }), timeoutS * 1000); }));
@@ -260,28 +352,75 @@ export class GraphRunner {
       const r = await Promise.race(racers);
       clearTimeout(timer);
       if (signal && abortListener) signal.removeEventListener('abort', abortListener);
-      if (r.aborted || (r.e && isAbortError(r.e))) {
+      const waitSettle = async () => { if (!settled) await Promise.race([p.catch(() => {}), this.sleep(graceMs)]); };
+      if (r.aborted || (r.e && isAbortError(r.e) && cancelled())) {
         // cooperative executors settle within the grace window; non-cooperative ones are reported as unsettled
         if (!settled) await Promise.race([p.catch(() => {}), this.sleep(this.cancelGraceMs)]);
+        if (signal) signal.removeEventListener('abort', linkAbort);
         rec.outcome = 'FAILED'; rec.endedAtMs = now();
         return { cancelled: true, settled };
       }
-      rec.endedAtMs = now();
-      if (r.e) {
-        lastError = r.e;
-        // a timeout retries only when the node says onTimeout=RETRY; ESCALATE_TO_USER is deferred (treated as FAIL_SAFE)
-        const retryable = n < maxRetries && !(r.e instanceof PolicyBoundaryError) && !(r.e instanceof TargetStateUnknownError) &&
-          !(r.e instanceof SideEffectsPossibleError) && (!r.timeout || node.timeoutPolicy?.onTimeout === 'RETRY');
-        rec.outcome = r.timeout ? 'TIMED_OUT' : retryable ? 'RETRIED' : 'FAILED';
-        if (!retryable) break;
-        const delay = node.retryPolicy?.backoff === 'EXPONENTIAL' ? base * 2 ** n : node.retryPolicy?.backoff === 'FIXED' ? base : 0;
-        ctx.emit('node:retry', { nodeId: node.nodeId, attempt: n + 1, delayMs: delay, message: r.e.message });
-        await this.sleep(delay, signal);
-        continue;
+      if (!r.e) {
+        if (signal) signal.removeEventListener('abort', linkAbort);
+        rec.outcome = 'SUCCEEDED'; rec.endedAtMs = now();
+        return { output: r.v, durationMs: now() - started, attempt: n + 1 };
       }
-      rec.outcome = 'SUCCEEDED';
-      return { output: r.v, durationMs: now() - started, attempt: n + 1 };
+
+      // failed or timed out: stop the attempt and give it the grace window to settle
+      lastError = r.e; lastTimedOut = !!r.timeout;
+      if (r.timeout) attemptAc.abort(r.e);
+      await waitSettle();
+      if (signal) signal.removeEventListener('abort', linkAbort);
+      rec.endedAtMs = now();
+      const fail = (outcome, extra = {}) => { rec.outcome = outcome; return { error: lastError, timedOut: lastTimedOut, settled, notDispatched: lastError instanceof NotDispatchedError, ...extra }; };
+      if (cancelled()) { rec.outcome = 'FAILED'; return { cancelled: true, settled }; }
+      if (!settled && sideEffecting) {
+        // never dispatch again over an attempt that may still be writing (runtime-02)
+        if (external) {
+          lastError = new TargetStateUnknownError(`node '${node.nodeId}' ${r.timeout ? 'timed out' : 'failed'} and its ${node.sideEffectClass} attempt did not stop within ${graceMs}ms: ${r.e.message}`);
+        }
+        return fail(r.timeout ? 'TIMED_OUT' : 'FAILED', { settled: false });
+      }
+      if (r.e instanceof PolicyBoundaryError || r.e instanceof TargetStateUnknownError || r.e instanceof SideEffectsPossibleError || r.e instanceof BudgetExhaustedError) {
+        return fail(r.timeout ? 'TIMED_OUT' : 'FAILED');
+      }
+
+      let retry = false;
+      if (r.timeout && onTimeout === 'ESCALATE_TO_USER') {
+        // runtime-14: a timeout escalates to the user (WAITING_USER) with a retry / fail decision
+        const d = await control.decide({ kind: 'TIMEOUT_ESCALATION', nodeId: node.nodeId, attempt: n + 1, message: r.e.message, options: ['retry', 'fail'] });
+        if (d === 'cancelled' || cancelled()) { rec.outcome = 'TIMED_OUT'; return { cancelled: true, settled: true }; }
+        retry = d === 'retry';
+      } else {
+        const classOk = r.timeout ? onTimeout === 'RETRY' : (retryClasses.length === 0 || retryClasses.includes(failureClassOf(r.e)));
+        if (classOk && retriesUsed < maxRetries) {
+          if (idem === 'NOT_IDEMPOTENT' && !(r.e instanceof NotDispatchedError)) {
+            // runtime-03: retrying a non-idempotent dispatch needs explicit user confirmation
+            const d = await control.decide({ kind: 'RETRY_NOT_IDEMPOTENT', nodeId: node.nodeId, attempt: n + 1, message: r.e.message, options: ['retry', 'fail'] });
+            if (d === 'cancelled' || cancelled()) { rec.outcome = r.timeout ? 'TIMED_OUT' : 'FAILED'; return { cancelled: true, settled: true }; }
+            retry = d === 'retry';
+          } else retry = true;
+        }
+      }
+      if (!retry) return fail(r.timeout ? 'TIMED_OUT' : 'FAILED');
+      rec.outcome = r.timeout ? 'TIMED_OUT' : 'RETRIED';
+      retriesUsed++;
+      const delay = node.retryPolicy?.backoff === 'EXPONENTIAL' ? base * 2 ** (retriesUsed - 1) : node.retryPolicy?.backoff === 'FIXED' ? base : 0;
+      ctx.emit('node:retry', { nodeId: node.nodeId, attempt: n + 1, delayMs: delay, message: r.e.message, idempotencyKey: ctx.idempotencyKey ?? null });
+      await this.sleep(delay, signal);
+      if (cancelled()) return { cancelled: true, settled: true }; // runtime-10: no dispatch after a cancel during backoff
     }
-    return { error: lastError };
   }
+}
+
+/** The terminal state a node failure maps to (§9): explicit executor signals first, then the definition's mapping;
+ *  a failure of an EXTERNAL node after dispatch is never reported as FAILED_SAFE (runtime-03). */
+function failureState(def, node, e, run) {
+  if (e instanceof PolicyBoundaryError) return 'STOPPED_POLICY';
+  if (e instanceof TargetStateUnknownError) return 'TARGET_STATE_UNKNOWN';
+  if (e instanceof SideEffectsPossibleError) return 'FAILED_SIDE_EFFECTS_POSSIBLE';
+  if (e instanceof BudgetExhaustedError) return 'STOPPED_BUDGET';
+  const mapped = def.terminalStateMapping?.nodeFailureEscalations?.find((x) => x.nodeId === node.nodeId)?.onFailure || node.onFailureTerminalState || 'FAILED_SAFE';
+  if (mapped === 'FAILED_SAFE' && EXTERNAL.has(node.sideEffectClass) && !run.notDispatched) return 'FAILED_SIDE_EFFECTS_POSSIBLE';
+  return mapped;
 }

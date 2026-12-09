@@ -8,7 +8,7 @@
    real binding / authority prompt. Every transition is checked against the §9 table (an illegal one throws, mirroring
    Kotlin's RunEvent constructor), and the result is a LoopRun that validates against loop-run.schema.json. */
 
-import { GraphRunner, resolveExecutorKey, effectiveLimits } from './graph-runner.js';
+import { GraphRunner, resolveExecutorKey, effectiveLimits, EXTERNAL_SIDE_EFFECTS } from './graph-runner.js';
 import { RecordingGatewayPolicy, ReplayGatewayPolicy, conditionGatewayPolicy } from './gateway.js';
 import { RunLedger } from './ledger.js';
 import { isValidTransition, isTerminal } from './states.js';
@@ -25,14 +25,43 @@ export class IllegalTransitionError extends Error { constructor(a, b) { super(`'
 const BUDGET_CATEGORY = {
   steps: 'BUDGET_STEPS_EXHAUSTED', wall: 'BUDGET_WALL_CLOCK_EXHAUSTED', tokens: 'BUDGET_TOKENS_EXHAUSTED',
   cost: 'BUDGET_COST_EXHAUSTED', toolCalls: 'BUDGET_TOOL_CALLS_EXHAUSTED',
+  // the engine's visit cap (passthrough hops included) is the runtime hard limit behind the step budget
+  visits: 'BUDGET_STEPS_EXHAUSTED',
 };
 const FAILURE_CATEGORY = {
   FAILED_SAFE: 'NODE_FAILURE_NO_SIDE_EFFECTS', FAILED_SIDE_EFFECTS_POSSIBLE: 'NODE_FAILURE_SIDE_EFFECTS_POSSIBLE',
   TARGET_STATE_UNKNOWN: 'SIDE_EFFECT_OUTCOME_UNCONFIRMED', STOPPED_POLICY: 'POLICY_BOUNDARY', CANCELLED: 'CANCELLATION_REQUESTED',
-  STOPPED_BUDGET: 'BUDGET_STEPS_EXHAUSTED',
 };
-const EXTERNAL = new Set(['PERSISTENT_LOCAL', 'EXTERNAL_VISIBLE', 'DESTRUCTIVE']);
+const EXTERNAL = new Set(EXTERNAL_SIDE_EFFECTS);
+
+/** The terminal reason category for a structured stop `{kind, dimension?, state?}` (runtime-15). Classification
+ *  never parses the `stoppedBecause` string, which is kept only for display and replay compatibility. */
+export function stopCategory(stop) {
+  switch (stop?.kind) {
+    case 'end': return null; // depends on verification
+    case 'budget': case 'cap': return BUDGET_CATEGORY[stop.dimension] || 'BUDGET_STEPS_EXHAUSTED';
+    case 'policy': return 'POLICY_BOUNDARY';
+    case 'cancelled': return 'CANCELLATION_REQUESTED';
+    case 'dead-end': return 'NODE_FAILURE_NO_SIDE_EFFECTS';
+    case 'failure': {
+      const st = stop.state || 'FAILED_SAFE';
+      // a node failure mapped to STOPPED_BUDGET names a budget only when the executor said which one ran out
+      if (st === 'STOPPED_BUDGET') return BUDGET_CATEGORY[stop.dimension] || 'NODE_FAILURE_NO_SIDE_EFFECTS';
+      return FAILURE_CATEGORY[st] || 'NODE_FAILURE_NO_SIDE_EFFECTS';
+    }
+    default: return 'VALIDATION_FAILURE'; // params | invalid
+  }
+}
+
+/** Legal path from any non-terminal state to a terminal one, used when something unexpected throws (runtime-09). */
+const FORCED_PATH = {
+  CREATED: ['PREFLIGHT', 'FAILED_SAFE'], PREFLIGHT: ['FAILED_SAFE'], WAITING_BINDING: ['CANCELLING', 'CANCELLED'],
+  WAITING_AUTHORITY: ['CANCELLING', 'CANCELLED'], READY: ['RUNNING', 'FAILED_SAFE'], RUNNING: ['FAILED_SAFE'],
+  WAITING_USER: ['RUNNING', 'FAILED_SAFE'], SUSPENDED: ['RUNNING', 'FAILED_SAFE'], CANCELLING: ['CANCELLED'],
+};
 const SIDE_EFFECT_STATE = { FAILED_SIDE_EFFECTS_POSSIBLE: 'PARTIAL', TARGET_STATE_UNKNOWN: 'UNKNOWN' };
+const ABORTED = Symbol('aborted');
+const UNKNOWN_DIGEST = 'sha256:' + '0'.repeat(64);
 
 /** Required-verifier evaluation for a run that reached a terminal node (§9 rows SUCCEEDED_*). */
 export function evaluateVerification(def, verifierResults) {
@@ -84,7 +113,7 @@ export class LoopRunDriver {
     let evtN = 0;
     let suspendRequested = false; let resumeWaiter = null; let cancelRequested = false;
     const ac = new AbortController();
-    if (opts.signal) { if (opts.signal.aborted) ac.abort(); else opts.signal.addEventListener('abort', () => { cancelRequested = true; ac.abort(); }, { once: true }); }
+    let decisionWaiter = null; // { resolve } while a WAITING_USER decision is pending
 
     const emitEvent = (type, data = {}) => {
       ledger.append(type, data);
@@ -93,22 +122,50 @@ export class LoopRunDriver {
     const on = (type, fn) => { if (!listeners.has(type)) listeners.set(type, new Set()); listeners.get(type).add(fn); return () => off(type, fn); };
     const off = (type, fn) => listeners.get(type)?.delete(fn);
 
-    const enter = (to, description, nodeId = null) => {
+    const enter = (to, description, nodeId = null, metadata = null) => {
       if (state !== null && !isValidTransition(state, to)) throw new IllegalTransitionError(state, to);
       if (state === null && to !== 'CREATED') throw new IllegalTransitionError('(none)', to);
       const ev = { eventId: `evt_${runId}_${++evtN}`, occurredAtUtc: iso(now()), toState: to, description, fromState: state, nodeId };
+      if (metadata) ev.metadata = { ...metadata };
       eventLog.push(ev);
       const from = state; state = to;
       emitEvent('state', { from, to, description, nodeId });
     };
 
+    const intervene = (kind, extra = {}) => userInterventions.push({ interventionId: `int_${userInterventions.length + 1}`, occurredAtUtc: iso(now()), kind, ...extra });
     const control = {
-      enter: (to, d, nodeId) => {
+      enter: (to, d, nodeId, meta = null) => {
         if (to === 'WAITING_USER') emitEvent('wait', { nodeId });
-        enter(to, d, nodeId);
-        if (to === 'RUNNING' && nodeId) userInterventions.push({ interventionId: `int_${userInterventions.length + 1}`, occurredAtUtc: iso(now()), kind: 'HUMAN_DECISION_SUPPLIED', nodeId });
+        enter(to, d, nodeId, meta);
+        // runtime-14: only a supplied decision is a HUMAN_DECISION_SUPPLIED / WAIT_EVENT_SUPPLIED; a timed-out or dismissed
+        // node is recorded in the event metadata (the intervention vocabulary in loop-run.schema is closed)
+        if (to === 'RUNNING' && nodeId && meta?.humanDecision === 'SUPPLIED') {
+          intervene(meta.category === 'WAIT_EVENT_GATE' ? 'WAIT_EVENT_SUPPLIED' : 'HUMAN_DECISION_SUPPLIED', { nodeId });
+        }
       },
       isCancelled: () => cancelRequested,
+      /** A WAITING_USER decision (runtime-03 NOT_IDEMPOTENT retry, runtime-14 ESCALATE_TO_USER). Asked through
+       *  opts.onDecision(request) when given, else through handle.decide() by whoever listens to 'decision'. With
+       *  nobody to ask (no onDecision and no listener) the answer is 'fail'. Resolves 'retry' | 'fail' | 'cancelled'. */
+      decide: async (request) => {
+        if (cancelRequested) return 'cancelled';
+        const hasListener = !!(listeners.get('decision')?.size || listeners.get('*')?.size);
+        if (!opts.onDecision && !hasListener) { emitEvent('decision:unanswered', { ...request, answer: 'fail' }); return 'fail'; }
+        const entered = state !== 'WAITING_USER';
+        if (entered) enter('WAITING_USER', `Waiting for a decision at '${request.nodeId}': ${request.kind}.`, request.nodeId, { decisionKind: request.kind });
+        const answer = new Promise((resolve) => { decisionWaiter = { resolve }; });
+        emitEvent('decision', { ...request });
+        let d;
+        if (opts.onDecision) {
+          d = await Promise.race([answer, Promise.resolve().then(() => opts.onDecision({ ...request })).then((x) => (typeof x === 'string' ? x : x?.action), () => 'fail')]);
+        } else d = await answer;
+        decisionWaiter = null;
+        if (cancelRequested || d === 'cancelled') return 'cancelled';
+        const action = d === 'retry' ? 'retry' : 'fail';
+        intervene('HUMAN_DECISION_SUPPLIED', { nodeId: request.nodeId, details: `${request.kind}: ${action}` });
+        if (entered) enter('RUNNING', `Decision supplied at '${request.nodeId}': ${action}.`, request.nodeId, { decisionKind: request.kind, decision: action });
+        return action;
+      },
       checkpoint: async () => {
         if (suspendRequested && !cancelRequested) {
           enter('SUSPENDED', 'Operational pause requested.');
@@ -126,114 +183,152 @@ export class LoopRunDriver {
       cancel(reason = 'cancelled by user') {
         if (isTerminal(state) || cancelRequested) return;
         cancelRequested = true;
-        userInterventions.push({ interventionId: `int_${userInterventions.length + 1}`, occurredAtUtc: iso(now()), kind: 'CANCELLATION_REQUESTED', details: reason });
-        ac.abort(); resumeWaiter?.();
+        intervene('CANCELLATION_REQUESTED', { details: reason });
+        ac.abort(); resumeWaiter?.(); decisionWaiter?.resolve('cancelled');
       },
+      /** Answer a pending WAITING_USER decision: 'retry' or 'fail'. Returns false when no decision is pending. */
+      decide(action) { if (!decisionWaiter) return false; decisionWaiter.resolve(action === 'retry' ? 'retry' : 'fail'); return true; },
+      get pendingDecision() { return !!decisionWaiter; },
       suspend() { if (state === 'RUNNING') { suspendRequested = true; userInterventions.push({ interventionId: `int_${userInterventions.length + 1}`, occurredAtUtc: iso(now()), kind: 'SUSPEND_REQUESTED' }); } },
       resume() { if (suspendRequested) { suspendRequested = false; userInterventions.push({ interventionId: `int_${userInterventions.length + 1}`, occurredAtUtc: iso(now()), kind: 'RESUME_REQUESTED' }); resumeWaiter?.(); } },
       promise: null,
     };
+    // runtime-10: an external AbortSignal is a cancel like any other (it also wakes SUSPENDED and pending decisions)
+    if (opts.signal) {
+      if (opts.signal.aborted) handle.cancel('external signal aborted');
+      else opts.signal.addEventListener('abort', () => handle.cancel('external signal aborted'), { once: true });
+    }
+    const abortPromise = new Promise((res) => { if (ac.signal.aborted) res(ABORTED); else ac.signal.addEventListener('abort', () => res(ABORTED), { once: true }); });
 
     handle.promise = (async () => {
       const params = opts.params || {};
       const sourceRef = opts.sourceRef || { draftId: 'draft-local', draftRevisionNumber: 0 };
       const bindingProfileRef = opts.bindingProfileRef || { objectId: 'binding-local' };
       const createdAt = iso(now());
-      const digest = await semanticDigest(def);
-      enter('CREATED', 'Run initiated.');
-      enter('PREFLIGHT', 'Preflight: static validation, budget declaration, parameters, executors.');
+      let recorder = null;
+      let digest = null;
+      let result = null;
 
-      const build = (terminalReason, result, extra = {}) => ({
-        schemaVersion: '1.0.0', runId, definitionDigest: digest.digest, sourceRef, bindingProfileRef, runState: state, createdAtUtc: createdAt,
-        parameters: params, targetDecisions: [], eventLog: eventLog.map((e) => ({ ...e })), nodeAttempts: (result?.attempts || []).map((a) => ({
+      const build = (terminalReason, res, extra = {}) => ({
+        schemaVersion: '1.0.0', runId, definitionDigest: digest?.digest ?? UNKNOWN_DIGEST, sourceRef, bindingProfileRef, runState: state, createdAtUtc: createdAt,
+        parameters: params, targetDecisions: [], eventLog: eventLog.map((e) => ({ ...e })), nodeAttempts: (res?.attempts || []).map((a) => ({
           nodeId: a.nodeId, attemptNumber: a.attemptNumber, startedAtUtc: iso(a.startedAtMs), endedAtUtc: a.endedAtMs != null ? iso(a.endedAtMs) : null,
-          outcome: a.outcome, nodeCategory: a.nodeCategory,
-        })), userInterventions, outputs: result && (result.reachedEnd || result.steps.length) ? {
-          primaryResult: result.finalOutput, artifacts: [], receipts: [], warnings: [],
-          humanReadableSummary: (typeof result.finalOutput === 'string' ? result.finalOutput : JSON.stringify(result.finalOutput ?? '')).slice(0, 500) || null,
+          outcome: a.outcome, nodeCategory: a.nodeCategory, ...(a.idempotencyKeyUsed ? { idempotencyKeyUsed: a.idempotencyKeyUsed } : {}),
+        })), userInterventions, outputs: res && (res.reachedEnd || res.steps.length) ? {
+          primaryResult: res.finalOutput, artifacts: [], receipts: [], warnings: [],
+          humanReadableSummary: (typeof res.finalOutput === 'string' ? res.finalOutput : JSON.stringify(res.finalOutput ?? '')).slice(0, 500) || null,
         } : null, terminalReason, authorityGrants: [], sideEffectState: extra.sideEffectState ?? 'NONE', updatedAtUtc: iso(now()),
       });
-      const done = (terminalReason, result, extra) => {
-        const run = build(terminalReason, result, extra);
-        const out = { run, result, ledger, recording: recorder ? makeRecording(digest.digest, opts, objective, result, recorder) : null, handle };
+      const done = (terminalReason, res, extra) => {
+        const run = build(terminalReason, res, extra);
+        let recording = null;
+        try { recording = recorder && res ? makeRecording(digest?.digest ?? UNKNOWN_DIGEST, opts, objective, res, recorder) : null; } catch { recording = null; }
+        const out = { run, result: res, ledger, recording, handle };
         emitEvent('done', { runState: state, terminalReason });
         return out;
       };
+      const cancelBeforeRun = (detail) => {
+        if (state !== 'CANCELLING') enter('CANCELLING', 'Cancellation requested before execution started.');
+        enter('CANCELLED', 'Run cancelled before execution started.');
+        return done({ category: 'CANCELLATION_REQUESTED', detail }, null);
+      };
 
-      // --- preflight
-      const report = validateDefinition(def);
-      const problems = [];
-      if (!report.valid) problems.push(...report.findings.filter((f) => f.severity === 'ERROR').map((f) => `${f.code}: ${f.message}`));
-      const missing = Params.missing(def, objective, params);
-      if (missing.length) problems.push(`Missing params: ${missing.join(', ')}`);
-      const execs = opts.replay ? replayExecutors(def, opts.replay) : this.executors;
-      for (const n of def.nodes || []) if (!n.config?.passthrough && !resolveExecutorKey(n, execs)) problems.push(`No executor bound for node '${n.nodeId}'`);
-      emitEvent('preflight', { findings: report.findings, missing });
-      let recorder = null;
-      if (problems.length) {
-        enter('FAILED_SAFE', `Preflight failed: ${problems.length} problem(s).`);
-        return done({ category: 'VALIDATION_FAILURE', detail: missing.length && problems.length === 1 ? `Missing params: ${missing.join(', ')}` : problems.join('; ') }, null);
-      }
+      try {
+        digest = await semanticDigest(def);
+        enter('CREATED', 'Run initiated.');
+        enter('PREFLIGHT', 'Preflight: static validation, budget declaration, parameters, executors.');
 
-      enter('WAITING_BINDING', 'Awaiting execution-target binding.');
-      if (!(await (opts.resolveBinding ? opts.resolveBinding() : true))) {
-        enter('CANCELLING', 'Binding could not be resolved; cancelling.');
-        enter('CANCELLED', 'Run cancelled: no execution target bound.');
-        return done({ category: 'CANCELLATION_REQUESTED', detail: 'Execution-target binding was not resolved.' }, null);
-      }
-      enter('WAITING_AUTHORITY', 'Awaiting authority grant.');
-      if (!(await (opts.resolveAuthority ? opts.resolveAuthority() : true))) {
-        userInterventions.push({ interventionId: 'int_authority', occurredAtUtc: iso(now()), kind: 'AUTHORITY_GRANT_DECLINED' });
-        enter('CANCELLING', 'Authority not granted; cancelling.');
-        enter('CANCELLED', 'Run cancelled: authority grant declined.');
-        return done({ category: 'CANCELLATION_REQUESTED', detail: 'Authority grant was declined.' }, null);
-      }
-      userInterventions.push({ interventionId: 'int_authority', occurredAtUtc: iso(now()), kind: 'AUTHORITY_GRANT_APPROVED' });
-      enter('READY', 'Ready to run.');
-      enter('RUNNING', 'Execution started.');
-
-      // --- run
-      let policy = opts.replay ? new ReplayGatewayPolicy(opts.replay.gateways, this.gatewayPolicy) : this.gatewayPolicy;
-      recorder = new RecordingGatewayPolicy(policy);
-      const executors = execs;
-      const runner = new GraphRunner({ executors, gatewayPolicy: recorder, tokenCounter: opts.replay ? null : this.tokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs });
-      const result = await runner.run(def, objective, {
-        hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: opts.authorize || null,
-        onStep: opts.onStep || null, emit: (t, d) => emitEvent(t, d),
-      });
-      const stop = result.stop;
-      const detail = result.stoppedBecause;
-
-      // classify (§9 terminal rows)
-      if (stop.kind === 'end') {
-        const v = evaluateVerification(def, result.verifierResults);
-        if (v.allPassed) { enter('SUCCEEDED_VERIFIED', 'Run stopped: reached end; every required verifier passed.'); return done({ category: 'ALL_REQUIRED_VERIFIERS_PASSED', detail }, result, { sideEffectState: 'COMPLETED' }); }
-        if (def.verificationPolicy?.requireVerificationForSuccess && def.terminalStateMapping?.unverifiedSuccessAllowed === false) {
-          enter('FAILED_SAFE', 'Run reached its end but required verification is incomplete and unverified success is not allowed.');
-          return done({ category: 'REQUIRED_VERIFIER_INCOMPLETE', detail: `${detail}; verification incomplete` }, result);
+        // --- preflight
+        const report = validateDefinition(def);
+        const problems = [];
+        if (!report.valid) problems.push(...report.findings.filter((f) => f.severity === 'ERROR').map((f) => `${f.code}: ${f.message}`));
+        const missing = Params.missing(def, objective, params);
+        if (missing.length) problems.push(`Missing params: ${missing.join(', ')}`);
+        const execs = opts.replay ? replayExecutors(def, opts.replay) : this.executors;
+        for (const n of def.nodes || []) if (!n.config?.passthrough && !resolveExecutorKey(n, execs)) problems.push(`No executor bound for node '${n.nodeId}'`);
+        emitEvent('preflight', { findings: report.findings, missing });
+        if (problems.length) {
+          enter('FAILED_SAFE', `Preflight failed: ${problems.length} problem(s).`);
+          return done({ category: 'VALIDATION_FAILURE', detail: missing.length && problems.length === 1 ? `Missing params: ${missing.join(', ')}` : problems.join('; ') }, null);
         }
-        enter('SUCCEEDED_UNVERIFIED', 'Run stopped: reached end; verification incomplete or none required.');
-        return done({ category: 'REQUIRED_VERIFIER_INCOMPLETE', detail }, result, { sideEffectState: 'COMPLETED' });
+
+        // runtime-10: binding and authority prompts race the cancel signal
+        enter('WAITING_BINDING', 'Awaiting execution-target binding.');
+        if (cancelRequested) return cancelBeforeRun('Cancelled while awaiting execution-target binding.');
+        const bound = await Promise.race([abortPromise, Promise.resolve().then(() => (opts.resolveBinding ? opts.resolveBinding() : true))]);
+        if (bound === ABORTED || cancelRequested) return cancelBeforeRun('Cancelled while awaiting execution-target binding.');
+        if (!bound) {
+          enter('CANCELLING', 'Binding could not be resolved; cancelling.');
+          enter('CANCELLED', 'Run cancelled: no execution target bound.');
+          return done({ category: 'CANCELLATION_REQUESTED', detail: 'Execution-target binding was not resolved.' }, null);
+        }
+        enter('WAITING_AUTHORITY', 'Awaiting authority grant.');
+        if (cancelRequested) return cancelBeforeRun('Cancelled while awaiting the authority grant.');
+        const granted = await Promise.race([abortPromise, Promise.resolve().then(() => (opts.resolveAuthority ? opts.resolveAuthority() : true))]);
+        if (granted === ABORTED || cancelRequested) return cancelBeforeRun('Cancelled while awaiting the authority grant.');
+        if (!granted) {
+          userInterventions.push({ interventionId: 'int_authority', occurredAtUtc: iso(now()), kind: 'AUTHORITY_GRANT_DECLINED' });
+          enter('CANCELLING', 'Authority not granted; cancelling.');
+          enter('CANCELLED', 'Run cancelled: authority grant declined.');
+          return done({ category: 'CANCELLATION_REQUESTED', detail: 'Authority grant was declined.' }, null);
+        }
+        userInterventions.push({ interventionId: 'int_authority', occurredAtUtc: iso(now()), kind: 'AUTHORITY_GRANT_APPROVED' });
+        enter('READY', 'Ready to run.');
+        enter('RUNNING', 'Execution started.');
+
+        // --- run
+        const policy = opts.replay ? new ReplayGatewayPolicy(opts.replay.gateways, this.gatewayPolicy) : this.gatewayPolicy;
+        recorder = new RecordingGatewayPolicy(policy);
+        const runner = new GraphRunner({ executors: execs, gatewayPolicy: recorder, tokenCounter: opts.replay ? null : this.tokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs });
+        result = await runner.run(def, objective, {
+          hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: opts.authorize || null,
+          onStep: opts.onStep || null, emit: (t, d) => emitEvent(t, d), visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null,
+          idempotencyKeyBase: runId,
+        });
+        const stop = result.stop;
+        const detail = result.stoppedBecause;
+
+        // classify (§9 terminal rows) on the structured stop, never on the detail string (runtime-15)
+        if (stop.kind === 'end') {
+          const v = evaluateVerification(def, result.verifierResults);
+          if (v.allPassed) { enter('SUCCEEDED_VERIFIED', 'Run stopped: reached end; every required verifier passed.'); return done({ category: 'ALL_REQUIRED_VERIFIERS_PASSED', detail }, result, { sideEffectState: 'COMPLETED' }); }
+          if (def.verificationPolicy?.requireVerificationForSuccess && def.terminalStateMapping?.unverifiedSuccessAllowed === false) {
+            enter('FAILED_SAFE', 'Run reached its end but required verification is incomplete and unverified success is not allowed.');
+            return done({ category: 'REQUIRED_VERIFIER_INCOMPLETE', detail: `${detail}; verification incomplete` }, result);
+          }
+          enter('SUCCEEDED_UNVERIFIED', 'Run stopped: reached end; verification incomplete or none required.');
+          return done({ category: 'REQUIRED_VERIFIER_INCOMPLETE', detail }, result, { sideEffectState: 'COMPLETED' });
+        }
+        if (stop.kind === 'cancelled') {
+          enter('CANCELLING', 'Cancellation requested; stopping in-flight work.');
+          const inf = stop.inFlight;
+          const unsafe = inf && !inf.settled && EXTERNAL.has(inf.sideEffectClass);
+          if (unsafe) { enter('TARGET_STATE_UNKNOWN', `In-flight node '${inf.nodeId}' could not be confirmed stopped.`, inf.nodeId); return done({ category: 'CANCELLATION_TARGET_UNCONFIRMED', detail: `node '${inf.nodeId}' (${inf.sideEffectClass}) still in flight` }, result, { sideEffectState: 'UNKNOWN' }); }
+          enter('CANCELLED', 'Run cancelled mid-execution.');
+          return done({ category: 'CANCELLATION_REQUESTED', detail }, result);
+        }
+        if (stop.kind === 'budget' || stop.kind === 'cap') { enter('STOPPED_BUDGET', `Run stopped: ${detail}.`); return done({ category: stopCategory(stop), detail }, result); }
+        if (stop.kind === 'policy') { enter('STOPPED_POLICY', `Run stopped: ${detail}.`); return done({ category: 'POLICY_BOUNDARY', detail }, result); }
+        if (stop.kind === 'failure') {
+          const st = stop.state || 'FAILED_SAFE';
+          if (st === 'CANCELLED') { enter('CANCELLING', `Node '${stop.nodeId}' failed; mapped to cancellation.`, stop.nodeId); enter('CANCELLED', `Run stopped: ${detail}.`, stop.nodeId); }
+          else enter(st, `Run stopped: ${detail}.`, stop.nodeId);
+          return done({ category: stopCategory(stop), detail }, result, { sideEffectState: SIDE_EFFECT_STATE[st] ?? 'NONE' });
+        }
+        // dead-end (runtime) | params | invalid (static)
+        enter('FAILED_SAFE', `Run stopped: ${detail}.`, stop.nodeId ?? null);
+        return done({ category: stopCategory(stop), detail }, result);
+      } catch (e) {
+        // runtime-09: whatever throws (a host seam, a listener-free bug), the run still ends in a terminal LoopRun
+        const message = String(e?.message ?? e);
+        emitEvent('internal:error', { message });
+        try {
+          if (state === null) enter('CREATED', 'Run initiated.');
+          if (!isTerminal(state)) for (const to of FORCED_PATH[state] || []) enter(to, to === 'FAILED_SAFE' || to === 'CANCELLED' ? `Run stopped: internal error: ${message}.` : 'Leaving to stop after an internal error.');
+        } catch { /* the event log keeps every legal step that was taken */ }
+        const category = state === 'CANCELLED' ? 'CANCELLATION_REQUESTED' : 'NODE_FAILURE_NO_SIDE_EFFECTS';
+        return done({ category, detail: `internal error: ${message}` }, result);
       }
-      if (stop.kind === 'cancelled') {
-        enter('CANCELLING', 'Cancellation requested; stopping in-flight work.');
-        const inf = stop.inFlight;
-        const unsafe = inf && !inf.settled && EXTERNAL.has(inf.sideEffectClass);
-        if (unsafe) { enter('TARGET_STATE_UNKNOWN', `In-flight node '${inf.nodeId}' could not be confirmed stopped.`, inf.nodeId); return done({ category: 'CANCELLATION_TARGET_UNCONFIRMED', detail: `node '${inf.nodeId}' (${inf.sideEffectClass}) still in flight` }, result, { sideEffectState: 'UNKNOWN' }); }
-        enter('CANCELLED', 'Run cancelled mid-execution.');
-        return done({ category: 'CANCELLATION_REQUESTED', detail }, result);
-      }
-      if (stop.kind === 'budget' || stop.kind === 'cap') { enter('STOPPED_BUDGET', `Run stopped: ${detail}.`); return done({ category: BUDGET_CATEGORY[stop.dimension || 'steps'], detail }, result); }
-      if (stop.kind === 'policy') { enter('STOPPED_POLICY', `Run stopped: ${detail}.`); return done({ category: 'POLICY_BOUNDARY', detail }, result); }
-      if (stop.kind === 'failure') {
-        const st = stop.state || 'FAILED_SAFE';
-        if (st === 'CANCELLED') { enter('CANCELLING', `Node '${stop.nodeId}' failed; mapped to cancellation.`, stop.nodeId); enter('CANCELLED', `Run stopped: ${detail}.`, stop.nodeId); }
-        else enter(st, `Run stopped: ${detail}.`, stop.nodeId);
-        return done({ category: FAILURE_CATEGORY[st] || 'NODE_FAILURE_NO_SIDE_EFFECTS', detail }, result, { sideEffectState: SIDE_EFFECT_STATE[st] ?? 'NONE' });
-      }
-      // params | invalid | dead-end
-      enter('FAILED_SAFE', `Run stopped: ${detail}.`);
-      return done({ category: 'VALIDATION_FAILURE', detail }, result);
     })();
     return handle;
   }
