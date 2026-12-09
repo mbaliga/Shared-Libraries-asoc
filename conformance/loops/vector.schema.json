@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asystemofcells.com/schemas/loops/conformance-vector.schema.json",
+  "title": "Loop engine conformance vector",
+  "description": "One golden vector of the shared loop conformance corpus (conformance/loops/<kind>/*.json). A corpus file holds either one vector object or an array of vectors. Every implementation (js = web/loop-engine, jvm = :loop-engine, forge = Alloy Forge's vendored copy) runs every vector; an unknown kind fails the run. See README.md for the matching rules for `expected` and the input helpers.",
+  "oneOf": [
+    { "$ref": "#/$defs/vector" },
+    { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/vector" } }
+  ],
+  "$defs": {
+    "kind": {
+      "enum": [
+        "canonicalize", "semanticDigest", "validate", "packageScan", "condition", "gateway", "params", "budget",
+        "scenario", "replay", "ledger", "loopConfig", "compat", "roundtrip", "progress", "editScript", "experiment", "summary"
+      ]
+    },
+    "surfaceStatus": {
+      "description": "'pass': the surface must produce `expected`. 'xfail:<owner or reason>': the surface is known not to yet; the vector must then FAIL there, and an unexpected pass fails the run. The owner is a work package (xfail:WP-03), an owner decision (xfail:owner decision D2) or a finding id.",
+      "type": "string",
+      "pattern": "^(pass|xfail:.+)$"
+    },
+    "status": {
+      "oneOf": [
+        { "$ref": "#/$defs/surfaceStatus", "description": "Shorthand: the js status. jvm then defaults as described under the object form, and forge follows js." },
+        {
+          "type": "object",
+          "required": ["js"],
+          "additionalProperties": false,
+          "properties": {
+            "js": { "$ref": "#/$defs/surfaceStatus" },
+            "jvm": { "$ref": "#/$defs/surfaceStatus", "description": "Absent: 'xfail:WP-10' for canonicalize and semanticDigest, 'xfail:WP-17' for every other kind." },
+            "forge": { "$ref": "#/$defs/surfaceStatus", "description": "Absent: the js status (Forge runs a vendored copy of web/loop-engine)." }
+          }
+        }
+      ]
+    },
+    "vector": {
+      "type": "object",
+      "required": ["id", "kind", "input", "expected", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*/[A-Za-z0-9][A-Za-z0-9._-]*$", "description": "'<kind>/<name>', unique across the corpus and stable: other repos cite it." },
+        "kind": { "$ref": "#/$defs/kind" },
+        "input": { "description": "Kind-specific input (README.md, per kind). May contain the $repeat/$concat input helpers." },
+        "expected": { "description": "Kind-specific expected observation, matched with the README.md rules ($in, $lte, $setEquals, ...)." },
+        "status": { "$ref": "#/$defs/status" },
+        "notes": { "type": "string" },
+        "source": { "type": "string", "description": "Where the vector came from (upstream file, test name or finding id)." },
+        "findings": { "type": "array", "items": { "type": "string" }, "description": "Review finding ids this vector pins (runtime-01, parity-04, ...)." }
+      }
+    }
+  }
+}
