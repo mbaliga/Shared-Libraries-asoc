@@ -13,7 +13,7 @@
         "reviewer"
       ]
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "params/placeholders-none",
@@ -26,7 +26,7 @@
     "expected": {
       "result": []
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "params/scan-objective-then-prompts",
@@ -59,7 +59,7 @@
         "tone"
       ]
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "params/missing-only-unsupplied",
@@ -87,7 +87,7 @@
         "b"
       ]
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "params/missing-empty-when-all-bound",
@@ -114,7 +114,7 @@
     "expected": {
       "result": []
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "params/substitute-every-occurrence",
@@ -131,7 +131,7 @@
     "expected": {
       "result": "Improve login per Alice, then re-check login."
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "params/substitute-leaves-unbound-untouched",
@@ -147,6 +147,6 @@
     "expected": {
       "result": "Use x and ${b}."
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   }
 ]

@@ -3,6 +3,7 @@ package com.asystemofcells.loop.conformance
 import com.asystemofcells.loop.canon.Canonical
 import com.asystemofcells.loop.canon.CanonicalizationError
 import com.asystemofcells.loop.canon.Digest
+import com.asystemofcells.loop.conformance.kinds.ConditionKinds
 import com.asystemofcells.loop.json.MiniJson
 
 /**
@@ -16,6 +17,10 @@ object JvmKinds {
     val handlers: Map<String, (Any?) -> Any?> = mapOf(
         "canonicalize" to ::canonicalize,
         "semanticDigest" to ::semanticDigest,
+        // WP-17
+        "condition" to ConditionKinds::condition,
+        "gateway" to ConditionKinds::gateway,
+        "params" to ConditionKinds::params,
     )
 
     /** input {value} or {json: text} -> {canonical, digest} | {error: {code, path, name}} */

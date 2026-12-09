@@ -44,7 +44,7 @@
       "edgeId": "ex",
       "targetNodeId": "x"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/declaration-order-breaks-priority-ties",
@@ -90,7 +90,7 @@
       "edgeId": "ex",
       "targetNodeId": "x"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/default-path-when-nothing-matches",
@@ -137,7 +137,7 @@
       "edgeId": "c",
       "targetNodeId": "z"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/no-first-edge-fallback",
@@ -188,7 +188,7 @@
     "expected": {
       "noRoute": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/approved-sugar",
@@ -235,7 +235,7 @@
       "edgeId": "ok",
       "targetNodeId": "x"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/not-approved-sugar",
@@ -282,7 +282,7 @@
       "edgeId": "no",
       "targetNodeId": "y"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/closed-set-first-match",
@@ -345,7 +345,7 @@
       "edgeId": "b",
       "targetNodeId": "y"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/closed-set-unmatched-default",
@@ -395,7 +395,7 @@
       "edgeId": "c",
       "targetNodeId": "z"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/params-spoof-routes-by-real-params",
@@ -453,6 +453,6 @@
       "edgeId": "e5",
       "targetNodeId": "prop"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   }
 ]
