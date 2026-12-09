@@ -6,7 +6,9 @@
      LOOP-GRAPH-001   missing start / terminal, dangling edge references, no terminal reachable
      LOOP-GRAPH-002   unreachable node (WARNING)
      LOOP-GRAPH-003   gateway gaps and ambiguous edges (non-exhaustive without default, bad/ill-typed condition,
-                      outcome with no matching edge, duplicate/missing priorities, plain fan-out)
+                      outcome with no matching edge, duplicate/missing priorities, plain fan-out; WP-03: an outcome
+                     with an empty or null condition (only the default path is unconditional), a parallel or inclusive
+                     gateway (until WP-14), a conditionLanguage other than fb-cond-1)
      LOOP-GRAPH-004   cycle with no statically visible bound, or a cycle with no way out
      LOOP-SCHEMA-001  `${param}` used but not declared by the input schema
      LOOP-SCHEMA-002  inline schema that is not a plausible JSON Schema
@@ -28,7 +30,8 @@
 
 import { loopDefinitionSchema, validationRules } from './schemas.js';
 import { validate as validateSchema } from './jsonschema.js';
-import { check as checkCondition } from './conditions.js';
+import { check as checkCondition, isSupportedLanguage, CONDITION_LANGUAGES } from './conditions.js';
+import { SUPPORTED_GATEWAY_TYPES, gatewayTypeOf } from './gateway.js';
 import { placeholdersIn } from './params.js';
 import { canonicalizationIssues } from './digest.js';
 
@@ -97,6 +100,30 @@ function passthroughOnlyCycles(def, succ, out) {
   for (const comp of cyclicComponents([...pass], sub)) {
     const path = [...comp, comp[0]].join(' -> ');
     out.push(finding('LOOP-GRAPH-004', `Cycle ${path} is made only of passthrough nodes: it executes no step, so no step budget bounds it.`, { objectType: 'edge', objectId: comp[0] }));
+  }
+}
+
+/** LOOP-GRAPH-003 gateway rules added by WP-03 (owner decision D1; parity-06, runtime-07). Own function so the cycle
+ *  rule (WP-04) and the numeric rule (WP-02) do not touch the same code.
+ *  - An entry of `outcomes` with a null, empty or blank conditionExpression: an outcome must test something; the only
+ *    unconditional way on is defaultOrTerminalFailurePath. (The runner would otherwise take it in priority order and
+ *    shadow every later outcome.)
+ *  - `gatewayType` other than EXCLUSIVE: parallel and inclusive gateways need token fork/join (WP-14), and running one
+ *    as an exclusive choice would silently drop branches (Kotlin runs 1 of N today).
+ *  - `def.conditionLanguage` set to a language this engine does not evaluate. */
+function gatewayConditionRules(def, gateways, out) {
+  if (def.conditionLanguage != null && !isSupportedLanguage(def.conditionLanguage)) {
+    out.push(finding('LOOP-GRAPH-003', `Condition language '${def.conditionLanguage}' is not supported (this engine evaluates ${CONDITION_LANGUAGES.join(', ')}).`, { objectType: 'definition', objectId: 'conditionLanguage' }));
+  }
+  for (const g of gateways) {
+    const oid = { objectType: 'gateway', objectId: g.gatewayId };
+    const type = gatewayTypeOf(g);
+    if (!SUPPORTED_GATEWAY_TYPES.includes(type)) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' is ${type}: parallel and inclusive gateways are not supported yet (token fork/join, WP-14); express the fan-out sequentially.`, oid));
+    for (const o of Array.isArray(g.outcomes) ? g.outcomes : []) {
+      if (!o || typeof o !== 'object') continue;
+      const c = o.conditionExpression;
+      if (c == null || (typeof c === 'string' && c.trim() === '')) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' outcome '${o.label}' has no condition: only the default path may be unconditional.`, oid));
+    }
   }
 }
 
@@ -243,6 +270,8 @@ function semantic(def, options, out) {
       else if (new Set(prios).size !== prios.length) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' has outcomes sharing a priority: ambiguous order.`, oid));
     }
   }
+
+  gatewayConditionRules(def, gateways, out); // WP-03
 
   // ---- LOOP-GRAPH-004 (cycles)
   const comps = cyclicComponents([...nodeIds], succ);
