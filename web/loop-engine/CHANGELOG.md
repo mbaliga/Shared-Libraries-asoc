@@ -14,6 +14,26 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` is a major bump, added vectors
 are a minor bump.
 
+## Unreleased (WP-17: Kotlin `:loop-engine` on LoopDefinition v2, minor)
+
+Owner decision D10 (retarget first): the JVM module implements the engine on v2 directly, against the corpus. No
+`expected` value changed; only `status.jvm` fields flipped (365 vectors), each one because the JVM now meets it.
+
+- **Ported** (`loop-engine/src/main/kotlin/com/asystemofcells/loop/engine`): conditions (fb-cond-1, D1), gateway
+  policies with reasons, fork decisions, recording and per-branch replay, params, money and limits (D2) with
+  `UsageMeter`, pricing, static validation with every JS rule code, the package scan on the shared pattern registry,
+  `packageContentDigest`, the ledger projection and D3 tags, the TYPED_TOOL egress preflight (WP-17b), `GraphRunner`
+  (budgets, wall clock, retries, timeouts, grace windows, fork/join with branch shares, subloops, rounds),
+  `LoopRunDriver` (the full §9 state machine, real attempt timestamps, schema-valid LoopRun, recording and replay) and
+  the BpmnGraph mapper.
+- **JVM corpus.** Every vector of `budget`, `condition`, `gateway`, `ledger`, `packageContentDigest`, `params` and
+  `scenario` passes on the JVM, plus 31 of 32 `packageScan` (the other is `xfail:WP-05` on every surface), 31 of 32
+  `validate` (`xfail:owner decision D2` everywhere), 1 of 3 `replay` (`xfail:runtime-12` everywhere) and the 9
+  `roundtrip` `bpmngraph` vectors. Still `xfail:WP-17` on the JVM: the `roundtrip` ops `package`, `decode`, `bpmn`,
+  `bpmnRead` and `importAny`. `editScript` stays `xfail:WP-20`.
+- **One pattern list.** `scan-patterns.js` is exported as `loop-engine/src/main/resources/loop-contracts/scan-patterns.json`
+  by `tools/export-scan-patterns.mjs`; `test/scan-patterns-export.test.js` fails while the copy is stale.
+
 ## Unreleased (WP-17b: tool egress preflight, minor)
 
 Companion of WP-17 (the Kotlin port), so both surfaces gate tool egress the same way (runtime-16, parity-09).
