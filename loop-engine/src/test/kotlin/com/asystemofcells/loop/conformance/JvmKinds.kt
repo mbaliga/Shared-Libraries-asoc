@@ -5,6 +5,7 @@ import com.asystemofcells.loop.canon.CanonicalizationError
 import com.asystemofcells.loop.canon.Digest
 import com.asystemofcells.loop.conformance.kinds.BudgetKinds
 import com.asystemofcells.loop.conformance.kinds.ConditionKinds
+import com.asystemofcells.loop.conformance.kinds.RoundtripKinds
 import com.asystemofcells.loop.conformance.kinds.ScenarioKinds
 import com.asystemofcells.loop.conformance.kinds.LedgerKinds
 import com.asystemofcells.loop.conformance.kinds.PackageKinds
@@ -33,6 +34,7 @@ object JvmKinds {
         "ledger" to LedgerKinds::ledger,
         "scenario" to ScenarioKinds::scenario,
         "replay" to ScenarioKinds::replay,
+        "roundtrip" to RoundtripKinds::roundtrip,
     )
 
     /** Kinds whose observation is compared by their own rules instead of the generic matcher (null = met). */
