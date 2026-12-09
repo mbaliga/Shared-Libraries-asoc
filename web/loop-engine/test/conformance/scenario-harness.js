@@ -8,13 +8,15 @@
                   actions apply, and `runState` is the §9 state the runner's stop maps to, see RUNNER_STOP_STATE)
      definition   LoopDefinition v2
      objective    string (default 'go')
-     options      { params, budget, hardCap, resolveBinding, resolveAuthority, onStepThrows }
+     options      { params, budget, hardCap, resolveBinding, resolveAuthority, onStepThrows, tiers }
                   resolveBinding/resolveAuthority: 'never' = a promise that never settles, true/false = that answer;
                   onStepThrows: true = an onStep hook that throws (a buggy host observer);
+                  tiers: { key: 'cloud' | 'on-device' } = the host's tier binding (options.tierOf), key resolved like an
+                  executor key (nodeId, capabilityId, slotId, category); WP-13: an on-device node costs zero;
                   with any `abortSignal` action an AbortSignal is passed as options.signal
      driver       { cancelGraceMs }
-     subloops     { ref: LoopDefinition | 'SELF' }   offered to the engine as options.resolveSubloop(ref);
-                  'SELF' is the vector's own definition
+     subloops     { ref: LoopDefinition | { definition, packageDigest } | 'SELF' }   offered to the engine as
+                  options.resolveSubloop(ref); 'SELF' is the vector's own definition
      executors    { key: [attempt, ...] }   key = nodeId | capabilityId | slotId | category (engine resolution);
                   attempt n of that key uses the n-th entry, the last entry repeats. An attempt is
                   { delayMs?, usage?: {tokensIn, tokensOut, cost, toolCalls}, abortable?: bool,
@@ -29,9 +31,33 @@
      settled, runState, category, sideEffectState, states (eventLog toState order), interventions (kinds),
      stoppedBecause, steps, totalCost, totalTokensIn, totalTokensOut, elapsedMs, rejected (message, when the run
      promise rejected), invocations {key: n}, completed {key: n}, maxConcurrent {key: n}, callsAfterCancel,
-     replay { ok, runState, error } */
+     replay { ok, runState, error };
+     WP-13 money: detail (terminal reason detail), totalCostMinor, currency, costUnknown (reason | null), usageCost
+     (LoopRun.usage.cost), ledgerMeasuredMinor (sum of measuredCostMinor over toLedgerEntries rows) and ledgerAgrees
+     (the runner's total equals the ledger's measured sum: checked for every scripted vector by the kind handlers);
+     with input.observeLedger, ledger: the rows (model, provider, tier, inputTokens, outputTokens, estCostMinor,
+     measuredCostMinor, costSource, status). */
 
-import { LoopRunDriver, GraphRunner, replayRun } from '../../index.js';
+import { LoopRunDriver, GraphRunner, replayRun, toLedgerEntries, toTreeNodes, measuredTotalMinor } from '../../index.js';
+import { match as genericMatch } from './match.js';
+
+/** Ledger rows of a run result plus the invariant "runner total = ledger measured sum" (WP-13 acceptance). */
+export function ledgerView(result) {
+  let n = 0;
+  const nodes = toTreeNodes('o', result, { loopRunId: 'run', idGen: () => `n${n++}` });
+  const rows = toLedgerEntries(result, nodes, { runId: 'run', timestampMillis: 0 });
+  const measured = measuredTotalMinor(rows);
+  return { rows, measured, agrees: measured === (result.totalCostMinor ?? 0) };
+}
+const LEDGER_FIELDS = ['nodeId', 'model', 'provider', 'tier', 'inputTokens', 'outputTokens', 'estCostMinor', 'measuredCostMinor', 'costSource', 'status', 'attempt'];
+export const ledgerRows = (rows) => rows.map((r) => Object.fromEntries(LEDGER_FIELDS.map((k) => [k, r[k] ?? null])));
+
+/** The generic matcher plus the WP-13 ledger invariant, for every scripted (budget / scenario / replay) vector. */
+export function matchWithLedgerInvariant(expected, actual) {
+  const diffs = genericMatch(expected, actual) || [];
+  if (actual && actual.ledgerAgrees === false) diffs.push(`ledger invariant: runner totalCostMinor ${actual.totalCostMinor} != ledger measured sum ${actual.ledgerMeasuredMinor}`);
+  return diffs.length ? diffs : null;
+}
 
 /** The §9 terminal state LoopRunDriver enters for each runner stop kind (run-driver.js classification; a 'failure' stop
  *  carries its own state, 'end' depends on verification and is reported as REACHED_END). */
@@ -80,6 +106,7 @@ export async function runScenario(input) {
     resolveBinding: answer(o.resolveBinding), resolveAuthority: answer(o.resolveAuthority),
   };
   if (o.onStepThrows) opts.onStep = () => { throw new Error('scripted onStep failure'); };
+  if (o.tiers) opts.tierOf = tierOfFrom(o.tiers);
   for (const k of Object.keys(opts)) if (opts[k] === undefined) delete opts[k];
   if ((input.actions || []).some((x) => x.do === 'abortSignal')) opts.signal = ac.signal;
   if (input.subloops) opts.resolveSubloop = async (ref) => (input.subloops[ref] === 'SELF' ? input.definition : input.subloops[ref] ?? null);
@@ -129,13 +156,30 @@ export async function runScenario(input) {
     elapsedMs,
     invocations: counters.invocations, completed: counters.completed, maxConcurrent: counters.maxConcurrent,
     callsAfterCancel: counters.callsAfterCancel,
+    detail: run?.terminalReason?.detail ?? null, totalCostMinor: result?.totalCostMinor ?? null, currency: result?.currency ?? null,
+    costUnknown: result?.costUnknown ?? null, usageCost: run?.usage?.cost ?? null,
   };
+  if (result) {
+    const lv = ledgerView(result);
+    obs.ledgerMeasuredMinor = lv.measured; obs.ledgerAgrees = lv.agrees;
+    if (input.observeLedger) obs.ledger = ledgerRows(lv.rows);
+  }
   if (rejected != null) obs.rejected = rejected;
   if (input.replay && outcome) {
     try { const r = await replayRun(input.definition, outcome.recording); obs.replay = { ok: true, runState: r.run.runState, error: null }; }
     catch (e) { obs.replay = { ok: false, runState: null, error: e && e.name || 'Error' }; }
   }
   return JSON.parse(JSON.stringify(obs));
+}
+
+/** options.tiers -> tierOf(node), keys resolved like executor keys. */
+export function tierOfFrom(tiers) {
+  return (node) => {
+    for (const k of [node.nodeId, node.implementation?.capabilityId, node.implementation?.slotId, node.implementation?.subloopDefinitionRef, node.category]) {
+      if (k && Object.prototype.hasOwnProperty.call(tiers, k)) return tiers[k];
+    }
+    return null;
+  };
 }
 
 async function runRunner(input, executors, counters, o, markCancel) {
@@ -147,7 +191,7 @@ async function runRunner(input, executors, counters, o, markCancel) {
   let res = null; let rejected = null;
   try {
     res = await Promise.race([
-      runner.run(input.definition, input.objective ?? 'go', { params: o.params || {}, budget: o.budget || null, hardCap: o.hardCap ?? 24, signal: ac.signal }),
+      runner.run(input.definition, input.objective ?? 'go', { params: o.params || {}, budget: o.budget || null, hardCap: o.hardCap ?? 24, signal: ac.signal, tierOf: o.tiers ? tierOfFrom(o.tiers) : null }),
       sleep(input.settleMs ?? 2000).then(() => null),
     ]);
   } catch (e) { rejected = String(e && e.message || e); }
@@ -161,7 +205,14 @@ async function runRunner(input, executors, counters, o, markCancel) {
     stoppedBecause: res?.stoppedBecause ?? null, steps: res ? res.steps.length : null, totalVisits: res?.totalVisits ?? null,
     elapsedMs, invocations: counters.invocations, completed: counters.completed, maxConcurrent: counters.maxConcurrent,
     callsAfterCancel: counters.callsAfterCancel,
+    detail: res?.stop?.detail ?? null, totalCostMinor: res?.totalCostMinor ?? null, totalCost: res?.totalCost ?? null, currency: res?.currency ?? null,
+    costUnknown: res?.costUnknown ?? null, usageCost: res?.usage?.cost ?? null,
   };
+  if (res) {
+    const lv = ledgerView(res);
+    obs.ledgerMeasuredMinor = lv.measured; obs.ledgerAgrees = lv.agrees;
+    if (input.observeLedger) obs.ledger = ledgerRows(lv.rows);
+  }
   if (rejected != null) obs.rejected = rejected;
   return JSON.parse(JSON.stringify(obs));
 }

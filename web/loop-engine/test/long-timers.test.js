@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LoopRunDriver, validateDefinition } from '../index.js';
 import { longTimeout, MAX_TIMER_MS } from '../graph-runner.js';
-import { seqDef } from './helpers.js';
+import { seqDef, allOnDevice } from './helpers.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const within = (p, ms, what) => Promise.race([p, wait(ms).then(() => { throw new Error(`${what} did not settle within ${ms} ms`); })]);
@@ -19,7 +19,7 @@ for (const wall of [30 * 86400, 3_000_000]) {
     Object.assign(def.nodes[1], { retryPolicy: { maxRetries: 3, backoff: 'FIXED', baseDelaySeconds: 1 } });
     assert.equal(validateDefinition(def).valid, true);
     let n = 0;
-    const { run } = await within(new LoopRunDriver({ executors: { MODEL_INFERENCE: async () => { if (++n === 1) throw new Error('transient'); return 'ok'; } } }).execute(def, 'go'), 5000, 'run');
+    const { run } = await within(new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { if (++n === 1) throw new Error('transient'); return 'ok'; } } }).execute(def, 'go'), 5000, 'run');
     assert.equal(n, 2);
     assert.equal(run.runState, 'SUCCEEDED_UNVERIFIED', `${run.runState} ${run.terminalReason?.detail}`);
   });
@@ -28,7 +28,7 @@ for (const wall of [30 * 86400, 3_000_000]) {
     const def = seqDef(1, { over: budgets(wall) });
     Object.assign(def.nodes[1], { category: 'HUMAN_DECISION', timeoutPolicy: { timeoutSeconds: 1, onTimeout: 'ESCALATE_TO_USER', graceSeconds: 0 } });
     let n = 0;
-    const h = new LoopRunDriver({ executors: { HUMAN_DECISION: async () => (++n === 1 ? new Promise(() => {}) : 'yes') } }).start(def, 'go');
+    const h = new LoopRunDriver({ tierOf: allOnDevice, executors: { HUMAN_DECISION: async () => (++n === 1 ? new Promise(() => {}) : 'yes') } }).start(def, 'go');
     h.on('decision', () => setTimeout(() => h.decide('retry'), 100));
     const { run } = await within(h.promise, 5000, 'run');
     assert.equal(n, 2);
@@ -41,7 +41,7 @@ test('maxWallMs override past the timer horizon does not stop a run that retries
   const def = seqDef(1, { over: budgets(0) });
   Object.assign(def.nodes[1], { retryPolicy: { maxRetries: 1, backoff: 'FIXED', baseDelaySeconds: 1 } });
   let n = 0;
-  const { run } = await within(new LoopRunDriver({ executors: { MODEL_INFERENCE: async () => { if (++n === 1) throw new Error('transient'); return 'ok'; } } })
+  const { run } = await within(new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { if (++n === 1) throw new Error('transient'); return 'ok'; } } })
     .execute(def, 'go', { budget: { maxWallMs: 40 * 86400 * 1000 } }), 5000, 'run');
   assert.equal(run.runState, 'SUCCEEDED_UNVERIFIED', `${run.runState} ${run.terminalReason?.detail}`);
 });
@@ -49,7 +49,7 @@ test('maxWallMs override past the timer horizon does not stop a run that retries
 test('a huge timeoutSeconds does not time the node out at once', async () => {
   const def = seqDef(1);
   Object.assign(def.nodes[1], { timeoutPolicy: { timeoutSeconds: 3_000_000, onTimeout: 'FAIL_SAFE' } });
-  const { run } = await within(new LoopRunDriver({ executors: { MODEL_INFERENCE: async () => { await wait(50); return 'ok'; } } }).execute(def, 'go'), 5000, 'run');
+  const { run } = await within(new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { await wait(50); return 'ok'; } } }).execute(def, 'go'), 5000, 'run');
   assert.equal(run.runState, 'SUCCEEDED_UNVERIFIED', `${run.runState} ${run.terminalReason?.detail}`);
 });
 
@@ -58,7 +58,7 @@ for (const backoff of ['FIXED', 'EXPONENTIAL']) {
     const def = seqDef(1);
     Object.assign(def.nodes[1], { retryPolicy: { maxRetries: 2, backoff, baseDelaySeconds: 3_000_000 } });
     let n = 0;
-    const h = new LoopRunDriver({ executors: { MODEL_INFERENCE: async () => { if (++n === 1) throw new Error('transient'); return 'ok'; } } }).start(def, 'go');
+    const h = new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { if (++n === 1) throw new Error('transient'); return 'ok'; } } }).start(def, 'go');
     await wait(150);
     assert.equal(n, 1, 'the retry must not be dispatched before its backoff');
     h.cancel();
@@ -72,7 +72,7 @@ test('a huge backoff yields to a short wall budget', async () => {
   const def = seqDef(1, { over: budgets(1) });
   Object.assign(def.nodes[1], { retryPolicy: { maxRetries: 2, backoff: 'FIXED', baseDelaySeconds: 3_000_000 } });
   let n = 0;
-  const { run } = await within(new LoopRunDriver({ executors: { MODEL_INFERENCE: async () => { if (++n === 1) throw new Error('transient'); return 'ok'; } } }).execute(def, 'go'), 5000, 'run');
+  const { run } = await within(new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { if (++n === 1) throw new Error('transient'); return 'ok'; } } }).execute(def, 'go'), 5000, 'run');
   assert.equal(n, 1);
   assert.equal(run.runState, 'STOPPED_BUDGET');
 });

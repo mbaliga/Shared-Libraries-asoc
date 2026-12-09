@@ -1,0 +1,675 @@
+[
+  {
+    "id": "condition/wp03-length-200-on-500-chars",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "length>200",
+      "output": {
+        "$repeat": [
+          "x",
+          500
+        ]
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass",
+    "notes": "designer-04 repro: passed check but evaluated false before fb-cond-1."
+  },
+  {
+    "id": "condition/wp03-length-with-spaces-rejected",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "length > 3",
+      "output": "abcd"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass",
+    "notes": "'length' is not a value; only the closed-set form length>N exists. Before WP-03 this checked ok and read an undefined path."
+  },
+  {
+    "id": "condition/wp03-bare-length-rejected",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "length",
+      "output": "abcd"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-length-ge-rejected",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "length>=3",
+      "output": "abcd"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass",
+    "notes": "Kotlin rejects it (digits '=3')."
+  },
+  {
+    "id": "condition/wp03-contains-ci-lgtm",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "contains-ci(LGTM)",
+      "output": "looks good, lgtm"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass",
+    "notes": "designer-04 repro."
+  },
+  {
+    "id": "condition/wp03-equals-yes",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "equals(yes)",
+      "output": " yes\n"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass",
+    "notes": "designer-04 repro; equals trims."
+  },
+  {
+    "id": "condition/wp03-approved-and-sugar",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "approved && contains(LGTM)",
+      "output": "APPROVE: LGTM"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass",
+    "notes": "D1: sugar composes with the typed expression language."
+  },
+  {
+    "id": "condition/wp03-approved-and-sugar-false",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "approved && contains(LGTM)",
+      "output": "APPROVE: fine"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-not-keyword-inside-expression",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "not approved && is-not-empty",
+      "output": "needs work"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-negated-sugar-and-params",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "!contains(TODO) && params.mode == \"ship\"",
+      "output": "all done",
+      "params": {
+        "mode": "ship"
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-sugar-or-typed",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "contains-ci(error) || score >= 7",
+      "output": {
+        "score": 3,
+        "log": "ERROR at line 1"
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass",
+    "notes": "contains-ci reads the output text (the JSON of an object output)."
+  },
+  {
+    "id": "condition/wp03-two-calls-are-two-conditions",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "contains(a) && contains(b)",
+      "output": "only a here"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass",
+    "notes": "Read as two closed-set calls joined by &&, not as Kotlin's single contains(\"a) && contains(b\")."
+  },
+  {
+    "id": "condition/wp03-kotlin-fallback-unbalanced-paren",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "contains(:))",
+      "output": "smile :)"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass",
+    "notes": "The expression grammar cannot read it; the whole string is read as Kotlin reads it, text ':)'."
+  },
+  {
+    "id": "condition/wp03-kotlin-fallback-keyword-case",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "NOT APPROVED",
+      "output": "needs work"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass",
+    "notes": "Kotlin ignores the case of the keyword forms."
+  },
+  {
+    "id": "condition/wp03-keyword-case-approved",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "APPROVED",
+      "output": "approve it"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-keyword-case-is-empty",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "Is-Empty",
+      "output": "   "
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-sugar-text-is-literal-quotes",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "contains(\"x\")",
+      "output": "say \"x\""
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass",
+    "notes": "Closed-set text is literal: the quotes are part of it."
+  },
+  {
+    "id": "condition/wp03-sugar-text-is-literal-quotes-absent",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "contains(\"x\")",
+      "output": "say x"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-infix-startsWith-case-sensitive",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "text startsWith \"yes\"",
+      "output": "Yes, sure"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass",
+    "notes": "fb-cond-1 fixes the case inconsistency: infix startsWith is case-sensitive like contains (it lowercased both sides before)."
+  },
+  {
+    "id": "condition/wp03-infix-startsWith-match",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "text startsWith \"Yes\"",
+      "output": "Yes, sure"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-startsWith-ci-ignores-case",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "startsWith-ci(YES)",
+      "output": "  yes please"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-equals-ci-per-unit",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "equals-ci(CAF\u00c9)",
+      "output": "caf\u00e9"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-length-counts-code-points-in-expr",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "length<3 && is-not-empty",
+      "output": "\ud83d\ude00\ud83d\ude00"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-is-empty-kotlin-whitespace",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "is-empty",
+      "output": "\u00a0\u2003\t"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass",
+    "notes": "Kotlin Char.isWhitespace: NBSP and EM SPACE are blank."
+  },
+  {
+    "id": "condition/wp03-is-empty-bom-not-blank",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "is-empty",
+      "output": "\ufeff"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass",
+    "notes": "U+FEFF is not whitespace for Kotlin (JS String.trim would strip it)."
+  },
+  {
+    "id": "condition/wp03-text-capped",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "text contains \"NEEDLE\"",
+      "output": {
+        "$concat": [
+          {
+            "$repeat": [
+              "a",
+              65536
+            ]
+          },
+          "NEEDLE"
+        ]
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass",
+    "notes": "The reserved root text is the capped output text (64 KiB)."
+  },
+  {
+    "id": "condition/wp03-unknown-call-rejected",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "matches(a)",
+      "output": "a"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-unknown-language-rejected",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "approved",
+      "output": "APPROVE",
+      "language": "fb-cond-9"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass",
+    "notes": "A definition naming a condition language this engine does not evaluate is refused."
+  },
+  {
+    "id": "condition/wp03-explicit-language",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "approved",
+      "output": "APPROVE",
+      "language": "fb-cond-1"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-unknown-root-with-fields",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04",
+      "runtime-13"
+    ],
+    "input": {
+      "expression": "scroe >= 7",
+      "output": {
+        "score": 9
+      },
+      "fields": [
+        "score"
+      ]
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass",
+    "notes": "With the source node's output fields known, an unknown root is an error (a typo would otherwise read undefined)."
+  },
+  {
+    "id": "condition/wp03-known-root-with-fields",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "score >= 7 && params.min < 9",
+      "output": {
+        "score": 9
+      },
+      "fields": [
+        "score"
+      ],
+      "params": {
+        "min": 1
+      }
+    },
+    "expected": {
+      "value": true,
+      "warnings": []
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-reserved-field-name-warns",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "runtime-13"
+    ],
+    "input": {
+      "expression": "params.mode == \"ship\"",
+      "output": {
+        "params": {
+          "mode": "ship"
+        }
+      },
+      "fields": [
+        "params"
+      ],
+      "params": {
+        "mode": "draft"
+      }
+    },
+    "expected": {
+      "value": false,
+      "warnings": {
+        "$setEquals": [
+          {
+            "$contains": "output.params"
+          }
+        ]
+      }
+    },
+    "status": "pass",
+    "notes": "An output field named like a reserved root is shadowed; check() says so."
+  },
+  {
+    "id": "condition/wp03-output-text-field-reachable",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "runtime-13"
+    ],
+    "input": {
+      "expression": "output.text == \"hi\"",
+      "output": {
+        "text": "hi"
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/wp03-reserved-text-not-spoofed",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "runtime-13"
+    ],
+    "input": {
+      "expression": "text == \"hi\"",
+      "output": {
+        "text": "hi"
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass",
+    "notes": "text is the output's text (JSON here), not its field."
+  },
+  {
+    "id": "condition/wp03-approved-own-field-wins",
+    "kind": "condition",
+    "source": "PLAN WP-03; owner decision D1 (fb-cond-1)",
+    "findings": [
+      "parity-02",
+      "designer-04"
+    ],
+    "input": {
+      "expression": "approved",
+      "output": {
+        "approved": false
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass",
+    "notes": "An output object's own approved field is read before the text convention (unchanged)."
+  }
+]

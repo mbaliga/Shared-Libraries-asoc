@@ -81,13 +81,15 @@ disk. Invisible, combining and bidi characters are written as `\uXXXX` escapes.
 | `packageContentDigest` | `{files:[{path, text}]}` | `{algorithm, digestHex, byteLength, fileList:[[path, byteLength, sha256hex]]}` (floop-container-format.v1, semantic files only) or `{error:{code, path}}` | populated (WP-02; the tuple form awaits ratification) |
 | `validate` | `{definition}` | `{valid, findings:[{code, severity, objectId}]}`, deduplicated and sorted by code, severity and objectId (UTF-16 order); compare with `$setEquals` or as that sorted list. Schema-layer failures carry code `SCHEMA`, objectId null (provisional: the rule registry has no schema code; owner decision D4) | populated |
 | `packageScan` | `{package:{manifest, files}}` or `{definition}`; or (WP-05) `{mode: package \| definition, document \| text, limits?}` | first form: `{findings:[{code, severity, nonDismissible}]}`, deduplicated; WP-05 form: `{ok, findings:[{code, severity, path, nonDismissible, class}]}` in scanner order | populated |
-| `condition` | `{expression, output, params?, round?, usage?}` | `{value}` or `{rejected:true}` (refused by the static check or by evaluation) | populated |
-| `gateway` | `{gateway, outgoing:[EdgeDefinition], output, params?, round?, usage?}` | `{edgeId, targetNodeId}`, `{noRoute:true}` or `{evaluationError:true}` | populated |
+| `condition` | `{expression, output, params?, round?, usage?, language?, fields?}`: `language` is the definition's conditionLanguage (absent: fb-cond-1); `fields` the source node's known output fields (turns on the unknown-root check) | `{value}` (plus `warnings` when `fields` is given) or `{rejected:true}` (refused by the static check or by evaluation). Grammar fb-cond-1: `web/loop-engine/conditions.js` | populated |
+| `gateway` | `{gateway, outgoing:[EdgeDefinition], output, params?, round?, usage?, language?}` | `{edgeId, targetNodeId, via, reason}`, `{noRoute:true}` or `{evaluationError:true}`; `via` is `single`, `condition` or `default` and is a contract; `reason` wording is not, so vectors match it only with `$contains` | populated |
 | `params` | `{op: placeholdersIn \| scan \| missing \| substitute, text?, definition?, objective?, params?}` | `{result}` | populated |
 | `budget`, `scenario`, `replay` | a scripted run (below) | run observation (below) | populated |
+| `budget` with `input.op` (WP-13) | `toMinor {amount, currency, rounding?}`, `limits {definition, budget?}`, `stopReason {reason}`, `price {isCloud, usage, tokenizerId, book}` (Kotlin `StepPricing.price`), `resolveCost {usage, category, declaredTier?, book?, currency}`; a `book` is `{entries: {model: {centsPer1kInput, centsPer1kOutput}}, fallback?, currency?}` | `{amountMinor}` or `{error: true}`; `effectiveLimits(...)`; `{stop}`; `{state, minor?, reason?, source?}`; `{tier, cost}` | populated (WP-13) |
+| `ledger` (WP-13) | `{result, pricingBook?, tokenizerIds?}` (a GraphRunResult-shaped object), `{op: readTag, metadata, tag}`, `{op: treeTags, result}`, or a scripted run | `{rows: [{nodeId, model, provider, tier, inputTokens, outputTokens, estCostMinor, measuredCostMinor, costSource, status, attempt}], measuredTotalMinor}`; `{value}`; `{keys}`; or the run observation with `ledger` rows | populated (WP-13) |
 | `scenario` with `input.format: "loop-scenario/1"` | the WP-04 format (`web/loop-engine/test/conformance/scenario-v1.js` documents it) | its own expected keys (`runState`, `category`, `detailIncludes`, `maxElapsedMs`, `eventMetadata`, `sameIdempotencyKey`, `ledgerHas`, ...); every driver run must also give a schema-valid LoopRun with a legal §9 event sequence | populated (WP-04) |
 | `editScript` | `{definition, kinds?, ops}` | its own expected keys (`digestEqualsInput`, `inputSemanticDigest`, `valid`, `errorCodes`, `refused`, `equals`, `findings`, `historyUndoToInput`), described in `web/loop-engine/test/conformance/edit-script.js` | populated (WP-06) |
-| `ledger`, `loopConfig`, `compat`, `roundtrip`, `progress`, `experiment`, `summary` | defined by the package that adds the first vectors (WP-13, WP-07, WP-11/WP-12, WP-16, WP-15) | | empty |
+| `loopConfig`, `compat`, `roundtrip`, `progress`, `experiment`, `summary` | defined by the package that adds the first vectors (WP-07, WP-11/WP-12, WP-16, WP-15) | | empty |
 
 ### Scripted runs (`scenario`, `budget`, `replay`)
 
@@ -98,21 +100,30 @@ The run goes through the public run-driver API only, unless `surface` says other
 | `surface` | `"driver"` (default: `LoopRunDriver.start`, preflight included) or `"runner"` (`GraphRunner.run`, no preflight: for runner-level liveness vectors whose definition the driver rejects statically, such as the r3 passthrough cycle). On `"runner"` only `atMs` cancel / abortSignal actions apply, and `runState` is the §9 state the runner's stop maps to in the driver (`budget`/`cap` STOPPED_BUDGET, `cancelled` CANCELLED, `policy` STOPPED_POLICY, `failure` its state, `end` REACHED_END); the observation adds `stopKind`, `dimension`, `totalVisits`. |
 | `definition` | LoopDefinition v2 |
 | `objective` | default `"go"` |
-| `options` | `params`, `budget`, `hardCap`; `resolveBinding` / `resolveAuthority` (`true`, `false` or `"never"`, a promise that never settles); `onStepThrows: true` (a host hook that throws) |
-| `executors` | `{ key: [attempt, ...] }`, key resolved like any executor key (nodeId, capabilityId, slotId, category). Attempt n of a key uses entry n; the last repeats. An attempt is `{delayMs?, usage?, abortable?, return \| throw:{message, name?} \| hang:true}`. `abortable: true` ends the attempt with an AbortError when the attempt's signal aborts; otherwise it ignores the signal. |
+| `options` | `params`, `budget`, `hardCap`; `resolveBinding` / `resolveAuthority` (`true`, `false` or `"never"`, a promise that never settles); `onStepThrows: true` (a host hook that throws); `tiers: {key: "cloud" \| "on-device"}` (WP-13: the host's tier binding, `tierOf`, keys resolved like executor keys; an on-device node costs zero) |
+| `executors` | `{ key: [attempt, ...] }`, key resolved like any executor key (nodeId, capabilityId, slotId, category). Attempt n of a key uses entry n; the last repeats. An attempt is `{delayMs?, usage?, abortable?, return \| throw:{message, name?} \| hang:true}`. `usage` is passed to `ctx.reportUsage` when the attempt settles (`tokensIn`, `tokensOut`, `tier`, `provider`, `model`, `measured`, `cost` as Money `{amountMinor, currency}` or a legacy number of major units, `toolCalls`, `hosts`). `abortable: true` ends the attempt with an AbortError when the attempt's signal aborts; otherwise it ignores the signal. |
 | `actions` | `{atMs, do}`, `{onState, do}` or `{onEvent, count?, do}`, where `do` is `cancel`, `suspend`, `resume` or `abortSignal` (an AbortSignal handed to the run as `options.signal`) |
-| `subloops` | `{ref: definition \| "SELF"}`, offered to the engine as `options.resolveSubloop(ref)` |
+| `subloops` | `{ref: definition \| {definition, packageDigest} \| "SELF"}`, offered to the engine as `options.resolveSubloop(ref)` (WP-14: the engine runs a `BOUNDED_SUBLOOP` child itself; the object form carries the package digest a `REFERENCED_SUBLOOP` pin is checked against) |
 | `replay` | `true`: replay the run's recording afterwards |
 | `settleMs`, `drainMs`, `timeoutMs` | wait for the run (default 2000), then for stale attempts (default 150); hard limit for the whole vector (default 10000; the JS runner terminates the worker thread, so a run that never yields still reports) |
 
 Observation: `settled`, `runState`, `category` (terminal reason), `sideEffectState`, `states` (event-log order),
 `interventions` (kinds), `stoppedBecause`, `steps`, `totalCost`, `totalTokensIn`, `totalTokensOut`, `elapsedMs`,
 `rejected` (only when the run promise rejected), `invocations`, `completed` and `maxConcurrent` per executor key,
-`callsAfterCancel`, and for `replay` a `replay: {ok, runState, error}` object. A run terminated from outside reports
+`callsAfterCancel`, and for `replay` a `replay: {ok, runState, error}` object. WP-13 adds `detail` (the terminal
+reason detail), `totalCostMinor`, `currency`, `costUnknown` (the first unknown-cost reason, or null), `usageCost`
+(`LoopRun.usage.cost`: Money, or `{unknown, reason, atLeast}`), `ledgerMeasuredMinor` and `ledgerAgrees`; the
+`budget`, `scenario`, `replay` and `ledger` handlers fail any scripted vector whose runner total differs from the
+ledger's measured sum, whatever its `expected`. A run terminated from outside reports
 `{settled:false, terminated:true}`.
 
-Durations in vectors are whole seconds and money is whole units, so no vector depends on owner decision D2 (bare
-fractional numbers are a LOOP-PKG-003 error under fb-loop-canon-1).
+Money (owner decision D2, approved): a definition budget may be `budgets.cost.amountMinor`; with the money cap every v2
+definition declares, a model step that reports neither a cost nor a tier stops the run as unmeasured (`budget/r2-*`).
+Vectors about something other than money bind their scripted model executors on-device with `options.tiers`.
+
+Durations in vectors are whole seconds, and money in definitions is whole units or `amountMinor` (bare fractional
+numbers are a LOOP-PKG-003 error under fb-loop-canon-1; the `budget/d2-*` vectors read a legacy fraction through the
+money API only).
 
 ## Adding vectors and kinds
 

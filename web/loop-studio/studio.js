@@ -117,7 +117,7 @@ export function connect(def, fromId, toId) {
     const g = d.gateways.find((x) => x.gatewayId === gw);
     const label = uniqueLabel(g, 'branch');
     if (!g.defaultOrTerminalFailurePath) g.defaultOrTerminalFailurePath = { label: 'else', conditionExpression: null, priority: null, targetNodeId: toId };
-    else g.outcomes.push({ label, conditionExpression: null, priority: Math.max(0, ...g.outcomes.map((o) => o.priority ?? 0)) + 1, targetNodeId: toId });
+    else g.outcomes.push({ label, conditionExpression: 'false', priority: Math.max(0, ...g.outcomes.map((o) => o.priority ?? 0)) + 1, targetNodeId: toId });
     d.edges.push({ edgeId, fromNodeId: fromId, toNodeId: toId, label: g.defaultOrTerminalFailurePath.targetNodeId === toId && g.defaultOrTerminalFailurePath.label === 'else' ? 'else' : label, gatewayId: gw });
   }
   return { def: d, edgeId };
@@ -162,7 +162,7 @@ export function addOutcome(def, gatewayId) {
   const d = clone(def); const g = d.gateways.find((x) => x.gatewayId === gatewayId); if (!g) return def;
   const src = d.edges.find((e) => e.gatewayId === gatewayId)?.fromNodeId;
   const target = d.nodes.find((n) => n.nodeId !== src)?.nodeId || src;
-  g.outcomes.push({ label: uniqueLabel(g, 'branch'), conditionExpression: null, priority: Math.max(0, ...g.outcomes.map((o) => o.priority ?? 0)) + 1, targetNodeId: target });
+  g.outcomes.push({ label: uniqueLabel(g, 'branch'), conditionExpression: 'false', priority: Math.max(0, ...g.outcomes.map((o) => o.priority ?? 0)) + 1, targetNodeId: target });
   const o = g.outcomes[g.outcomes.length - 1];
   d.edges.push({ edgeId: uniqueId(d.edges, 'edgeId', 'e'), fromNodeId: src, toNodeId: o.targetNodeId, label: o.label, gatewayId });
   return d;

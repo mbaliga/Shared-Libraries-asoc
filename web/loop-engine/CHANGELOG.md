@@ -14,6 +14,102 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` is a major bump, added vectors
 are a minor bump.
 
+## Unreleased (WP-14: fork/join and bounded subloops)
+
+Owner decision D7 is approved; the version bump is left to the integrator (minor: new features and vectors, one
+`xfail` flip; no `expected` value changed).
+
+- **Fork/join (runtime-07).** `GatewayDefinition.gatewayType` `PARALLEL` / `INCLUSIVE` with `joinNodeId` and optional
+  `maxParallel` run as block-structured token fork/join in `GraphRunner`: bounded concurrency (default 4), a budget
+  share per branch, sibling cancel on a branch stop, results and recordings merged in branch order, per-branch replay
+  queues, one human prompt at a time. Policies gain `chooseAll` (`chooseAllOutcomes`, `chooseAllWith`); `choose`
+  still throws at a fork. New run options `maxParallel` (GraphRunner, LoopRunDriver). WP-03's validation refusal of
+  the two types becomes the fork/join structure rules (`LOOP-GRAPH-003`); WP-03's refusal vectors still hold (their
+  gateways have no join) and only their notes changed.
+- **Bounded subloops (runtime-11, §17).** New `subloop.js`; run option `resolveSubloop`. Depth limit (R15 flips to
+  `pass`), child budget carved from the parent and charged to it, non-transitive authority, explicit input/output and
+  terminal-state mappings, package-digest pinning for `REFERENCED_SUBLOOP`. `evaluateVerification` moved to
+  `validate.js` (still exported from `run-driver.js`). `resolveCost` reads a `costUnknown` reason.
+- **New exports:** `MAX_SUBLOOP_DEPTH`, `SubloopError`, `SubloopFailedError`, `subloopRefOf`, `childTerminalState`,
+  `mapChildState`, `FORK_GATEWAY_TYPES`, `isForkGateway`, `chooseAllOutcomes`, `chooseAllWith`, `branchKey`,
+  `compareBranchKeys`, `DEFAULT_MAX_PARALLEL`.
+- **Behaviour a host sees.** Steps and events inside a branch carry `branch`; `onStep` receives a branch step with
+  `index` null (assigned at the join). Recorded fork decisions have `chosenEdgeRef: null` and `chosenEdgeRefs`. A
+  `BOUNDED_SUBLOOP` node with a resolver no longer calls a category-keyed executor. Fonebrew's
+  `LOOP-VALIDATE-NO-CONCURRENCY` needs an amendment for D7.
+- **Corpus.** `scenario/wp14-fork-join-subloops.json` (16 vectors: Distiller MoA and sample-vote topologies, layers,
+  `maxParallel`, inclusive sets, branch failure, branch budget share, cancel, subloop spend, carve, authority,
+  mapping, digest pin, depth), `validate/wp14-fork-join-rules.json` (11), `scenario/r15-subloop-depth-is-enforced`
+  flipped from `xfail:WP-14` to `pass`.
+
+## Unreleased (WP-13: money, budgets, pricing, ledger)
+
+Owner decisions D2 (money) and D3 (run-log tag) are approved; the version bump is left to the integrator.
+
+- **Money (D2).** `{ amountMinor, currency }` in ISO 4217 minor units (`budget.js`: `money`, `toMinor`, `toMajor`,
+  `currencyExponent`, `budgetCostOf`). `budgets.cost.amountMinor` is read first, the legacy `amount` (integer major
+  units, decimal string or legacy fraction) converted exactly. No exchange rate: a cost in another currency is unknown.
+- **Budgets (§18; runtime-04/05/06, analytics-02/03, parity-03, R1, R2, R6, R16).** Checked before dispatch, after every
+  step receipt (the terminal step included) and before each retry; the wall clock is a deadline raced against the
+  in-flight attempt (a waiting `HUMAN_DECISION` is bounded); every attempt is charged whatever its outcome; with a money
+  cap an unknown or unmeasured cost stops the run (Kotlin `StepCost` semantics); a zero money cap blocks a model node the
+  host has not bound on-device; `budgets.rounds` bounds back edges (consumers-15); `ctx.remaining`; `budgetPool`.
+- **Pricing (`pricing.js`).** The one pricing path: `PricingBook` (moved from `ledger.js`, re-exported there; gains a
+  currency and `sourceFor`), `priceStep` (Kotlin `StepPricing.price`), `resolveCost`. Hosts may pass `pricingBook` and
+  `tierOf(node)` to `GraphRunner` / `LoopRunDriver` (constructor or per run).
+- **Ledger (analytics-06/07, consumers-04).** Tier from the step, never from `estimated`; runner cost and ledger
+  measured cost are one value; placeholder prices flagged; tool rows; rows for failed and retried attempts;
+  `measuredTotalMinor`; D3 `readTag` reads `nodeId` and `bpmnNodeId`.
+- **Records.** `GraphRunResult`: `totalCostMinor`, `currency`, `costUnknown`, `usage`, `attemptCharges`; step `tier`,
+  `costMinor`, `costState`, `costSource`. `LoopRun.usage` and `nodeAttempts[].usage`. Recordings carry the money outcome
+  so replay reproduces a money stop.
+- **Stop reasons.** Structured `{ kind: 'budget', dimension, detail?, costUnknown? }`, `parseStopReason` and the
+  `STOP_REASON_ALIASES` table (`budget:spend` and Kotlin's unknown-cost reason map to `cost`); new dimension `rounds`.
+- **New exports:** `money`, `isMoney`, `toMinor`, `toMajor`, `currencyExponent`, `budgetCostOf`, `moneyBudgetIssue`,
+  `UsageMeter`, `MoneyError`, `ISO4217_EXPONENTS`, `BUDGET_STOP_DIMENSIONS`, `STOP_REASON_ALIASES`,
+  `UNKNOWN_COST_STOP_REASON`, `parseStopReason`, `stopReasonFor`, `normalizeTier`, `priceStep`, `resolveCost`,
+  `pricingKeys`, `measuredTotalMinor`, `readTag`, `TAG_READ_ALIASES`, `mergeUsage`.
+- **Behaviour changes a host sees.** A model executor must report its cost or tier (or the host binds it with
+  `tierOf`): with the money cap every v2 definition declares, an unmeasured model step now stops the run
+  `STOPPED_BUDGET`. A run whose last step overruns a limit ends `STOPPED_BUDGET`, not `SUCCEEDED_*`. Ledger rows of
+  steps without a declared tier are `UNKNOWN`, no longer `ON_DEVICE`. `reportUsage({cost: number})` still works (major
+  units, `usage:deprecated` event). Forge: every executor path that makes no model call (the designer's over-budget
+  skip, a skipped critic) must report `{ cost: 0 }` or `{ tier: 'on-device' }`; with that one change Forge's loop tests
+  pass on this engine (checked in a scratch copy; the Forge change itself is WP-19).
+- **Corpus.** Vectors `budget/wp13-*`, `budget/kotlin-*` (Kotlin `MoneyBudgetTest`), `budget/d2-*`,
+  `budget/resolve-cost-*`, `budget/stop-reason-*`, and the first `ledger/*` vectors (new handler `kinds/ledger.js`);
+  `budget` gains pure operations (`input.op`). R1, R2, R6 and R16 flip to pass. The scripted-run harnesses take
+  `options.tiers` and report `detail`, `totalCostMinor`, `currency`, `costUnknown`, `usageCost`, `ledgerMeasuredMinor`
+  and `ledgerAgrees`; every scripted vector is checked for runner total = ledger measured sum. 35 existing `scenario`
+  and `replay` vectors whose scripted model executors report no cost gain `options.tiers: {MODEL_INFERENCE: on-device}`
+  (input only; no `expected` changed), and the unit-test mocks report the on-device tier, for the same reason.
+
+## Unreleased (WP-03, minor)
+
+- **Conditions: fb-cond-1 (owner decision D1).** The typed expression language plus Fonebrew's closed set as sugar
+  with Kotlin's meaning (`not approved`, `contains(x)`, `contains-ci(x)`, `equals(x)`, `equals-ci(x)`, `startsWith(x)`,
+  `startsWith-ci(x)`, `length>N`, `length<N`, `is-empty`, `is-not-empty`), composable with `&&`, `||` and `!`; 64 KiB
+  input cap; Kotlin whitespace, case and code-point rules. `def.conditionLanguage` (default `fb-cond-1`) is checked by
+  validation and the gateway policy and recorded by the designer when it writes a condition. `check(src, {language,
+  fields})` returns `warnings` and, given the output fields, rejects unknown roots. New exports: `CONDITION_LANGUAGE`,
+  `CONDITION_LANGUAGES`, `CONDITION_INPUT_CAP`, `CONDITION_MAX_TEXT`, `CONDITION_RESERVED_ROOTS`,
+  `isSupportedConditionLanguage`, `describeCondition`, `parseClosedSet`, `SUPPORTED_GATEWAY_TYPES`, `gatewayTypeOf`.
+- **Gateway policy.** Every decision carries a `reason`; `RecordingGatewayPolicy` stores it, replay reproduces it and
+  the runner's `gateway` event reports it (parity-06). `PARALLEL` / `INCLUSIVE` gateways throw `GatewayEvaluationError`
+  instead of running one branch (runtime-07; fork/join is WP-14).
+- **Validation (LOOP-GRAPH-003).** Errors for an outcome with a null, empty or blank condition, a `gatewayType` other
+  than `EXCLUSIVE`, and an unsupported `conditionLanguage`.
+- **Behaviour changes.** The reserved roots `params`, `round`, `usage`, `output`, `text` resolve before output fields
+  (runtime-13). Infix `startsWith` is case-sensitive (it lowercased both sides). A path rooted at `length`, `contains`,
+  `equals`, `startsWith` or `is` is a parse error (`length > 3` used to check ok and never match). The `text` root is
+  the capped (64 KiB) output text. loop-studio's `connect` / `addOutcome` write the placeholder condition `false`
+  (never taken until edited) instead of `null`, which matched unconditionally. Runtime meaning of a null-condition
+  outcome in an unvalidated run is unchanged (it still matches in priority order; the runner-level liveness vectors
+  rely on it).
+- **Corpus.** 52 `condition`, `gateway` and `validate` vectors flipped from `xfail:WP-03` to `pass`; 51 new vectors in
+  `condition/wp03-fb-cond-1.json`, `gateway/wp03-policy.json`, `validate/wp03-gateway-rules.json`. The `condition`
+  and `gateway` handlers accept `language` (and `fields`); the gateway observation adds `via` and `reason`.
+
 ## 1.1.0
 
 Loop-engine wave 1 (WP-01, WP-02, WP-04, WP-05, WP-06; the Kotlin module is WP-10). Not yet released, so the corpus

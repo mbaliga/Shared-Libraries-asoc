@@ -15,7 +15,7 @@ test('a gateway with two outgoing edges is recorded', () => {
   const chosen = p.choose(ctx('APPROVE this', [approve, refine], gw));
   assert.equal(chosen.edge, approve);
   assert.equal(p.recorded.length, 1);
-  assert.deepEqual(p.recorded[0], { nodeId: 'gate', gatewayId: 'g', chosenEdgeRef: 'e-approve', alternativeRefs: ['e-refine'] });
+  assert.deepEqual(p.recorded[0], { nodeId: 'gate', gatewayId: 'g', chosenEdgeRef: 'e-approve', alternativeRefs: ['e-refine'], reason: "outcome 'approve' matched: output is approved" });
 });
 
 test('a single-outgoing-edge node is not a choice — never recorded', () => {
@@ -41,7 +41,7 @@ test('delegates the actual choice to the inner policy', () => {
   const p = new RecordingGatewayPolicy(alwaysSecond);
   const e1 = edge('e1', 'gate', 'x'), e2 = edge('e2', 'gate', 'y');
   assert.equal(p.choose(ctx('', [e1, e2])).edge, e2);
-  assert.deepEqual(p.recorded[0], { nodeId: 'gate', gatewayId: null, chosenEdgeRef: 'e2', alternativeRefs: ['e1'] });
+  assert.deepEqual(p.recorded[0], { nodeId: 'gate', gatewayId: null, chosenEdgeRef: 'e2', alternativeRefs: ['e1'], reason: null }); // the inner policy gave no reason
 });
 
 test('recorded is a snapshot — reading it again after another choose reflects the new entry', () => {

@@ -22,3 +22,12 @@ export { NotDispatchedError, BudgetExhaustedError, EXTERNAL_SIDE_EFFECTS, YIELD_
 export { stopCategory } from './run-driver.js'; // WP-04
 export { MAX_GRACE_SECONDS } from './validate.js'; // wave-1 integration
 export { deriveSideEffectState } from './run-driver.js'; // wave-1 integration
+export { money, isMoney, toMinor, toMajor, currencyExponent, budgetCostOf, moneyBudgetIssue, UsageMeter, MoneyError, ISO4217_EXPONENTS, BUDGET_DIMENSIONS as BUDGET_STOP_DIMENSIONS, STOP_REASON_ALIASES, UNKNOWN_COST_STOP_REASON, parseStopReason, stopReasonFor, normalizeTier } from './budget.js'; // WP-13
+export { priceStep, resolveCost, pricingKeys } from './pricing.js'; // WP-13
+export { measuredTotalMinor, readTag, TAG_READ_ALIASES } from './ledger.js'; // WP-13
+export { mergeUsage } from './graph-runner.js'; // WP-13
+export { CONDITION_LANGUAGE, CONDITION_LANGUAGES, INPUT_CAP as CONDITION_INPUT_CAP, MAX_TEXT as CONDITION_MAX_TEXT, RESERVED_ROOTS as CONDITION_RESERVED_ROOTS, isSupportedLanguage as isSupportedConditionLanguage, describe as describeCondition, parseClosedSet } from './conditions.js'; // WP-03
+export { SUPPORTED_GATEWAY_TYPES, gatewayTypeOf } from './gateway.js'; // WP-03
+export { MAX_SUBLOOP_DEPTH, SubloopError, SubloopFailedError, subloopRefOf, childTerminalState, mapChildState } from './subloop.js'; // WP-14
+export { FORK_GATEWAY_TYPES, isForkGateway, chooseAllOutcomes, chooseAllWith, branchKey, compareBranchKeys } from './gateway.js'; // WP-14
+export { DEFAULT_MAX_PARALLEL } from './graph-runner.js'; // WP-14

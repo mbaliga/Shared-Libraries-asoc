@@ -6,7 +6,10 @@
      LOOP-GRAPH-001   missing start / terminal, dangling edge references, no terminal reachable
      LOOP-GRAPH-002   unreachable node (WARNING)
      LOOP-GRAPH-003   gateway gaps and ambiguous edges (non-exhaustive without default, bad/ill-typed condition,
-                      outcome with no matching edge, duplicate/missing priorities, plain fan-out)
+                      outcome with no matching edge, duplicate/missing priorities, plain fan-out; WP-03: an outcome
+                     with an empty or null condition (only the default path is unconditional), a conditionLanguage
+                     other than fb-cond-1; WP-14, owner decision D7: an unknown gatewayType, and the fork/join
+                     structure of a PARALLEL or INCLUSIVE gateway, see forkJoinRules)
      LOOP-GRAPH-004   cycle with no statically visible bound, or a cycle with no way out
      LOOP-SCHEMA-001  `${param}` used but not declared by the input schema
      LOOP-SCHEMA-002  inline schema that is not a plausible JSON Schema
@@ -28,7 +31,8 @@
 
 import { loopDefinitionSchema, validationRules } from './schemas.js';
 import { validate as validateSchema } from './jsonschema.js';
-import { check as checkCondition } from './conditions.js';
+import { check as checkCondition, isSupportedLanguage, CONDITION_LANGUAGES } from './conditions.js';
+import { SUPPORTED_GATEWAY_TYPES, gatewayTypeOf, isForkGateway } from './gateway.js';
 import { placeholdersIn } from './params.js';
 import { canonicalizationIssues } from './digest.js';
 
@@ -97,6 +101,80 @@ function passthroughOnlyCycles(def, succ, out) {
   for (const comp of cyclicComponents([...pass], sub)) {
     const path = [...comp, comp[0]].join(' -> ');
     out.push(finding('LOOP-GRAPH-004', `Cycle ${path} is made only of passthrough nodes: it executes no step, so no step budget bounds it.`, { objectType: 'edge', objectId: comp[0] }));
+  }
+}
+
+/** LOOP-GRAPH-003 gateway rules added by WP-03 (owner decision D1; parity-06, runtime-07). Own function so the cycle
+ *  rule (WP-04) and the numeric rule (WP-02) do not touch the same code.
+ *  - An entry of `outcomes` with a null, empty or blank conditionExpression: an outcome must test something; the only
+ *    unconditional way on is defaultOrTerminalFailurePath. (The runner would otherwise take it in priority order and
+ *    shadow every later outcome.)
+ *    A PARALLEL gateway's outcomes are the exception: they are all taken, so they carry no condition (WP-14).
+ *  - `gatewayType` other than EXCLUSIVE, PARALLEL or INCLUSIVE (owner decision D7); a PARALLEL or INCLUSIVE gateway is
+ *    checked by forkJoinRules.
+ *  - `def.conditionLanguage` set to a language this engine does not evaluate. */
+function gatewayConditionRules(def, gateways, out, succ = null, edges = []) {
+  if (def.conditionLanguage != null && !isSupportedLanguage(def.conditionLanguage)) {
+    out.push(finding('LOOP-GRAPH-003', `Condition language '${def.conditionLanguage}' is not supported (this engine evaluates ${CONDITION_LANGUAGES.join(', ')}).`, { objectType: 'definition', objectId: 'conditionLanguage' }));
+  }
+  for (const g of gateways) {
+    const oid = { objectType: 'gateway', objectId: g.gatewayId };
+    const type = gatewayTypeOf(g);
+    if (!SUPPORTED_GATEWAY_TYPES.includes(type)) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' has gatewayType '${type}': the types are ${SUPPORTED_GATEWAY_TYPES.join(', ')}.`, oid));
+    for (const o of Array.isArray(g.outcomes) ? g.outcomes : []) {
+      if (!o || typeof o !== 'object') continue;
+      const c = o.conditionExpression;
+      const blank = c == null || (typeof c === 'string' && c.trim() === '');
+      if (type === 'PARALLEL') { if (!blank) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' is PARALLEL: every branch is taken, so outcome '${o.label}' must not have a condition (use INCLUSIVE to take the branches whose condition holds).`, oid)); }
+      else if (blank) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' outcome '${o.label}' has no condition: only the default path may be unconditional.`, oid));
+    }
+    if (isForkGateway(g) && succ) forkJoinRules(def, g, out, succ, edges);
+  }
+}
+
+/** LOOP-GRAPH-003 fork/join structure of a PARALLEL or INCLUSIVE gateway (WP-14, owner decision D7). The engine runs
+ *  block-structured fork/join: every branch starts at an outcome's target and ends at the gateway's `joinNodeId`, where
+ *  the token waits for all activated branches. So:
+ *  - `joinNodeId` names a node other than the forking node;
+ *  - every branch reaches the join, and no branch reaches a terminal node or loops back to the forking node without
+ *    passing the join (a token must not leave its branch);
+ *  - two branches of one gateway share no node before the join (each node runs in one branch, so its output and
+ *    replay are unambiguous);
+ *  - `maxParallel`, when present, is a whole number of at least 1.
+ *  Every finding is reported on the gateway. A cycle inside a branch is allowed (it is bounded like any other). */
+function forkJoinRules(def, g, out, succ, edges) {
+  const oid = { objectType: 'gateway', objectId: g.gatewayId };
+  const nodeIds = new Set((def.nodes || []).map((n) => n?.nodeId));
+  const terminals = new Set(def.terminalNodeIds || []);
+  const type = gatewayTypeOf(g);
+  const src = edges.find((e) => e.gatewayId === g.gatewayId)?.fromNodeId ?? null;
+  const join = g.joinNodeId;
+  if ('maxParallel' in g && g.maxParallel != null && !(Number.isInteger(g.maxParallel) && g.maxParallel >= 1)) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' has maxParallel ${JSON.stringify(g.maxParallel)}: it must be a whole number of at least 1.`, oid));
+  if (typeof join !== 'string' || !nodeIds.has(join)) {
+    out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' is ${type} but declares no joinNodeId that is a node: the branches have nowhere to meet.`, oid));
+    return;
+  }
+  if (join === src) { out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' joins at its own forking node '${join}'.`, oid)); return; }
+  const branches = [...(g.outcomes || []), ...(type === 'INCLUSIVE' && g.defaultOrTerminalFailurePath ? [g.defaultOrTerminalFailurePath] : [])].filter((o) => o && nodeIds.has(o.targetNodeId));
+  const owner = new Map();
+  for (const o of branches) {
+    const region = new Set(); let reachesJoin = false; const stack = [o.targetNodeId];
+    while (stack.length) {
+      const id = stack.pop();
+      if (id === join) { reachesJoin = true; continue; }
+      if (region.has(id)) continue;
+      region.add(id);
+      for (const nx of succ.get(id) || []) stack.push(nx);
+    }
+    const label = `'${o.label}'`;
+    if (!reachesJoin) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' branch ${label} never reaches its join '${join}'.`, oid));
+    const term = [...region].find((id) => terminals.has(id));
+    if (term) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' branch ${label} reaches terminal '${term}' before its join '${join}'.`, oid));
+    if (src && region.has(src)) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' branch ${label} loops back to the forking node '${src}' without passing its join '${join}'.`, oid));
+    for (const id of region) {
+      if (owner.has(id) && owner.get(id) !== o.label) { out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' branches '${owner.get(id)}' and '${o.label}' share node '${id}' before the join.`, oid)); break; }
+      owner.set(id, o.label);
+    }
   }
 }
 
@@ -237,12 +315,14 @@ function semantic(def, options, out) {
         if (!c.ok) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' outcome '${o.label}' has an invalid condition: ${c.error}.`, oid));
       }
     }
-    if (outs.length > 1) {
+    if (outs.length > 1 && !isForkGateway(g)) { // a fork takes every (matching) branch: priority orders nothing (WP-14)
       const prios = outs.map((o) => o.priority);
       if (prios.some((p) => p == null)) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' has several outcomes but not all declare a priority: ambiguous order.`, oid));
       else if (new Set(prios).size !== prios.length) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' has outcomes sharing a priority: ambiguous order.`, oid));
     }
   }
+
+  gatewayConditionRules(def, gateways, out, succ, edges); // WP-03, WP-14
 
   // ---- LOOP-GRAPH-004 (cycles)
   const comps = cyclicComponents([...nodeIds], succ);
@@ -342,4 +422,19 @@ export function findingsByObject(report) {
   const map = new Map();
   for (const f of report.findings) { const k = f.objectId; if (k == null) continue; if (!map.has(k)) map.set(k, []); map.get(k).push(f); }
   return map;
+}
+
+/** Required-verifier evaluation for a run that reached a terminal node (§9 rows SUCCEEDED_*). */
+export function evaluateVerification(def, verifierResults) {
+  const nodes = new Map((def.nodes || []).map((n) => [n.nodeId, n]));
+  const required = [];
+  for (const v of def.verificationPolicy?.verifiers || []) if (v.requiredForSuccess) {
+    const matching = [...nodes.values()].filter((n) => n.category === 'VERIFIER' && verifierMatches(v, n));
+    required.push({ id: v.verifierId, nodeIds: matching.map((n) => n.nodeId) });
+  }
+  for (const n of nodes.values()) if (n.category === 'VERIFIER' && n.verificationRequirements?.requiredForSuccess && !required.some((r) => r.nodeIds.includes(n.nodeId))) {
+    required.push({ id: n.nodeId, nodeIds: [n.nodeId] });
+  }
+  const results = required.map((r) => ({ ...r, passed: r.nodeIds.length > 0 && r.nodeIds.some((id) => verifierResults[id]?.passed) }));
+  return { required: results, allPassed: results.length > 0 && results.every((r) => r.passed) };
 }

@@ -34,12 +34,14 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `version.js` | `ENGINE_VERSION`, equal to `package.json` `version` (rules in `CHANGELOG.md`). | — |
 | `validate.js` | JSON Schema layer + the `LOOP-*` semantic rules (table below), deterministic findings. | rule registry `loop-validation-rules.v1.json` |
 | `jsonschema.js` | A small draft-2020-12-subset validator (`$ref`, `if/then`, `oneOf`, …) enough for the two schemas. | — |
-| `conditions.js` | Typed gateway conditions: tokenizer, parser, static type check, evaluator. | None yet: Kotlin `ConditionSyntax`/`ConditionEvaluator` is a different, closed grammar (`contains(x)`, `length>N`, ...); only `approved`/`!approved` mean the same on both (corpus `condition/*`) |
+| `conditions.js` | Gateway conditions, language fb-cond-1 (owner decision D1): typed expressions plus Fonebrew's closed set as sugar; tokenizer, parser, static check, evaluator. | `ConditionSyntax`/`ConditionEvaluator`: the closed set (`contains(x)`, `length>N`, ...) means the same here (corpus `condition/*`); the Kotlin side still lacks the typed expressions until WP-17 |
 | `gateway.js` | `conditionGatewayPolicy`, `RecordingGatewayPolicy`, `ReplayGatewayPolicy`. | `GatewayPolicy`, `ConditionGatewayPolicy`, `RecordingGatewayPolicy` |
 | `graph-runner.js` | `GraphRunner`: walks the graph through executors; budgets, hard cap, retries, timeouts, cancellation. | `GraphRunner` |
 | `run-driver.js` | `LoopRunDriver`: the live §9 state machine around the runner; builds the `LoopRun`. | `LoopRunDriver` |
 | `states.js` | The 17 run states, transition table, terminal reason categories, event-log checker. | `contracts/kotlin/LoopRuntimeContracts.kt` |
-| `ledger.js` | `RunLedger` (append-only), `toLedgerEntries` + `PricingBook`, `toTreeNodes`. | `GraphRunLedger`, `GraphRunLog`, `PricingBook` |
+| `ledger.js` | `RunLedger` (append-only), `toLedgerEntries` (step rows, tool rows, rows for charged attempts that never became a step), `measuredTotalMinor`, `toTreeNodes`, `readTag` (D3 aliases). | `GraphRunLedger`, `GraphRunLog` |
+| `budget.js` | Money (`{amountMinor, currency}`, ISO 4217 exponents, `toMinor`), `effectiveLimits`, `UsageMeter` (charges, pre/post checks, `remaining`, budget pool), the stop-reason vocabulary and alias table. WP-13, owner decision D2. | `LoopBudget` |
+| `pricing.js` | `PricingBook` (explicit entries vs the placeholder fallback), `moneyMinor`, `priceStep` (Kotlin `StepPricing.price`), `resolveCost` (the one per-attempt cost the budget and the ledger both use). | `PricingBook`, `UsagePricing`, `StepCost`, `StepPricing` |
 | `replay.js` | `replayRun`, `compareRuns`. | `RecordingGatewayPolicy` (used for replay) |
 | `params.js` | `${key}` placeholders; refuse-to-start when one is unbound. | `LoopParams` |
 | `loop-config.js` | The canonical proposer/critic loop as an editable config <-> LoopDefinition. | `LoopConfig`, `LoopConfigBpmn` |
@@ -82,7 +84,9 @@ Engine conventions that live in `additionalProperties` space (so the schema stay
 
 `input` = `{ objective, params, role, system, user, transcript, last, lastRole, outputs, round, stepIndex }` — the Kotlin
 runner's system/user/transcript, plus the latest output per node. `ctx` = `{ signal, params, node, round, attempt,
-now, emit, usage, outputs, idempotencyKey, reportUsage({ tokensIn, tokensOut, cost, toolCalls, estimated }) }`.
+now, emit, usage, remaining, outputs, idempotencyKey, reportUsage({ tokensIn, tokensOut, tier, provider, model,
+measured, cost, toolCalls, hosts }) }` (see Budgets below; `remaining` is what is left in every dimension, so a host can
+clamp `max_tokens`).
 `ctx.signal` is per attempt: it aborts on cancel and on timeout. `ctx.idempotencyKey` (IDEMPOTENT_WITH_KEY nodes) is
 the same for every attempt of one visit. A string result is
 trimmed (as in Kotlin); any other JSON value is kept as is. A `tokenCounter(node, input, output)` option, as in Kotlin,
@@ -90,25 +94,120 @@ supplies counts when an executor reports none. Token totals are `null`, never a 
 
 Categories: deterministic transformation, model inference, typed tool (counts one tool call unless it reports its own),
 human decision and wait/event gate (the run sits in `WAITING_USER` while the executor is pending), bounded subloop
-(executor-driven; see deferred), **verifier** (result `true` / `{ passed: true }` is recorded per node and decides
+(run by the engine when the host passes `resolveSubloop`, see below; otherwise by a bound executor), **verifier** (result `true` / `{ passed: true }` is recorded per node and decides
 `SUCCEEDED_VERIFIED`), artifact import/export.
 
 ## Gateways
 
-Conditions are typed expressions evaluated against the source node's output (fields are top-level identifiers; also
-`output`, `text`, `params`, `round`, `usage`): comparisons, `&& || !`, `in [..]`, `contains`, `startsWith`, dotted paths
-and indices. No calls, no assignment. `approved` is Fonebrew's legacy sugar (output starts with `APPROVE`). Outcomes
-are tried by ascending `priority`; the first match wins; otherwise `defaultOrTerminalFailurePath`; otherwise the run
-stops safely (`gateway gap`). A single exit needs no gateway. Static validation parses and type-checks every condition.
+Conditions use language fb-cond-1 (owner decision D1), named by `def.conditionLanguage` (absent means fb-cond-1; any
+other value is a `LOOP-GRAPH-003` error). It is a typed expression language (comparisons, `&& || !` and `not`,
+`in [..]`, infix `contains` and `startsWith`, both case-sensitive, dotted paths and indices; no calls, no assignment)
+plus Fonebrew's closed set as sugar with Kotlin's exact meaning: `approved`, `!approved` / `not approved`,
+`contains(x)`, `contains-ci(x)`, `equals(x)`, `equals-ci(x)`, `startsWith(x)`, `startsWith-ci(x)`, `length>N`,
+`length<N`, `is-empty`, `is-not-empty` (64 KiB input cap, code-point lengths, trimmed `equals`, no regular expressions).
+The reserved roots `output`, `text`, `params`, `round` and `usage` always mean the run's values; output object fields
+come after them and are always reachable as `output.<field>`, so a node output cannot spoof a parameter. `length`,
+`contains`, `equals` and `startsWith` are not values. Outcomes are tried by ascending `priority`; the first match wins;
+otherwise `defaultOrTerminalFailurePath`; otherwise the run stops safely (`gateway gap`). There is no label sugar and
+no first-edge fallback, and only the default path may be unconditional (an outcome with an empty condition is a
+`LOOP-GRAPH-003` error). Every decision carries a `reason` (on the `gateway` event and in the recorded decisions).
+A single exit needs no gateway. Static validation parses and type-checks every condition.
+
+## Fork/join (WP-14, owner decision D7)
+
+`GatewayDefinition.gatewayType` is `EXCLUSIVE` (absent means this), `PARALLEL` or `INCLUSIVE`. A parallel or inclusive
+gateway splits the token and names the node where the branches meet, `joinNodeId`; an optional `maxParallel` bounds
+how many of its branches run at once (default: the run option `maxParallel`, else 4). Both are additional properties
+of the v2 gateway, proposed for ratification with D7.
+
+- `PARALLEL` takes every outcome (its outcomes carry no condition); `INCLUSIVE` takes every outcome whose condition
+  holds, else its default path alone, else stops as a gateway gap. Each taken outcome starts a branch token at its
+  target; the join waits for every activated branch, then one token goes on from the join node.
+- Fork/join is block-structured, and validation (`LOOP-GRAPH-003`, on the gateway) checks it: every branch reaches the
+  join, no branch reaches a terminal or the forking node before the join, two branches share no node, and the join is
+  not the forking node. Forks nest, and a branch may contain a bounded cycle.
+- Each branch is held to an equal share of the steps, tokens, money and tool calls left when it forks (the remainder
+  to the first branches), checked before every dispatch alongside the run's own limits, so concurrent branches cannot
+  together overspend a cap. `ctx.remaining` in a branch is its share.
+- A branch that stops (failure, budget, policy, a terminal before its join) stops the run: its siblings are cancelled
+  and awaited (a sibling left in flight on an external effect makes the run `TARGET_STATE_UNKNOWN`).
+- Branch results merge in branch order (outcome declaration order): steps (their `index` is assigned at the join;
+  `onStep` sees a branch step when it completes, with `branch` set and `index` null), the transcript, and the recorded
+  gateway decisions, which carry the branch key (`/gatewayId@visit:index`). Replay queues decisions per branch, so a
+  parallel run records and replays the same whatever order its branches finished in.
+- The first node that runs from the join on gets `input.branches` (`[{ branchId, label, toNodeId, output, role }]`)
+  and `input.last` is the array of branch outputs.
+- One human prompt at a time: a branch that reaches a `HUMAN_DECISION` / `WAIT_EVENT_GATE` node (or asks for a retry
+  decision) while another branch's prompt is open waits for it; other branches keep running, and a suspend request is
+  honoured once the open prompt is answered.
+
+Fonebrew's ratified LOOP_PHONE_AUTHORING_SPEC rule `LOOP-VALIDATE-NO-CONCURRENCY` (one active token) predates D7 and
+needs an amendment there; this engine's fork/join is block-structured so Stage View can still render it as a stage.
+
+## Bounded subloops (WP-14, §17)
+
+With `resolveSubloop(ref, { nodeId, kind, loopId, semanticVersion, packageDigest, depth })` (a `GraphRunner` or
+`LoopRunDriver` option returning a definition, `{ definition, packageDigest }` or null), a `BOUNDED_SUBLOOP` node runs
+its child loop in the engine (`subloop.js`). The node's optional `subloop` object makes the §17 mappings explicit:
+`objective` and `params` (input), `output` (`'final'` or `'outputs'`), `budget` (`{ steps, tokens, costMinor,
+toolCalls, wallClockSeconds }`) and `terminalStateMapping` (`{ <child state>: 'SUCCEEDED' | <failure state> }`).
+
+- Depth: the child runs at depth + 1 and fails (never retried) above the node's `maxRecursionDepth`, any ancestor's,
+  or `MAX_SUBLOOP_DEPTH` (8).
+- Budget: the child's limits are its own, intersected with the node's `subloop.budget` and with what the parent has
+  left; its tokens, money, tool calls and steps are charged to the parent as the subloop step's usage (so the ledger
+  agrees). An unknown child cost is an unknown parent cost; a child money budget in another currency than the parent's
+  cap is refused.
+- Authority is not inherited: a child node may not request a capability the subloop node does not, nor a higher
+  authority rung or side-effect class (`STOPPED_POLICY`); `authorize` is asked for each child node in turn.
+- Terminal states: success makes the node succeed; a failure fails it with the child's state (`FAILED_SAFE` takes
+  the node's `onFailureTerminalState`). The mapping cannot hide possible side effects: `FAILED_SIDE_EFFECTS_POSSIBLE`,
+  `TARGET_STATE_UNKNOWN` and `CANCELLED` always map to themselves.
+- A `REFERENCED_SUBLOOP` with `referencedPackageDigest` runs only when the resolver returns that `packageDigest`.
+- Without a resolver (or when it returns null) a bound executor runs the node, with `ctx.subloopDepth`. A replay
+  never runs a child: it replays the subloop step's recorded output.
 
 ## Budgets and stop behaviour (§18)
 
-Effective limits = the definition's `budgets` tightened by the per-run `budget` option
-(`{ maxSteps, maxWallMs, maxTokensTotal, maxCost, maxToolCalls }`). They are checked **before dispatching each step**,
-so the over-run step never starts (Kotlin behaviour; checking again "after the receipt" is equivalent because the
-next thing that can consume budget is the next dispatch). Reasons: `budget:steps|wall|tokens|cost|toolCalls`.
-`hardCap` (default 24) is the engine safety net that always applies. `tokens`, `cost` and `toolCalls` of 0 mean none
-permitted (a model node cannot start under a 0 token budget); `wallClockSeconds` of 0 means no wall-clock limit.
+Effective limits = the definition's `budgets` tightened by the per-run `budget` option (`{ maxSteps, maxWallMs,
+maxTokensTotal, maxCostMinor | maxSpendMinor | maxCost (legacy, major units), maxToolCalls, maxRounds }`). WP-13 (owner
+decision D2, approved 2026-12-09):
+
+- **Money** is `{ amountMinor, currency }` (integer minor units of an ISO 4217 currency; no exchange rate anywhere).
+  The definition budget is `budgets.cost.amountMinor` when present, else the legacy `budgets.cost.amount` (integer
+  major units or a decimal string, converted exactly; a legacy bare fraction such as `0.05` is still read).
+- **Checks.** Before each dispatch (is there room?), after every step receipt, the terminal step included (did it
+  overrun?), and again before a retry is dispatched. The wall clock is a deadline raced against the in-flight attempt,
+  which is aborted, so a pending `HUMAN_DECISION` executor is bounded too. `budgets.rounds` bounds back-edge
+  traversals (a back edge is an edge into a node on the current depth-first path from the start node).
+- **Charging.** Every attempt's usage is charged when it ends, whatever its outcome (failed, retried, timed out,
+  cancelled); a report from an abandoned attempt that arrives later is charged when it arrives, until the run ends.
+- **Fail closed.** Executors report usage (`tokensIn`, `tokensOut`, `tier: 'cloud' | 'on-device'`, `provider`,
+  `model`, `measured`) or an explicit `cost` (Money). A model step is free when it ran on-device (reported, or bound so
+  by the host's `tierOf(node)` option), priced when it reports Money or when measured provider usage meets an explicit
+  `PricingBook` entry, and otherwise **unknown** (or not measured, when it reported nothing). With a money cap (every
+  v2 definition declares one), an unknown cost stops the run `STOPPED_BUDGET` / `BUDGET_COST_EXHAUSTED` with the detail
+  `cost unknown - cannot enforce the money budget (<why>)` (Kotlin `StepPricing`); a known overspend is reported first.
+  Nodes other than model inference are free unless they report a cost (Kotlin prices tool steps at zero).
+  `reportUsage({ cost: number })` is read as major units of the budget currency, with one `usage:deprecated` event per
+  run, until Forge moves to Money (WP-19).
+- **Zero.** `tokens`, `cost` and `toolCalls` of 0 mean none permitted: a model node cannot start under a zero token cap
+  or (unless the host binds it on-device) a zero money cap, a typed tool under a zero tool-call cap.
+  `wallClockSeconds` of 0 means no wall-clock limit.
+- **Stop reasons** are structured: `result.stop = { kind: 'budget', dimension: steps | wall | tokens | cost | toolCalls
+  | rounds, detail?, costUnknown? }`; `stoppedBecause` keeps the legacy `budget:<dimension>` string. `parseStopReason`
+  maps legacy and Kotlin strings (`budget:spend`, Kotlin's unknown-cost reason) to the structured form
+  (`STOP_REASON_ALIASES`). `rounds` has no category of its own in the closed vocabulary: it is
+  `BUDGET_STEPS_EXHAUSTED`.
+- **Shared budgets.** A `budgetPool` option (`{ reserve(estimate), charge(usage), remaining() }`) is consulted on every
+  check and charged with every attempt; a pool that throws fails closed. Experiments (WP-15) use it.
+- **Results.** `GraphRunResult` gains `totalCostMinor`, `currency`, `costUnknown`, `usage` and `attemptCharges`;
+  `totalCost` stays as the known spend in major units (display only). Each step carries `tier`, `costMinor`,
+  `costState`, `costSource`. `LoopRun.usage = { tokensIn, tokensOut, cost: Money | { unknown, reason, atLeast },
+  toolCalls, steps, attempts, rounds, tierSplit }` and each `nodeAttempts[i].usage` (both additional properties the
+  LoopRun schema allows).
+
+`hardCap` (default 24) is the engine safety net that always applies.
 
 ## Run state machine (§9)
 
@@ -191,8 +290,13 @@ The content-safety rules `LOOP-PKG-001/002/003/005/006/008` are in `package-scan
 ## Ledger, log, replay
 
 `handle.ledger` is a `RunLedger`: frozen entries with a dense `seq`, `append` as the only operation. `toLedgerEntries`
-and `toTreeNodes` are the `GraphRunLedger` / `GraphRunLog` ports (cloud steps priced through `PricingBook`, on-device
-and unresolvable models never priced). `execute()` also returns a `recording` (every node output with its usage, every
+and `toTreeNodes` are the `GraphRunLedger` / `GraphRunLog` ports. WP-13: the tier comes from the step, never from
+`estimated` (a step with no declared tier is `UNKNOWN`); `measuredCostMinor` is the cost the runner charged, so
+`measuredTotalMinor(rows)` equals `result.totalCostMinor`; `estCostMinor` adds the book's estimate for a cloud step the
+runner could not price, flagged `costSource: 'explicit'`, or `'placeholder'` for the fallback rate, which is never
+measured; typed-tool steps are tool rows (`tool:<id>@<hosts>`, provider `network`); attempts that never became a step
+get their own rows (`RETRIED`, `FAILED`, `TIMED_OUT`). Tree nodes tag `nodeId`; `readTag` also reads Kotlin's
+`bpmnNodeId` (owner decision D3). `execute()` also returns a `recording` (every node output with its usage, every
 gateway decision); `replayRun(def, recording)` reproduces the run without calling any executor, and throws
 `ReplayDivergenceError` if the definition's digest changed or behaviour diverges.
 
@@ -203,7 +307,6 @@ gateway decision); `replayRun(def, recording)` reproduces the run without callin
 | BPMN 2.0 XML read/write (`BpmnArchive`), `GraphEdit`, `Distiller`, `DocumentExtract` | BPMN is Fonebrew's old notation; the v2 JSON is the canonical definition. See `MIGRATION-loop-engine.md`. |
 | Loop packages, catalog, install/import presenters, templates, sync, `authoring/*` phone presenters | Package/transfer/UI-presenter layers, not the engine. |
 | `RunLog` (council `RunResult` tree) | Superseded by `GraphRunLog`; needs the council types. |
-| Real subloop execution (`BOUNDED_SUBLOOP`) | Validated (`LOOP-BUDGET-002`) and runnable as an executor-driven node (the host may call `LoopRunDriver` recursively); no engine-managed recursion or budget reservation (§17) yet. |
 | Budget-extension approval, authority receipts | Need a host approval surface. (`ESCALATE_TO_USER` on timeout is implemented as a `WAITING_USER` decision.) |
 | Binding profiles and capability grants | `resolveBinding` / `resolveAuthority` are host seams, as in Kotlin. |
 | Verified-success tied to artifacts and inputs (§9) | Verifier results are tied to the run; artifact/input digests are not modelled. |
