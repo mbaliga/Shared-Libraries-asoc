@@ -14,7 +14,7 @@
       "canonical": "{\"😀\":1,\"ﬁ\":2}",
       "digest": "sha256:00ab868e70bbb0fb50d560d1a59c0c27c10e8ff0760c288249b824274d6b3133"
     },
-    "status": "pass"
+    "status": { "js": "pass", "jvm": "pass" }
   },
   {
     "id": "canonicalize/fractional-number-rejected",
@@ -34,7 +34,7 @@
         "code": "LOOP-PKG-003"
       }
     },
-    "status": "xfail:WP-02"
+    "status": { "js": "pass", "jvm": "pass" }
   },
   {
     "id": "canonicalize/x-and-y-are-not-excluded-by-canonicalize",
@@ -56,6 +56,6 @@
       "canonical": "{\"node\":{\"id\":\"n\",\"x\":1,\"y\":2}}",
       "digest": "sha256:dc450194218ae794b5b15c1f20b68dca1cc948420022eb7fc521964cde219d31"
     },
-    "status": "xfail:WP-02"
+    "status": { "js": "pass", "jvm": "pass" }
   }
 ]

@@ -1,10 +1,9 @@
 // WP-02: fb-loop-canon-1, semanticDigest, packageContentDigest and the LOOP-PKG-003 number rule.
-// The conformance vectors live in ../../../conformance/loops/<kind>/wp02-*.json. Until the shared corpus runner
-// (WP-01, test/conformance.test.js) is merged, the minimal runner below executes this package's vectors with the same
-// rules: status.js 'pass' must pass, 'xfail:<reason>' must fail (an unexpected pass fails the run), an unknown kind fails.
+// The conformance vectors live in ../../../conformance/loops/<kind>/wp02-*.json and run in the shared corpus runner
+// (test/conformance.test.js); the unit tests below cover what the vectors cannot (determinism, error shapes, versions).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import {
@@ -17,38 +16,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const CORPUS = join(here, '..', '..', '..', 'conformance', 'loops');
 
 const caught = (fn) => { try { fn(); return null; } catch (e) { return e; } };
-const errorOf = (e) => {
-  if (e instanceof CanonicalizationError) return { error: { code: e.code, path: e.path } };
-  throw e;
-};
-
-// ───────────────────────── minimal runner hook for this package's vectors (kind -> implementation)
-const KINDS = {
-  async canonicalize(input) {
-    try {
-      const text = 'json' in input ? canonicalizeJson(input.json) : canonicalize(input.value);
-      return { canonical: text, digest: 'sha256:' + (await sha256Hex(text)) };
-    } catch (e) { return errorOf(e); }
-  },
-  async semanticDigest(input) {
-    try { const r = await semanticDigest(input.definition); return { digest: r.digest, version: r.version }; } catch (e) { return errorOf(e); }
-  },
-  async packageContentDigest(input) {
-    try {
-      const r = await packageContentDigest(input.files.map((f) => ({ path: f.path, content: f.text })));
-      return { algorithm: r.algorithm, digestHex: r.digestHex, byteLength: r.byteLength, fileList: r.fileList };
-    } catch (e) { return errorOf(e); }
-  },
-  async validate(input) {
-    const r = validateDefinition(input.definition);
-    const key = (f) => `${f.code}|${f.severity}|${f.objectId ?? ''}`;
-    return { valid: r.valid, findings: r.findings.map((f) => ({ code: f.code, severity: f.severity, objectId: f.objectId ?? null })).sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0)) };
-  },
-};
-const normExpected = (kind, exp) => (kind === 'validate' && exp.findings
-  ? { ...exp, findings: exp.findings.map((f) => ({ code: f.code, severity: f.severity, objectId: f.objectId ?? null })).sort((a, b) => { const k = (f) => `${f.code}|${f.severity}|${f.objectId ?? ''}`; return k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0; }) }
-  : exp);
-
 function vectors() {
   const out = [];
   for (const kind of readdirSync(CORPUS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
@@ -58,26 +25,6 @@ function vectors() {
   }
   return out;
 }
-
-test('WP-02 conformance vectors (canonicalize, semanticDigest, packageContentDigest, validate)', async () => {
-  assert.ok(existsSync(CORPUS), 'conformance/loops exists');
-  const all = vectors();
-  assert.ok(all.length >= 40, `found ${all.length} wp02 vectors`);
-  const problems = [];
-  for (const { file, v } of all) {
-    assert.equal(v.id, file.replace(/\.json$/, ''), `${file}: id matches the file`);
-    const impl = KINDS[v.kind];
-    if (!impl) { problems.push(`${file}: unknown kind '${v.kind}'`); continue; }
-    const status = (v.status && v.status.js) || 'pass';
-    const actual = await impl(v.input);
-    let pass = true;
-    try { assert.deepEqual(actual, normExpected(v.kind, v.expected)); } catch (_) { pass = false; }
-    if (status === 'pass' && !pass) problems.push(`${file}: expected ${JSON.stringify(v.expected).slice(0, 300)} got ${JSON.stringify(actual).slice(0, 300)}`);
-    else if (status.startsWith('xfail') && pass) problems.push(`${file}: unexpected pass (status ${status})`);
-    else if (status !== 'pass' && !status.startsWith('xfail')) problems.push(`${file}: unknown status '${status}'`);
-  }
-  assert.deepEqual(problems, []);
-});
 
 // ───────────────────────── canonicalize
 

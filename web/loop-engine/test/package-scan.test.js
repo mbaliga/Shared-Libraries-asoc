@@ -1,58 +1,13 @@
 // WP-05: the package safety scan (LOOP-PKG-001/002/003/005/006/008).
-// The conformance vectors live in ../../../conformance/loops/packageScan/wp05-*.json. Until the shared corpus runner (WP-01,
-// test/conformance.test.js) is merged, the minimal runner below executes them with the corpus rules: status.js 'pass' must pass,
-// 'xfail:<reason>' must fail (an unexpected pass fails the run), an unknown kind fails.
+// The conformance vectors live in ../../../conformance/loops/packageScan/wp05-*.json and run in the shared corpus runner
+// (test/conformance.test.js, handler test/conformance/kinds/packageScan.js); the unit tests below cover the registry and the walk.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { join, dirname } from 'node:path';
 import {
   scanDefinition, scanPackage, scanText, pathIssues, forbiddenExtension, invisibleClasses, packageShape,
   SCAN_PATTERNS, SCAN_PATTERNS_VERSION, DEFAULT_SCAN_LIMITS, importLoops,
 } from '../index.js';
 import { seqDef } from './helpers.js';
-
-const here = dirname(fileURLToPath(import.meta.url));
-const CORPUS = join(here, '..', '..', '..', 'conformance', 'loops');
-
-/** The packageScan kind: input { mode: 'package' | 'definition', document | text, limits? } -> { ok, findings: [{code, severity, path, nonDismissible, class}] }. */
-export function runPackageScanVector(input) {
-  const opts = input.limits ? { limits: input.limits } : {};
-  const subject = 'text' in input ? input.text : input.document;
-  const r = input.mode === 'definition' ? scanDefinition(subject, opts) : scanPackage(subject, opts);
-  return { ok: r.ok, findings: r.findings.map(({ code, severity, path, nonDismissible, class: cls }) => ({ code, severity, path, nonDismissible, class: cls })) };
-}
-const KINDS = { packageScan: runPackageScanVector };
-
-function vectors() {
-  const out = [];
-  for (const kind of readdirSync(CORPUS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
-    for (const f of readdirSync(join(CORPUS, kind)).filter((x) => x.startsWith('wp05-') && x.endsWith('.json'))) {
-      out.push({ file: `${kind}/${f}`, v: JSON.parse(readFileSync(join(CORPUS, kind, f), 'utf8')) });
-    }
-  }
-  return out;
-}
-
-test('WP-05 conformance vectors (packageScan)', () => {
-  const all = vectors();
-  assert.ok(all.length >= 25, `found ${all.length} wp05 vectors`);
-  const problems = [];
-  for (const { file, v } of all) {
-    assert.equal(v.id, file.replace(/\.json$/, ''), `${file}: id matches the file`);
-    const impl = KINDS[v.kind];
-    if (!impl) { problems.push(`${file}: unknown kind '${v.kind}'`); continue; }
-    const status = (typeof v.status === 'string' ? v.status : v.status && v.status.js) || 'pass';
-    const actual = impl(v.input);
-    let pass = true;
-    try { assert.deepEqual(actual, v.expected); } catch (_) { pass = false; }
-    if (status === 'pass' && !pass) problems.push(`${file}: expected ${JSON.stringify(v.expected)} got ${JSON.stringify(actual)}`);
-    else if (status.startsWith('xfail') && pass) problems.push(`${file}: unexpected pass (status ${status})`);
-    else if (status !== 'pass' && !status.startsWith('xfail')) problems.push(`${file}: unknown status '${status}'`);
-  }
-  assert.deepEqual(problems, []);
-});
 
 test('the pattern registry is plain, portable data', () => {
   const round = JSON.parse(JSON.stringify(SCAN_PATTERNS));

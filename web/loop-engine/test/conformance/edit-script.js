@@ -1,6 +1,6 @@
 /* Conformance kind `editScript` (conformance/loops/editScript/*.json): open a definition in the designer with the vector's step kinds,
-   apply its operations in order, write the draft back and compare with `expected`. Exported for the corpus runner (WP-01) to register;
-   test/conformance-editscript.test.js runs the editScript vectors until that runner lands.
+   apply its operations in order, write the draft back and compare with `expected` (WP-06). kinds/editScript.js registers it with the
+   corpus runner; the comparison rules are this kind's own (below), so the handler exports `match`.
 
    input:    { definition, kinds?: [kind data], ops: [{ op, args }] }  ops are DESIGNER_OPS names plus 'undo', 'redo', 'applyProposal'
              (args: [[{ op, args }...]]) and 'connection' (args: [[event...]], the FB-RAT-PHN-004 grammar). A wire argument may be

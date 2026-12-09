@@ -2,7 +2,7 @@
   "id": "scenario/wp04-timeout-aborts-attempt-signal",
   "kind": "scenario",
   "status": {
-    "js": "pass",
+    "js": "xfail:WP-04 (open: the input uses fractional seconds, which fb-loop-canon-1 rejects as LOOP-PKG-003 at preflight since WP-02; rewrite with whole seconds)",
     "jvm": "xfail:WP-17",
     "forge": "xfail:WP-09"
   },

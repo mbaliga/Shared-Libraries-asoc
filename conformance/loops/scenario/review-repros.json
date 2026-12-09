@@ -226,7 +226,7 @@
         "MODEL_INFERENCE": 1
       }
     },
-    "status": "xfail:WP-04"
+    "status": "pass"
   },
   {
     "id": "scenario/r5-no-dispatch-after-cancel-in-backoff",
@@ -454,7 +454,7 @@
       "runState": "CANCELLED",
       "callsAfterCancel": 0
     },
-    "status": "xfail:WP-04"
+    "status": "pass"
   },
   {
     "id": "scenario/r7-destructive-failure-is-side-effects-possible",
@@ -673,7 +673,7 @@
       "settled": true,
       "runState": "FAILED_SIDE_EFFECTS_POSSIBLE"
     },
-    "status": "xfail:WP-04"
+    "status": "pass"
   },
   {
     "id": "scenario/r8-throwing-on-step-hook-still-gives-a-loop-run",
@@ -953,7 +953,7 @@
         "$absent": true
       }
     },
-    "status": "xfail:WP-04"
+    "status": "pass"
   },
   {
     "id": "scenario/r9-cancel-while-waiting-binding",
@@ -1180,7 +1180,7 @@
       "settled": true,
       "runState": "CANCELLED"
     },
-    "status": "xfail:WP-04"
+    "status": "pass"
   },
   {
     "id": "scenario/r11-required-verifier-failed-is-not-success",
@@ -1721,7 +1721,7 @@
         "$contains": "SUSPENDED"
       }
     },
-    "status": "xfail:WP-04"
+    "status": "pass"
   },
   {
     "id": "scenario/r13-not-idempotent-destructive-is-not-auto-retried",
@@ -1963,7 +1963,7 @@
         "$contains": "WAITING_USER"
       }
     },
-    "status": "xfail:WP-04"
+    "status": "xfail:WP-04 (open: the error class is not in retryableFailureClasses, so the run fails without asking and never reaches WAITING_USER)"
   },
   {
     "id": "scenario/r14-escalate-to-user-waits-for-the-user",
@@ -2190,7 +2190,7 @@
         "$notContains": "HUMAN_DECISION_SUPPLIED"
       }
     },
-    "status": "xfail:WP-04"
+    "status": "xfail:WP-04 (open: WAITING_USER is entered but left at once, because with no decision listener the driver answers fail itself, so the run ends FAILED_SAFE before the cancel)"
   },
   {
     "id": "scenario/r15-subloop-depth-is-enforced",
@@ -2711,7 +2711,7 @@
       "runState": "FAILED_SAFE",
       "category": "NODE_FAILURE_NO_SIDE_EFFECTS"
     },
-    "status": "xfail:WP-04"
+    "status": "pass"
   },
   {
     "id": "scenario/r18-failed-human-node-is-not-a-decision",
@@ -2931,6 +2931,6 @@
         "$notContains": "HUMAN_DECISION_SUPPLIED"
       }
     },
-    "status": "xfail:WP-04"
+    "status": "pass"
   }
 ]

@@ -103,7 +103,7 @@ the engine's findings keep their registry codes, the host-kind rules use `DESIGN
 registry is owner decision D4). `errors` and `warnings` are the old string lists. A step budget below steps × 4 + 6 is a warning
 (`DESIGNER-BUDGET-STEPS`); the designer does not raise it.
 
-The edit-script vectors in `conformance/loops/editScript/` pin all of this; `test/kinds/edit-script.js` runs them.
+The edit-script vectors in `conformance/loops/editScript/` pin all of this; `test/conformance/edit-script.js` runs them through the corpus runner (`test/conformance/kinds/editScript.js`).
 
 ## Not done
 

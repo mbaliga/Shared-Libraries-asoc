@@ -44,7 +44,9 @@ in that language, so one kit covers every chart the constellation has.
 machine, budgets, an append-only ledger and deterministic replay. [`web/loop-studio/`](web/loop-studio/README.md) is a
 minimal browser editor that runs on it. [`conformance/loops/`](conformance/loops/README.md) is the shared conformance
 corpus every loop-engine implementation runs. [`MIGRATION-loop-engine.md`](MIGRATION-loop-engine.md) is an earlier,
-superseded plan for moving the Kotlin original into a pure-JVM `:loop-engine` module here.
+superseded plan for moving the Kotlin original into a pure-JVM `:loop-engine` module here. The current plan for completing
+and unifying the loop engine (work packages, waves, owner decisions D1-D10) is
+[`docs/loop-engine/PLAN.md`](docs/loop-engine/PLAN.md).
 
 `local-session-core` is the reserved home for Bocal's local multiplayer/session transport. It is
 not scaffolded here: the concurrent Bocal session remains authoritative, and its implementation

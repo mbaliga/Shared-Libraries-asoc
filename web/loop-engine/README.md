@@ -51,8 +51,9 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `schemas/` + `schemas.js` | The copied schemas, registries and fixtures, and their embedded form. See `schemas/SOURCE.md`. | `schemas/loops/**`, `fixtures/loops/**` |
 
 `npm test` runs the engine's unit tests and the shared conformance corpus (`test/conformance.test.js` over
-[`conformance/loops/`](../../conformance/loops/README.md)) with `node --test` (Node 20+); at 1.1.0 that is 309 tests,
-151 of them corpus vectors. CI: `.github/workflows/web-loop-engine.yml`. To refresh the schemas, re-copy them, update
+[`conformance/loops/`](../../conformance/loops/README.md)) with `node --test` (Node 22+ for the test script's glob; the
+engine itself runs on Node 20); at 1.1.0 that is 496 tests, 302 of them the corpus (301 vectors plus the file check;
+227 pass and 74 are known failures on js). CI: `.github/workflows/web-loop-engine.yml`. To refresh the schemas, re-copy them, update
 `schemas/SOURCE.md`, then run `node tools/embed-schemas.mjs` (a test fails if `schemas.js` drifts from the JSON).
 
 ## Definition model
@@ -162,8 +163,8 @@ Classification uses the structured `result.stop` (`{kind, dimension?, state?, no
   decisions). `resolveBinding` / `resolveAuthority` race the cancel and go to `CANCELLING`. Cancellation is checked
   before every dispatch and after every retry backoff.
 
-Scenario conformance vectors for all of this: `conformance/loops/scenario/wp04-*.json` (runner:
-`test/scenario-runner.js`).
+Scenario conformance vectors for all of this: `conformance/loops/scenario/wp04-*.json` (input format
+`loop-scenario/1`, run by the corpus runner through `test/conformance/scenario-v1.js`).
 
 ## Validation rules implemented
 

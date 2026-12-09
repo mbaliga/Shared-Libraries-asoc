@@ -29,7 +29,7 @@ Each `<kind>/*.json` file holds one vector object or an array of them, and is va
 | Field | Meaning |
 |---|---|
 | `id` | `<kind>/<name>`, unique, stable (other repos cite it). |
-| `kind` | One of the 18 kinds below; it must equal the directory name. |
+| `kind` | One of the 19 kinds below; it must equal the directory name. |
 | `input` | Kind-specific (table below). |
 | `expected` | The observation the implementation must produce, compared with the matching rules below. |
 | `status` | Per surface: `{ "js": ..., "jvm": ..., "forge": ... }`. Each value is `pass` or `xfail:<owner>`. A bare string is shorthand for `{ "js": <string> }`. Absent `jvm` means `xfail:WP-10` for `canonicalize` and `semanticDigest` and `xfail:WP-17` for every other kind; absent `forge` means the `js` value. |
@@ -76,15 +76,18 @@ disk. Invisible, combining and bidi characters are written as `\uXXXX` escapes.
 
 | Kind | Input | Observation | Today |
 |---|---|---|---|
-| `canonicalize` | `{value}` | `{canonical, digest}` (fb-loop-canon-1, `sha256:<hex>`) or `{error:{code}}` | populated |
-| `semanticDigest` | `{definition}` | `{digest, version}` or `{error:{code}}` | populated |
-| `validate` | `{definition}` | `{valid, findings:[{code, severity, objectId}]}`, deduplicated; compared with `$setEquals`. Schema-layer failures carry code `SCHEMA`, objectId null (provisional: the rule registry has no schema code; owner decision D4) | populated |
-| `packageScan` | `{package:{manifest, files}}` or `{definition}` | `{findings:[{code, severity, nonDismissible}]}`, deduplicated | populated (WP-05) |
+| `canonicalize` | `{value}` (a parsed value) or `{json}` (source text, read with the strict fb-loop-canon-1 reader) | `{canonical, digest}` (fb-loop-canon-1, `sha256:<hex>`) or `{error:{code, path}}` (`path` is a JSON Pointer) | populated |
+| `semanticDigest` | `{definition}` | `{digest, version, canonicalizationVersion}` or `{error:{code, path}}` | populated |
+| `packageContentDigest` | `{files:[{path, text}]}` | `{algorithm, digestHex, byteLength, fileList:[[path, byteLength, sha256hex]]}` (floop-container-format.v1, semantic files only) or `{error:{code, path}}` | populated (WP-02; the tuple form awaits ratification) |
+| `validate` | `{definition}` | `{valid, findings:[{code, severity, objectId}]}`, deduplicated and sorted by code, severity and objectId (UTF-16 order); compare with `$setEquals` or as that sorted list. Schema-layer failures carry code `SCHEMA`, objectId null (provisional: the rule registry has no schema code; owner decision D4) | populated |
+| `packageScan` | `{package:{manifest, files}}` or `{definition}`; or (WP-05) `{mode: package \| definition, document \| text, limits?}` | first form: `{findings:[{code, severity, nonDismissible}]}`, deduplicated; WP-05 form: `{ok, findings:[{code, severity, path, nonDismissible, class}]}` in scanner order | populated |
 | `condition` | `{expression, output, params?, round?, usage?}` | `{value}` or `{rejected:true}` (refused by the static check or by evaluation) | populated |
 | `gateway` | `{gateway, outgoing:[EdgeDefinition], output, params?, round?, usage?}` | `{edgeId, targetNodeId}`, `{noRoute:true}` or `{evaluationError:true}` | populated |
 | `params` | `{op: placeholdersIn \| scan \| missing \| substitute, text?, definition?, objective?, params?}` | `{result}` | populated |
 | `budget`, `scenario`, `replay` | a scripted run (below) | run observation (below) | populated |
-| `ledger`, `loopConfig`, `compat`, `roundtrip`, `progress`, `editScript`, `experiment`, `summary` | defined by the package that adds the first vectors (WP-13, WP-07, WP-11/WP-12, WP-16, WP-06, WP-15) | | empty |
+| `scenario` with `input.format: "loop-scenario/1"` | the WP-04 format (`web/loop-engine/test/conformance/scenario-v1.js` documents it) | its own expected keys (`runState`, `category`, `detailIncludes`, `maxElapsedMs`, `eventMetadata`, `sameIdempotencyKey`, `ledgerHas`, ...); every driver run must also give a schema-valid LoopRun with a legal §9 event sequence | populated (WP-04) |
+| `editScript` | `{definition, kinds?, ops}` | its own expected keys (`digestEqualsInput`, `inputSemanticDigest`, `valid`, `errorCodes`, `refused`, `equals`, `findings`, `historyUndoToInput`), described in `web/loop-engine/test/conformance/edit-script.js` | populated (WP-06) |
+| `ledger`, `loopConfig`, `compat`, `roundtrip`, `progress`, `experiment`, `summary` | defined by the package that adds the first vectors (WP-13, WP-07, WP-11/WP-12, WP-16, WP-15) | | empty |
 
 ### Scripted runs (`scenario`, `budget`, `replay`)
 
@@ -115,16 +118,22 @@ fractional numbers are a LOOP-PKG-003 error under fb-loop-canon-1).
 - Put vectors in your own file under `<kind>/` (the only shared edit is flipping one `status` field).
 - A new kind needs an entry in `vector.schema.json` (`$defs.kind`) and a handler on each surface. JS:
   `web/loop-engine/test/conformance/kinds/<kind>.js` exporting `run(input) -> observation` (plus `isolate = true` to
-  run in a worker thread with a hard timeout). The file name is the kind; the runner picks it up.
+  run in a worker thread with a hard timeout). The file name is the kind; the runner picks it up. A kind or input
+  format with its own comparison rules also exports `match(expected, actual, input)` (`scenario` for
+  `loop-scenario/1`, `editScript`); it replaces the generic matcher. JVM: `loop-engine/src/test/kotlin/.../conformance/JvmKinds.kt`.
 - Document the kind's input and observation in the table above.
 
 ## Provenance
 
 Imported from `mbaliga/android-ide-core` at `a7e64b1` (see `contracts/loops/UPSTREAM.md`):
 
-- `canonicalize/fonebrew-golden.json`: the six fb-loop-canon-1 golden vectors (`schemas/loops/fixtures/canonicalization/`).
+- `canonicalize/wp02-fonebrew-0[1-6]-*.json`: the six fb-loop-canon-1 golden vectors
+  (`schemas/loops/fixtures/canonicalization/`), with the upstream input text verbatim (one copy; the integration of
+  wave 1 dropped the duplicate parsed-value copy).
 - `validate/fonebrew-fixtures.json`, `semanticDigest/fonebrew-fixtures.json`: every `fixtures/loops/loop-definition.v2`
-  valid, invalid and adversarial file, with the codes their `.expected.txt` files name.
+  valid, invalid and adversarial file, with the codes their `.expected.txt` files name. `valid/01` (cost 0.05) is
+  pinned once for `validate`, as `validate/wp02-fixture-valid-01.json` (the fixture's own claim, xfail until owner
+  decision D2), and `valid/02` once for `semanticDigest`.
 - `packageScan/fixtures.json`: `fixtures/loops/loop-package-manifest/adversarial/*`.
 - `condition/kotlin-closed-set.json`: every row of `ConditionEvaluatorTest` (the table, the input cap, the
   no-backtracking cases and the unparseable list, except `approved && x` and `x > 3`, whose legality is owner

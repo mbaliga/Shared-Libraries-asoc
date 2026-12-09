@@ -1,7 +1,9 @@
 /* The JS conformance runner for conformance/loops (README.md there is the normative description).
    - loadCorpus(dir): reads VERSION, validates every corpus file against vector.schema.json, returns the vectors.
    - loadHandlers(dir): the kind -> handler registry, one module per kind in ./kinds/<kind>.js exporting
-     `run(input) -> actual` (and `isolate = true` to run in a worker thread with a hard timeout).
+     `run(input) -> actual` (and `isolate = true` to run in a worker thread with a hard timeout). A kind whose input
+     format carries its own comparison rules may also export `match(expected, actual, input) -> null | [diff, ...]`
+     (sync or async); it replaces the generic matcher for that kind and is called in the main thread.
    - runVector(vector, handlers, surface): runs one vector and returns { ok, status, verdict, diffs, actual }.
    A vector whose kind has no handler always fails, whatever its status ("an unknown kind fails the run"). */
 
@@ -83,7 +85,10 @@ export async function runVector(vector, handlers, surface = 'js') {
   let actual;
   try { actual = handler.isolate ? await inWorker(handler, input) : await handler.run(input); }
   catch (e) { actual = { harnessError: `${e && e.name}: ${e && e.message}` }; }
-  const diffs = match(vector.expected, actual);
+  let diffs;
+  try { diffs = typeof handler.match === 'function' ? await handler.match(vector.expected, actual, input) : match(vector.expected, actual); }
+  catch (e) { diffs = [`matcher error: ${e && e.name}: ${e && e.message}`]; }
+  if (Array.isArray(diffs) && diffs.length === 0) diffs = null;
   const met = diffs === null;
   if (status === 'pass') return { ok: met, status, verdict: met ? 'pass' : 'fail', diffs, actual };
   return met

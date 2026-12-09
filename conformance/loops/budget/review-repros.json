@@ -1366,7 +1366,7 @@
         "$lte": 1000
       }
     },
-    "status": "xfail:WP-04"
+    "status": "xfail:WP-04 (open: the passthrough cycle is now refused at preflight as LOOP-GRAPH-004, so the run ends FAILED_SAFE, not STOPPED_BUDGET)"
   },
   {
     "id": "budget/r3-passthrough-cycle-yields-to-cancel",
@@ -1667,6 +1667,6 @@
         "$lte": 1000
       }
     },
-    "status": "xfail:WP-04"
+    "status": "xfail:WP-04 (open: the passthrough cycle is now refused at preflight as LOOP-GRAPH-004, so the run ends FAILED_SAFE before any cancel)"
   }
 ]

@@ -32,13 +32,17 @@ function loop() {
   return d;
 }
 
+const digestOrError = async (d) => { try { return (await semanticDigest(d)).digest; } catch (e) { return `error ${e.code} ${e.path}`; } };
+
 test('open and write back is the identity, byte for byte, for every repo fixture and for the base loop', async () => {
   const dir = join(here, '..', 'schemas', 'fixtures', 'loop-definition.v2');
   const defs = [loop(), ...['valid', 'invalid', 'adversarial'].flatMap((sub) => readdirSync(join(dir, sub)).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, sub, f), 'utf8'))))];
   for (const def of defs) {
     for (const k of [kinds, undefined]) {
       const back = toDefinition(openDraft(def, k)); assert.equal(JSON.stringify(back), JSON.stringify(def));
-      if (Array.isArray(def.nodes) && def.nodes.every((n) => n && n.nodeId)) assert.equal((await semanticDigest(back)).digest, (await semanticDigest(def)).digest);
+      // A definition fb-loop-canon-1 cannot represent (valid/01's cost 0.05, owner decision D2) must fail the same way
+      // before and after the round trip (WP-02 made a fractional number a LOOP-PKG-003 error).
+      if (Array.isArray(def.nodes) && def.nodes.every((n) => n && n.nodeId)) assert.equal(await digestOrError(back), await digestOrError(def));
     }
   }
 });

@@ -1,6 +1,7 @@
-// Runner for `scenario` conformance vectors (conformance/loops/scenario/*.json, input.format "loop-scenario/1").
-// Kept separate from the test file so the corpus runner (WP-01, test/conformance.test.js) can register it as the
-// `scenario` kind: `import { runScenarioVector } from './scenario-runner.js'`.
+// The "loop-scenario/1" input format of the `scenario` kind (WP-04: runner and driver safety). kinds/scenario.js
+// dispatches here when input.format is "loop-scenario/1": observeScenarioV1 runs inside the corpus runner's worker
+// thread and returns a serializable observation; checkScenarioV1 compares it with `expected` by the rules below.
+// runScenarioVector(vector, engine) does both in one call.
 //
 // A vector is { id, kind: 'scenario', status: {js, jvm, forge}, input, expected, notes? }.
 //
@@ -83,8 +84,15 @@ const subset = (actual, exp) => Object.entries(exp).every(([k, v]) => JSON.strin
 /** Runs one scenario vector against `engine` (the module namespace of web/loop-engine/index.js). Returns
  *  { ok, problems, observed }. Never throws for a failing expectation. */
 export async function runScenarioVector(vector, engine) {
-  const inp = vector.input; const exp = vector.expected || {};
-  if (inp.format !== 'loop-scenario/1') return { ok: false, problems: [`unknown scenario format '${inp.format}'`], observed: null };
+  const obs = await observeScenarioV1(vector.input, engine);
+  const problems = checkScenarioV1(vector.expected || {}, obs, vector.input);
+  return { ok: problems.length === 0, problems, observed: obs.observed };
+}
+
+/** Runs the scenario and returns { format, observed, keys, problems } (problems: HUNG or a rejected run promise). */
+export async function observeScenarioV1(inp, engine) {
+  const fail = (msg) => ({ format: 'loop-scenario/1', observed: null, keys: [], problems: [msg] });
+  if (inp.format !== 'loop-scenario/1') return fail(`unknown scenario format '${inp.format}'`);
   const meter = { calls: {}, maxConcurrent: {}, live: {}, callsAfterCancel: 0, cancelledAt: null, keys: [] };
   const executors = scriptedExecutors(inp.executors, engine, meter);
   const hooks = inp.hooks || {};
@@ -107,7 +115,7 @@ export async function runScenarioVector(vector, engine) {
       onStep: hooks.onStep === 'throw' ? thrower('onStep') : null, authorize: hooks.authorize === 'throw' ? thrower('authorize') : null,
     }));
     for (const t of timers) clearTimeout(t);
-    if (res === hung) return { ok: false, problems: [`HUNG: runner did not settle within ${inp.settleWithinMs ?? 3000}ms`], observed: null };
+    if (res === hung) return fail(`HUNG: runner did not settle within ${inp.settleWithinMs ?? 3000}ms`);
     observed = {
       stopKind: res.stop.kind, dimension: res.stop.dimension ?? null, reachedEnd: res.reachedEnd, visits: res.visits,
       calls: meter.calls, maxConcurrent: meter.maxConcurrent, callsAfterCancel: meter.callsAfterCancel, elapsedMs: Date.now() - t0,
@@ -144,8 +152,8 @@ export async function runScenarioVector(vector, engine) {
     }
     const out = await withTimeout(handle.promise.then((v) => v, (e) => ({ [SCRATCH]: e })));
     for (const t of timers) clearTimeout(t);
-    if (out === hung) return { ok: false, problems: [`HUNG: run did not settle within ${inp.settleWithinMs ?? 3000}ms (state ${handle.state})`], observed: null };
-    if (out[SCRATCH]) return { ok: false, problems: [`run promise rejected: ${out[SCRATCH]?.message}`], observed: null };
+    if (out === hung) return fail(`HUNG: run did not settle within ${inp.settleWithinMs ?? 3000}ms (state ${handle.state})`);
+    if (out[SCRATCH]) return fail(`run promise rejected: ${out[SCRATCH]?.message}`);
     const { run, result } = out;
     observed = {
       runState: run.runState, category: run.terminalReason?.category ?? null, detail: run.terminalReason?.detail ?? '', sideEffectState: run.sideEffectState,
@@ -158,7 +166,13 @@ export async function runScenarioVector(vector, engine) {
       transitionProblems: engine.checkEventSequence(run.eventLog),
     };
   }
+  return { format: 'loop-scenario/1', observed, keys: meter.keys, problems: [] };
+}
 
+/** Compares an observation from observeScenarioV1 with `expected`; returns the list of problems (empty = met). */
+export function checkScenarioV1(exp, obs, inp) {
+  if (!obs || obs.problems?.length || !obs.observed) return obs?.problems?.length ? [...obs.problems] : ['no observation'];
+  const { observed } = obs; const meter = { keys: obs.keys || [] };
   const problems = [];
   const eq = (k) => { if (k in exp && JSON.stringify(observed[k]) !== JSON.stringify(exp[k])) problems.push(`${k}: expected ${JSON.stringify(exp[k])}, got ${JSON.stringify(observed[k])}`); };
   for (const k of ['runState', 'category', 'sideEffectState', 'interventions', 'eventStates', 'stopKind', 'dimension', 'reachedEnd', 'callsAfterCancel', 'hookErrors', 'attemptOutcomes']) eq(k);
@@ -178,5 +192,5 @@ export async function runScenarioVector(vector, engine) {
   // every driver scenario must also produce a schema-valid LoopRun with a legal §9 event sequence
   if (observed.schemaProblems?.length) problems.push(`LoopRun schema: ${JSON.stringify(observed.schemaProblems.slice(0, 3))}`);
   if (observed.transitionProblems?.length) problems.push(`event sequence: ${observed.transitionProblems.join('; ')}`);
-  return { ok: problems.length === 0, problems, observed };
+  return problems;
 }
