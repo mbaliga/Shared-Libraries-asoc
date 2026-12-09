@@ -8,11 +8,12 @@
                   actions apply, and `runState` is the §9 state the runner's stop maps to, see RUNNER_STOP_STATE)
      definition   LoopDefinition v2
      objective    string (default 'go')
-     options      { params, budget, hardCap, resolveBinding, resolveAuthority, onStepThrows, tiers }
+     options      { params, budget, hardCap, resolveBinding, resolveAuthority, onStepThrows, tiers, toolPlan }
                   resolveBinding/resolveAuthority: 'never' = a promise that never settles, true/false = that answer;
                   onStepThrows: true = an onStep hook that throws (a buggy host observer);
                   tiers: { key: 'cloud' | 'on-device' } = the host's tier binding (options.tierOf), key resolved like an
                   executor key (nodeId, capabilityId, slotId, category); WP-13: an on-device node costs zero;
+                  toolPlan: the WP-17b egress preflight, see toolPlanFrom;
                   with any `abortSignal` action an AbortSignal is passed as options.signal
      driver       { cancelGraceMs }
      subloops     { ref: LoopDefinition | { definition, packageDigest } | 'SELF' }   offered to the engine as
@@ -107,6 +108,7 @@ export async function runScenario(input) {
   };
   if (o.onStepThrows) opts.onStep = () => { throw new Error('scripted onStep failure'); };
   if (o.tiers) opts.tierOf = tierOfFrom(o.tiers);
+  if (o.toolPlan) opts.toolPlan = toolPlanFrom(o.toolPlan);
   for (const k of Object.keys(opts)) if (opts[k] === undefined) delete opts[k];
   if ((input.actions || []).some((x) => x.do === 'abortSignal')) opts.signal = ac.signal;
   if (input.subloops) opts.resolveSubloop = async (ref) => (input.subloops[ref] === 'SELF' ? input.definition : input.subloops[ref] ?? null);
@@ -170,6 +172,28 @@ export async function runScenario(input) {
     catch (e) { obs.replay = { ok: false, runState: null, error: e && e.name || 'Error' }; }
   }
   return JSON.parse(JSON.stringify(obs));
+}
+
+/** options.toolPlan -> the driver's toolPlan (WP-17b). Input:
+ *    { tools: { toolId: { sideEffect, hosts?: [string], hostArg?: argName, invalid?: message } }, confirmation: {toolIds,
+ *      hosts} | null }
+ *  `hostArg` names an argument holding a URL whose host the tool contacts (after `${param}` substitution); a value
+ *  that is not an absolute URL contributes no host. `invalid` makes the tool reject any arguments with that message. */
+export function toolPlanFrom(spec) {
+  const tools = {};
+  for (const [id, t] of Object.entries(spec.tools || {})) {
+    tools[id] = {
+      sideEffect: t.sideEffect ?? 'NONE',
+      hosts: (args) => {
+        const out = [...(t.hosts || [])];
+        if (t.hostArg && args[t.hostArg] != null) { const m = /^[a-z][a-z0-9+.-]*:\/\/([a-z0-9.-]+)(?=[/?#:]|$)/i.exec(args[t.hostArg]); if (m) out.push(m[1].toLowerCase()); }
+        return out;
+      },
+      validate: () => (t.invalid ? t.invalid : null),
+      summarize: (args) => Object.keys(args).sort().map((k) => `${k}=${args[k]}`).join(', '),
+    };
+  }
+  return { registry: tools, confirmation: spec.confirmation ?? null };
 }
 
 /** options.tiers -> tierOf(node), keys resolved like executor keys. */

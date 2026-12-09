@@ -35,3 +35,4 @@ export { encodePackage, decodePackage, PackageError, PACKAGE_FORMAT, PACKAGE_FOR
 export { toBpmn, fromBpmn, BpmnError, LOOP_V2_NS, FONEBREW_BPMN_NS, LEGACY_AARSO_BPMN_NS } from './bpmn.js'; // WP-12
 export { mapBpmnGraph, isBpmnGraph, LEGACY_DEFAULT_BUDGETS } from './bpmngraph.js'; // WP-12
 export { parseXml, writeXml, XmlError } from './xml.js'; // WP-12 (library.js importAny and exportPackage come through `export * from './library.js'`)
+export { planRun as planToolRun, uncovered as uncoveredEgress, accepting as acceptToolPlan, preflightEgress, callTimeGaps as egressCallTimeGaps, egressNotice, toolIdOf, toolArgs, rawToolArgs, findTool, isToolNode, EGRESS_NOT_CONFIRMED, UNSUPPORTED_TOOL } from './egress.js'; // WP-17b

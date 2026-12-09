@@ -14,6 +14,26 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` is a major bump, added vectors
 are a minor bump.
 
+## Unreleased (WP-17b: tool egress preflight, minor)
+
+Companion of WP-17 (the Kotlin port), so both surfaces gate tool egress the same way (runtime-16, parity-09).
+No `expected` value changed.
+
+- **`egress.js` (new).** Port of Fonebrew `RunPlan` / `RunConfirmation` / `EgressNotice` onto LoopDefinition v2:
+  `planRun(def, registry, params)` lists every `TYPED_TOOL` node's tool, hosts (after `${param}` substitution) and
+  argument summary, plus unsupported tools and invalid nodes; `uncovered`, `accepting`, `preflightEgress` (Kotlin's
+  order: unsupported, invalid, uncovered), `callTimeGaps` and `egressNotice`. A node's tool id is `config.tool`, else
+  `implementation.capabilityId`, else a `tool:` slot id.
+- **Run driver.** New option `toolPlan: { registry, confirmation }`. With it, PREFLIGHT refuses a run whose tool is
+  unknown or whose arguments are invalid (`VALIDATION_FAILURE`) or whose tools and hosts are not all confirmed
+  (`egress not confirmed: ...`, `POLICY_BOUNDARY`), before any step runs; and before every tool dispatch the hosts the
+  node is about to contact are re-checked (a gap stops the run `STOPPED_POLICY`). Without `toolPlan` nothing changes:
+  host executors own egress, as before. The engine still never calls a tool or the network itself.
+- **New exports:** `planToolRun`, `uncoveredEgress`, `acceptToolPlan`, `preflightEgress`, `egressCallTimeGaps`,
+  `egressNotice`, `toolIdOf`, `toolArgs`, `rawToolArgs`, `findTool`, `isToolNode`, `EGRESS_NOT_CONFIRMED`,
+  `UNSUPPORTED_TOOL`.
+- **Corpus.** `scenario/wp17b-egress-preflight.json` (7 vectors); the scenario harness takes `options.toolPlan`.
+
 ## Unreleased (WP-14: fork/join and bounded subloops)
 
 Owner decision D7 is approved; the version bump is left to the integrator (minor: new features and vectors, one
