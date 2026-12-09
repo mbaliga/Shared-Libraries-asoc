@@ -46,6 +46,7 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `digest.js` | `canonicalize` (pure fb-loop-canon-1: NFC, UTF-16 key order, integers only, LOOP-PKG-003 on anything else), `parseCanonicalJson` (text-level number rules), `semanticDigest` (exclusion list, then canonicalize, then SHA-256) and `packageContentDigest` (canonical file list). Vectors: `conformance/loops/{canonicalize,semanticDigest,packageContentDigest}`. | `canonicalization.v1.json`, `semantic-digest.v1.json`, `floop-container-format.v1.json` |
 | `designer.js` | The designer core every app shares: step kinds a host registers, drafts (steps and wires over a definition), pure edit operations with undo, gateways built from wires, `validateLoop`. See `DESIGNER.md`. | `GraphEdit`, the phone presenters' rules |
 | `library.js` | The loops an app has (shipped, yours, imported), the **one loop file format** (`asoc.loops`), import with validation, and the run record. Storage is injected. | `LoopCatalog`, `LoopPackageCodec` (the `.floop` container is separate) |
+| `package-scan.js` + `scan-patterns.js` | The package safety scan every import and export runs: `scanDefinition(def)`, `scanPackage(textOrDoc)` (`.floop.json`, the Fonebrew package document, `asoc.loops` bundles, bare definitions) returning `{ ok, findings: [{ code, severity, path, nonDismissible, class, message }] }` for `LOOP-PKG-001/002/003/005/006/008`. Every string and member name is walked; the patterns are plain data (`SCAN_PATTERNS`) so the Kotlin port uses the identical list. Not yet called by `library.js` (WP-11). | `LoopPackageCodec` scans (widened per designer-10) |
 | `compat.js` | Can this app run this loop? Outcome levels per node against an app profile; MCP servers map to capability IDs. | `LOOP_COMPATIBILITY_CONTRACT.md` §3 (partial) |
 | `schemas/` + `schemas.js` | The copied schemas, registries and fixtures, and their embedded form. See `schemas/SOURCE.md`. | `schemas/loops/**`, `fixtures/loops/**` |
 
@@ -128,8 +129,10 @@ permitted (a model node cannot start under a 0 token budget); `wallClockSeconds`
 
 `LOOP-ID-001`, `LOOP-GRAPH-001/002/003/004`, `LOOP-SCHEMA-001/002`, `LOOP-CAP-001` (only when the host passes
 `availableCapabilities`), `LOOP-BUDGET-001/002`, `LOOP-VERIFY-001/002`, `LOOP-COMPAT-001`. Findings from the JSON
-Schema layer carry `code: 'SCHEMA'`. Package-level rules (`LOOP-PKG-*`, `LOOP-TEST-*`, `LOOP-LINEAGE-*`, `LOOP-ID-002`,
-`LOOP-COMPAT-002`) concern packages, installs and updates, not a bare definition, and are not implemented.
+Schema layer carry `code: 'SCHEMA'`. Package-level rules (`LOOP-TEST-*`, `LOOP-LINEAGE-*`, `LOOP-ID-002`, `LOOP-COMPAT-002`,
+`LOOP-PKG-004`, `LOOP-PKG-007`) concern packages, installs and updates, not a bare definition, and are not implemented.
+The content-safety rules `LOOP-PKG-001/002/003/005/006/008` are in `package-scan.js` (a separate scan, not part of
+`validateDefinition`); the numeric `LOOP-PKG-003` rule is canonicalization's (WP-02).
 
 ## Ledger, log, replay
 
