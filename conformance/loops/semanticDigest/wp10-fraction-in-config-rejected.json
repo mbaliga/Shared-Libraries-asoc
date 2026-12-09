@@ -1,0 +1,76 @@
+{
+  "id": "semanticDigest/wp10-fraction-in-config-rejected",
+  "kind": "semanticDigest",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "definition": {
+      "loopId": "wp10.semantic",
+      "semanticVersion": "1.0.0",
+      "objective": "WP-10 exclusion depth",
+      "startNodeId": "a",
+      "terminalNodeIds": [
+        "b"
+      ],
+      "nodes": [
+        {
+          "nodeId": "a",
+          "category": "MODEL_INFERENCE",
+          "explanation": "first",
+          "config": {
+            "name": "A",
+            "systemPrompt": "Do ${task}",
+            "temperature": 0.7
+          }
+        },
+        {
+          "nodeId": "b",
+          "category": "TERMINAL",
+          "explanation": "end"
+        }
+      ],
+      "edges": [
+        {
+          "edgeId": "e1",
+          "fromNodeId": "a",
+          "toNodeId": "b",
+          "label": null,
+          "gatewayId": null
+        }
+      ],
+      "gateways": [],
+      "budgets": {
+        "steps": 10,
+        "wallClockSeconds": 60,
+        "tokens": 1000,
+        "cost": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "toolCalls": 0
+      },
+      "inputSchema": {
+        "location": "INLINE",
+        "inlineSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/nodes/0/config/temperature"
+    }
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "A bare fractional number outside the excluded keys is LOOP-PKG-003 at its pointer (a sampling temperature must travel as the string \"0.7\")."
+}

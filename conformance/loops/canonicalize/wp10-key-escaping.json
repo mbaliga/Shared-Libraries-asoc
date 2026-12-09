@@ -1,0 +1,20 @@
+{
+  "id": "canonicalize/wp10-key-escaping",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "a\"b\\c/d": 1
+    }
+  },
+  "expected": {
+    "canonical": "{\"a\\\"b\\\\c/d\":1}",
+    "digest": "sha256:37a92b866c4a0654ccf751639c0fe9143e882019dd5334f0ef970a4125927381"
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "Quote and backslash in a key are escaped; '/' is not."
+}

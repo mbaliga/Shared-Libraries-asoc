@@ -1,0 +1,22 @@
+{
+  "id": "canonicalize/wp10-supplementary-and-private-use-keys",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "\ufffd": 3,
+      "\ud834\udd1e": 1,
+      "\ue000": 2
+    }
+  },
+  "expected": {
+    "canonical": "{\"\ud834\udd1e\":1,\"\ue000\":2,\"\ufffd\":3}",
+    "digest": "sha256:9647574264fa8278aa9fd7fad6d7018677d7ed16f04ca87173d8cf0f14206e64"
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "UTF-16 code-unit order: U+1D11E (D834 DD1E) < U+E000 < U+FFFD, although U+1D11E has the largest code point."
+}
