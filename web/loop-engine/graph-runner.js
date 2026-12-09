@@ -13,6 +13,7 @@
 import * as Params from './params.js';
 import { makeScope, textOf } from './conditions.js';
 import { conditionGatewayPolicy } from './gateway.js';
+import { MAX_GRACE_SECONDS } from './validate.js';
 
 /** An executor throws these to steer the terminal state of the run (§9). */
 export class PolicyBoundaryError extends Error { constructor(m) { super(m); this.name = 'PolicyBoundaryError'; } }
@@ -34,6 +35,16 @@ const BUDGET_DIMENSIONS = new Set(['steps', 'wall', 'tokens', 'cost', 'toolCalls
 /** How many node visits (any node, passthrough included) run between macrotask yields, so timers (cancel, UI) fire. */
 export const YIELD_EVERY_HOPS = 64;
 const macrotask = () => new Promise((res) => setTimeout(res, 0));
+/** Upper bound on timeoutPolicy.graceSeconds (validate reports a larger value as an ERROR; the runner clamps too). */
+export { MAX_GRACE_SECONDS };
+/** Resolves when `signal` aborts (never, without a signal). */
+const onAbort = (signal) => new Promise((res) => { if (!signal) return; if (signal.aborted) res(); else signal.addEventListener('abort', () => res(), { once: true }); });
+/** An AbortSignal that aborts when any of `signals` does (AbortSignal.any is not in every supported runtime). */
+function anySignal(signals) {
+  const ac = new AbortController();
+  for (const s of signals) if (s) { if (s.aborted) { ac.abort(s.reason); break; } s.addEventListener('abort', () => ac.abort(s.reason), { once: true }); }
+  return ac.signal;
+}
 
 /** The failure class of an error, for RetryPolicy.retryableFailureClasses: `failureClass`, else a string `code`,
  *  else 'TIMEOUT' for a timeout, else 'UNCLASSIFIED'. */
@@ -52,8 +63,9 @@ export function resolveExecutorKey(node, executors) {
   return null;
 }
 
-/** Run-state hooks. `decide(request)` asks a human (via the driver) and resolves to 'retry' | 'fail' | 'cancelled';
- *  without a driver there is nobody to ask, so the answer is 'fail'. */
+/** Run-state hooks. `decide(request, {signal})` asks a human (via the driver) and resolves to 'retry' | 'fail' |
+ *  'cancelled' | 'stopped' ('stopped': `signal` aborted, i.e. the wall-clock budget ran out while waiting); without a
+ *  driver there is nobody to ask, so the answer is 'fail'. */
 export const defaultControl = { enter() {}, async checkpoint() {}, isCancelled: () => false, async decide() { return 'fail'; } };
 
 /** limits derived from the definition's budgets, tightened by an optional per-run override
@@ -117,7 +129,15 @@ export class GraphRunner {
     let hops = 0;
     const ctl = { ...defaultControl, ...control };
     const hookErrors = [];
+    let closed = false; // set by finish(): emits and usage reports from attempts still running afterwards are late
+    const late = (hook, data) => { try { emit('hook:late', { hook, ...data }); } catch { /* the observer itself is broken */ } };
+    // the wall-clock budget also interrupts waits inside an attempt: the grace window, retry backoff and a pending
+    // WAITING_USER decision (runtime-10). The timer is a backstop; the injected clock still decides at every hop.
+    const wallAc = new AbortController();
+    const wallTimer = limits.wallMs != null ? setTimeout(() => wallAc.abort(), Math.max(0, limits.wallMs - elapsed())) : null;
+    const wallExpired = () => wallAc.signal.aborted || (limits.wallMs != null && elapsed() >= limits.wallMs);
     const safeEmit = (type, data) => {
+      if (closed) { late('emit', { eventType: type }); return; }
       try { emit(type, data); } catch (e) {
         hookErrors.push({ hook: 'emit', eventType: type, message: String(e?.message ?? e) });
         if (type !== 'hook:error') { try { emit('hook:error', { hook: 'emit', eventType: type, message: String(e?.message ?? e) }); } catch { /* the observer itself is broken */ } }
@@ -125,6 +145,7 @@ export class GraphRunner {
     };
 
     const finish = (stop, extra = {}) => {
+      closed = true; if (wallTimer) clearTimeout(wallTimer);
       const ins = steps.map((s) => s.tokensIn).filter((x) => x != null);
       const outs = steps.map((s) => s.tokensOut).filter((x) => x != null);
       return {
@@ -216,6 +237,7 @@ export class GraphRunner {
           idempotencyKey: node.idempotencyMode === 'IDEMPOTENT_WITH_KEY' ? `${idempotencyKeyBase}:${node.nodeId}:${visits[node.nodeId]}` : null,
           get usage() { return snapshot(); }, outputs,
           reportUsage(u = {}) {
+            if (closed) { late('reportUsage', { nodeId: node.nodeId }); return; }
             if (u.tokensIn != null) stepUsage.tokensIn = (stepUsage.tokensIn ?? 0) + u.tokensIn;
             if (u.tokensOut != null) stepUsage.tokensOut = (stepUsage.tokensOut ?? 0) + u.tokensOut;
             if (u.cost != null) stepUsage.cost += u.cost;
@@ -224,13 +246,15 @@ export class GraphRunner {
           },
         };
 
-        const run = await this.#attempt(node, key, input, ctx, attempts, now, signal, ctl, cancelled);
+        const run = await this.#attempt(node, key, input, ctx, attempts, now, signal, ctl, cancelled, wallAc.signal, wallExpired);
         if (waiting && !run.cancelled) {
           // HUMAN_DECISION_SUPPLIED only when the human/event node actually produced a result (runtime-14)
-          const outcome = run.error ? (run.timedOut ? 'TIMED_OUT' : 'DISMISSED') : 'SUPPLIED';
-          ctl.enter('RUNNING', run.error ? `Node '${node.nodeId}' ended without a decision (${outcome.toLowerCase()}); resuming to stop.` : `Node '${node.nodeId}' resolved; resuming.`, node.nodeId, { humanDecision: outcome, category: node.category });
+          const outcome = run.error || run.wall ? (run.timedOut ? 'TIMED_OUT' : run.wall ? 'NOT_SUPPLIED' : 'DISMISSED') : 'SUPPLIED';
+          ctl.enter('RUNNING', outcome !== 'SUPPLIED' ? `Node '${node.nodeId}' ended without a decision (${outcome.toLowerCase()}); resuming to stop.` : `Node '${node.nodeId}' resolved; resuming.`, node.nodeId, { humanDecision: outcome, category: node.category });
           if (run.error) safeEmit(outcome === 'TIMED_OUT' ? 'human:timedOut' : 'human:dismissed', { nodeId: node.nodeId, message: run.error.message });
+          else if (run.wall && run.timedOut) safeEmit('human:timedOut', { nodeId: node.nodeId, message: run.message });
         }
+        if (run.wall) return finish({ kind: 'budget', reason: 'budget:wall', dimension: 'wall', nodeId: node.nodeId });
         if (run.cancelled) return finish({ kind: 'cancelled', reason: 'cancelled', inFlight: { nodeId: node.nodeId, sideEffectClass: node.sideEffectClass, settled: run.settled } });
         if (run.error) {
           const e = run.error;
@@ -314,12 +338,15 @@ export class GraphRunner {
    *    IDEMPOTENT_WITH_KEY retries with the same ctx.idempotencyKey, NOT_IDEMPOTENT asks the user (control.decide).
    *  - onTimeout ESCALATE_TO_USER asks the user (retry / fail) instead of failing.
    *  - Cancellation is checked before every dispatch and after every backoff sleep. */
-  async #attempt(node, key, input, ctx, attempts, now, signal, control, cancelled) {
+  async #attempt(node, key, input, ctx, attempts, now, signal, control, cancelled, wallSignal = null, wallExpired = () => false) {
     const exec = this.executors[key];
     const maxRetries = node.retryPolicy?.maxRetries ?? 0;
     const timeoutS = node.timeoutPolicy?.timeoutSeconds;
     const onTimeout = node.timeoutPolicy?.onTimeout || 'FAIL_SAFE';
-    const graceMs = Number.isFinite(node.timeoutPolicy?.graceSeconds) ? node.timeoutPolicy.graceSeconds * 1000 : this.cancelGraceMs;
+    const graceS = node.timeoutPolicy?.graceSeconds;
+    const graceMs = Number.isFinite(graceS) && graceS >= 0 ? Math.min(graceS, MAX_GRACE_SECONDS) * 1000 : this.cancelGraceMs;
+    // a cancel or the wall-clock budget ends every wait below (grace window, backoff, decision)
+    const stopSignal = anySignal([signal, wallSignal]);
     const base = (node.retryPolicy?.baseDelaySeconds ?? 0) * 1000;
     const retryClasses = Array.isArray(node.retryPolicy?.retryableFailureClasses) ? node.retryPolicy.retryableFailureClasses : [];
     const idem = node.idempotencyMode || 'PURE';
@@ -332,7 +359,8 @@ export class GraphRunner {
       if (cancelled()) return { cancelled: true, settled: true };
       const rec = {
         nodeId: node.nodeId, attemptNumber: attempts.filter((a) => a.nodeId === node.nodeId).length + 1, startedAtMs: now(), nodeCategory: node.category,
-        outcome: null, endedAtMs: null, idempotencyKeyUsed: ctx.idempotencyKey ?? null,
+        outcome: null, endedAtMs: null, idempotencyKeyUsed: ctx.idempotencyKey ?? null, sideEffectClass: node.sideEffectClass ?? null,
+        dispatched: true, settled: true,
       };
       attempts.push(rec);
       const started = now();
@@ -352,12 +380,13 @@ export class GraphRunner {
       const r = await Promise.race(racers);
       clearTimeout(timer);
       if (signal && abortListener) signal.removeEventListener('abort', abortListener);
-      const waitSettle = async () => { if (!settled) await Promise.race([p.catch(() => {}), this.sleep(graceMs)]); };
+      // runtime-10: the grace window yields to a cancel and to the wall-clock budget
+      const waitSettle = async () => { if (!settled) await Promise.race([p.catch(() => {}), this.sleep(graceMs, stopSignal), onAbort(stopSignal)]); };
       if (r.aborted || (r.e && isAbortError(r.e) && cancelled())) {
         // cooperative executors settle within the grace window; non-cooperative ones are reported as unsettled
         if (!settled) await Promise.race([p.catch(() => {}), this.sleep(this.cancelGraceMs)]);
         if (signal) signal.removeEventListener('abort', linkAbort);
-        rec.outcome = 'FAILED'; rec.endedAtMs = now();
+        rec.outcome = 'FAILED'; rec.endedAtMs = now(); rec.settled = settled;
         return { cancelled: true, settled };
       }
       if (!r.e) {
@@ -372,6 +401,7 @@ export class GraphRunner {
       await waitSettle();
       if (signal) signal.removeEventListener('abort', linkAbort);
       rec.endedAtMs = now();
+      rec.settled = settled; rec.dispatched = !(lastError instanceof NotDispatchedError);
       const fail = (outcome, extra = {}) => { rec.outcome = outcome; return { error: lastError, timedOut: lastTimedOut, settled, notDispatched: lastError instanceof NotDispatchedError, ...extra }; };
       if (cancelled()) { rec.outcome = 'FAILED'; return { cancelled: true, settled }; }
       if (!settled && sideEffecting) {
@@ -384,21 +414,35 @@ export class GraphRunner {
       if (r.e instanceof PolicyBoundaryError || r.e instanceof TargetStateUnknownError || r.e instanceof SideEffectsPossibleError || r.e instanceof BudgetExhaustedError) {
         return fail(r.timeout ? 'TIMED_OUT' : 'FAILED');
       }
+      const wallStop = () => { rec.outcome = rec.outcome || (r.timeout ? 'TIMED_OUT' : 'FAILED'); return { wall: true, timedOut: lastTimedOut, settled, message: r.e.message }; };
+      if (wallExpired()) return wallStop();
 
+      // A decision waits in WAITING_USER until it is answered, the run is cancelled or the wall-clock budget runs out
+      // (owner decision, wave 1: a host may attach its decision listener later, so there is no automatic 'fail').
+      const ask = async (kind) => {
+        // control.decide honours `signal` itself (it must leave WAITING_USER before the run stops), so it is not raced here
+        let d;
+        try { d = await control.decide({ kind, nodeId: node.nodeId, attempt: n + 1, message: r.e.message, options: ['retry', 'fail'] }, { signal: wallSignal }); } catch { d = 'fail'; }
+        if (d === 'cancelled' || cancelled()) { rec.outcome = r.timeout ? 'TIMED_OUT' : 'FAILED'; return { cancelled: true, settled: true }; }
+        if (d === 'stopped' || wallExpired()) return wallStop();
+        return { retry: d === 'retry' };
+      };
       let retry = false;
       if (r.timeout && onTimeout === 'ESCALATE_TO_USER') {
         // runtime-14: a timeout escalates to the user (WAITING_USER) with a retry / fail decision
-        const d = await control.decide({ kind: 'TIMEOUT_ESCALATION', nodeId: node.nodeId, attempt: n + 1, message: r.e.message, options: ['retry', 'fail'] });
-        if (d === 'cancelled' || cancelled()) { rec.outcome = 'TIMED_OUT'; return { cancelled: true, settled: true }; }
-        retry = d === 'retry';
+        const a = await ask('TIMEOUT_ESCALATION');
+        if (!('retry' in a)) return a;
+        retry = a.retry;
       } else {
+        // runtime-03 R13: failure-class gating comes first; a class outside retryableFailureClasses is never retried,
+        // so it never asks the user either
         const classOk = r.timeout ? onTimeout === 'RETRY' : (retryClasses.length === 0 || retryClasses.includes(failureClassOf(r.e)));
         if (classOk && retriesUsed < maxRetries) {
           if (idem === 'NOT_IDEMPOTENT' && !(r.e instanceof NotDispatchedError)) {
-            // runtime-03: retrying a non-idempotent dispatch needs explicit user confirmation
-            const d = await control.decide({ kind: 'RETRY_NOT_IDEMPOTENT', nodeId: node.nodeId, attempt: n + 1, message: r.e.message, options: ['retry', 'fail'] });
-            if (d === 'cancelled' || cancelled()) { rec.outcome = r.timeout ? 'TIMED_OUT' : 'FAILED'; return { cancelled: true, settled: true }; }
-            retry = d === 'retry';
+            // retrying a non-idempotent dispatch needs explicit user confirmation
+            const a = await ask('RETRY_NOT_IDEMPOTENT');
+            if (!('retry' in a)) return a;
+            retry = a.retry;
           } else retry = true;
         }
       }
@@ -407,8 +451,9 @@ export class GraphRunner {
       retriesUsed++;
       const delay = node.retryPolicy?.backoff === 'EXPONENTIAL' ? base * 2 ** (retriesUsed - 1) : node.retryPolicy?.backoff === 'FIXED' ? base : 0;
       ctx.emit('node:retry', { nodeId: node.nodeId, attempt: n + 1, delayMs: delay, message: r.e.message, idempotencyKey: ctx.idempotencyKey ?? null });
-      await this.sleep(delay, signal);
+      await Promise.race([this.sleep(delay, stopSignal), onAbort(stopSignal)]);
       if (cancelled()) return { cancelled: true, settled: true }; // runtime-10: no dispatch after a cancel during backoff
+      if (wallExpired()) return { wall: true, timedOut: false, settled: true, message: r.e.message };
     }
   }
 }

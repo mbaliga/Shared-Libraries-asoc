@@ -2,11 +2,11 @@
   "id": "scenario/wp04-timeout-aborts-attempt-signal",
   "kind": "scenario",
   "status": {
-    "js": "xfail:WP-04 (open: the input uses fractional seconds, which fb-loop-canon-1 rejects as LOOP-PKG-003 at preflight since WP-02; rewrite with whole seconds)",
+    "js": "pass",
     "jvm": "xfail:WP-17",
     "forge": "xfail:WP-09"
   },
-  "notes": "[runtime-02] The attempt signal (ctx.signal) is aborted on timeout: a cooperative executor stops, settles, and the retry succeeds with one attempt in flight at a time.",
+  "notes": "[runtime-02] The attempt signal (ctx.signal) is aborted on timeout: a cooperative executor stops, settles, and the retry succeeds with one attempt in flight at a time. Rewritten with whole seconds (fb-loop-canon-1 rejects fractional numbers as LOOP-PKG-003 since WP-02), with the executor delays and maxElapsedMs rescaled so it passes for the reason it states. (timeoutSeconds 0.05 -> 1, the cooperative attempt would run 3000 ms, maxElapsedMs 400 -> 1800: well under 3000, so it passes only if the timeout aborted the attempt.)",
   "input": {
     "format": "loop-scenario/1",
     "surface": "driver",
@@ -88,7 +88,7 @@
             "LOCAL_ANDROID"
           ],
           "timeoutPolicy": {
-            "timeoutSeconds": 0.05,
+            "timeoutSeconds": 1,
             "onTimeout": "RETRY"
           },
           "retryPolicy": {
@@ -208,7 +208,7 @@
     "executors": {
       "MODEL_INFERENCE": [
         {
-          "delayMs": 500,
+          "delayMs": 3000,
           "cooperative": true,
           "return": "late"
         },
@@ -230,6 +230,6 @@
       "TIMED_OUT",
       "SUCCEEDED"
     ],
-    "maxElapsedMs": 400
+    "maxElapsedMs": 1800
   }
 }

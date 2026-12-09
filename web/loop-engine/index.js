@@ -20,3 +20,5 @@ export { ENGINE_VERSION } from './version.js';
 export { scanDefinition, scanPackage, scanText, pathIssues, forbiddenExtension, invisibleClasses, packageShape, LEGACY_PACKAGE_FORMAT, SCAN_PATTERNS, SCAN_PATTERNS_VERSION, DEFAULT_SCAN_LIMITS } from './package-scan.js';
 export { NotDispatchedError, BudgetExhaustedError, EXTERNAL_SIDE_EFFECTS, YIELD_EVERY_HOPS, failureClassOf } from './graph-runner.js'; // WP-04
 export { stopCategory } from './run-driver.js'; // WP-04
+export { MAX_GRACE_SECONDS } from './validate.js'; // wave-1 integration
+export { deriveSideEffectState } from './run-driver.js'; // wave-1 integration

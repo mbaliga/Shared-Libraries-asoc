@@ -52,8 +52,8 @@ await replayRun(def, recording);                     // deterministic replay, no
 
 `npm test` runs the engine's unit tests and the shared conformance corpus (`test/conformance.test.js` over
 [`conformance/loops/`](../../conformance/loops/README.md)) with `node --test` (Node 22+ for the test script's glob; the
-engine itself runs on Node 20); at 1.1.0 that is 496 tests, 302 of them the corpus (301 vectors plus the file check;
-227 pass and 74 are known failures on js). CI: `.github/workflows/web-loop-engine.yml`. To refresh the schemas, re-copy them, update
+engine itself runs on Node 20); at 1.1.0 that is 509 tests, 304 of them the corpus (303 vectors plus the file check;
+240 pass and 63 are known failures on js). CI: `.github/workflows/web-loop-engine.yml`. To refresh the schemas, re-copy them, update
 `schemas/SOURCE.md`, then run `node tools/embed-schemas.mjs` (a test fails if `schemas.js` drifts from the JSON).
 
 ## Definition model
@@ -145,20 +145,33 @@ Classification uses the structured `result.stop` (`{kind, dimension?, state?, no
   validation rejects a cycle made only of passthrough nodes (`LOOP-GRAPH-004`).
 - **Attempts.** A timeout aborts the attempt's `ctx.signal`; the attempt then gets `timeoutPolicy.graceSeconds` (else
   the runner's `cancelGraceMs`) to settle. No retry is ever dispatched over a side-effecting attempt that is still
-  running; an external one ends `TARGET_STATE_UNKNOWN`.
-- **Retries.** Only `retryPolicy.retryableFailureClasses` are retried (empty = every class; an error's class is its
-  `failureClass`, else its string `code`; a timeout retries only with `onTimeout: RETRY`). `PURE` and
-  `IDEMPOTENT_WITH_KEY` retry (the latter with the same key); `NOT_IDEMPOTENT` asks the user first.
+  running; an external one ends `TARGET_STATE_UNKNOWN`. `graceSeconds` is optional, whole seconds from 0 to
+  `MAX_GRACE_SECONDS` (60): `validateDefinition` reports anything else as a `SCHEMA` ERROR and the runner clamps to 60.
+  The grace window, the retry backoff and a pending decision all end at once on a cancel or when the wall-clock budget
+  runs out (`STOPPED_BUDGET`, `wall`), so a long grace can never make a run uncancellable.
+- **Retries.** Failure-class gating comes first: only `retryPolicy.retryableFailureClasses` are retried (empty = every
+  class; an error's class is its `failureClass`, else its string `code`; a timeout retries only with `onTimeout:
+  RETRY`), and a class outside the list is never retried and never asks the user. For a retryable class, `PURE` and
+  `IDEMPOTENT_WITH_KEY` retry (the latter with the same key); `NOT_IDEMPOTENT` asks the user first. `validateDefinition`
+  warns (`SCHEMA` WARNING) when a node with an external `sideEffectClass` declares `PURE`.
 - **Decisions.** `NOT_IDEMPOTENT` retries and `onTimeout: ESCALATE_TO_USER` put the run in `WAITING_USER` with a
   `decision` event `{kind, nodeId, options: ['retry','fail']}`. The host answers with `opts.onDecision(request)` or
-  `handle.decide('retry'|'fail')`; with neither an `onDecision` nor a `decision` listener the answer is `fail` (ledger
-  `decision:unanswered`). Each answer is a `HUMAN_DECISION_SUPPLIED` intervention.
+  `handle.decide('retry'|'fail')`. With nobody listening yet the run still waits in `WAITING_USER` (a host may attach
+  later and read `handle.pendingDecision` / `handle.decisionRequest`); the wait ends with an answer, a cancel
+  (`CANCELLED`) or the wall-clock budget (`WAITING_USER > RUNNING > STOPPED_BUDGET`, decision `NOT_SUPPLIED`). There
+  is no automatic `fail`. Each answer is a `HUMAN_DECISION_SUPPLIED` intervention.
 - **Human and wait nodes.** `HUMAN_DECISION_SUPPLIED` / `WAIT_EVENT_SUPPLIED` are recorded only when the node returns
   a result. A timed-out or dismissed node is recorded on the `WAITING_USER > RUNNING` event as
   `metadata.humanDecision: 'TIMED_OUT' | 'DISMISSED'` (the schema's intervention kinds are a closed list).
 - **Hooks.** A throwing `onStep` or `emit` is logged (`hook:error`, `result.hookErrors`) and the run goes on; a
   throwing `tokenCounter` stops `FAILED_SAFE`; a throwing `authorize` stops `STOPPED_POLICY`. The driver always
   produces a terminal LoopRun.
+  `ctx.emit` and `ctx.reportUsage` calls from an attempt still running after the run ended are dropped: listeners get
+  them as `hook:late`, the ledger and the totals do not.
+- **Side-effect state.** `LoopRun.sideEffectState` comes from what happened (`deriveSideEffectState`): `COMPLETED` for
+  success; otherwise at least `PARTIAL` once an attempt on an external node was dispatched (succeeded, or failed
+  without `NotDispatchedError`), whatever ended the run afterwards; `UNKNOWN` for `TARGET_STATE_UNKNOWN` or an
+  external attempt that never settled; `NONE` only when no external attempt was dispatched.
 - **Cancellation.** `opts.signal` is routed through `handle.cancel()` (so it also wakes `SUSPENDED` and pending
   decisions). `resolveBinding` / `resolveAuthority` race the cancel and go to `CANCELLING`. Cancellation is checked
   before every dispatch and after every retry backoff.

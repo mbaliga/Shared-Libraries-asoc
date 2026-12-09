@@ -2,11 +2,11 @@
   "id": "scenario/wp04-r5-cancel-during-backoff",
   "kind": "scenario",
   "status": {
-    "js": "xfail:WP-04 (open: the input uses fractional seconds, which fb-loop-canon-1 rejects as LOOP-PKG-003 at preflight since WP-02; rewrite with whole seconds)",
+    "js": "pass",
     "jvm": "xfail:WP-17",
     "forge": "xfail:WP-09"
   },
-  "notes": "[runtime-10 R5] Cancel during the retry backoff sleep: no executor call after the cancel (was 1).",
+  "notes": "[runtime-10 R5] Cancel during the retry backoff sleep: no executor call after the cancel (was 1). Rewritten with whole seconds (fb-loop-canon-1 rejects fractional numbers as LOOP-PKG-003 since WP-02), with the executor delays and maxElapsedMs rescaled so it passes for the reason it states. (baseDelaySeconds 0.1 -> 1; the cancel still lands 20 ms into the backoff.)",
   "input": {
     "format": "loop-scenario/1",
     "surface": "driver",
@@ -94,7 +94,7 @@
           "retryPolicy": {
             "maxRetries": 3,
             "backoff": "FIXED",
-            "baseDelaySeconds": 0.1
+            "baseDelaySeconds": 1
           },
           "idempotencyMode": "PURE",
           "compensation": {

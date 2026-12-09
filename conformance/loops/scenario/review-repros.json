@@ -1730,7 +1730,7 @@
     "findings": [
       "runtime-03"
     ],
-    "notes": "A NOT_IDEMPOTENT DESTRUCTIVE node whose failure class is not retryable is invoked once, then the run asks the user (WAITING_USER, which the harness answers by cancelling).",
+    "notes": "Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): R13 failure-class gating comes first: an error whose class is not in retryableFailureClasses is never retried, so the run never asks the user and never enters WAITING_USER. This vector used to expect WAITING_USER after one invocation, which contradicted scenario/wp04-r13-unlisted-failure-class-not-retried (same node, same executors). The WAITING_USER path for a retryable class is pinned by scenario/r13-not-idempotent-retryable-class-waits-for-the-user. Original note: A NOT_IDEMPOTENT DESTRUCTIVE node whose failure class is not retryable is invoked once.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -1956,14 +1956,15 @@
     },
     "expected": {
       "settled": true,
+      "runState": "FAILED_SIDE_EFFECTS_POSSIBLE",
       "invocations": {
         "MODEL_INFERENCE": 1
       },
       "states": {
-        "$contains": "WAITING_USER"
+        "$notContains": "WAITING_USER"
       }
     },
-    "status": "xfail:WP-04 (open: the error class is not in retryableFailureClasses, so the run fails without asking and never reaches WAITING_USER)"
+    "status": "pass"
   },
   {
     "id": "scenario/r14-escalate-to-user-waits-for-the-user",
@@ -1972,7 +1973,7 @@
     "findings": [
       "runtime-14"
     ],
-    "notes": "A human node times out (1 s) with ESCALATE_TO_USER: the run waits for the user (cancelled here at 2 s) instead of failing, and no HUMAN_DECISION_SUPPLIED is recorded.",
+    "notes": "A human node times out (1 s) with ESCALATE_TO_USER: the run waits for the user (cancelled here at 2 s) instead of failing, and no HUMAN_DECISION_SUPPLIED is recorded. Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): R14: ESCALATE_TO_USER waits in WAITING_USER even when no decision listener is attached yet (a host may attach later); the wait ends with an answer, a cancel or the wall-clock budget.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -2190,7 +2191,7 @@
         "$notContains": "HUMAN_DECISION_SUPPLIED"
       }
     },
-    "status": "xfail:WP-04 (open: WAITING_USER is entered but left at once, because with no decision listener the driver answers fail itself, so the run ends FAILED_SAFE before the cancel)"
+    "status": "pass"
   },
   {
     "id": "scenario/r15-subloop-depth-is-enforced",

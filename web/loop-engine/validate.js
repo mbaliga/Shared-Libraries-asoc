@@ -18,6 +18,11 @@
      LOOP-COMPAT-001  node permitted targets disjoint from the definition's permitted target types
      LOOP-PKG-003     a value anywhere in the definition that fb-loop-canon-1 forbids (a fractional, non-finite or
                       out-of-range number, a lone surrogate, keys equal after NFC); objectId is its JSON Pointer
+   Schema-layer additions the copied schema (additionalProperties: true on TimeoutPolicy) does not state, reported as
+   code SCHEMA (no new registry code is invented; owner decision D4 governs code names):
+     timeoutPolicy.graceSeconds   optional number of whole seconds, 0..MAX_GRACE_SECONDS (60); ERROR otherwise
+     idempotencyMode PURE on a node whose sideEffectClass is EXTERNAL (PERSISTENT_LOCAL, EXTERNAL_VISIBLE, DESTRUCTIVE):
+                                  WARNING (a PURE node is retried freely, so its external effect may be repeated)
    The other package-level rules (PKG, TEST, LINEAGE, ID-002, COMPAT-002) concern packages, installs and updates, not
    a bare definition, and are out of scope here. Findings are sorted deterministically (§19). */
 
@@ -26,6 +31,9 @@ import { validate as validateSchema } from './jsonschema.js';
 import { check as checkCondition } from './conditions.js';
 import { placeholdersIn } from './params.js';
 import { canonicalizationIssues } from './digest.js';
+
+/** Upper bound on timeoutPolicy.graceSeconds (the runner clamps to the same value; graph-runner.js MAX_GRACE_SECONDS). */
+export const MAX_GRACE_SECONDS = 60;
 
 export const RULESET_VERSION = validationRules.rulesetVersion;
 const RULES = Object.fromEntries(validationRules.rules.map((r) => [r.code, r]));
@@ -92,6 +100,26 @@ function passthroughOnlyCycles(def, succ, out) {
   }
 }
 
+/** The schema-layer additions listed in the header (graceSeconds bound, PURE on an EXTERNAL node). */
+function schemaExtras(def, out) {
+  def.nodes.forEach((n, i) => {
+    if (!n || typeof n !== 'object') return;
+    const tp = n.timeoutPolicy;
+    if (tp && typeof tp === 'object' && 'graceSeconds' in tp && tp.graceSeconds !== null) {
+      const g = tp.graceSeconds; const path = `/nodes/${i}/timeoutPolicy/graceSeconds`;
+      if (typeof g !== 'number' || !Number.isFinite(g) || g < 0 || g > MAX_GRACE_SECONDS) {
+        out.push({ code: 'SCHEMA', layer: 'schema', severity: 'ERROR', path, objectType: 'node', objectId: n.nodeId,
+          message: `${path}: graceSeconds must be a number from 0 to ${MAX_GRACE_SECONDS} (got ${JSON.stringify(g)}); a long grace window delays a timed-out attempt's retry or stop.` });
+      }
+    }
+    if (n.idempotencyMode === 'PURE' && EXTERNAL_EFFECTS.has(n.sideEffectClass)) {
+      const path = `/nodes/${i}/idempotencyMode`;
+      out.push({ code: 'SCHEMA', layer: 'schema', severity: 'WARNING', path, objectType: 'node', objectId: n.nodeId,
+        message: `${path}: node '${n.nodeId}' declares idempotencyMode PURE but sideEffectClass ${n.sideEffectClass}; a PURE node is retried freely, so its external effect may be repeated. Use IDEMPOTENT_WITH_KEY or NOT_IDEMPOTENT.` });
+    }
+  });
+}
+
 function plausibleSchema(s, path, out) {
   if (s === true || s === false) return;
   if (!s || typeof s !== 'object' || Array.isArray(s)) { out.push(`${path}: not an object`); return; }
@@ -120,6 +148,7 @@ export function validateDefinition(def, options = {}) {
     findings.push({ code: 'SCHEMA', layer: 'schema', severity: 'ERROR', message: `${e.path}: ${e.message}`, path: e.path });
   }
   const structurallyUsable = def && typeof def === 'object' && Array.isArray(def.nodes) && Array.isArray(def.edges ?? []);
+  if (structurallyUsable) schemaExtras(def, findings);
   if (structurallyUsable && !options.schemaOnly) semantic(def, options, findings);
   if (!options.schemaOnly) numberPolicy(def, findings);
 

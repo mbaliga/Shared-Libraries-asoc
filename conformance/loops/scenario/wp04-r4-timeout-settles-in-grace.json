@@ -2,11 +2,11 @@
   "id": "scenario/wp04-r4-timeout-settles-in-grace",
   "kind": "scenario",
   "status": {
-    "js": "xfail:WP-04 (open: the input uses fractional seconds, which fb-loop-canon-1 rejects as LOOP-PKG-003 at preflight since WP-02; rewrite with whole seconds)",
+    "js": "pass",
     "jvm": "xfail:WP-17",
     "forge": "xfail:WP-09"
   },
-  "notes": "[runtime-02 R4] graceSeconds 0.5: each timed-out attempt is waited for before the (PURE) retry, so attempts never overlap; after the last timeout the EXTERNAL node ends FAILED_SIDE_EFFECTS_POSSIBLE.",
+  "notes": "[runtime-02 R4] graceSeconds 2 (timeout 1 s, each attempt settles at 1.5 s): each timed-out attempt is waited for before the (PURE) retry, so attempts never overlap; after the last timeout the EXTERNAL node ends FAILED_SIDE_EFFECTS_POSSIBLE. Rewritten with whole seconds (fb-loop-canon-1 rejects fractional numbers as LOOP-PKG-003 since WP-02), with the executor delays and maxElapsedMs rescaled so it passes for the reason it states. (timeoutSeconds 0.05 -> 1, graceSeconds 0.5 -> 2, delay 120 -> 1500 ms, settleWithinMs 8000.)",
   "input": {
     "format": "loop-scenario/1",
     "surface": "driver",
@@ -88,9 +88,9 @@
             "LOCAL_ANDROID"
           ],
           "timeoutPolicy": {
-            "timeoutSeconds": 0.05,
+            "timeoutSeconds": 1,
             "onTimeout": "RETRY",
-            "graceSeconds": 0.5
+            "graceSeconds": 2
           },
           "retryPolicy": {
             "maxRetries": 2,
@@ -209,11 +209,12 @@
     "executors": {
       "MODEL_INFERENCE": [
         {
-          "delayMs": 120,
+          "delayMs": 1500,
           "return": "posted"
         }
       ]
-    }
+    },
+    "settleWithinMs": 8000
   },
   "expected": {
     "runState": "FAILED_SIDE_EFFECTS_POSSIBLE",

@@ -18,7 +18,7 @@
 //   hooks       { onStep|tokenCounter|authorize: "throw", resolveBinding|resolveAuthority: "pending"|"throw"|false }
 //   signal      true: the driver gets an external AbortSignal (action "abortSignal" aborts it); "aborted": already aborted
 //   decisions   answers ("retry"|"fail") given in order to 'decision' events through handle.decide(); absent = no
-//               listener, so the driver answers "fail" itself
+//               listener, so the run waits in WAITING_USER until a cancel or the wall-clock budget ends the wait
 //   actions     [{ afterMs?, on?: <event type>, to?: <state, for on:"state">, nth?: 1, delayMs?: 0,
 //                  do: "cancel"|"suspend"|"resume"|"abortSignal" }]
 //   settleWithinMs  the run must settle within this (default 3000) or the vector fails as HUNG

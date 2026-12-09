@@ -1085,7 +1085,7 @@
     "findings": [
       "runtime-01"
     ],
-    "notes": "A cycle of passthrough nodes and a gateway (hardCap 5, steps 3, wall 1 s). Today it spins without yielding and the harness terminates the worker; it must stop within 1 s.",
+    "notes": "A cycle of passthrough nodes and a gateway (hardCap 5, steps 3, wall 1 s). Today it spins without yielding and the harness terminates the worker; it must stop within 1 s. Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): r3: the driver rejecting this passthrough-only cycle at preflight (LOOP-GRAPH-004, scenario/wp04-r3-driver-passthrough-cycle-rejected) is the intended driver behaviour. This vector is re-targeted at runner-level liveness (input.surface \"runner\": GraphRunner.run, no preflight), which is what it tests; runState is the §9 state the runner stop maps to, expected STOPPED_BUDGET / CANCELLED within 1 s as before. The exit condition is now 'round > 1000000' (was 'round > 3'): since WP-04 `round` counts passthrough visits, so 'round > 3' exits on the 4th visit and the cycle no longer spins; the never-exiting cycle this vector is about needs an exit the run cannot reach, as in scenario/wp04-r3-runner-visit-cap.",
     "input": {
       "definition": {
         "loopId": "loop.test",
@@ -1303,7 +1303,7 @@
             "outcomes": [
               {
                 "label": "exit",
-                "conditionExpression": "round > 3",
+                "conditionExpression": "round > 1000000",
                 "priority": 1,
                 "targetNodeId": "end"
               },
@@ -1357,7 +1357,8 @@
         "hardCap": 5
       },
       "settleMs": 2000,
-      "timeoutMs": 3000
+      "timeoutMs": 3000,
+      "surface": "runner"
     },
     "expected": {
       "settled": true,
@@ -1366,7 +1367,7 @@
         "$lte": 1000
       }
     },
-    "status": "xfail:WP-04 (open: the passthrough cycle is now refused at preflight as LOOP-GRAPH-004, so the run ends FAILED_SAFE, not STOPPED_BUDGET)"
+    "status": "pass"
   },
   {
     "id": "budget/r3-passthrough-cycle-yields-to-cancel",
@@ -1375,7 +1376,7 @@
     "findings": [
       "runtime-01"
     ],
-    "notes": "The same cycle with no wall budget and a huge hardCap: the per-hop visit cap or a timer-driven cancel must end it. Today the event loop is starved so the 50 ms cancel never fires.",
+    "notes": "The same cycle with no wall budget and a huge hardCap: the per-hop visit cap or a timer-driven cancel must end it. Today the event loop is starved so the 50 ms cancel never fires. Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): r3: the driver rejecting this passthrough-only cycle at preflight (LOOP-GRAPH-004, scenario/wp04-r3-driver-passthrough-cycle-rejected) is the intended driver behaviour. This vector is re-targeted at runner-level liveness (input.surface \"runner\": GraphRunner.run, no preflight), which is what it tests; runState is the §9 state the runner stop maps to, expected STOPPED_BUDGET / CANCELLED within 1 s as before. The exit condition is now 'round > 1000000' (was 'round > 3'): since WP-04 `round` counts passthrough visits, so 'round > 3' exits on the 4th visit and the cycle no longer spins; the never-exiting cycle this vector is about needs an exit the run cannot reach, as in scenario/wp04-r3-runner-visit-cap.",
     "input": {
       "definition": {
         "loopId": "loop.test",
@@ -1593,7 +1594,7 @@
             "outcomes": [
               {
                 "label": "exit",
-                "conditionExpression": "round > 3",
+                "conditionExpression": "round > 1000000",
                 "priority": 1,
                 "targetNodeId": "end"
               },
@@ -1653,7 +1654,8 @@
         }
       ],
       "settleMs": 2000,
-      "timeoutMs": 3000
+      "timeoutMs": 3000,
+      "surface": "runner"
     },
     "expected": {
       "settled": true,
@@ -1667,6 +1669,6 @@
         "$lte": 1000
       }
     },
-    "status": "xfail:WP-04 (open: the passthrough cycle is now refused at preflight as LOOP-GRAPH-004, so the run ends FAILED_SAFE before any cancel)"
+    "status": "pass"
   }
 ]

@@ -91,10 +91,11 @@ disk. Invisible, combining and bidi characters are written as `\uXXXX` escapes.
 
 ### Scripted runs (`scenario`, `budget`, `replay`)
 
-The run goes through the public run-driver API only. Input:
+The run goes through the public run-driver API only, unless `surface` says otherwise. Input:
 
 | Field | Meaning |
 |---|---|
+| `surface` | `"driver"` (default: `LoopRunDriver.start`, preflight included) or `"runner"` (`GraphRunner.run`, no preflight: for runner-level liveness vectors whose definition the driver rejects statically, such as the r3 passthrough cycle). On `"runner"` only `atMs` cancel / abortSignal actions apply, and `runState` is the §9 state the runner's stop maps to in the driver (`budget`/`cap` STOPPED_BUDGET, `cancelled` CANCELLED, `policy` STOPPED_POLICY, `failure` its state, `end` REACHED_END); the observation adds `stopKind`, `dimension`, `totalVisits`. |
 | `definition` | LoopDefinition v2 |
 | `objective` | default `"go"` |
 | `options` | `params`, `budget`, `hardCap`; `resolveBinding` / `resolveAuthority` (`true`, `false` or `"never"`, a promise that never settles); `onStepThrows: true` (a host hook that throws) |

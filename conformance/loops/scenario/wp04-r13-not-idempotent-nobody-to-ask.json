@@ -6,7 +6,7 @@
     "jvm": "xfail:WP-17",
     "forge": "xfail:WP-09"
   },
-  "notes": "[runtime-03 R13] Same node with no decision handler and no listener: nobody can confirm, so the retry is refused (fail) without entering WAITING_USER.",
+  "notes": "Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): the NOT_IDEMPOTENT retry question follows the R14 rule: with no decision handler and no listener the run does not answer fail itself; it waits in WAITING_USER, and here the 1 s wall-clock budget ends the wait (STOPPED_BUDGET, wall). Was: fail at once with ledger decision:unanswered, which contradicted the R14 ruling. [runtime-03 R13]",
   "input": {
     "format": "loop-scenario/1",
     "surface": "driver",
@@ -173,7 +173,7 @@
       "gateways": [],
       "budgets": {
         "steps": 1000,
-        "wallClockSeconds": 0,
+        "wallClockSeconds": 1,
         "tokens": 100000000,
         "cost": {
           "amount": 1000,
@@ -223,15 +223,38 @@
     }
   },
   "expected": {
-    "runState": "FAILED_SIDE_EFFECTS_POSSIBLE",
+    "runState": "STOPPED_BUDGET",
+    "category": "BUDGET_WALL_CLOCK_EXHAUSTED",
     "calls": {
       "MODEL_INFERENCE": 1
     },
     "interventions": [
       "AUTHORITY_GRANT_APPROVED"
     ],
+    "eventStates": [
+      "CREATED",
+      "PREFLIGHT",
+      "WAITING_BINDING",
+      "WAITING_AUTHORITY",
+      "READY",
+      "RUNNING",
+      "WAITING_USER",
+      "RUNNING",
+      "STOPPED_BUDGET"
+    ],
+    "eventMetadata": [
+      {
+        "toState": "RUNNING",
+        "metadata": {
+          "decisionKind": "RETRY_NOT_IDEMPOTENT",
+          "decision": "NOT_SUPPLIED"
+        }
+      }
+    ],
+    "sideEffectState": "PARTIAL",
     "ledgerHas": [
-      "decision:unanswered"
-    ]
+      "decision"
+    ],
+    "maxElapsedMs": 1800
   }
 }

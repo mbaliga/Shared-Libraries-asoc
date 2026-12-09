@@ -3,6 +3,9 @@
    Runs inside a worker thread (see runner.js): a run that starves the event loop is terminated from outside.
 
    input:
+     surface      "driver" (default: LoopRunDriver.start, preflight included) | "runner" (GraphRunner.run, no preflight:
+                  for liveness vectors whose definition the driver rejects statically; only `atMs` cancel/abortSignal
+                  actions apply, and `runState` is the §9 state the runner's stop maps to, see RUNNER_STOP_STATE)
      definition   LoopDefinition v2
      objective    string (default 'go')
      options      { params, budget, hardCap, resolveBinding, resolveAuthority, onStepThrows }
@@ -28,7 +31,11 @@
      promise rejected), invocations {key: n}, completed {key: n}, maxConcurrent {key: n}, callsAfterCancel,
      replay { ok, runState, error } */
 
-import { LoopRunDriver, replayRun } from '../../index.js';
+import { LoopRunDriver, GraphRunner, replayRun } from '../../index.js';
+
+/** The §9 terminal state LoopRunDriver enters for each runner stop kind (run-driver.js classification; a 'failure' stop
+ *  carries its own state, 'end' depends on verification and is reported as REACHED_END). */
+const RUNNER_STOP_STATE = { budget: 'STOPPED_BUDGET', cap: 'STOPPED_BUDGET', cancelled: 'CANCELLED', policy: 'STOPPED_POLICY', 'dead-end': 'FAILED_SAFE', params: 'FAILED_SAFE', invalid: 'FAILED_SAFE', end: 'REACHED_END' };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -76,6 +83,8 @@ export async function runScenario(input) {
   for (const k of Object.keys(opts)) if (opts[k] === undefined) delete opts[k];
   if ((input.actions || []).some((x) => x.do === 'abortSignal')) opts.signal = ac.signal;
   if (input.subloops) opts.resolveSubloop = async (ref) => (input.subloops[ref] === 'SELF' ? input.definition : input.subloops[ref] ?? null);
+
+  if (input.surface === 'runner') return runRunner(input, executors, counters, o, () => { cancelIssued = true; });
 
   const driver = new LoopRunDriver({ executors, ...(input.driver || {}) });
   const t0 = Date.now();
@@ -126,5 +135,33 @@ export async function runScenario(input) {
     try { const r = await replayRun(input.definition, outcome.recording); obs.replay = { ok: true, runState: r.run.runState, error: null }; }
     catch (e) { obs.replay = { ok: false, runState: null, error: e && e.name || 'Error' }; }
   }
+  return JSON.parse(JSON.stringify(obs));
+}
+
+async function runRunner(input, executors, counters, o, markCancel) {
+  const ac = new AbortController();
+  const runner = new GraphRunner({ executors, ...(input.driver || {}) });
+  const t0 = Date.now();
+  const timers = [];
+  for (const a of input.actions || []) if (a.atMs != null && (a.do === 'cancel' || a.do === 'abortSignal')) timers.push(setTimeout(() => { markCancel(); ac.abort(); }, a.atMs));
+  let res = null; let rejected = null;
+  try {
+    res = await Promise.race([
+      runner.run(input.definition, input.objective ?? 'go', { params: o.params || {}, budget: o.budget || null, hardCap: o.hardCap ?? 24, signal: ac.signal }),
+      sleep(input.settleMs ?? 2000).then(() => null),
+    ]);
+  } catch (e) { rejected = String(e && e.message || e); }
+  const elapsedMs = Date.now() - t0;
+  await sleep(input.drainMs ?? 150);
+  for (const t of timers) clearTimeout(t);
+  const obs = {
+    settled: !!res,
+    runState: res ? (res.stop.kind === 'failure' ? res.stop.state || 'FAILED_SAFE' : RUNNER_STOP_STATE[res.stop.kind] ?? null) : null,
+    stopKind: res?.stop?.kind ?? null, dimension: res?.stop?.dimension ?? null,
+    stoppedBecause: res?.stoppedBecause ?? null, steps: res ? res.steps.length : null, totalVisits: res?.totalVisits ?? null,
+    elapsedMs, invocations: counters.invocations, completed: counters.completed, maxConcurrent: counters.maxConcurrent,
+    callsAfterCancel: counters.callsAfterCancel,
+  };
+  if (rejected != null) obs.rejected = rejected;
   return JSON.parse(JSON.stringify(obs));
 }

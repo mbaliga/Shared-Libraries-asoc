@@ -2,11 +2,11 @@
   "id": "scenario/wp04-r14-escalate-nobody-to-ask",
   "kind": "scenario",
   "status": {
-    "js": "xfail:WP-04 (open: the input uses fractional seconds, which fb-loop-canon-1 rejects as LOOP-PKG-003 at preflight since WP-02; rewrite with whole seconds)",
+    "js": "pass",
     "jvm": "xfail:WP-17",
     "forge": "xfail:WP-09"
   },
-  "notes": "[runtime-14 R14] ESCALATE_TO_USER with nobody listening: the timeout is recorded on the event (humanDecision TIMED_OUT) and is not a HUMAN_DECISION_SUPPLIED.",
+  "notes": "Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): R14 ESCALATE_TO_USER with nobody listening yet: the human node times out at 1 s, the run stays in WAITING_USER (no RUNNING between WAITING_USER and CANCELLING) until the cancel at 2 s, and no HUMAN_DECISION_SUPPLIED is recorded. Replaces the earlier expectation (FAILED_SAFE at once, nobody to ask), which contradicted scenario/r14-escalate-to-user-waits-for-the-user. Rewritten with whole seconds (fb-loop-canon-1 rejects fractional numbers as LOOP-PKG-003 since WP-02), with the executor delays and maxElapsedMs rescaled so it passes for the reason it states.",
   "input": {
     "format": "loop-scenario/1",
     "surface": "driver",
@@ -88,7 +88,7 @@
             "LOCAL_ANDROID"
           ],
           "timeoutPolicy": {
-            "timeoutSeconds": 0.02,
+            "timeoutSeconds": 1,
             "onTimeout": "ESCALATE_TO_USER"
           },
           "retryPolicy": {
@@ -211,24 +211,38 @@
           "hang": true
         }
       ]
-    }
+    },
+    "actions": [
+      {
+        "afterMs": 2000,
+        "do": "cancel"
+      }
+    ]
   },
   "expected": {
-    "runState": "FAILED_SAFE",
-    "category": "NODE_FAILURE_NO_SIDE_EFFECTS",
+    "runState": "CANCELLED",
+    "category": "CANCELLATION_REQUESTED",
+    "calls": {
+      "HUMAN_DECISION": 1
+    },
     "interventions": [
-      "AUTHORITY_GRANT_APPROVED"
+      "AUTHORITY_GRANT_APPROVED",
+      "CANCELLATION_REQUESTED"
     ],
-    "eventMetadata": [
-      {
-        "toState": "RUNNING",
-        "metadata": {
-          "humanDecision": "TIMED_OUT"
-        }
-      }
+    "eventStates": [
+      "CREATED",
+      "PREFLIGHT",
+      "WAITING_BINDING",
+      "WAITING_AUTHORITY",
+      "READY",
+      "RUNNING",
+      "WAITING_USER",
+      "CANCELLING",
+      "CANCELLED"
     ],
     "ledgerHas": [
-      "human:timedOut"
-    ]
+      "decision"
+    ],
+    "maxElapsedMs": 2800
   }
 }

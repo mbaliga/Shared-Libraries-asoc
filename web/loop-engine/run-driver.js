@@ -60,6 +60,27 @@ const FORCED_PATH = {
   WAITING_USER: ['RUNNING', 'FAILED_SAFE'], SUSPENDED: ['RUNNING', 'FAILED_SAFE'], CANCELLING: ['CANCELLED'],
 };
 const SIDE_EFFECT_STATE = { FAILED_SIDE_EFFECTS_POSSIBLE: 'PARTIAL', TARGET_STATE_UNKNOWN: 'UNKNOWN' };
+const SIDE_EFFECT_RANK = { NONE: 0, PARTIAL: 1, UNKNOWN: 2 };
+
+/** LoopRun.sideEffectState from what actually happened, not from the terminal state alone (contract enum NONE |
+ *  PARTIAL | COMPLETED | UNKNOWN; "UNKNOWN MUST be used rather than guessing NONE"):
+ *  - a successful run is COMPLETED;
+ *  - TARGET_STATE_UNKNOWN, or an EXTERNAL attempt that never settled, is UNKNOWN;
+ *  - any other EXTERNAL attempt that was dispatched (succeeded, or failed without NotDispatchedError) means effects
+ *    may have been applied, so at least PARTIAL, whatever ended the run afterwards (a throwing tokenCounter, a later
+ *    node failure, a budget stop, a cancel);
+ *  - `floor` (the state-specific value the classifier asked for) is never lowered. */
+export function deriveSideEffectState(runState, res, floor) {
+  if (runState === 'SUCCEEDED_VERIFIED' || runState === 'SUCCEEDED_UNVERIFIED') return 'COMPLETED';
+  let level = SIDE_EFFECT_STATE[runState] ?? 'NONE';
+  const raise = (v) => { if (SIDE_EFFECT_RANK[v] > SIDE_EFFECT_RANK[level]) level = v; };
+  if (floor && floor in SIDE_EFFECT_RANK) raise(floor);
+  for (const a of res?.attempts || []) {
+    if (!EXTERNAL.has(a.sideEffectClass) || a.dispatched === false) continue;
+    raise(a.settled === false && a.outcome !== 'SUCCEEDED' ? 'UNKNOWN' : 'PARTIAL');
+  }
+  return level;
+}
 const ABORTED = Symbol('aborted');
 const UNKNOWN_DIGEST = 'sha256:' + '0'.repeat(64);
 
@@ -113,10 +134,19 @@ export class LoopRunDriver {
     let evtN = 0;
     let suspendRequested = false; let resumeWaiter = null; let cancelRequested = false;
     const ac = new AbortController();
-    let decisionWaiter = null; // { resolve } while a WAITING_USER decision is pending
+    let decisionWaiter = null; // { resolve, request } while a WAITING_USER decision is pending
+    let doneEmitted = false;
 
     const emitEvent = (type, data = {}) => {
+      // anything after 'done' (an abandoned attempt that still emits or reports usage) is not part of the run: it is
+      // passed to listeners as 'hook:late' and kept out of the ledger
+      if (doneEmitted) {
+        const lateData = type === 'hook:late' ? data : { hook: 'emit', eventType: type };
+        for (const fn of [...(listeners.get('hook:late') || []), ...(listeners.get('*') || [])]) { try { fn({ type: 'hook:late', runId, ...lateData }); } catch { /* ignore */ } }
+        return;
+      }
       ledger.append(type, data);
+      if (type === 'done') doneEmitted = true;
       for (const fn of [...(listeners.get(type) || []), ...(listeners.get('*') || [])]) { try { fn({ type, runId, ...data }); } catch { /* a listener must not break a run */ } }
     };
     const on = (type, fn) => { if (!listeners.has(type)) listeners.set(type, new Set()); listeners.get(type).add(fn); return () => off(type, fn); };
@@ -145,22 +175,27 @@ export class LoopRunDriver {
       },
       isCancelled: () => cancelRequested,
       /** A WAITING_USER decision (runtime-03 NOT_IDEMPOTENT retry, runtime-14 ESCALATE_TO_USER). Asked through
-       *  opts.onDecision(request) when given, else through handle.decide() by whoever listens to 'decision'. With
-       *  nobody to ask (no onDecision and no listener) the answer is 'fail'. Resolves 'retry' | 'fail' | 'cancelled'. */
-      decide: async (request) => {
+       *  opts.onDecision(request) when given, else through handle.decide() by whoever listens to 'decision' (now or
+       *  later: handle.pendingDecision shows the open request). With nobody listening yet the run still waits in
+       *  WAITING_USER; the wait ends with an answer, a cancel, or `signal` (the wall-clock budget) aborting.
+       *  Resolves 'retry' | 'fail' | 'cancelled' | 'stopped'. */
+      decide: async (request, { signal = null } = {}) => {
         if (cancelRequested) return 'cancelled';
-        const hasListener = !!(listeners.get('decision')?.size || listeners.get('*')?.size);
-        if (!opts.onDecision && !hasListener) { emitEvent('decision:unanswered', { ...request, answer: 'fail' }); return 'fail'; }
         const entered = state !== 'WAITING_USER';
         if (entered) enter('WAITING_USER', `Waiting for a decision at '${request.nodeId}': ${request.kind}.`, request.nodeId, { decisionKind: request.kind });
-        const answer = new Promise((resolve) => { decisionWaiter = { resolve }; });
+        const answer = new Promise((resolve) => { decisionWaiter = { resolve, request: { ...request } }; });
+        const stopped = new Promise((resolve) => { if (!signal) return; if (signal.aborted) resolve('stopped'); else signal.addEventListener('abort', () => resolve('stopped'), { once: true }); });
         emitEvent('decision', { ...request });
         let d;
         if (opts.onDecision) {
-          d = await Promise.race([answer, Promise.resolve().then(() => opts.onDecision({ ...request })).then((x) => (typeof x === 'string' ? x : x?.action), () => 'fail')]);
-        } else d = await answer;
+          d = await Promise.race([answer, stopped, Promise.resolve().then(() => opts.onDecision({ ...request })).then((x) => (typeof x === 'string' ? x : x?.action), () => 'fail')]);
+        } else d = await Promise.race([answer, stopped]);
         decisionWaiter = null;
         if (cancelRequested || d === 'cancelled') return 'cancelled';
+        if (d === 'stopped') {
+          if (entered) enter('RUNNING', `No decision at '${request.nodeId}' before the wall-clock budget ran out.`, request.nodeId, { decisionKind: request.kind, decision: 'NOT_SUPPLIED' });
+          return 'stopped';
+        }
         const action = d === 'retry' ? 'retry' : 'fail';
         intervene('HUMAN_DECISION_SUPPLIED', { nodeId: request.nodeId, details: `${request.kind}: ${action}` });
         if (entered) enter('RUNNING', `Decision supplied at '${request.nodeId}': ${action}.`, request.nodeId, { decisionKind: request.kind, decision: action });
@@ -189,6 +224,8 @@ export class LoopRunDriver {
       /** Answer a pending WAITING_USER decision: 'retry' or 'fail'. Returns false when no decision is pending. */
       decide(action) { if (!decisionWaiter) return false; decisionWaiter.resolve(action === 'retry' ? 'retry' : 'fail'); return true; },
       get pendingDecision() { return !!decisionWaiter; },
+      /** The open decision request ({kind, nodeId, attempt, message, options}) or null: a host that attaches late reads it here. */
+      get decisionRequest() { return decisionWaiter ? { ...decisionWaiter.request } : null; },
       suspend() { if (state === 'RUNNING') { suspendRequested = true; userInterventions.push({ interventionId: `int_${userInterventions.length + 1}`, occurredAtUtc: iso(now()), kind: 'SUSPEND_REQUESTED' }); } },
       resume() { if (suspendRequested) { suspendRequested = false; userInterventions.push({ interventionId: `int_${userInterventions.length + 1}`, occurredAtUtc: iso(now()), kind: 'RESUME_REQUESTED' }); resumeWaiter?.(); } },
       promise: null,
@@ -217,7 +254,7 @@ export class LoopRunDriver {
         })), userInterventions, outputs: res && (res.reachedEnd || res.steps.length) ? {
           primaryResult: res.finalOutput, artifacts: [], receipts: [], warnings: [],
           humanReadableSummary: (typeof res.finalOutput === 'string' ? res.finalOutput : JSON.stringify(res.finalOutput ?? '')).slice(0, 500) || null,
-        } : null, terminalReason, authorityGrants: [], sideEffectState: extra.sideEffectState ?? 'NONE', updatedAtUtc: iso(now()),
+        } : null, terminalReason, authorityGrants: [], sideEffectState: deriveSideEffectState(state, res, extra.sideEffectState), updatedAtUtc: iso(now()),
       });
       const done = (terminalReason, res, extra) => {
         const run = build(terminalReason, res, extra);
