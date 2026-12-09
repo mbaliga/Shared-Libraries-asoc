@@ -37,7 +37,12 @@ table and `web/loop-engine/schemas/SOURCE.md`, run `node web/loop-engine/tools/e
 `cd web/loop-engine && npm test`. A change to a frozen registry is a contract change: a major engine version.
 
 Licence: upstream marks these files `LICENSE-PENDING` (Fonebrew `docs/non_ratified/LICENSE_PENDING.md`). Owner
-decision D5 settles it.
+decision D5 (approved 2026-12-09, `docs/loop-engine/DECISIONS.md`) makes the Fonebrew loop schemas and fixtures
+Apache-2.0. The copies here therefore drop the marker: every copied schema's `$comment` and every copied registry's
+`licenseStatus` say "Apache-2.0 (owner decision D5, 2026-12-09; upstream still says LICENSE-PENDING)", and the Kotlin
+contract copies in `loop-engine/src/main/kotlin/com/asystemofcells/loop/contracts/` carry the same note in their headers.
+That marker is the only edit to a copied file. Fonebrew's `docs/non_ratified/LICENSE_PENDING.md` still has to be updated
+upstream. Forge's six built-in loops are PolyForm-NC in Alloy and are not copied here (see `conformance/loops/README.md`).
 
 Proposed here, not upstream yet: `contracts/loops/loop-validation-rules.v1.1-compat.proposed.json` (WP-07, owner
 decision D4): the numbered LOOP-COMPAT-003..008 codes behind compat.js's ratified LOOP-COMPAT-* names, for Fonebrew

@@ -186,5 +186,11 @@ From the loop review (December 2026): the runtime repros r1-r4 and R1-R19 as `bu
 come from an independent reference implementation of fb-loop-canon-1 and semantic-digest.v1 (Python, after Fonebrew
 `scripts/canon_reference.py`), never from the engine under test.
 
-Licence: the upstream fixtures are `LICENSE-PENDING` (Fonebrew `docs/non_ratified/LICENSE_PENDING.md`); owner
-decision D5 must settle them before this corpus is redistributed (for example vendored into a public consumer).
+Licence (owner decision D5, approved 2026-12-09): the Fonebrew loop schemas and fixtures this corpus copies are
+Apache-2.0 (upstream still marks them `LICENSE-PENDING`; `contracts/loops/UPSTREAM.md`). Forge's six built-in loops are
+PolyForm-NC in Alloy and are **not** in this corpus: the vectors that copied them (`semanticDigest/wp02-forge-*`,
+`packageScan/wp05-forge-*`, `validate/wp02-forge-quick-pass-clean`, `validate/wp02-fraction-in-presentation`,
+`validate/wp02-fractional-default`) were removed in corpus 2.0.0. Their digests are pinned in
+`web/loop-engine/test/forge-builtins.test.js`, which reads them from an Alloy checkout when `ALLOY_FORGE_LOOPS` points at
+`forge/loops` (it skips otherwise) and fails if a Forge built-in is copied into the corpus again; the LOOP-PKG-003 cases
+are kept on a repo-authored definition in `validate/d5-numbers.json`. Everything else here is repo-authored or Apache-2.0.

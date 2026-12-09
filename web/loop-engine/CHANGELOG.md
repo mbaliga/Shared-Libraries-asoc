@@ -11,10 +11,130 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 - **Minor:** new vectors, new kinds, new exports or features, a status flip from `xfail` to `pass`.
 - **Patch:** fixes that change no vector and no export.
 
-The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` is a major bump, added vectors
-are a minor bump.
+The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` or a removed vector id is a
+major bump (other repositories cite vector ids), added vectors are a minor bump.
 
-## Unreleased (WP-12, minor)
+## 1.2.0
+
+Wave 2 of the loop-engine programme (`docs/loop-engine/PLAN.md`), with the owner decisions D1-D10 approved on
+2026-12-09 and recorded in `docs/loop-engine/DECISIONS.md`. **Minor:** no conformance vector's `expected` value changed
+and no export was removed or renamed (checked against `claude/loop-engine-wave1` `d8b5c9f` by script); new modules,
+exports, kinds and vectors, and status flips from `xfail` to `pass`. The Kotlin `:loop-engine` Gradle version moves from
+`0.1.0` to `1.2.0`, equal to `ENGINE_VERSION` as the versioning rules ask (a test now checks it).
+
+The conformance corpus `VERSION` goes from 1.0.0 to **2.0.0**: besides the added vectors, 15 vectors were removed
+(owner decision D5), and other repositories cite vector ids. The removed vectors carried copies of Forge's six built-in
+loops, which are PolyForm-NC in Alloy: `semanticDigest/wp02-forge-*` (6), `packageScan/wp05-forge-*` (6),
+`validate/wp02-forge-quick-pass-clean`, `validate/wp02-fraction-in-presentation` and `validate/wp02-fractional-default`.
+Their digests are pinned in `test/forge-builtins.test.js`, which reads the loops from an Alloy checkout when
+`ALLOY_FORGE_LOOPS` is set (and skips otherwise); the two LOOP-PKG-003 cases are kept on a repo-authored definition as
+`validate/d5-*` (same rule, same pointers), and a test fails if a Forge built-in is copied into the corpus again.
+
+### Integration (wave 2)
+
+- **Merges.** Real merges, in dependency order: WP-03, WP-07, WP-13, WP-12, WP-11, WP-14, WP-15, WP-16, WP-18, WP-17.
+- **graph-runner.js.** WP-16's RunProgress emits (`run:started`, `node:entered`, `edge`, `step:delta`, `run:finished`,
+  `stepIndex` on `node:failed` and `node:retry`, `model` on `node:started`) and its replay hooks (`replayWall`,
+  `ReplayedAttemptError`, `errorRecord`, `endedBy`) are ported onto WP-14's token walk. Events inside a parallel
+  branch carry `branch`; a branch's first `node:entered` names the fork edge (an `edge` event is emitted for it), and
+  the node after a join names none.
+- **Replay of parallel runs with attempt records.** The replay matches recorded attempts per node in recorded order,
+  not in one global order, and `compareRuns` compares the attempt sequence per node: a parallel run (WP-14) replays the
+  same whatever order its branches dispatched in.
+- **`replayWhatIf` (WP-15) after WP-16.** A what-if replays the recorded steps under the asked budget on the virtual
+  clock; the recorded stop (WP-16's attempts, decisions and stop) is not replayed, or it would override the very budget
+  being asked about.
+- **run-driver.js.** WP-17b's egress re-check and WP-16's replay control both supply the runner's `authorize` hook: a
+  replay answers it from the recording; a live run goes through the egress check in front of the host's hook.
+- **index.js export clashes.** `percentile` is `runs.js`'s (q in 0..1); `experiment.js`'s (p in 0..100) is exported as
+  `experimentPercentile`. `definitionPackageDigest` is `lineage.js`'s (synchronous; `summary.js` keeps its async
+  equivalent internally, same IntegrityRef).
+- **One runner registry.** `test/conformance/kinds/roundtrip.js` dispatches op `library` (WP-11) and the codec ops of
+  `test/conformance/roundtrip-codec.js` (WP-12).
+- **Fail-closed money (WP-13) in tests merged from other packages.** The WP-03 closed-set loop test, the WP-12 mapped
+  refine-loop test and the two loop-studio tests that run mocks bind their model steps on-device (`tierOf`), as WP-13
+  did for its own mocks; loop-studio's own run binds its category mocks on-device (a host executor keeps the host's
+  pricing).
+- **loop-studio (WP-18)** is not part of this package: it now edits only through `designer.js` (see
+  `web/loop-studio/README.md`).
+- **Schemas.** `schemas.js` regenerated with every embedded schema (definition, run, run summary, compatibility report,
+  fork lineage, installation; the rule, semantic-digest and capability-id registries).
+
+### WP-03: condition language fb-cond-1 and the gateway policy (D1)
+
+- **Conditions: fb-cond-1 (owner decision D1).** The typed expression language plus Fonebrew's closed set as sugar
+  with Kotlin's meaning (`not approved`, `contains(x)`, `contains-ci(x)`, `equals(x)`, `equals-ci(x)`, `startsWith(x)`,
+  `startsWith-ci(x)`, `length>N`, `length<N`, `is-empty`, `is-not-empty`), composable with `&&`, `||` and `!`; 64 KiB
+  input cap; Kotlin whitespace, case and code-point rules. `def.conditionLanguage` (default `fb-cond-1`) is checked by
+  validation and the gateway policy and recorded by the designer when it writes a condition. `check(src, {language,
+  fields})` returns `warnings` and, given the output fields, rejects unknown roots. New exports: `CONDITION_LANGUAGE`,
+  `CONDITION_LANGUAGES`, `CONDITION_INPUT_CAP`, `CONDITION_MAX_TEXT`, `CONDITION_RESERVED_ROOTS`,
+  `isSupportedConditionLanguage`, `describeCondition`, `parseClosedSet`, `SUPPORTED_GATEWAY_TYPES`, `gatewayTypeOf`.
+- **Gateway policy.** Every decision carries a `reason`; `RecordingGatewayPolicy` stores it, replay reproduces it and
+  the runner's `gateway` event reports it (parity-06). `PARALLEL` / `INCLUSIVE` gateways throw `GatewayEvaluationError`
+  instead of running one branch (runtime-07; fork/join is WP-14).
+- **Validation (LOOP-GRAPH-003).** Errors for an outcome with a null, empty or blank condition, a `gatewayType` other
+  than `EXCLUSIVE`, and an unsupported `conditionLanguage`.
+- **Behaviour changes.** The reserved roots `params`, `round`, `usage`, `output`, `text` resolve before output fields
+  (runtime-13). Infix `startsWith` is case-sensitive (it lowercased both sides). A path rooted at `length`, `contains`,
+  `equals`, `startsWith` or `is` is a parse error (`length > 3` used to check ok and never match). The `text` root is
+  the capped (64 KiB) output text. loop-studio's `connect` / `addOutcome` write the placeholder condition `false`
+  (never taken until edited) instead of `null`, which matched unconditionally. Runtime meaning of a null-condition
+  outcome in an unvalidated run is unchanged (it still matches in priority order; the runner-level liveness vectors
+  rely on it).
+- **Corpus.** 52 `condition`, `gateway` and `validate` vectors flipped from `xfail:WP-03` to `pass`; 51 new vectors in
+  `condition/wp03-fb-cond-1.json`, `gateway/wp03-policy.json`, `validate/wp03-gateway-rules.json`. The `condition`
+  and `gateway` handlers accept `language` (and `fields`); the gateway observation adds `via` and `reason`.
+
+### WP-07: compatibility report (D4)
+
+- **Compatibility report (WP-07).** `compat.js` evaluates per axis (LOOP_COMPATIBILITY_CONTRACT §2) and
+  `compatibilityReport(def, profile, opts)` emits the loop-compatibility-report.schema.json shape (`reportId`,
+  `packageDigest`, ten `axisOutcomes` with §11 remediation types, `overallOutcome`, the §10 `cacheKey`, `evaluatedAtUtc`).
+  The schema and its fixtures are copied from Fonebrew `a7e64b1` and embedded as `loopCompatibilityReportSchema`.
+  `evaluateCompatibility` keeps its flat fields and adds `overallOutcome`, `axisOutcomes`, `engineVersion`,
+  `phoneAuthoritative`; it now also reads a package manifest's `engineVersionRange` (`opts.manifest`).
+  **Behaviour change (finding parity-14):** an engine outside the loop's declared range is `BLOCKED` (remediation
+  `UPDATE_APP`, or `REBUILD_PACKAGE` when the engine is too new), not `UNSUPPORTED`; only an unparseable range or bound
+  is `UNSUPPORTED`. `profileFromServers` defaults `engineVersion` to `ENGINE_VERSION` (was `'1.0.0'`) and takes
+  `authoritative`, `distributionFlavor`, `deviceOsProfile`, `policy`, `policyDigest`. A profile that is not the
+  installing phone gives a report labelled `preview: true, phoneAuthoritative: false`, which deliberately fails the
+  schema (§6). Owner decision D4: the LOOP-COMPAT-SCHEMA/ENGINE/NODE/CAPABILITY/BINDING names (plus the new
+  LOOP-COMPAT-DISTRIBUTION) are ratified as aliases of LOOP-COMPAT-003..008 in
+  `contracts/loops/loop-validation-rules.v1.1-compat.proposed.json`. New exports: `compatibilityReport`,
+  `parseEngineRange`, `satisfiesEngineRange`, `deviceOsProfileIssue`, `COMPAT_AXES`, `COMPAT_CODES`,
+  `REMEDIATION_TYPES`, `ENGINE_RANGE_GRAMMAR`, `COMPAT_REPORT_SCHEMA_VERSION`, `loopCompatibilityReportSchema`.
+  `jsonschema.js` now enforces `contains` and `maxItems`. Corpus: 37 `compat` vectors (new kind handler).
+
+### WP-11: library and import pipeline (D6, D9)
+
+- **Library and import pipeline (WP-11).** `library.js` imports in the LOOP_IMPORT_ACTIVATION_CONTRACT §3 stages: parse
+  with the size cap, `scanPackage` over the whole file (all-or-nothing, `REJECTED_UNSAFE`), rule validation without the host
+  step kinds (`REJECTED_POLICY`), `evaluateCompatibility` against the library's profile (from `profile`, or derived from
+  `kinds` by `profileFromKinds`; `BLOCKED`/`UNSUPPORTED` stop at `BLOCKED_INCOMPATIBLE`, `DEGRADED` is installed and
+  `checkRun()` hands back the loop `withoutUnavailable`), a preview, then install. An installed definition is stored as it
+  came (its provenance and loopId are never rewritten), with its semantic digest, its definition package digest, a
+  schema-valid LoopInstallation record (INSTALLED, unsigned: `IMPORTED_UNSIGNED_NARROWED_GRANTS`) and an activation
+  receipt; the importer is a contribution. **Behaviour changes:** a loopId clash is no longer renamed `-2`: the same
+  loopId + version + digest is "already installed" (`alreadyInstalled`), other content under the same version is refused
+  with `LOOP-ID-002`, another version installs beside (`get(id)` is the newest, `get(id, version)` a given one);
+  imported loops are read-only like built-ins (`save()` throws `LibraryError` code `LOOP-ID-002`); the host step-kind
+  check runs at `save()` and `checkRun()`, not at import; import no longer sets `provenance.imported` or
+  `initiatingPrincipal`. Owner decision D6: built-ins stay read-only and are never seeded; `fork(id, {reason})` (and
+  `duplicate`, `draft`) writes a ForkLineage record (loop-fork-lineage.schema.json) with the parent's full release
+  identity, the parent's attribution and licence; your loops have the lifecycle `UNUSED -> RUNNING -> RETIRED`
+  (`trigger`, `retire`), and only UNUSED loops can be saved (`LIBRARY-NOT-EDITABLE`). Saving a changed loop bumps its
+  patch version. `list({query, source, state, category, fits})`; stats are per version. `record()` adds `runId`,
+  `semanticVersion`, `semanticDigest`. `exportLoops(defs, {licenses})` replaces a dangling `licenseFileRef` through the
+  host map. Owner decision D9: `registry.js` `createRegistryClient(transport)` is the seam for a host-injected registry,
+  off by default; the engine has no network code (a test checks the sources). Storage moves to the `loops.v2` key; the
+  old `loops` key is read once and migrated (imported rows become installed, read-only loops). New modules `lineage.js`,
+  `registry.js`, `sha256.js` (a synchronous SHA-256, so identity is decided inside synchronous calls; equal to
+  `digest.js` by test). The ForkLineage and LoopInstallation schemas and fixtures are copied from Fonebrew `a7e64b1`
+  (embedded as `loopForkLineageSchema`, `loopInstallationSchema`). Corpus: 6 `roundtrip` vectors (op `library`, new
+  kind handler).
+
+### WP-12: `.floop.json` packages, BPMN 2.0 XML, the legacy BpmnGraph mapper
 
 - **Loop packages: `.floop.json` (package.js).** `encodePackage` / `decodePackage` (also `exportPackage` and `importAny` in
   `library.js`). The package carries a LoopDefinition v2 `definition.json` (fb-loop-canon-1 text), a derived
@@ -41,178 +161,7 @@ are a minor bump.
 - **Vectors:** 51 new `roundtrip/wp12-*` vectors (kind `roundtrip`, ops `package`, `decode`, `bpmn`, `bpmnRead`,
   `bpmngraph`, `importAny`); `roundtrip/wp12-package-fonebrew-valid-01` is `xfail:WP-13` (owner decision D2: cost 0.05).
 
-## Unreleased (WP-03, minor)
-
-- **Conditions: fb-cond-1 (owner decision D1).** The typed expression language plus Fonebrew's closed set as sugar
-  with Kotlin's meaning (`not approved`, `contains(x)`, `contains-ci(x)`, `equals(x)`, `equals-ci(x)`, `startsWith(x)`,
-  `startsWith-ci(x)`, `length>N`, `length<N`, `is-empty`, `is-not-empty`), composable with `&&`, `||` and `!`; 64 KiB
-  input cap; Kotlin whitespace, case and code-point rules. `def.conditionLanguage` (default `fb-cond-1`) is checked by
-  validation and the gateway policy and recorded by the designer when it writes a condition. `check(src, {language,
-  fields})` returns `warnings` and, given the output fields, rejects unknown roots. New exports: `CONDITION_LANGUAGE`,
-  `CONDITION_LANGUAGES`, `CONDITION_INPUT_CAP`, `CONDITION_MAX_TEXT`, `CONDITION_RESERVED_ROOTS`,
-  `isSupportedConditionLanguage`, `describeCondition`, `parseClosedSet`, `SUPPORTED_GATEWAY_TYPES`, `gatewayTypeOf`.
-- **Gateway policy.** Every decision carries a `reason`; `RecordingGatewayPolicy` stores it, replay reproduces it and
-  the runner's `gateway` event reports it (parity-06). `PARALLEL` / `INCLUSIVE` gateways throw `GatewayEvaluationError`
-  instead of running one branch (runtime-07; fork/join is WP-14).
-- **Validation (LOOP-GRAPH-003).** Errors for an outcome with a null, empty or blank condition, a `gatewayType` other
-  than `EXCLUSIVE`, and an unsupported `conditionLanguage`.
-- **Behaviour changes.** The reserved roots `params`, `round`, `usage`, `output`, `text` resolve before output fields
-  (runtime-13). Infix `startsWith` is case-sensitive (it lowercased both sides). A path rooted at `length`, `contains`,
-  `equals`, `startsWith` or `is` is a parse error (`length > 3` used to check ok and never match). The `text` root is
-  the capped (64 KiB) output text. loop-studio's `connect` / `addOutcome` write the placeholder condition `false`
-  (never taken until edited) instead of `null`, which matched unconditionally. Runtime meaning of a null-condition
-  outcome in an unvalidated run is unchanged (it still matches in priority order; the runner-level liveness vectors
-  rely on it).
-- **Corpus.** 52 `condition`, `gateway` and `validate` vectors flipped from `xfail:WP-03` to `pass`; 51 new vectors in
-  `condition/wp03-fb-cond-1.json`, `gateway/wp03-policy.json`, `validate/wp03-gateway-rules.json`. The `condition`
-  and `gateway` handlers accept `language` (and `fields`); the gateway observation adds `via` and `reason`.
-## Unreleased (wave 2)
-
-- **Compatibility report (WP-07).** `compat.js` evaluates per axis (LOOP_COMPATIBILITY_CONTRACT §2) and
-  `compatibilityReport(def, profile, opts)` emits the loop-compatibility-report.schema.json shape (`reportId`,
-  `packageDigest`, ten `axisOutcomes` with §11 remediation types, `overallOutcome`, the §10 `cacheKey`, `evaluatedAtUtc`).
-  The schema and its fixtures are copied from Fonebrew `a7e64b1` and embedded as `loopCompatibilityReportSchema`.
-  `evaluateCompatibility` keeps its flat fields and adds `overallOutcome`, `axisOutcomes`, `engineVersion`,
-  `phoneAuthoritative`; it now also reads a package manifest's `engineVersionRange` (`opts.manifest`).
-  **Behaviour change (finding parity-14):** an engine outside the loop's declared range is `BLOCKED` (remediation
-  `UPDATE_APP`, or `REBUILD_PACKAGE` when the engine is too new), not `UNSUPPORTED`; only an unparseable range or bound
-  is `UNSUPPORTED`. `profileFromServers` defaults `engineVersion` to `ENGINE_VERSION` (was `'1.0.0'`) and takes
-  `authoritative`, `distributionFlavor`, `deviceOsProfile`, `policy`, `policyDigest`. A profile that is not the
-  installing phone gives a report labelled `preview: true, phoneAuthoritative: false`, which deliberately fails the
-  schema (§6). Owner decision D4: the LOOP-COMPAT-SCHEMA/ENGINE/NODE/CAPABILITY/BINDING names (plus the new
-  LOOP-COMPAT-DISTRIBUTION) are ratified as aliases of LOOP-COMPAT-003..008 in
-  `contracts/loops/loop-validation-rules.v1.1-compat.proposed.json`. New exports: `compatibilityReport`,
-  `parseEngineRange`, `satisfiesEngineRange`, `deviceOsProfileIssue`, `COMPAT_AXES`, `COMPAT_CODES`,
-  `REMEDIATION_TYPES`, `ENGINE_RANGE_GRAMMAR`, `COMPAT_REPORT_SCHEMA_VERSION`, `loopCompatibilityReportSchema`.
-  `jsonschema.js` now enforces `contains` and `maxItems`. Corpus: 37 `compat` vectors (new kind handler).
-## Unreleased (WP-17: Kotlin `:loop-engine` on LoopDefinition v2, minor)
-
-Owner decision D10 (retarget first): the JVM module implements the engine on v2 directly, against the corpus. No
-`expected` value changed; only `status.jvm` fields flipped (365 vectors), each one because the JVM now meets it.
-
-- **Ported** (`loop-engine/src/main/kotlin/com/asystemofcells/loop/engine`): conditions (fb-cond-1, D1), gateway
-  policies with reasons, fork decisions, recording and per-branch replay, params, money and limits (D2) with
-  `UsageMeter`, pricing, static validation with every JS rule code, the package scan on the shared pattern registry,
-  `packageContentDigest`, the ledger projection and D3 tags, the TYPED_TOOL egress preflight (WP-17b), `GraphRunner`
-  (budgets, wall clock, retries, timeouts, grace windows, fork/join with branch shares, subloops, rounds),
-  `LoopRunDriver` (the full §9 state machine, real attempt timestamps, schema-valid LoopRun, recording and replay) and
-  the BpmnGraph mapper.
-- **JVM corpus.** Every vector of `budget`, `condition`, `gateway`, `ledger`, `packageContentDigest`, `params` and
-  `scenario` passes on the JVM, plus 31 of 32 `packageScan` (the other is `xfail:WP-05` on every surface), 31 of 32
-  `validate` (`xfail:owner decision D2` everywhere), 1 of 3 `replay` (`xfail:runtime-12` everywhere) and the 9
-  `roundtrip` `bpmngraph` vectors. Still `xfail:WP-17` on the JVM: the `roundtrip` ops `package`, `decode`, `bpmn`,
-  `bpmnRead` and `importAny`. `editScript` stays `xfail:WP-20`.
-- **One pattern list.** `scan-patterns.js` is exported as `loop-engine/src/main/resources/loop-contracts/scan-patterns.json`
-  by `tools/export-scan-patterns.mjs`; `test/scan-patterns-export.test.js` fails while the copy is stale.
-
-## Unreleased (WP-17b: tool egress preflight, minor)
-
-Companion of WP-17 (the Kotlin port), so both surfaces gate tool egress the same way (runtime-16, parity-09).
-No `expected` value changed.
-
-- **`egress.js` (new).** Port of Fonebrew `RunPlan` / `RunConfirmation` / `EgressNotice` onto LoopDefinition v2:
-  `planRun(def, registry, params)` lists every `TYPED_TOOL` node's tool, hosts (after `${param}` substitution) and
-  argument summary, plus unsupported tools and invalid nodes; `uncovered`, `accepting`, `preflightEgress` (Kotlin's
-  order: unsupported, invalid, uncovered), `callTimeGaps` and `egressNotice`. A node's tool id is `config.tool`, else
-  `implementation.capabilityId`, else a `tool:` slot id.
-- **Run driver.** New option `toolPlan: { registry, confirmation }`. With it, PREFLIGHT refuses a run whose tool is
-  unknown or whose arguments are invalid (`VALIDATION_FAILURE`) or whose tools and hosts are not all confirmed
-  (`egress not confirmed: ...`, `POLICY_BOUNDARY`), before any step runs; and before every tool dispatch the hosts the
-  node is about to contact are re-checked (a gap stops the run `STOPPED_POLICY`). Without `toolPlan` nothing changes:
-  host executors own egress, as before. The engine still never calls a tool or the network itself.
-- **New exports:** `planToolRun`, `uncoveredEgress`, `acceptToolPlan`, `preflightEgress`, `egressCallTimeGaps`,
-  `egressNotice`, `toolIdOf`, `toolArgs`, `rawToolArgs`, `findTool`, `isToolNode`, `EGRESS_NOT_CONFIRMED`,
-  `UNSUPPORTED_TOOL`.
-- **Corpus.** `scenario/wp17b-egress-preflight.json` (7 vectors); the scenario harness takes `options.toolPlan`.
-
-## Unreleased (WP-14: fork/join and bounded subloops)
-
-Owner decision D7 is approved; the version bump is left to the integrator (minor: new features and vectors, one
-`xfail` flip; no `expected` value changed).
-
-- **Fork/join (runtime-07).** `GatewayDefinition.gatewayType` `PARALLEL` / `INCLUSIVE` with `joinNodeId` and optional
-  `maxParallel` run as block-structured token fork/join in `GraphRunner`: bounded concurrency (default 4), a budget
-  share per branch, sibling cancel on a branch stop, results and recordings merged in branch order, per-branch replay
-  queues, one human prompt at a time. Policies gain `chooseAll` (`chooseAllOutcomes`, `chooseAllWith`); `choose`
-  still throws at a fork. New run options `maxParallel` (GraphRunner, LoopRunDriver). WP-03's validation refusal of
-  the two types becomes the fork/join structure rules (`LOOP-GRAPH-003`); WP-03's refusal vectors still hold (their
-  gateways have no join) and only their notes changed.
-- **Bounded subloops (runtime-11, §17).** New `subloop.js`; run option `resolveSubloop`. Depth limit (R15 flips to
-  `pass`), child budget carved from the parent and charged to it, non-transitive authority, explicit input/output and
-  terminal-state mappings, package-digest pinning for `REFERENCED_SUBLOOP`. `evaluateVerification` moved to
-  `validate.js` (still exported from `run-driver.js`). `resolveCost` reads a `costUnknown` reason.
-- **New exports:** `MAX_SUBLOOP_DEPTH`, `SubloopError`, `SubloopFailedError`, `subloopRefOf`, `childTerminalState`,
-  `mapChildState`, `FORK_GATEWAY_TYPES`, `isForkGateway`, `chooseAllOutcomes`, `chooseAllWith`, `branchKey`,
-  `compareBranchKeys`, `DEFAULT_MAX_PARALLEL`.
-- **Behaviour a host sees.** Steps and events inside a branch carry `branch`; `onStep` receives a branch step with
-  `index` null (assigned at the join). Recorded fork decisions have `chosenEdgeRef: null` and `chosenEdgeRefs`. A
-  `BOUNDED_SUBLOOP` node with a resolver no longer calls a category-keyed executor. Fonebrew's
-  `LOOP-VALIDATE-NO-CONCURRENCY` needs an amendment for D7.
-- **Corpus.** `scenario/wp14-fork-join-subloops.json` (16 vectors: Distiller MoA and sample-vote topologies, layers,
-  `maxParallel`, inclusive sets, branch failure, branch budget share, cancel, subloop spend, carve, authority,
-  mapping, digest pin, depth), `validate/wp14-fork-join-rules.json` (11), `scenario/r15-subloop-depth-is-enforced`
-  flipped from `xfail:WP-14` to `pass`.
-## Unreleased (WP-15: experiments, what-if replay)
-
-Owner decision D8 is approved: the experiment record is a new contract defined here, proposed for Fonebrew
-ratification. The version bump is left to the integrator (new exports and vectors: minor).
-
-- **Experiments (`experiment.js`; analytics-01/04/08).** `runExperiment` runs N arms (loop, params or model binding
-  variants) for `trials` under ONE cap shared across all arms (`SharedBudgetPool`, consumed as the WP-13 `budgetPool`):
-  per-attempt reservations, so concurrent arms cannot overspend together; a run starts only when the pool can cover the
-  arm's cheapest path; remaining arms end `CANCELLED` with `BUDGET_*`; fail-closed on unknown cost under a money cap.
-  Pre-flight estimate (`cheapestRun`, `worstRun`) and refusal; `stopRule: 'early-winner'`; seeded arm order
-  (`experimentSchedule`, mulberry32 + Fisher-Yates); Wilson and Student t 95% intervals; ranking (pass rate, score,
-  cost) and a clear-winner-or-not verdict. Exports: `runExperiment`, `SharedBudgetPool`, `experimentSchedule`,
-  `mulberry32`, `wilsonInterval`, `meanInterval`, `percentile`, `rankArms`, `compareArms`, `stepEstimate`,
-  `validateExperimentRecord`, `experimentSchema`, `EXPERIMENT_FORMAT`, `EXPERIMENT_SCHEMA_VERSION`.
-- **Contract.** `contracts/loops/loop-experiment.schema.json` (`loop-experiment/1`, schema 1.0.0), embedded as
-  `experiment-schema.js` by `tools/embed-experiment-schema.mjs` (a test fails if it is stale).
-- **Replay (analytics-13).** `replayWhatIf(def, recording, { budget })` reports where and at what spend a different
-  budget would have stopped a recorded run, instead of throwing `ReplayDivergenceError`. `compareRuns` now includes
-  usage (tokens, tool calls, money outcome) in its drift report; `{ usage: false }` turns it off. A replay that
-  reproduces the steps but not their usage now diverges.
-- **Vectors.** `conformance/loops/experiment/*` (35 vectors): the analytics-08 repro, concurrency, token cap,
-  fail-closed unknown cost, pre-flight refusals, comparison verdicts, seeded schedule, intervals, what-if replay and
-  the record schema.
-## Unreleased (WP-16: run records, analytics, summary, progress; replay of failed runs)
-
-Minor (new modules, exports, kinds and vectors; two status flips); no existing `expected` value changed. The version
-bump is left to the integrator.
-
-- **Run records (`runs.js`; analytics-10).** `buildRunRecord(out, def, {experimentId, armId})`: runId, loopId,
-  semanticVersion, semantic digest, `paramsHash` (never the parameters), limits, run state and category, usage per
-  dimension with provenance (measured / estimated / unreported tokens; money known or unknown, unknown attempts,
-  placeholder spend), one row per step and per attempt (node, tier, model, tokens, cost and its source, latency,
-  attempt). The `RunStore` contract (`put`, `get`, `list(filter)`, `remove`, `clear`, `migrate(legacyRows)`) with
-  `createMemoryRunStore` and `createStorageRunStore({storage})` (`localStorageAdapter`); legacy library history and
-  Forge activity rows migrate once as `legacy` records whose cost is a display number, never measured money.
-  `aggregateRuns(records, {by})` by loop, version, node, model, arm and day (pass rate, verified rate, nearest-rank
-  p50/p95 latency, tokens, money per currency, cost per verified success); `buildRunReport`; `exportRunsJson`,
-  `exportRunsCsv`, `exportAggregateCsv` (RFC 4180, formula-looking text neutralised).
-- **LoopRunSummary (`summary.js`; analytics-11).** `summarize(out, def, opts)` builds the allowlisted, schema-valid
-  summary (node states counted once per dispatched node by its last attempt; node IDs only when the host's
-  `isPublished` confirms the release; fixed detail sentence per category; local/cloud ratio over charged attempts of
-  known tier, `RATIO_VERSION`). It throws `SummaryError` rather than write an unknown or non-USD spend into
-  `aggregateCostUsd` (D2: no conversion). `checkSummary` adds the two cross-field rules of the upstream adversarial
-  fixtures; `bucketSummary` gives the result-share ranges (`BUCKETING_VERSION`). Vendored
-  `loop-run-summary.schema.json`, `registries/capability-ids.v1.json` and the summary fixtures (`schemas/SOURCE.md`);
-  `schemas.js` now also exports `loopRunSummarySchema` and `capabilityIdsRegistry`.
-- **RunProgress v1 (`progress.js`).** The union of Kotlin's nine events and the JS-only `step_retry`,
-  `verifier_result`, `wait_started`, `budget_snapshot`; JSONL codec with Kotlin's decode rules (`v: 1`, unknown or
-  future lines decode to null, unknown fields ignored, Kotlin defaults); `createProgressMapper`, `observeProgress`,
-  `progressFromLedger`, `EMIT_TO_PROGRESS`. The runner gains `ctx.delta(text)` (`step:delta`) and the events
-  `run:started`, `node:entered`, `edge`, `run:finished`; `node:started` carries `model`, `node:failed` and `node:retry`
-  carry `stepIndex`; the driver's `done` carries `stoppedBecause`, `reachedEnd`, `stepCount`, `elapsedMs`.
-- **Replay of failed runs (runtime-12: R10, R19; no owning package in the plan, closed here).** Recordings add
-  `attempts` (outcome, error, `endedBy` wall/cancel, settled, usage), `decisions`, `stop` and `options`; replay
-  re-raises recorded errors (timeouts and unsettled attempts included) and replays the wall-clock stop, a cancel,
-  WAITING_USER answers, authorize refusals and token-counter failures where they happened (runner option
-  `replayWall`; `ReplayedAttemptError`, `errorRecord`). `compareRuns` also compares the attempt sequence. Older
-  recordings replay as before. `replay/r10-failed-run-replays` and `replay/r19-wall-stopped-run-replays` flip to pass.
-- **Corpus:** kinds `progress` and `summary` populated (`progress/wp16-progress.json`, `summary/wp16-summary.json`).
-
-## Unreleased (WP-13: money, budgets, pricing, ledger)
+### WP-13: money, budgets, pricing, ledger (D2, D3)
 
 Owner decisions D2 (money) and D3 (run-log tag) are approved; the version bump is left to the integrator.
 
@@ -279,58 +228,134 @@ Owner decisions D2 (money) and D3 (run-log tag) are approved; the version bump i
   (embedded as `loopForkLineageSchema`, `loopInstallationSchema`). Corpus: 6 `roundtrip` vectors (op `library`, new
   kind handler).
 
-## Unreleased (WP-12, minor)
+### WP-14: fork/join and bounded subloops (D7)
 
-- **Loop packages: `.floop.json` (package.js).** `encodePackage` / `decodePackage` (also `exportPackage` and `importAny` in
-  `library.js`). The package carries a LoopDefinition v2 `definition.json` (fb-loop-canon-1 text), a derived
-  `definition.bpmn`, docs and licence, a manifest with the per-file inventory and the floop-container-format.v1
-  `packageContentDigest`. Decoding runs the safety scan, checks the manifest (schemaVersion 1.x, LOOP-PKG-007 egress
-  allowlists), recomputes every inventory digest and the content digest, checks the identity against the definition,
-  and reports a carried signature as `SIGNED_UNVERIFIED` (designer-03). Export then import gives a byte-identical
-  `definition.json` and an equal `packageContentDigest` (library-01, designer-02, parity-01, consumers-01).
-- **Legacy Fonebrew packages** (`fonebrew-loop-package-document`, BpmnGraph inside) are read: integrity is verified
-  against the exact bytes Kotlin's org.json wrote (JVM and Android dialects), and the BpmnGraph is mapped to v2.
-- **BPMN 2.0 XML (bpmn.js, xml.js).** `toBpmn` / `fromBpmn`: exclusive gateways with `default=` and standard
-  `conditionExpression`s, priorities and every v2 field in `extensionElements` under
-  `https://fonebrew.dev/bpmn/loop-definition-v2`; v2 -> BPMN -> v2 is lossless for every definition in the repo.
-  Fonebrew BpmnArchive files (`https://fonebrew.dev/bpmn`, legacy `https://aarso.dev/bpmn`) and other tools' BPMN are
-  read through the mapper. The XML reader refuses DOCTYPE and ENTITY declarations (designer-09).
-- **BpmnGraph mapper (bpmngraph.js).** Kotlin's routing kept: closed-set conditions, then approve/approved/yes ->
-  `approved` and refine/reject/no -> `!approved`, then the first conditionless edge as the explicit default. No first-edge
-  fallback: a node whose edges all carry conditions gets a terminal-failure default, with a note naming the edge Kotlin
-  would have taken. `ext.systemPrompt` / `ext.prompt` -> `config.systemPrompt`, `arg.*` -> tool `config.args`.
-- **New exports:** `encodePackage`, `decodePackage`, `PackageError`, `PACKAGE_FORMAT`, `PACKAGE_FORMAT_VERSION`,
-  `PACKAGE_FILE_EXTENSION`, `PACKAGE_MEDIA_TYPE`, `MANIFEST_SCHEMA_VERSION`, `toBpmn`, `fromBpmn`, `BpmnError`,
-  `LOOP_V2_NS`, `FONEBREW_BPMN_NS`, `LEGACY_AARSO_BPMN_NS`, `mapBpmnGraph`, `isBpmnGraph`, `LEGACY_DEFAULT_BUDGETS`,
-  `parseXml`, `writeXml`, `XmlError`, `importAny`, `exportPackage`.
-- **Vectors:** 51 new `roundtrip/wp12-*` vectors (kind `roundtrip`, ops `package`, `decode`, `bpmn`, `bpmnRead`,
-  `bpmngraph`, `importAny`); `roundtrip/wp12-package-fonebrew-valid-01` is `xfail:WP-13` (owner decision D2: cost 0.05).
+Owner decision D7 is approved; the version bump is left to the integrator (minor: new features and vectors, one
+`xfail` flip; no `expected` value changed).
 
-## Unreleased (WP-03, minor)
+- **Fork/join (runtime-07).** `GatewayDefinition.gatewayType` `PARALLEL` / `INCLUSIVE` with `joinNodeId` and optional
+  `maxParallel` run as block-structured token fork/join in `GraphRunner`: bounded concurrency (default 4), a budget
+  share per branch, sibling cancel on a branch stop, results and recordings merged in branch order, per-branch replay
+  queues, one human prompt at a time. Policies gain `chooseAll` (`chooseAllOutcomes`, `chooseAllWith`); `choose`
+  still throws at a fork. New run options `maxParallel` (GraphRunner, LoopRunDriver). WP-03's validation refusal of
+  the two types becomes the fork/join structure rules (`LOOP-GRAPH-003`); WP-03's refusal vectors still hold (their
+  gateways have no join) and only their notes changed.
+- **Bounded subloops (runtime-11, §17).** New `subloop.js`; run option `resolveSubloop`. Depth limit (R15 flips to
+  `pass`), child budget carved from the parent and charged to it, non-transitive authority, explicit input/output and
+  terminal-state mappings, package-digest pinning for `REFERENCED_SUBLOOP`. `evaluateVerification` moved to
+  `validate.js` (still exported from `run-driver.js`). `resolveCost` reads a `costUnknown` reason.
+- **New exports:** `MAX_SUBLOOP_DEPTH`, `SubloopError`, `SubloopFailedError`, `subloopRefOf`, `childTerminalState`,
+  `mapChildState`, `FORK_GATEWAY_TYPES`, `isForkGateway`, `chooseAllOutcomes`, `chooseAllWith`, `branchKey`,
+  `compareBranchKeys`, `DEFAULT_MAX_PARALLEL`.
+- **Behaviour a host sees.** Steps and events inside a branch carry `branch`; `onStep` receives a branch step with
+  `index` null (assigned at the join). Recorded fork decisions have `chosenEdgeRef: null` and `chosenEdgeRefs`. A
+  `BOUNDED_SUBLOOP` node with a resolver no longer calls a category-keyed executor. Fonebrew's
+  `LOOP-VALIDATE-NO-CONCURRENCY` needs an amendment for D7.
+- **Corpus.** `scenario/wp14-fork-join-subloops.json` (16 vectors: Distiller MoA and sample-vote topologies, layers,
+  `maxParallel`, inclusive sets, branch failure, branch budget share, cancel, subloop spend, carve, authority,
+  mapping, digest pin, depth), `validate/wp14-fork-join-rules.json` (11), `scenario/r15-subloop-depth-is-enforced`
+  flipped from `xfail:WP-14` to `pass`.
 
-- **Conditions: fb-cond-1 (owner decision D1).** The typed expression language plus Fonebrew's closed set as sugar
-  with Kotlin's meaning (`not approved`, `contains(x)`, `contains-ci(x)`, `equals(x)`, `equals-ci(x)`, `startsWith(x)`,
-  `startsWith-ci(x)`, `length>N`, `length<N`, `is-empty`, `is-not-empty`), composable with `&&`, `||` and `!`; 64 KiB
-  input cap; Kotlin whitespace, case and code-point rules. `def.conditionLanguage` (default `fb-cond-1`) is checked by
-  validation and the gateway policy and recorded by the designer when it writes a condition. `check(src, {language,
-  fields})` returns `warnings` and, given the output fields, rejects unknown roots. New exports: `CONDITION_LANGUAGE`,
-  `CONDITION_LANGUAGES`, `CONDITION_INPUT_CAP`, `CONDITION_MAX_TEXT`, `CONDITION_RESERVED_ROOTS`,
-  `isSupportedConditionLanguage`, `describeCondition`, `parseClosedSet`, `SUPPORTED_GATEWAY_TYPES`, `gatewayTypeOf`.
-- **Gateway policy.** Every decision carries a `reason`; `RecordingGatewayPolicy` stores it, replay reproduces it and
-  the runner's `gateway` event reports it (parity-06). `PARALLEL` / `INCLUSIVE` gateways throw `GatewayEvaluationError`
-  instead of running one branch (runtime-07; fork/join is WP-14).
-- **Validation (LOOP-GRAPH-003).** Errors for an outcome with a null, empty or blank condition, a `gatewayType` other
-  than `EXCLUSIVE`, and an unsupported `conditionLanguage`.
-- **Behaviour changes.** The reserved roots `params`, `round`, `usage`, `output`, `text` resolve before output fields
-  (runtime-13). Infix `startsWith` is case-sensitive (it lowercased both sides). A path rooted at `length`, `contains`,
-  `equals`, `startsWith` or `is` is a parse error (`length > 3` used to check ok and never match). The `text` root is
-  the capped (64 KiB) output text. loop-studio's `connect` / `addOutcome` write the placeholder condition `false`
-  (never taken until edited) instead of `null`, which matched unconditionally. Runtime meaning of a null-condition
-  outcome in an unvalidated run is unchanged (it still matches in priority order; the runner-level liveness vectors
-  rely on it).
-- **Corpus.** 52 `condition`, `gateway` and `validate` vectors flipped from `xfail:WP-03` to `pass`; 51 new vectors in
-  `condition/wp03-fb-cond-1.json`, `gateway/wp03-policy.json`, `validate/wp03-gateway-rules.json`. The `condition`
-  and `gateway` handlers accept `language` (and `fields`); the gateway observation adds `via` and `reason`.
+### WP-15: experiments and what-if replay (D8)
+
+Owner decision D8 is approved: the experiment record is a new contract defined here, proposed for Fonebrew
+ratification. The version bump is left to the integrator (new exports and vectors: minor).
+
+- **Experiments (`experiment.js`; analytics-01/04/08).** `runExperiment` runs N arms (loop, params or model binding
+  variants) for `trials` under ONE cap shared across all arms (`SharedBudgetPool`, consumed as the WP-13 `budgetPool`):
+  per-attempt reservations, so concurrent arms cannot overspend together; a run starts only when the pool can cover the
+  arm's cheapest path; remaining arms end `CANCELLED` with `BUDGET_*`; fail-closed on unknown cost under a money cap.
+  Pre-flight estimate (`cheapestRun`, `worstRun`) and refusal; `stopRule: 'early-winner'`; seeded arm order
+  (`experimentSchedule`, mulberry32 + Fisher-Yates); Wilson and Student t 95% intervals; ranking (pass rate, score,
+  cost) and a clear-winner-or-not verdict. Exports: `runExperiment`, `SharedBudgetPool`, `experimentSchedule`,
+  `mulberry32`, `wilsonInterval`, `meanInterval`, `percentile`, `rankArms`, `compareArms`, `stepEstimate`,
+  `validateExperimentRecord`, `experimentSchema`, `EXPERIMENT_FORMAT`, `EXPERIMENT_SCHEMA_VERSION`.
+- **Contract.** `contracts/loops/loop-experiment.schema.json` (`loop-experiment/1`, schema 1.0.0), embedded as
+  `experiment-schema.js` by `tools/embed-experiment-schema.mjs` (a test fails if it is stale).
+- **Replay (analytics-13).** `replayWhatIf(def, recording, { budget })` reports where and at what spend a different
+  budget would have stopped a recorded run, instead of throwing `ReplayDivergenceError`. `compareRuns` now includes
+  usage (tokens, tool calls, money outcome) in its drift report; `{ usage: false }` turns it off. A replay that
+  reproduces the steps but not their usage now diverges.
+- **Vectors.** `conformance/loops/experiment/*` (35 vectors): the analytics-08 repro, concurrency, token cap,
+  fail-closed unknown cost, pre-flight refusals, comparison verdicts, seeded schedule, intervals, what-if replay and
+  the record schema.
+
+### WP-16: run records, analytics, summary, progress; replay of failed runs
+
+Minor (new modules, exports, kinds and vectors; two status flips); no existing `expected` value changed. The version
+bump is left to the integrator.
+
+- **Run records (`runs.js`; analytics-10).** `buildRunRecord(out, def, {experimentId, armId})`: runId, loopId,
+  semanticVersion, semantic digest, `paramsHash` (never the parameters), limits, run state and category, usage per
+  dimension with provenance (measured / estimated / unreported tokens; money known or unknown, unknown attempts,
+  placeholder spend), one row per step and per attempt (node, tier, model, tokens, cost and its source, latency,
+  attempt). The `RunStore` contract (`put`, `get`, `list(filter)`, `remove`, `clear`, `migrate(legacyRows)`) with
+  `createMemoryRunStore` and `createStorageRunStore({storage})` (`localStorageAdapter`); legacy library history and
+  Forge activity rows migrate once as `legacy` records whose cost is a display number, never measured money.
+  `aggregateRuns(records, {by})` by loop, version, node, model, arm and day (pass rate, verified rate, nearest-rank
+  p50/p95 latency, tokens, money per currency, cost per verified success); `buildRunReport`; `exportRunsJson`,
+  `exportRunsCsv`, `exportAggregateCsv` (RFC 4180, formula-looking text neutralised).
+- **LoopRunSummary (`summary.js`; analytics-11).** `summarize(out, def, opts)` builds the allowlisted, schema-valid
+  summary (node states counted once per dispatched node by its last attempt; node IDs only when the host's
+  `isPublished` confirms the release; fixed detail sentence per category; local/cloud ratio over charged attempts of
+  known tier, `RATIO_VERSION`). It throws `SummaryError` rather than write an unknown or non-USD spend into
+  `aggregateCostUsd` (D2: no conversion). `checkSummary` adds the two cross-field rules of the upstream adversarial
+  fixtures; `bucketSummary` gives the result-share ranges (`BUCKETING_VERSION`). Vendored
+  `loop-run-summary.schema.json`, `registries/capability-ids.v1.json` and the summary fixtures (`schemas/SOURCE.md`);
+  `schemas.js` now also exports `loopRunSummarySchema` and `capabilityIdsRegistry`.
+- **RunProgress v1 (`progress.js`).** The union of Kotlin's nine events and the JS-only `step_retry`,
+  `verifier_result`, `wait_started`, `budget_snapshot`; JSONL codec with Kotlin's decode rules (`v: 1`, unknown or
+  future lines decode to null, unknown fields ignored, Kotlin defaults); `createProgressMapper`, `observeProgress`,
+  `progressFromLedger`, `EMIT_TO_PROGRESS`. The runner gains `ctx.delta(text)` (`step:delta`) and the events
+  `run:started`, `node:entered`, `edge`, `run:finished`; `node:started` carries `model`, `node:failed` and `node:retry`
+  carry `stepIndex`; the driver's `done` carries `stoppedBecause`, `reachedEnd`, `stepCount`, `elapsedMs`.
+- **Replay of failed runs (runtime-12: R10, R19; no owning package in the plan, closed here).** Recordings add
+  `attempts` (outcome, error, `endedBy` wall/cancel, settled, usage), `decisions`, `stop` and `options`; replay
+  re-raises recorded errors (timeouts and unsettled attempts included) and replays the wall-clock stop, a cancel,
+  WAITING_USER answers, authorize refusals and token-counter failures where they happened (runner option
+  `replayWall`; `ReplayedAttemptError`, `errorRecord`). `compareRuns` also compares the attempt sequence. Older
+  recordings replay as before. `replay/r10-failed-run-replays` and `replay/r19-wall-stopped-run-replays` flip to pass.
+- **Corpus:** kinds `progress` and `summary` populated (`progress/wp16-progress.json`, `summary/wp16-summary.json`).
+
+### WP-17: Kotlin `:loop-engine` on LoopDefinition v2 (D10)
+
+Owner decision D10 (retarget first): the JVM module implements the engine on v2 directly, against the corpus. No
+`expected` value changed; only `status.jvm` fields flipped (365 vectors), each one because the JVM now meets it.
+
+- **Ported** (`loop-engine/src/main/kotlin/com/asystemofcells/loop/engine`): conditions (fb-cond-1, D1), gateway
+  policies with reasons, fork decisions, recording and per-branch replay, params, money and limits (D2) with
+  `UsageMeter`, pricing, static validation with every JS rule code, the package scan on the shared pattern registry,
+  `packageContentDigest`, the ledger projection and D3 tags, the TYPED_TOOL egress preflight (WP-17b), `GraphRunner`
+  (budgets, wall clock, retries, timeouts, grace windows, fork/join with branch shares, subloops, rounds),
+  `LoopRunDriver` (the full §9 state machine, real attempt timestamps, schema-valid LoopRun, recording and replay) and
+  the BpmnGraph mapper.
+- **JVM corpus.** Every vector of `budget`, `condition`, `gateway`, `ledger`, `packageContentDigest`, `params` and
+  `scenario` passes on the JVM, plus 31 of 32 `packageScan` (the other is `xfail:WP-05` on every surface), 31 of 32
+  `validate` (`xfail:owner decision D2` everywhere), 1 of 3 `replay` (`xfail:runtime-12` everywhere) and the 9
+  `roundtrip` `bpmngraph` vectors. Still `xfail:WP-17` on the JVM: the `roundtrip` ops `package`, `decode`, `bpmn`,
+  `bpmnRead` and `importAny`. `editScript` stays `xfail:WP-20`.
+- **One pattern list.** `scan-patterns.js` is exported as `loop-engine/src/main/resources/loop-contracts/scan-patterns.json`
+  by `tools/export-scan-patterns.mjs`; `test/scan-patterns-export.test.js` fails while the copy is stale.
+
+### WP-17b: tool egress preflight
+
+Companion of WP-17 (the Kotlin port), so both surfaces gate tool egress the same way (runtime-16, parity-09).
+No `expected` value changed.
+
+- **`egress.js` (new).** Port of Fonebrew `RunPlan` / `RunConfirmation` / `EgressNotice` onto LoopDefinition v2:
+  `planRun(def, registry, params)` lists every `TYPED_TOOL` node's tool, hosts (after `${param}` substitution) and
+  argument summary, plus unsupported tools and invalid nodes; `uncovered`, `accepting`, `preflightEgress` (Kotlin's
+  order: unsupported, invalid, uncovered), `callTimeGaps` and `egressNotice`. A node's tool id is `config.tool`, else
+  `implementation.capabilityId`, else a `tool:` slot id.
+- **Run driver.** New option `toolPlan: { registry, confirmation }`. With it, PREFLIGHT refuses a run whose tool is
+  unknown or whose arguments are invalid (`VALIDATION_FAILURE`) or whose tools and hosts are not all confirmed
+  (`egress not confirmed: ...`, `POLICY_BOUNDARY`), before any step runs; and before every tool dispatch the hosts the
+  node is about to contact are re-checked (a gap stops the run `STOPPED_POLICY`). Without `toolPlan` nothing changes:
+  host executors own egress, as before. The engine still never calls a tool or the network itself.
+- **New exports:** `planToolRun`, `uncoveredEgress`, `acceptToolPlan`, `preflightEgress`, `egressCallTimeGaps`,
+  `egressNotice`, `toolIdOf`, `toolArgs`, `rawToolArgs`, `findTool`, `isToolNode`, `EGRESS_NOT_CONFIRMED`,
+  `UNSUPPORTED_TOOL`.
+- **Corpus.** `scenario/wp17b-egress-preflight.json` (7 vectors); the scenario harness takes `options.toolPlan`.
 
 ## 1.1.0
 

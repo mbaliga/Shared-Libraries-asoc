@@ -47,7 +47,7 @@ test('open and write back is the identity, byte for byte, for every repo fixture
   }
 });
 
-// Forge's shipped loops live in the Alloy repository (a different licence; copying them into this corpus waits for owner decision D5).
+// Forge's shipped loops live in the Alloy repository (PolyForm-NC; owner decision D5: they are not copied here).
 // Point ALLOY_FORGE_LOOPS at forge/loops to check them here.
 const forgeDir = process.env.ALLOY_FORGE_LOOPS;
 test('Forge\'s shipped loops keep their semantic digest through open/save (ALLOY_FORGE_LOOPS)', { skip: !forgeDir || !existsSync(forgeDir) ? 'ALLOY_FORGE_LOOPS not set (owner decision D5)' : false }, async () => {

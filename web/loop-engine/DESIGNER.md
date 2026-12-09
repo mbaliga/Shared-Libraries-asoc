@@ -111,8 +111,8 @@ The edit-script vectors in `conformance/loops/editScript/` pin all of this; `tes
   a node's category or `onFailureTerminalState`, or retargeting a gateway outcome, because this core has none; it shows those read-only.
 - Forge's canvas (WP-19) still has to handle `needsCondition`, use `setMeta`, `setBudget` and structured findings, and offer free-form tests.
 - Budgets in minor money units wait for owner decision D2 (`setBudget('cost', { amountMinor })` is refused; its vector is xfail).
-- Forge's shipped loops are checked by `test/designer-ops.test.js` only when `ALLOY_FORGE_LOOPS` points at them: copying them into this
-  corpus waits for owner decision D5.
+- Forge's shipped loops are checked by `test/designer-ops.test.js` and `test/forge-builtins.test.js` only when `ALLOY_FORGE_LOOPS`
+  points at them: they are PolyForm-NC in Alloy and are not copied into this repository (owner decision D5).
 - The Kotlin phone editor (`domain/loop/authoring`) is not changed; the shared fixtures (`test/`) are what keeps the two in agreement, and
   Kotlin does not run them yet.
 - The `.floop` container and the ten-axis evaluation of the compatibility contract are not reimplemented here.

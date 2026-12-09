@@ -108,7 +108,7 @@ test('compatibilityReport emits the schema shape on a phone profile: ten axes, a
     if (a.outcome !== 'COMPATIBLE') assert.ok(REMEDIATION_TYPES.includes(a.remediationType), a.axis);
     for (const f of a.findings) assert.match(f.code, /^LOOP-[A-Z]+-[0-9]{3}$/);
   }
-  assert.equal(r.cacheKey.engineVersion, '1.1.0'); assert.match(r.cacheKey.packageDigest.digestHex, /^[0-9a-f]{64}$/); assert.deepEqual(r.cacheKey.packageDigest, r.packageDigest);
+  assert.equal(r.cacheKey.engineVersion, ENGINE_VERSION); assert.match(r.cacheKey.packageDigest.digestHex, /^[0-9a-f]{64}$/); assert.deepEqual(r.cacheKey.packageDigest, r.packageDigest);
   assert.equal(r.evaluatedAtUtc, '2026-12-09T12:00:00.000Z');
   const again = await compatibilityReport(d, p, { now: new Date('2026-12-09T12:00:00Z') });
   assert.equal(again.reportId, r.reportId); assert.match(r.reportId, /^compat_[0-9a-f]{32}$/);

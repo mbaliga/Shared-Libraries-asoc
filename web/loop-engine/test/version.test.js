@@ -25,3 +25,14 @@ test('CHANGELOG.md has an entry for the current version', () => {
   const log = fs.readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8');
   assert.ok(log.includes(`## ${ENGINE_VERSION}`), `CHANGELOG.md lacks '## ${ENGINE_VERSION}'`);
 });
+
+test('the Kotlin :loop-engine Gradle version equals ENGINE_VERSION (CHANGELOG versioning rules)', () => {
+  const gradle = fs.readFileSync(new URL('../../../loop-engine/build.gradle.kts', import.meta.url), 'utf8');
+  const m = /val loopEngineVersion = "([^"]+)"/.exec(gradle);
+  assert.ok(m, 'loopEngineVersion not found in loop-engine/build.gradle.kts');
+  assert.equal(m[1], ENGINE_VERSION);
+});
+
+test('the conformance corpus VERSION is MAJOR.MINOR.PATCH', () => {
+  assert.match(fs.readFileSync(new URL('../../../conformance/loops/VERSION', import.meta.url), 'utf8').trim(), /^\d+\.\d+\.\d+$/);
+});

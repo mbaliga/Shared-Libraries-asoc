@@ -1,4 +1,4 @@
-// LICENSE-PENDING — see android-ide-core docs/non_ratified/LICENSE_PENDING.md (owner decision D5).
+// Apache-2.0 (owner decision D5, 2026-12-09); the android-ide-core originals still say LICENSE-PENDING.
 //
 // MOVED COPY (WP-10, loop-engine completion plan §2.2). Source: mbaliga/android-ide-core @ a7e64b1,
 // contracts/kotlin/CommonContracts.kt (only the declarations the loop runtime contracts use). The declarations below are copied verbatim; only the package changed, from

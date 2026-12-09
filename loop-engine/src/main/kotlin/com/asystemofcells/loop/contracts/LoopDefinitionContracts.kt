@@ -1,4 +1,4 @@
-// LICENSE-PENDING — see android-ide-core docs/non_ratified/LICENSE_PENDING.md (owner decision D5).
+// Apache-2.0 (owner decision D5, 2026-12-09); the android-ide-core originals still say LICENSE-PENDING.
 //
 // MOVED COPY (WP-10, loop-engine completion plan §2.2). Source: mbaliga/android-ide-core @ a7e64b1,
 // contracts/kotlin/LoopDefinitionContracts.kt. The declarations below are copied verbatim; only the package changed, from
@@ -8,7 +8,7 @@
 // Do not edit semantics here without the matching change upstream (docs/ratified/loops/AMENDMENTS.md).
 //
 // ---- original header ----
-// LICENSE-PENDING — see docs/non_ratified/LICENSE_PENDING.md
+// (upstream header: LICENSE-PENDING, see android-ide-core docs/non_ratified/LICENSE_PENDING.md; superseded by D5)
 //
 // LoopDefinitionContracts.kt — the "loops" domain's canonical LoopDefinition wire-shape data
 // classes: identity, node/gateway/edge graph, budgets, binding slots, capability requests,
