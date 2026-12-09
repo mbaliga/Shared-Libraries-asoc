@@ -107,7 +107,8 @@ The edit-script vectors in `conformance/loops/editScript/` pin all of this; `tes
 
 ## Not done
 
-- `web/loop-studio` still has its own node-level editing functions; moving it onto this core is WP-18.
+- `web/loop-studio` runs on this core since WP-18 (its own editing functions are gone). It has no operation for the start and end steps,
+  a node's category or `onFailureTerminalState`, or retargeting a gateway outcome, because this core has none; it shows those read-only.
 - Forge's canvas (WP-19) still has to handle `needsCondition`, use `setMeta`, `setBudget` and structured findings, and offer free-form tests.
 - Budgets in minor money units wait for owner decision D2 (`setBudget('cost', { amountMinor })` is refused; its vector is xfail).
 - Forge's shipped loops are checked by `test/designer-ops.test.js` only when `ALLOY_FORGE_LOOPS` points at them: copying them into this
