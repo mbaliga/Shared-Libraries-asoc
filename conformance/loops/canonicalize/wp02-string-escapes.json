@@ -1,0 +1,19 @@
+{
+  "id": "canonicalize/wp02-string-escapes",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "s": "q\"b\\s/d\u0001\u001f\n\t\b\f\r 😀"
+    }
+  },
+  "expected": {
+    "canonical": "{\"s\":\"q\\\"b\\\\s/d\\u0001\\u001f\\n\\t\\b\\f\\r 😀\"}",
+    "digest": "sha256:cd9bc79f6162a24bb0d4fe95ffebb98fd0690901039091307647229a72b9e6e7"
+  },
+  "notes": "RFC 8785 §3.2.2.2 escaping: \\\" \\\\ \\b \\f \\n \\r \\t, other C0 controls as lowercase \\u00xx; \"/\", DEL, U+2028 and non-ASCII are written as themselves (UTF-8)."
+}

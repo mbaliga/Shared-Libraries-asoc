@@ -4,6 +4,7 @@ export * from './params.js';
 export { parse as parseCondition, check as checkCondition, evalCondition, makeScope, CondError } from './conditions.js';
 export { validate as validateJsonSchema } from './jsonschema.js';
 export { canonicalize, semanticDigest, sha256Hex } from './digest.js';
+export { stripExcluded, canonicalizationIssues, parseCanonicalJson, canonicalizeJson, packageContentDigest, normalizePackagePath, classifyPackagePath, CanonicalizationError, CANONICALIZATION_VERSION, SEMANTIC_DIGEST_VERSION, EXCLUDED_KEYS } from './digest.js';
 export { validateDefinition, findingsByObject, verifierMatches, RULESET_VERSION } from './validate.js';
 export { conditionGatewayPolicy, RecordingGatewayPolicy, ReplayGatewayPolicy, ReplayDivergenceError, GatewayEvaluationError, orderedOutcomes } from './gateway.js';
 export { RunLedger, PricingBook, moneyMinor, toLedgerEntries, toTreeNodes, ON_DEVICE_PRICING, CONSERVATIVE_DEFAULT_PRICING, TAG } from './ledger.js';

@@ -1,0 +1,17 @@
+{
+  "id": "canonicalize/wp02-negative-zero",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\"z\":-0}"
+  },
+  "expected": {
+    "canonical": "{\"z\":0}",
+    "digest": "sha256:e313adcae40818c4a48a6f5a32c7ab937365ffb0962282a5bf1a629f8d456b63"
+  },
+  "notes": "-0 is an integer and serializes as 0 (RFC 8785)."
+}

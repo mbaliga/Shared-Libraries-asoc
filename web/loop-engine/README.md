@@ -43,7 +43,7 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `replay.js` | `replayRun`, `compareRuns`. | `RecordingGatewayPolicy` (used for replay) |
 | `params.js` | `${key}` placeholders; refuse-to-start when one is unbound. | `LoopParams` |
 | `loop-config.js` | The canonical proposer/critic loop as an editable config <-> LoopDefinition. | `LoopConfig`, `LoopConfigBpmn` |
-| `digest.js` | Semantic digest (`sha256:…`): exclusion list, canonical JSON, NFC. | `semantic-digest.v1.json` |
+| `digest.js` | `canonicalize` (pure fb-loop-canon-1: NFC, UTF-16 key order, integers only, LOOP-PKG-003 on anything else), `parseCanonicalJson` (text-level number rules), `semanticDigest` (exclusion list, then canonicalize, then SHA-256) and `packageContentDigest` (canonical file list). Vectors: `conformance/loops/{canonicalize,semanticDigest,packageContentDigest}`. | `canonicalization.v1.json`, `semantic-digest.v1.json`, `floop-container-format.v1.json` |
 | `designer.js` | The designer core every app shares: step kinds a host registers, drafts (steps and wires over a definition), pure edit operations with undo, gateways built from wires, `validateLoop`. See `DESIGNER.md`. | `GraphEdit`, the phone presenters' rules |
 | `library.js` | The loops an app has (shipped, yours, imported), the **one loop file format** (`asoc.loops`), import with validation, and the run record. Storage is injected. | `LoopCatalog`, `LoopPackageCodec` (the `.floop` container is separate) |
 | `compat.js` | Can this app run this loop? Outcome levels per node against an app profile; MCP servers map to capability IDs. | `LOOP_COMPATIBILITY_CONTRACT.md` §3 (partial) |
@@ -59,7 +59,10 @@ await replayRun(def, recording);                     // deterministic replay, no
 A LoopDefinition v2 as in `schemas/loop-definition.v2.schema.json`: `nodes` (eight categories), `edges`
 (`fromNodeId`, `toNodeId`, `label`, `gatewayId`), `gateways` (`outcomes` with `label`, `conditionExpression`,
 `priority`, `targetNodeId`; `exhaustive`; `defaultOrTerminalFailurePath`), `budgets`, `verificationPolicy`,
-`terminalStateMapping`. Presentation keys (`presentation`, `layout`, `x`, `y`, `notes`) never affect the digest.
+`terminalStateMapping`. Presentation keys (`presentation`, `layout`, `x`, `y`, `notes`) never affect the semantic digest.
+Numbers in a definition are integers within ±(2^53-1); a decimal is a string such as `"0.05"`. A bare fractional number
+anywhere in a definition is a LOOP-PKG-003 validation error, and `semanticDigest` throws `CanonicalizationError` for one
+outside the presentation keys (canonicalization.v1 numberPolicy).
 
 Engine conventions that live in `additionalProperties` space (so the schema stays untouched):
 
