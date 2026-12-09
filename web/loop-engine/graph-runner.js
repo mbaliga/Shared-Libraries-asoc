@@ -14,6 +14,8 @@ import * as Params from './params.js';
 import { makeScope, textOf } from './conditions.js';
 import { conditionGatewayPolicy } from './gateway.js';
 import { MAX_GRACE_SECONDS } from './validate.js';
+import { effectiveLimits, UsageMeter, BUDGET_DIMENSIONS as BUDGET_DIMS, toMajor, stopReasonFor } from './budget.js';
+import { resolveCost } from './pricing.js';
 
 /** An executor throws these to steer the terminal state of the run (§9). */
 export class PolicyBoundaryError extends Error { constructor(m) { super(m); this.name = 'PolicyBoundaryError'; } }
@@ -23,7 +25,7 @@ export class TimeoutError extends Error { constructor(m) { super(m); this.name =
 /** An executor throws this to state positively that nothing was dispatched, so a failure of a side-effecting node
  *  keeps the node's declared failure state instead of defaulting to FAILED_SIDE_EFFECTS_POSSIBLE. */
 export class NotDispatchedError extends Error { constructor(m) { super(m); this.name = 'NotDispatchedError'; } }
-/** An executor throws this when a budget it enforces itself ran out; `dimension` is one of steps|wall|tokens|cost|toolCalls. */
+/** An executor throws this when a budget it enforces itself ran out; `dimension` is one of steps|wall|tokens|cost|toolCalls|rounds. */
 export class BudgetExhaustedError extends Error { constructor(m, dimension) { super(m); this.name = 'BudgetExhaustedError'; this.dimension = dimension; } }
 
 /** Side-effect classes whose effects are visible outside the run (the §9 FAILED_SIDE_EFFECTS_POSSIBLE /
@@ -31,7 +33,7 @@ export class BudgetExhaustedError extends Error { constructor(m, dimension) { su
 export const EXTERNAL_SIDE_EFFECTS = Object.freeze(['PERSISTENT_LOCAL', 'EXTERNAL_VISIBLE', 'DESTRUCTIVE']);
 const EXTERNAL = new Set(EXTERNAL_SIDE_EFFECTS);
 const WAITING = new Set(['HUMAN_DECISION', 'WAIT_EVENT_GATE']);
-const BUDGET_DIMENSIONS = new Set(['steps', 'wall', 'tokens', 'cost', 'toolCalls']);
+const BUDGET_DIMENSIONS = new Set(BUDGET_DIMS);
 /** How many node visits (any node, passthrough included) run between macrotask yields, so timers (cancel, UI) fire. */
 export const YIELD_EVERY_HOPS = 64;
 const macrotask = () => new Promise((res) => setTimeout(res, 0));
@@ -85,19 +87,50 @@ export function resolveExecutorKey(node, executors) {
  *  driver there is nobody to ask, so the answer is 'fail'. */
 export const defaultControl = { enter() {}, async checkpoint() {}, isCancelled: () => false, async decide() { return 'fail'; } };
 
-/** limits derived from the definition's budgets, tightened by an optional per-run override
- *  { maxSteps, maxWallMs, maxTokensTotal, maxCost, maxToolCalls } (Kotlin LoopBudget). 0 for tokens/cost/toolCalls
- *  means "none permitted"; 0 wall-clock means "no wall-clock limit declared". */
-export function effectiveLimits(def, override) {
-  const b = def.budgets || {};
-  const min = (a, c) => (a == null ? c : c == null ? a : Math.min(a, c));
-  return {
-    steps: min(Number.isFinite(b.steps) ? b.steps : null, override?.maxSteps ?? null),
-    wallMs: min(b.wallClockSeconds > 0 ? b.wallClockSeconds * 1000 : null, override?.maxWallMs ?? null),
-    tokens: min(Number.isFinite(b.tokens) ? b.tokens : null, override?.maxTokensTotal ?? null),
-    cost: min(typeof b.cost?.amount === 'number' ? b.cost.amount : null, override?.maxCost ?? null),
-    toolCalls: min(Number.isFinite(b.toolCalls) ? b.toolCalls : null, override?.maxToolCalls ?? null),
-  };
+/** Limits from the definition's budgets tightened by a per-run override (budget.js; WP-13, owner decision D2). */
+export { effectiveLimits };
+
+/** The back edges of the graph: edges into a node on the current path of a depth-first walk from the start node
+ *  (edges in definition order). Taking one starts a new round (budgets.rounds). */
+export function backEdgesOf(def) {
+  const out = new Map();
+  for (const e of def.edges || []) { if (!out.has(e.fromNodeId)) out.set(e.fromNodeId, []); out.get(e.fromNodeId).push(e); }
+  const back = new Set(); const state = new Map(); // 1 on the path, 2 done
+  const stack = [[def.startNodeId, 0]];
+  state.set(def.startNodeId, 1);
+  while (stack.length) {
+    const top = stack[stack.length - 1];
+    const es = out.get(top[0]) || [];
+    if (top[1] >= es.length) { state.set(top[0], 2); stack.pop(); continue; }
+    const e = es[top[1]++];
+    const st = state.get(e.toNodeId);
+    if (st === 1) back.add(e.edgeId);
+    else if (st == null) { state.set(e.toNodeId, 1); stack.push([e.toNodeId, 0]); }
+  }
+  return back;
+}
+const backEdges_ = backEdgesOf;
+
+/** Accumulates reportUsage calls of one attempt: counts add up; tier, provider, model and `measured` keep the first
+ *  value given (a later contradicting one makes the tier unknown); costs add up when they are the same kind (Money in
+ *  one currency, or legacy numbers) and become unreadable otherwise. */
+export function mergeUsage(acc, u) {
+  const out = acc ? { ...acc } : {};
+  const add = (k) => { if (u[k] != null && Number.isFinite(u[k])) out[k] = (out[k] ?? 0) + u[k]; };
+  add('tokensIn'); add('tokensOut'); add('toolCalls');
+  if (u.tier != null) out.tier = out.tier == null || out.tier === u.tier ? u.tier : 'mixed';
+  for (const k of ['provider', 'model', 'pricingKey']) if (u[k] != null && out[k] == null) out[k] = u[k];
+  if (u.measured != null) out.measured = out.measured === false ? false : !!u.measured;
+  if (u.estimated != null) out.estimated = out.estimated === false ? false : u.estimated;
+  if (Array.isArray(u.hosts)) out.hosts = [...new Set([...(out.hosts || []), ...u.hosts.map(String)])];
+  if (u.cost != null) {
+    const a = out.cost, b = u.cost;
+    if (a == null) out.cost = typeof b === 'object' ? { ...b } : b;
+    else if (typeof a === 'number' && typeof b === 'number') out.cost = a + b;
+    else if (a && b && typeof a === 'object' && typeof b === 'object' && a.currency === b.currency && Number.isSafeInteger(a.amountMinor) && Number.isSafeInteger(b.amountMinor)) out.cost = { amountMinor: a.amountMinor + b.amountMinor, currency: a.currency };
+    else out.cost = { unreadable: true };
+  }
+  return out;
 }
 
 function stepOutputText(o) { return typeof o === 'string' ? o : textOf(o); }
@@ -112,10 +145,13 @@ export class GraphRunner {
    * @param {Function} [cfg.sleep]         async (ms, signal) for retry backoff
    * @param {number}   [cfg.cancelGraceMs] how long to wait for an in-flight executor to settle after cancel; also the
    *                                       default grace for a failed or timed-out attempt (timeoutPolicy.graceSeconds)
+   * @param {PricingBook} [cfg.pricingBook] explicit per-model rates that price reported usage (pricing.js)
+   * @param {Function} [cfg.tierOf]        (node) => 'cloud' | 'on-device' | null: the tier the host binds the node to,
+   *                                       known before dispatch (an on-device node costs zero, reported or not)
    */
-  constructor({ executors = {}, gatewayPolicy = conditionGatewayPolicy, tokenCounter = null, now = Date.now, sleep = null, cancelGraceMs = 25 } = {}) {
+  constructor({ executors = {}, gatewayPolicy = conditionGatewayPolicy, tokenCounter = null, now = Date.now, sleep = null, cancelGraceMs = 25, pricingBook = null, tierOf = null } = {}) {
     this.executors = executors; this.gatewayPolicy = gatewayPolicy; this.tokenCounter = tokenCounter; this.now = now;
-    this.cancelGraceMs = cancelGraceMs;
+    this.cancelGraceMs = cancelGraceMs; this.pricingBook = pricingBook; this.tierOf = tierOf;
     this.sleep = sleep || ((ms, signal) => new Promise((res) => {
       if (!ms || ms < 0) return res();
       if (signal?.aborted) return res();
@@ -131,17 +167,30 @@ export class GraphRunner {
    * default hardCap*4), nodeVisitCap (visits of any one node; default hardCap*2), idempotencyKeyBase (prefix of the
    * per-visit ctx.idempotencyKey; LoopRunDriver passes the run id).
    *
+   * Budgets (§18, WP-13): limits are checked before each dispatch, after each step receipt (the terminal step included)
+   * and between retries; the wall clock is a deadline raced against the in-flight attempt, which is aborted. Every
+   * attempt's usage is charged whatever its outcome. With a money cap, an unknown or unmeasured cost stops the run
+   * (STOPPED_BUDGET, dimension cost, detail "cost unknown ..."). budgets.rounds bounds back-edge traversals. Extras:
+   * pricingBook and tierOf (override the constructor's), budgetPool ({ reserve(estimate), charge(usage), remaining() },
+   * a shared budget above this run, consulted on every check).
+   *
    * Hooks never break the "returns, never throws" contract: a throwing onStep or emit is logged ('hook:error') and the
    * run goes on; a throwing tokenCounter stops FAILED_SAFE; a throwing authorize stops STOPPED_POLICY.
    * @returns {Promise<GraphRunResult>}
    */
-  async run(def, objective, { hardCap = 24, params = {}, budget = null, onStep = null, signal = null, control = defaultControl, emit = () => {}, authorize = null, visitCap = null, nodeVisitCap = null, idempotencyKeyBase = 'run' } = {}) {
+  async run(def, objective, { hardCap = 24, params = {}, budget = null, onStep = null, signal = null, control = defaultControl, emit = () => {}, authorize = null, visitCap = null, nodeVisitCap = null, idempotencyKeyBase = 'run', pricingBook = null, tierOf = null, budgetPool = null } = {}) {
     const now = this.now;
     const runStart = now();
     const elapsed = () => now() - runStart;
     const steps = []; const attempts = []; const verifierResults = {}; const visits = {}; const outputs = {};
-    const usage = { tokensIn: null, tokensOut: null, tokens: 0, cost: 0, toolCalls: 0 };
+    const book = pricingBook || this.pricingBook || null;
+    const tierFn = tierOf || this.tierOf || null;
     const limits = effectiveLimits(def, budget);
+    if (!limits.currency && book?.currency) limits.currency = book.currency;
+    const meter = new UsageMeter(limits, { pool: budgetPool, now, runStart, steps: () => steps.length });
+    const attemptCharges = [];
+    let deprecationWarned = false;
+    let backEdges = 0;
     const maxVisits = Number.isFinite(visitCap) ? visitCap : hardCap * 4;
     const maxNodeVisits = Number.isFinite(nodeVisitCap) ? nodeVisitCap : hardCap * 2;
     let hops = 0;
@@ -173,7 +222,11 @@ export class GraphRunner {
         steps, stoppedBecause: stop.reason, reachedEnd: stop.kind === 'end', stop,
         totalTokensIn: ins.length ? ins.reduce((a, b) => a + b, 0) : null,
         totalTokensOut: outs.length ? outs.reduce((a, b) => a + b, 0) : null,
-        totalCost: usage.cost, toolCalls: usage.toolCalls, elapsedMs: elapsed(),
+        // totalCost: known spend in major units (legacy field, display only); totalCostMinor + currency are authoritative
+        totalCost: limits.currency ? toMajor(meter.costMinor, limits.currency) : meter.costMinor,
+        totalCostMinor: meter.costMinor, currency: limits.currency ?? null, costUnknown: meter.unknownCost,
+        usage: meter.summary(), attemptCharges: attemptCharges.slice(),
+        toolCalls: meter.toolCalls, elapsedMs: elapsed(),
         get finalOutput() { return steps.length ? steps[steps.length - 1].output : ''; },
         attempts, verifierResults, outputs, limits, visits: { ...visits }, totalVisits: hops, hookErrors, ...extra,
       };
@@ -187,22 +240,48 @@ export class GraphRunner {
     let current = byId.get(def.startNodeId);
     if (!current) return finish({ kind: 'invalid', reason: 'no start event' });
     const terminals = new Set(def.terminalNodeIds || []);
+    const backEdgeIds = backEdges_(def);
 
     let transcript = 'Objective:\n' + resolvedObjective + '\n';
     let lastOutput = '';
     let lastRole = null;
     const cancelled = () => !!(signal && signal.aborted) || ctl.isCancelled();
 
-    const budgetStop = (node) => {
-      if (limits.steps != null && steps.length >= limits.steps) return 'steps';
-      if (limits.wallMs != null && elapsed() >= limits.wallMs) return 'wall';
-      const zero = (lim, used, blocks) => lim === 0 ? (used > 0 || blocks) : (lim != null && used >= lim);
-      if (zero(limits.tokens, usage.tokens, node.category === 'MODEL_INFERENCE')) return 'tokens';
-      if (zero(limits.cost, usage.cost, false)) return 'cost';
-      if (zero(limits.toolCalls, usage.toolCalls, node.category === 'TYPED_TOOL')) return 'toolCalls';
-      return null;
+    const declaredTier = (node) => { if (!tierFn) return null; try { return tierFn(node) ?? null; } catch { return null; } };
+    // which dimensions a node spends, for the "0 means none permitted" rule before dispatch: a model node spends tokens
+    // and (unless the host binds it on-device) money; a typed tool spends a tool call
+    const blocksOf = (node) => ({
+      tokens: node.category === 'MODEL_INFERENCE',
+      cost: node.category === 'MODEL_INFERENCE' && declaredTier(node) !== 'on-device',
+      toolCalls: node.category === 'TYPED_TOOL',
+    });
+    const budgetStopOf = (x, nodeId) => ({ kind: 'budget', reason: stopReasonFor(x.dimension), dimension: x.dimension, ...(nodeId ? { nodeId } : {}), ...(x.detail ? { detail: x.detail } : {}), ...(x.costUnknown ? { costUnknown: true } : {}), ...(x.pool ? { pool: true } : {}) });
+    const snapshot = () => ({ steps: steps.length, tokens: meter.tokens, cost: limits.currency ? toMajor(meter.costMinor, limits.currency) : meter.costMinor, costMinor: meter.costMinor, costKnown: meter.unknownCost == null, toolCalls: meter.toolCalls, rounds: meter.rounds, elapsedMs: elapsed(), limits });
+
+    /** Charges one attempt's reported usage (whatever its outcome) to the run, once; later reports are charged as they come. */
+    const chargeAttempt = (node, buf, rec, extraTokens = null, late = false) => {
+      const u = buf.u ? { ...buf.u } : (extraTokens ? {} : null);
+      if (extraTokens) { u.tokensIn = extraTokens.tokensIn; u.tokensOut = extraTokens.tokensOut; if (u.measured == null && extraTokens.estimated != null) u.measured = !extraTokens.estimated; }
+      const r = resolveCost({ u, category: node.category, declaredTier: declaredTier(node), book, currency: limits.currency });
+      if (r.deprecated && !deprecationWarned) {
+        deprecationWarned = true;
+        safeEmit('usage:deprecated', { nodeId: node.nodeId, message: 'reportUsage({cost: number}) is read as major units of the budget currency; report { cost: { amountMinor, currency } } (owner decision D2)' });
+      }
+      const dispatched = rec ? rec.dispatched !== false : true;
+      const charge = {
+        nodeId: node.nodeId, attemptNumber: rec?.attemptNumber ?? null, category: node.category,
+        tokensIn: u?.tokensIn ?? null, tokensOut: u?.tokensOut ?? null,
+        toolCalls: u?.toolCalls ?? (node.category === 'TYPED_TOOL' && dispatched && !late ? 1 : 0),
+        tier: r.tier, provider: u?.provider ?? null, model: u?.model ?? node.config?.model ?? null, hosts: Array.isArray(u?.hosts) ? [...u.hosts] : [],
+        cost: r.cost, outcome: rec?.outcome ?? null, stepIndex: null, ...(late ? { late: true } : {}),
+      };
+      if (!late) meter.attempts++;
+      meter.charge(charge);
+      attemptCharges.push(charge);
+      buf.charge = charge; buf.charged = true;
+      if (rec && !late) rec.charge = charge;
+      return charge;
     };
-    const snapshot = () => ({ steps: steps.length, tokens: usage.tokens, cost: usage.cost, toolCalls: usage.toolCalls, elapsedMs: elapsed(), limits });
 
     while (current) {
       await ctl.checkpoint();
@@ -225,8 +304,8 @@ export class GraphRunner {
         safeEmit('node:passed', { nodeId: node.nodeId, round: visits[node.nodeId] });
       } else {
         if (steps.length >= hardCap) return finish({ kind: 'cap', reason: `hit step cap (${hardCap})`, dimension: 'steps' });
-        const dim = budgetStop(node);
-        if (dim) return finish({ kind: 'budget', reason: `budget:${dim}`, dimension: dim });
+        const pre = meter.exhausted('pre', blocksOf(node)) || meter.reserve({ nodeId: node.nodeId, category: node.category, tier: declaredTier(node), remaining: meter.remaining() });
+        if (pre) return finish(budgetStopOf(pre));
         const key = resolveExecutorKey(node, this.executors);
         if (!key) return finish({ kind: 'failure', reason: `no executor for node '${node.nodeId}'`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: 'no executor bound' });
 
@@ -252,22 +331,28 @@ export class GraphRunner {
         const waiting = WAITING.has(node.category);
         if (waiting) ctl.enter('WAITING_USER', `Waiting for ${node.category === 'HUMAN_DECISION' ? 'a decision' : 'an event'} at '${node.nodeId}'.`, node.nodeId);
 
-        const stepUsage = { tokensIn: null, tokensOut: null, cost: 0, toolCalls: null, estimated: null };
+        // usage is reported per attempt (ctx.reportUsage is bound to the attempt by #attempt) and charged when the attempt
+        // ends, whatever its outcome (runtime-06); a report after that is charged as it arrives
+        const report = (buf, rec) => (u = {}) => {
+          if (closed) { late('reportUsage', { nodeId: node.nodeId }); return; }
+          if (!u || typeof u !== 'object') return;
+          if (buf.charged) { chargeAttempt(node, { u: mergeUsage(null, u) }, rec, null, true); return; }
+          buf.u = mergeUsage(buf.u, u);
+        };
         const ctx = {
           signal, params, objective: resolvedObjective, node, round: visits[node.nodeId], role, now, emit: safeEmit,
           idempotencyKey: node.idempotencyMode === 'IDEMPOTENT_WITH_KEY' ? `${idempotencyKeyBase}:${node.nodeId}:${visits[node.nodeId]}` : null,
-          get usage() { return snapshot(); }, outputs,
-          reportUsage(u = {}) {
-            if (closed) { late('reportUsage', { nodeId: node.nodeId }); return; }
-            if (u.tokensIn != null) stepUsage.tokensIn = (stepUsage.tokensIn ?? 0) + u.tokensIn;
-            if (u.tokensOut != null) stepUsage.tokensOut = (stepUsage.tokensOut ?? 0) + u.tokensOut;
-            if (u.cost != null) stepUsage.cost += u.cost;
-            if (u.toolCalls != null) stepUsage.toolCalls = (stepUsage.toolCalls ?? 0) + u.toolCalls;
-            if (u.estimated != null) stepUsage.estimated = stepUsage.estimated === false ? false : u.estimated;
-          },
+          get usage() { return snapshot(); }, get remaining() { return meter.remaining(); }, outputs,
+          reportUsage: () => {},
+        };
+        const charging = {
+          report,
+          charge: (buf, rec) => chargeAttempt(node, buf, rec),
+          // between retries: a dispatch needs room in every dimension (and a known cost under a money cap)
+          recheck: () => meter.exhausted('pre', blocksOf(node)) || meter.reserve({ nodeId: node.nodeId, category: node.category, tier: declaredTier(node), remaining: meter.remaining(), retry: true }),
         };
 
-        const run = await this.#attempt(node, key, input, ctx, attempts, now, signal, ctl, cancelled, wallAc.signal, wallExpired);
+        const run = await this.#attempt(node, key, input, ctx, attempts, now, signal, ctl, cancelled, wallAc.signal, wallExpired, charging);
         if (waiting && !run.cancelled) {
           // HUMAN_DECISION_SUPPLIED only when the human/event node actually produced a result (runtime-14)
           const outcome = run.error || run.wall ? (run.timedOut ? 'TIMED_OUT' : run.wall ? 'NOT_SUPPLIED' : 'DISMISSED') : 'SUPPLIED';
@@ -275,7 +360,8 @@ export class GraphRunner {
           if (run.error) safeEmit(outcome === 'TIMED_OUT' ? 'human:timedOut' : 'human:dismissed', { nodeId: node.nodeId, message: run.error.message });
           else if (run.wall && run.timedOut) safeEmit('human:timedOut', { nodeId: node.nodeId, message: run.message });
         }
-        if (run.wall) return finish({ kind: 'budget', reason: 'budget:wall', dimension: 'wall', nodeId: node.nodeId });
+        if (run.wall) return finish({ kind: 'budget', reason: 'budget:wall', dimension: 'wall', nodeId: node.nodeId, inFlight: { nodeId: node.nodeId, sideEffectClass: node.sideEffectClass, settled: run.settled !== false } });
+        if (run.budget) return finish(budgetStopOf(run.budget, node.nodeId));
         if (run.cancelled) return finish({ kind: 'cancelled', reason: 'cancelled', inFlight: { nodeId: node.nodeId, sideEffectClass: node.sideEffectClass, settled: run.settled } });
         if (run.error) {
           const e = run.error;
@@ -287,21 +373,31 @@ export class GraphRunner {
         }
 
         const output = typeof run.output === 'string' ? run.output.trim() : run.output;
-        let tIn = stepUsage.tokensIn, tOut = stepUsage.tokensOut, est = stepUsage.estimated;
+        const su = run.buf.u || {};
+        let tIn = su.tokensIn ?? null, tOut = su.tokensOut ?? null, est = su.estimated ?? (su.measured != null ? !su.measured : null);
+        let counted = null;
         if (this.tokenCounter && tIn == null && tOut == null) {
           let tk;
           try { tk = await this.tokenCounter(node, input, output); } catch (e) {
+            chargeAttempt(node, run.buf, run.rec); // the attempt ran: its spend counts even though the run stops
             return finish({ kind: 'failure', reason: `token counter failed at '${node.nodeId}': ${e?.message ?? e}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: String(e?.message ?? e), hook: 'tokenCounter' });
           }
-          if (tk) { tIn = tk.inputTokens; tOut = tk.outputTokens; est = tk.estimated; }
+          if (tk) { tIn = tk.inputTokens; tOut = tk.outputTokens; est = tk.estimated; counted = { tokensIn: tIn, tokensOut: tOut, estimated: tk.estimated }; }
         }
-        if (tIn != null || tOut != null) usage.tokens += (tIn ?? 0) + (tOut ?? 0);
-        usage.cost += stepUsage.cost;
-        usage.toolCalls += stepUsage.toolCalls ?? (node.category === 'TYPED_TOOL' ? 1 : 0);
+        const charge = chargeAttempt(node, run.buf, run.rec, counted);
+        charge.stepIndex = steps.length;
+        const c = charge.cost;
 
         const step = {
-          index: steps.length, nodeId: node.nodeId, role, category: node.category, model: node.config?.model || null, output,
-          tokensIn: tIn, tokensOut: tOut, cost: stepUsage.cost || null, toolCalls: stepUsage.toolCalls ?? (node.category === 'TYPED_TOOL' ? 1 : null),
+          index: steps.length, nodeId: node.nodeId, role, category: node.category, model: su.model ?? node.config?.model ?? null, output,
+          tokensIn: tIn, tokensOut: tOut,
+          // cost: legacy major-unit number of measured spend (null when none); costMinor/currency/costState are authoritative
+          cost: c.state === 'priced' && c.minor > 0 ? (limits.currency ? toMajor(c.minor, limits.currency) : c.minor) : null,
+          costMinor: c.state === 'priced' ? c.minor : c.state === 'free' ? 0 : null, currency: limits.currency ?? null,
+          costState: c.state, costSource: c.source ?? null, costReason: c.reason ?? null,
+          tier: charge.tier, provider: charge.provider,
+          toolCalls: su.toolCalls ?? (node.category === 'TYPED_TOOL' ? 1 : null),
+          ...(node.category === 'TYPED_TOOL' ? { toolId: node.implementation?.capabilityId ?? node.implementation?.slotId ?? node.nodeId, hosts: charge.hosts } : {}),
           durationMs: run.durationMs, estimated: est ?? true, round: visits[node.nodeId], attempt: run.attempt,
         };
         steps.push(step);
@@ -321,6 +417,10 @@ export class GraphRunner {
         }
         transcript += `\n${role}:\n${stepOutputText(output)}\n`;
         lastOutput = output; lastRole = role;
+        // §18: limits are checked again after the step receipt, so an overrunning step (the terminal one included)
+        // stops the run instead of ending it as a success (runtime-04, analytics-03)
+        const post = meter.exhausted('post');
+        if (post) return finish(budgetStopOf(post, node.nodeId));
       }
 
       if (terminals.has(node.nodeId)) return finish({ kind: 'end', reason: 'reached end', terminalNodeId: node.nodeId });
@@ -345,6 +445,12 @@ export class GraphRunner {
           reason: picked.reason ?? null, // WP-03
         });
       }
+      // budgets.rounds (owner decision D2 amendment, consumers-15): a traversal back to an already visited node starts a
+      // new round; the round that would exceed the bound never starts
+      if (backEdgeIds.has(picked.edge.edgeId)) {
+        if (limits.rounds != null && meter.rounds + 1 > limits.rounds) return finish({ kind: 'budget', reason: stopReasonFor('rounds'), dimension: 'rounds', nodeId: node.nodeId, edgeId: picked.edge.edgeId });
+        backEdges++; meter.rounds = 1 + backEdges;
+      }
       current = byId.get(picked.edge.toNodeId);
       if (!current) return finish({ kind: 'dead-end', reason: `edge '${picked.edge.edgeId}' points at unknown node`, nodeId: node.nodeId });
     }
@@ -359,8 +465,12 @@ export class GraphRunner {
    *  - Retries are gated on retryableFailureClasses (empty = every class) and idempotencyMode: PURE retries freely,
    *    IDEMPOTENT_WITH_KEY retries with the same ctx.idempotencyKey, NOT_IDEMPOTENT asks the user (control.decide).
    *  - onTimeout ESCALATE_TO_USER asks the user (retry / fail) instead of failing.
-   *  - Cancellation is checked before every dispatch and after every backoff sleep. */
-  async #attempt(node, key, input, ctx, attempts, now, signal, control, cancelled, wallSignal = null, wallExpired = () => false) {
+   *  - Cancellation is checked before every dispatch and after every backoff sleep.
+   *  - The wall-clock budget is a deadline raced against the attempt: when it passes, the attempt is aborted (given the
+   *    cancel grace to settle) and the run stops budget:wall, so a pending HUMAN_DECISION is bounded too (R16).
+   *  - Every attempt's usage is charged when it ends, whatever its outcome (charging.charge); the budget is checked
+   *    again before a retry is dispatched (charging.recheck), so failed retries cannot spend past a cap (runtime-06). */
+  async #attempt(node, key, input, ctx, attempts, now, signal, control, cancelled, wallSignal = null, wallExpired = () => false, charging = null) {
     const exec = this.executors[key];
     const maxRetries = node.retryPolicy?.maxRetries ?? 0;
     const timeoutS = node.timeoutPolicy?.timeoutSeconds;
@@ -385,23 +495,31 @@ export class GraphRunner {
         dispatched: true, settled: true,
       };
       attempts.push(rec);
+      const buf = { u: null, charged: false };
+      const charge = () => { if (charging && !buf.charged) charging.charge(buf, rec); };
       const started = now();
       const attemptAc = new AbortController();
       const linkAbort = () => attemptAc.abort(signal?.reason);
       if (signal) { if (signal.aborted) linkAbort(); else signal.addEventListener('abort', linkAbort, { once: true }); }
       let cancelTimer = () => {}; let settled = false;
-      const p = Promise.resolve().then(() => exec(node, input, { ...ctx, signal: attemptAc.signal, attempt: n + 1 })).finally(() => { settled = true; });
+      const reportUsage = charging ? charging.report(buf, rec) : ctx.reportUsage;
+      const p = Promise.resolve().then(() => exec(node, input, { ...ctx, signal: attemptAc.signal, attempt: n + 1, reportUsage })).finally(() => { settled = true; });
       p.catch(() => {});
       const racers = [p.then((v) => ({ v }), (e) => ({ e }))];
       if (timeoutS > 0) racers.push(new Promise((res) => { cancelTimer = longTimeout(() => res({ e: new TimeoutError(`node '${node.nodeId}' timed out after ${timeoutS}s`), timeout: true }), timeoutS * 1000); }));
-      let abortListener;
+      let abortListener; let wallListener;
       if (signal) racers.push(new Promise((res) => {
         abortListener = () => res({ aborted: true });
         if (signal.aborted) abortListener(); else signal.addEventListener('abort', abortListener, { once: true });
       }));
+      if (wallSignal) racers.push(new Promise((res) => {
+        wallListener = () => res({ wall: true });
+        if (wallSignal.aborted) wallListener(); else wallSignal.addEventListener('abort', wallListener, { once: true });
+      }));
       const r = await Promise.race(racers);
       cancelTimer();
       if (signal && abortListener) signal.removeEventListener('abort', abortListener);
+      if (wallSignal && wallListener) wallSignal.removeEventListener('abort', wallListener);
       // runtime-10: the grace window yields to a cancel and to the wall-clock budget
       const waitSettle = async () => { if (!settled) await Promise.race([p.catch(() => {}), this.sleep(graceMs, stopSignal), onAbort(stopSignal)]); };
       if (r.aborted || (r.e && isAbortError(r.e) && cancelled())) {
@@ -409,12 +527,23 @@ export class GraphRunner {
         if (!settled) await Promise.race([p.catch(() => {}), this.sleep(this.cancelGraceMs)]);
         if (signal) signal.removeEventListener('abort', linkAbort);
         rec.outcome = 'FAILED'; rec.endedAtMs = now(); rec.settled = settled;
+        charge();
         return { cancelled: true, settled };
+      }
+      if (r.wall && !r.e) {
+        // R16: the wall-clock deadline passed with the attempt in flight: abort it and stop budget:wall
+        attemptAc.abort(new Error('wall-clock budget exhausted'));
+        if (!settled) await Promise.race([p.catch(() => {}), this.sleep(this.cancelGraceMs)]);
+        if (signal) signal.removeEventListener('abort', linkAbort);
+        rec.outcome = 'FAILED'; rec.endedAtMs = now(); rec.settled = settled;
+        charge();
+        return { wall: true, timedOut: false, settled, message: `wall-clock budget ran out while '${node.nodeId}' was in flight` };
       }
       if (!r.e) {
         if (signal) signal.removeEventListener('abort', linkAbort);
         rec.outcome = 'SUCCEEDED'; rec.endedAtMs = now();
-        return { output: r.v, durationMs: now() - started, attempt: n + 1 };
+        // charged by the caller after its token counter has run (the counts belong to this attempt)
+        return { output: r.v, durationMs: now() - started, attempt: n + 1, buf, rec };
       }
 
       // failed or timed out: stop the attempt and give it the grace window to settle
@@ -424,7 +553,9 @@ export class GraphRunner {
       if (signal) signal.removeEventListener('abort', linkAbort);
       rec.endedAtMs = now();
       rec.settled = settled; rec.dispatched = !(lastError instanceof NotDispatchedError);
-      const fail = (outcome, extra = {}) => { rec.outcome = outcome; return { error: lastError, timedOut: lastTimedOut, settled, notDispatched: lastError instanceof NotDispatchedError, ...extra }; };
+      rec.outcome = r.timeout ? 'TIMED_OUT' : 'FAILED';
+      charge();
+      const fail = (outcome, extra = {}) => { rec.outcome = outcome; if (rec.charge) rec.charge.outcome = outcome; return { error: lastError, timedOut: lastTimedOut, settled, notDispatched: lastError instanceof NotDispatchedError, ...extra }; };
       if (cancelled()) { rec.outcome = 'FAILED'; return { cancelled: true, settled }; }
       if (!settled && sideEffecting) {
         // never dispatch again over an attempt that may still be writing (runtime-02)
@@ -470,6 +601,10 @@ export class GraphRunner {
       }
       if (!retry) return fail(r.timeout ? 'TIMED_OUT' : 'FAILED');
       rec.outcome = r.timeout ? 'TIMED_OUT' : 'RETRIED';
+      if (rec.charge) rec.charge.outcome = rec.outcome;
+      // runtime-06: the failed attempt's spend is charged; a retry is a new dispatch and needs room in the budget
+      const exhausted = charging ? charging.recheck() : null;
+      if (exhausted) return { budget: exhausted, settled: true };
       retriesUsed++;
       const delay = node.retryPolicy?.backoff === 'EXPONENTIAL' ? base * 2 ** (retriesUsed - 1) : node.retryPolicy?.backoff === 'FIXED' ? base : 0;
       ctx.emit('node:retry', { nodeId: node.nodeId, attempt: n + 1, delayMs: delay, message: r.e.message, idempotencyKey: ctx.idempotencyKey ?? null });

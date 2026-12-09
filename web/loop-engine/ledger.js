@@ -2,7 +2,8 @@
    - RunLedger: the append-only runtime record of everything a run did (state changes, node starts/finishes, gateway
      decisions, budget snapshots). Entries are frozen on append; the only operation is `append`. This is the web
      equivalent of the tamper-evident intent behind Kotlin's ledger; it is in-memory and the host persists it.
-   - toLedgerEntries: port of Kotlin GraphRunLedger — one cost/usage entry per completed step.
+   - toLedgerEntries: port of Kotlin GraphRunLedger — one cost/usage entry per completed step, plus one per charged
+     attempt that did not become a step (WP-13).
    - toTreeNodes: port of Kotlin GraphRunLog — a run as a detached sub-tree (objective root, one node per step). */
 
 export class RunLedger {
@@ -20,53 +21,88 @@ export class RunLedger {
   toJSON() { return this.#entries.slice(); }
 }
 
-// ---- pricing (Kotlin PricingBook / UsagePricing)
+// ---- pricing: pricing.js is the one pricing path (WP-13); re-exported here for existing importers
+import { PricingBook, ON_DEVICE_PRICING, CONSERVATIVE_DEFAULT_PRICING, moneyMinor } from './pricing.js';
+export { PricingBook, ON_DEVICE_PRICING, CONSERVATIVE_DEFAULT_PRICING, moneyMinor };
 
-export const ON_DEVICE_PRICING = Object.freeze({ centsPer1kInput: 0, centsPer1kOutput: 0 });
-export const CONSERVATIVE_DEFAULT_PRICING = Object.freeze({ centsPer1kInput: 1, centsPer1kOutput: 3 });
+const TIER_OF_STEP = { cloud: 'CLOUD', 'on-device': 'ON_DEVICE' };
 
-export class PricingBook {
-  constructor(byModel = {}, fallback = CONSERVATIVE_DEFAULT_PRICING) { this.byModel = { ...byModel }; this.fallback = fallback; }
-  /** An explicit entry, else ON_DEVICE for a non-`cloud:` id, else the fallback. */
-  priceFor(modelId) {
-    if (Object.prototype.hasOwnProperty.call(this.byModel, modelId)) return this.byModel[modelId];
-    return String(modelId).startsWith('cloud:') ? this.fallback : ON_DEVICE_PRICING;
-  }
-  isExplicit(modelId) { return Object.prototype.hasOwnProperty.call(this.byModel, modelId); }
-  with(modelId, pricing) { return new PricingBook({ ...this.byModel, [modelId]: pricing }, this.fallback); }
-  without(modelId) { const m = { ...this.byModel }; delete m[modelId]; return new PricingBook(m, this.fallback); }
-  withFallback(pricing) { return new PricingBook(this.byModel, pricing); }
-}
-
-/** Integer minor units, each direction floored separately (22*300/1000 -> 6, 6*1500/1000 -> 9: 15). */
-export function moneyMinor(tokensIn, tokensOut, pricing) {
-  return Math.floor((tokensIn * pricing.centsPer1kInput) / 1000) + Math.floor((tokensOut * pricing.centsPer1kOutput) / 1000);
-}
-
-/** One LedgerEntry per completed step, correlated 1:1 with `treeNodes` (objective root first, then one per step).
- *  Cloud (estimated === false) steps are priced through `pricingBook`; on-device steps are never priced; a model
- *  that cannot be resolved to a tokenizer id is priced as on-device — never an invented number. */
+/**
+ * One LedgerEntry per completed step, correlated 1:1 with `treeNodes` (objective root first, then one per step), then
+ * one row per attempt that did not become a step (failed, retried, timed out, abandoned) and still reported usage, so
+ * the ledger accounts for every charge the runner made (runtime-06).
+ *
+ * WP-13 (analytics-06/07, consumers-04):
+ *  - tier comes from the step (the executor's or the host's declaration), never from `estimated`; a step with no
+ *    declared tier is UNKNOWN, not ON_DEVICE;
+ *  - `measuredCostMinor` is the runner's own resolved cost (the same value the budget enforced), so the ledger and the
+ *    runner total agree; `estCostMinor` is that cost when known, else the book's estimate for a cloud step;
+ *  - a price from the book's fallback is a placeholder: flagged `costSource: 'placeholder'` and never in
+ *    measuredCostMinor (use measuredTotalMinor() to sum);
+ *  - a typed-tool step is a tool row (Kotlin toolEntry): zero tokens and money, provider 'network' when it names
+ *    hosts, model `tool:<id>@<hosts>`, so egress is auditable from the ledger.
+ */
 export function toLedgerEntries(result, treeNodes, { loopId = null, runId, projectId = null, timestampMillis = 0, pricingBook = new PricingBook(), resolveTokenizerId = (id) => id } = {}) {
   const stepNodes = treeNodes.slice(1);
-  return result.steps.map((step, i) => {
-    const tier = step.estimated ? 'ON_DEVICE' : 'CLOUD';
-    let estCostMinor = 0;
-    if (tier === 'CLOUD') {
-      const tid = resolveTokenizerId(step.model);
-      const pricing = tid != null ? pricingBook.priceFor(tid) : ON_DEVICE_PRICING;
-      estCostMinor = moneyMinor(step.tokensIn ?? 0, step.tokensOut ?? 0, pricing);
+  const currency = result.currency ?? null;
+  const base = (nodeId) => ({ timestampMillis, projectId, chatId: runId, nodeId, surface: 'loop', loopId, currency });
+  const rows = result.steps.map((step, i) => {
+    const rowId = stepNodes[i]?.id ?? `${runId}:${step.index}`;
+    if (step.category === 'TYPED_TOOL') {
+      const hosts = Array.isArray(step.hosts) ? step.hosts : [];
+      const measured = step.costState === 'priced' ? step.costMinor : 0;
+      return {
+        ...base(rowId), model: `tool:${step.toolId ?? step.nodeId}${hosts.length ? `@${hosts.join(',')}` : ''}`,
+        provider: hosts.length ? 'network' : 'tool', tier: 'ON_DEVICE', inputTokens: 0, outputTokens: 0,
+        estCostMinor: measured, measuredCostMinor: measured, costSource: step.costState === 'priced' ? 'measured' : 'free',
+        latencyMs: Math.max(0, step.durationMs ?? 0), estimated: false, status: 'COMPLETE', attempt: step.attempt ?? 1,
+      };
     }
+    const tier = TIER_OF_STEP[step.tier] ?? 'UNKNOWN';
+    let est = 0; let measured = 0; let costSource;
+    if (step.costState === 'priced') { est = measured = step.costMinor; costSource = 'measured'; }
+    else if (step.costState === 'free' || tier === 'ON_DEVICE') costSource = 'free';
+    else if (tier === 'CLOUD') {
+      const tid = resolveTokenizerId(step.model);
+      const src = tid != null ? pricingBook.sourceFor(tid) : 'on-device';
+      est = src === 'on-device' ? 0 : moneyMinor(step.tokensIn ?? 0, step.tokensOut ?? 0, pricingBook.priceFor(tid));
+      costSource = src === 'explicit' ? 'explicit' : src === 'placeholder' ? 'placeholder' : 'unknown';
+    } else costSource = 'unknown';
     return {
-      timestampMillis, projectId, chatId: runId, nodeId: stepNodes[i]?.id ?? `${runId}:${step.index}`,
-      model: step.model ?? step.role, provider: tier === 'ON_DEVICE' ? 'on-device' : 'cloud', tier,
+      ...base(rowId), model: step.model ?? step.role, provider: step.provider ?? (tier === 'ON_DEVICE' ? 'on-device' : tier === 'CLOUD' ? 'cloud' : 'unknown'), tier,
       inputTokens: Math.max(0, step.tokensIn ?? 0), outputTokens: Math.max(0, step.tokensOut ?? 0),
-      estCostMinor: Math.max(0, estCostMinor), latencyMs: Math.max(0, step.durationMs), estimated: step.estimated,
-      status: 'COMPLETE', surface: 'loop', loopId,
+      estCostMinor: Math.max(0, est), measuredCostMinor: Math.max(0, measured), costSource,
+      latencyMs: Math.max(0, step.durationMs ?? 0), estimated: step.estimated, status: 'COMPLETE', attempt: step.attempt ?? 1,
     };
   });
+  for (const c of result.attemptCharges || []) {
+    if (c.stepIndex != null) continue; // already a step row
+    const priced = c.cost?.state === 'priced';
+    const tier = TIER_OF_STEP[c.tier] ?? (c.category === 'TYPED_TOOL' ? 'ON_DEVICE' : 'UNKNOWN');
+    rows.push({
+      ...base(`${runId}:attempt:${c.nodeId}:${c.attemptNumber ?? 0}${c.late ? ':late' : ''}`), model: c.model ?? c.nodeId,
+      provider: c.provider ?? (tier === 'ON_DEVICE' ? 'on-device' : tier === 'CLOUD' ? 'cloud' : 'unknown'), tier,
+      inputTokens: Math.max(0, c.tokensIn ?? 0), outputTokens: Math.max(0, c.tokensOut ?? 0),
+      estCostMinor: priced ? c.cost.minor : 0, measuredCostMinor: priced ? c.cost.minor : 0,
+      costSource: priced ? 'measured' : c.cost?.state === 'free' ? 'free' : 'unknown',
+      latencyMs: 0, estimated: null, status: c.outcome === 'RETRIED' ? 'RETRIED' : c.outcome === 'TIMED_OUT' ? 'TIMED_OUT' : 'FAILED', attempt: c.attemptNumber ?? null,
+    });
+  }
+  return rows;
 }
 
+/** Sum of measured money over ledger rows (placeholders and estimates excluded): equals the runner's totalCostMinor. */
+export function measuredTotalMinor(entries) { return entries.reduce((a, e) => a + (e.measuredCostMinor || 0), 0); }
+
 export const TAG = Object.freeze({ RUN: 'loopRunId', LOOP: 'loopId', ROLE: 'nodeRole', STEP: 'stepIndex', NODE: 'nodeId', STOPPED: 'stoppedBecause' });
+/** Read aliases (owner decision D3: emit nodeId, read nodeId and Kotlin's bpmnNodeId). */
+export const TAG_READ_ALIASES = Object.freeze({ [TAG.NODE]: ['nodeId', 'bpmnNodeId'] });
+/** Reads a tag from tree-node metadata through its aliases (the emitted key first). */
+export function readTag(metadata, tag) {
+  if (!metadata) return undefined;
+  for (const k of TAG_READ_ALIASES[tag] || [tag]) if (metadata[k] !== undefined) return metadata[k];
+  return undefined;
+}
 
 /** Detached sub-tree: objective root (parentId null) then one assistant node per step, chained in order. */
 export function toTreeNodes(objective, result, { loopRunId, loopId = null, now = 0, idGen }) {

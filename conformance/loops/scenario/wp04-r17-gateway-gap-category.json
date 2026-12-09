@@ -6,7 +6,7 @@
     "jvm": "xfail:WP-17",
     "forge": "xfail:WP-09"
   },
-  "notes": "[runtime-15 R17] A runtime gateway gap is a node failure without side effects, not VALIDATION_FAILURE.",
+  "notes": "[runtime-15 R17] A runtime gateway gap is a node failure without side effects, not VALIDATION_FAILURE. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
   "input": {
     "format": "loop-scenario/1",
     "surface": "driver",
@@ -287,6 +287,11 @@
           "return": "meh"
         }
       ]
+    },
+    "options": {
+      "tiers": {
+        "MODEL_INFERENCE": "on-device"
+      }
     }
   },
   "expected": {

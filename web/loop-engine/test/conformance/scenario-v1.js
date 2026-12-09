@@ -10,7 +10,8 @@
 //   surface     "driver" (LoopRunDriver.start) | "runner" (GraphRunner.run, no preflight)
 //   definition  a LoopDefinition v2
 //   objective, params
-//   options     { hardCap, budget, visitCap, nodeVisitCap, cancelGraceMs }
+//   options     { hardCap, budget, visitCap, nodeVisitCap, cancelGraceMs, tiers }  tiers (WP-13): { <executor key>: 'cloud' |
+//               'on-device' }, the host's tier binding (tierOf); an on-device node costs zero
 //   executors   { <executor key>: [step, ...] }  one step per call, the last step repeats. A step is
 //                 { "return": v } | { "throw": {name, message, failureClass?, dimension?} } | { "hang": true }
 //               plus optional "delayMs" (before returning/throwing) and "cooperative" (reject with AbortError when
@@ -31,6 +32,7 @@
 //   idempotencyNode, ledgerHas [event type, ...]
 
 const SCRATCH = Symbol('scratch');
+import { tierOfFrom, ledgerView } from './scenario-harness.js';
 
 function makeError(spec, engine) {
   const msg = spec.message ?? 'scripted failure';
@@ -111,7 +113,7 @@ export async function observeScenarioV1(inp, engine) {
     for (const a of inp.actions || []) if (a.afterMs != null) timers.push(setTimeout(() => fire(a), a.afterMs));
     const res = await withTimeout(runner.run(inp.definition, inp.objective ?? 'go', {
       hardCap: opt.hardCap ?? 24, params: inp.params || {}, budget: opt.budget || null, signal: ac.signal,
-      visitCap: opt.visitCap ?? null, nodeVisitCap: opt.nodeVisitCap ?? null,
+      visitCap: opt.visitCap ?? null, nodeVisitCap: opt.nodeVisitCap ?? null, tierOf: opt.tiers ? tierOfFrom(opt.tiers) : null,
       onStep: hooks.onStep === 'throw' ? thrower('onStep') : null, authorize: hooks.authorize === 'throw' ? thrower('authorize') : null,
     }));
     for (const t of timers) clearTimeout(t);
@@ -120,6 +122,7 @@ export async function observeScenarioV1(inp, engine) {
       stopKind: res.stop.kind, dimension: res.stop.dimension ?? null, reachedEnd: res.reachedEnd, visits: res.visits,
       calls: meter.calls, maxConcurrent: meter.maxConcurrent, callsAfterCancel: meter.callsAfterCancel, elapsedMs: Date.now() - t0,
       hookErrors: res.hookErrors.length, attemptOutcomes: res.attempts.map((a) => a.outcome), detail: res.stoppedBecause,
+      ledgerAgrees: ledgerView(res).agrees,
     };
   } else {
     const ext = inp.signal ? new AbortController() : null;
@@ -128,7 +131,7 @@ export async function observeScenarioV1(inp, engine) {
     const seam = (v) => v === 'pending' ? () => new Promise(() => {}) : v === 'throw' ? thrower('seam') : v === false ? () => false : undefined;
     const handle = driver.start(inp.definition, inp.objective ?? 'go', {
       hardCap: opt.hardCap ?? 24, params: inp.params || {}, budget: opt.budget || null, signal: ext?.signal,
-      visitCap: opt.visitCap ?? null, nodeVisitCap: opt.nodeVisitCap ?? null,
+      visitCap: opt.visitCap ?? null, nodeVisitCap: opt.nodeVisitCap ?? null, tierOf: opt.tiers ? tierOfFrom(opt.tiers) : null,
       onStep: hooks.onStep === 'throw' ? thrower('onStep') : null, authorize: hooks.authorize === 'throw' ? thrower('authorize') : null,
       resolveBinding: seam(hooks.resolveBinding), resolveAuthority: seam(hooks.resolveAuthority),
     });
@@ -164,6 +167,7 @@ export async function observeScenarioV1(inp, engine) {
       nodeAttempts: run.nodeAttempts, ledgerTypes: handle.ledger.entries ? handle.ledger.entries.map((e) => e.type) : (handle.ledger.events || []).map((e) => e.type),
       schemaProblems: engine.validateJsonSchema(engine.loopRunSchema, run),
       transitionProblems: engine.checkEventSequence(run.eventLog),
+      ledgerAgrees: result ? ledgerView(result).agrees : true,
     };
   }
   return { format: 'loop-scenario/1', observed, keys: meter.keys, problems: [] };
@@ -192,5 +196,7 @@ export function checkScenarioV1(exp, obs, inp) {
   // every driver scenario must also produce a schema-valid LoopRun with a legal §9 event sequence
   if (observed.schemaProblems?.length) problems.push(`LoopRun schema: ${JSON.stringify(observed.schemaProblems.slice(0, 3))}`);
   if (observed.transitionProblems?.length) problems.push(`event sequence: ${observed.transitionProblems.join('; ')}`);
+  // WP-13: the runner's money total equals the ledger's measured sum in every scenario
+  if (observed.ledgerAgrees === false) problems.push('ledger invariant: runner totalCostMinor differs from the ledger measured sum');
   return problems;
 }

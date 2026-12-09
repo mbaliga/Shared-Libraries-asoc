@@ -58,6 +58,47 @@ are a minor bump.
   `parseEngineRange`, `satisfiesEngineRange`, `deviceOsProfileIssue`, `COMPAT_AXES`, `COMPAT_CODES`,
   `REMEDIATION_TYPES`, `ENGINE_RANGE_GRAMMAR`, `COMPAT_REPORT_SCHEMA_VERSION`, `loopCompatibilityReportSchema`.
   `jsonschema.js` now enforces `contains` and `maxItems`. Corpus: 37 `compat` vectors (new kind handler).
+## Unreleased (WP-13: money, budgets, pricing, ledger)
+
+Owner decisions D2 (money) and D3 (run-log tag) are approved; the version bump is left to the integrator.
+
+- **Money (D2).** `{ amountMinor, currency }` in ISO 4217 minor units (`budget.js`: `money`, `toMinor`, `toMajor`,
+  `currencyExponent`, `budgetCostOf`). `budgets.cost.amountMinor` is read first, the legacy `amount` (integer major
+  units, decimal string or legacy fraction) converted exactly. No exchange rate: a cost in another currency is unknown.
+- **Budgets (§18; runtime-04/05/06, analytics-02/03, parity-03, R1, R2, R6, R16).** Checked before dispatch, after every
+  step receipt (the terminal step included) and before each retry; the wall clock is a deadline raced against the
+  in-flight attempt (a waiting `HUMAN_DECISION` is bounded); every attempt is charged whatever its outcome; with a money
+  cap an unknown or unmeasured cost stops the run (Kotlin `StepCost` semantics); a zero money cap blocks a model node the
+  host has not bound on-device; `budgets.rounds` bounds back edges (consumers-15); `ctx.remaining`; `budgetPool`.
+- **Pricing (`pricing.js`).** The one pricing path: `PricingBook` (moved from `ledger.js`, re-exported there; gains a
+  currency and `sourceFor`), `priceStep` (Kotlin `StepPricing.price`), `resolveCost`. Hosts may pass `pricingBook` and
+  `tierOf(node)` to `GraphRunner` / `LoopRunDriver` (constructor or per run).
+- **Ledger (analytics-06/07, consumers-04).** Tier from the step, never from `estimated`; runner cost and ledger
+  measured cost are one value; placeholder prices flagged; tool rows; rows for failed and retried attempts;
+  `measuredTotalMinor`; D3 `readTag` reads `nodeId` and `bpmnNodeId`.
+- **Records.** `GraphRunResult`: `totalCostMinor`, `currency`, `costUnknown`, `usage`, `attemptCharges`; step `tier`,
+  `costMinor`, `costState`, `costSource`. `LoopRun.usage` and `nodeAttempts[].usage`. Recordings carry the money outcome
+  so replay reproduces a money stop.
+- **Stop reasons.** Structured `{ kind: 'budget', dimension, detail?, costUnknown? }`, `parseStopReason` and the
+  `STOP_REASON_ALIASES` table (`budget:spend` and Kotlin's unknown-cost reason map to `cost`); new dimension `rounds`.
+- **New exports:** `money`, `isMoney`, `toMinor`, `toMajor`, `currencyExponent`, `budgetCostOf`, `moneyBudgetIssue`,
+  `UsageMeter`, `MoneyError`, `ISO4217_EXPONENTS`, `BUDGET_STOP_DIMENSIONS`, `STOP_REASON_ALIASES`,
+  `UNKNOWN_COST_STOP_REASON`, `parseStopReason`, `stopReasonFor`, `normalizeTier`, `priceStep`, `resolveCost`,
+  `pricingKeys`, `measuredTotalMinor`, `readTag`, `TAG_READ_ALIASES`, `mergeUsage`.
+- **Behaviour changes a host sees.** A model executor must report its cost or tier (or the host binds it with
+  `tierOf`): with the money cap every v2 definition declares, an unmeasured model step now stops the run
+  `STOPPED_BUDGET`. A run whose last step overruns a limit ends `STOPPED_BUDGET`, not `SUCCEEDED_*`. Ledger rows of
+  steps without a declared tier are `UNKNOWN`, no longer `ON_DEVICE`. `reportUsage({cost: number})` still works (major
+  units, `usage:deprecated` event). Forge: every executor path that makes no model call (the designer's over-budget
+  skip, a skipped critic) must report `{ cost: 0 }` or `{ tier: 'on-device' }`; with that one change Forge's loop tests
+  pass on this engine (checked in a scratch copy; the Forge change itself is WP-19).
+- **Corpus.** Vectors `budget/wp13-*`, `budget/kotlin-*` (Kotlin `MoneyBudgetTest`), `budget/d2-*`,
+  `budget/resolve-cost-*`, `budget/stop-reason-*`, and the first `ledger/*` vectors (new handler `kinds/ledger.js`);
+  `budget` gains pure operations (`input.op`). R1, R2, R6 and R16 flip to pass. The scripted-run harnesses take
+  `options.tiers` and report `detail`, `totalCostMinor`, `currency`, `costUnknown`, `usageCost`, `ledgerMeasuredMinor`
+  and `ledgerAgrees`; every scripted vector is checked for runner total = ledger measured sum. 35 existing `scenario`
+  and `replay` vectors whose scripted model executors report no cost gain `options.tiers: {MODEL_INFERENCE: on-device}`
+  (input only; no `expected` changed), and the unit-test mocks report the on-device tier, for the same reason.
 
 ## 1.1.0
 
