@@ -22,8 +22,9 @@ export async function replayRun(def, recording, { driver = null, ...opts } = {})
   return out;
 }
 
-/** Differences between a recording and a replayed execute() result (empty = identical behaviour). */
-export function compareRuns(recording, replayed) {
+/** Differences between a recording and a replayed execute() result (empty = identical behaviour). With `usage` (the
+ *  default) each step's tokens, tool calls and money outcome are compared too (durations are not: a replay is fast). */
+export function compareRuns(recording, replayed, { usage = true } = {}) {
   const diffs = [];
   const a = recording.steps, b = replayed.result.steps;
   if (a.length !== b.length) diffs.push(`step count ${a.length} vs ${b.length}`);
@@ -31,7 +32,87 @@ export function compareRuns(recording, replayed) {
     if (a[i].nodeId !== b[i].nodeId) diffs.push(`step ${i}: node ${a[i].nodeId} vs ${b[i].nodeId}`);
     else if (JSON.stringify(a[i].output) !== JSON.stringify(b[i].output)) diffs.push(`step ${i}: output differs`);
   }
+  // WP-15 (analytics-13): usage is part of behaviour; a replay that reproduces the steps but not their usage has drifted
+  if (usage) for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i].nodeId === b[i].nodeId) diffs.push(...usageDrift(i, a[i], b[i]));
   if (JSON.stringify(recording.gateways) !== JSON.stringify(replayed.recording.gateways)) diffs.push('gateway decisions differ');
   if (recording.stoppedBecause !== replayed.result.stoppedBecause) diffs.push(`stop reason '${recording.stoppedBecause}' vs '${replayed.result.stoppedBecause}'`);
   return diffs;
+}
+
+/** The money class of a recorded or replayed step: 'priced' | 'free' | 'unpriced' (unknown or not measured), or null
+ *  for a recording made before WP-13 (no costState). Replay re-reports an unmeasured step as unmeasured usage, so
+ *  'unknown' and 'not-measured' are the same class. */
+const costClass = (s) => (s.costState == null ? null : s.costState === 'unknown' || s.costState === 'not-measured' ? 'unpriced' : s.costState);
+
+function usageDrift(i, r, p) {
+  const out = [];
+  for (const k of ['tokensIn', 'tokensOut']) if ((r[k] ?? null) !== (p[k] ?? null)) out.push(`step ${i}: usage ${k} ${r[k] ?? null} vs ${p[k] ?? null}`);
+  if (r.toolCalls != null && p.toolCalls != null && r.toolCalls !== p.toolCalls) out.push(`step ${i}: usage toolCalls ${r.toolCalls} vs ${p.toolCalls}`);
+  const rc = costClass(r), pc = costClass(p);
+  if (rc != null && pc != null) {
+    if (rc !== pc) out.push(`step ${i}: usage cost ${rc} vs ${pc}`);
+    else if (rc === 'priced' && (r.costMinor !== p.costMinor || (r.currency ?? null) !== (p.currency ?? null))) out.push(`step ${i}: usage cost ${r.costMinor} ${r.currency ?? ''} vs ${p.costMinor} ${p.currency ?? ''}`.replace(/ +/g, ' '));
+  }
+  return out;
+}
+
+/**
+ * What-if replay (WP-15, analytics-13): would this recorded run have stopped under a different budget, and where?
+ * Replays the recording through the driver with `budget` (a WP-13 per-run override: maxCostMinor, maxTokensTotal,
+ * maxToolCalls, maxSteps, maxWallMs, maxRounds, ...) on a virtual clock that advances by each recorded step's
+ * durationMs, so the wall-clock what-if uses the recorded durations. A budget stop is the answer, not a divergence:
+ *   { wouldStop, stopsEarlier, wouldStopAt, phase, dimension, reason, detail, spendAtStop, stepsRun, recordedSteps,
+ *     runState, category, beyondRecording, recorded }
+ * wouldStopAt is the index of the recorded step at which the run stops: phase 'before-step' (that step would never be
+ * dispatched) or 'after-step' (it ran and overran the budget). beyondRecording: the budget is looser than whatever
+ * ended the recorded run, so the run would go on past what was recorded (what happens next is unknown).
+ * Spend counts recorded steps; failed attempts are not in a recording. A changed definition, or a replay that departs
+ * from the recording before the budget stops it, still throws ReplayDivergenceError.
+ */
+export async function replayWhatIf(def, recording, { budget = null, hardCap = 24 } = {}) {
+  if (!recording || recording.format !== 'loop-recording/1') throw new ReplayDivergenceError('not a loop recording');
+  const d = (await semanticDigest(def)).digest;
+  if (recording.definitionDigest !== d) throw new ReplayDivergenceError(`definition changed since the recording (${recording.definitionDigest} vs ${d})`);
+  let clock = 0;
+  const rec = recording.steps || [];
+  const drv = new LoopRunDriver({ now: () => clock, idGenerator: () => 'run_whatif' });
+  const out = await drv.execute(def, recording.objective, {
+    params: recording.params, budget, hardCap, replay: recording,
+    onStep: (step) => { const ms = rec[step.index]?.durationMs; clock += Number.isFinite(ms) && ms > 0 ? ms : 0; },
+  });
+  const res = out.result;
+  if (!res) throw new ReplayDivergenceError(`what-if replay did not run: ${out.run.terminalReason?.detail ?? out.run.runState}`);
+  const steps = res.steps;
+  const n = steps.length;
+  // the what-if run must be a prefix of the recording up to the point where the budget stops it
+  const diffs = [];
+  for (let i = 0; i < Math.min(n, rec.length); i++) {
+    if (rec[i].nodeId !== steps[i].nodeId) diffs.push(`step ${i}: node ${rec[i].nodeId} vs ${steps[i].nodeId}`);
+    else if (JSON.stringify(rec[i].output) !== JSON.stringify(steps[i].output)) diffs.push(`step ${i}: output differs`);
+    else diffs.push(...usageDrift(i, rec[i], steps[i]));
+  }
+  const got = out.recording?.gateways || [];
+  const want = recording.gateways || [];
+  if (JSON.stringify(got) !== JSON.stringify(want.slice(0, got.length))) diffs.push('gateway decisions differ');
+  const stop = res.stop || {};
+  const beyondRecording = stop.kind === 'failure' && /replay: no recorded output left/.test(stop.message || '') && n >= rec.length;
+  if (diffs.length || (n > rec.length)) throw new ReplayDivergenceError('what-if replay diverged: ' + (diffs.join('; ') || `ran ${n} steps, ${rec.length} recorded`));
+  const budgetStop = stop.kind === 'budget' || stop.kind === 'cap';
+  const after = budgetStop && stop.kind === 'budget' && stop.nodeId != null && stop.dimension !== 'rounds';
+  const wouldStopAt = budgetStop ? (after ? n - 1 : n) : null;
+  const same = n === rec.length && res.stoppedBecause === recording.stoppedBecause;
+  const u = res.usage || {};
+  return {
+    wouldStop: budgetStop,
+    stopsEarlier: budgetStop && !same && (n < rec.length || res.stoppedBecause !== recording.stoppedBecause),
+    wouldStopAt, phase: budgetStop ? (after ? 'after-step' : 'before-step') : null,
+    dimension: budgetStop ? stop.dimension ?? null : null, reason: res.stoppedBecause, detail: stop.detail ?? null,
+    spendAtStop: {
+      costMinor: res.totalCostMinor ?? 0, currency: res.currency ?? null, costKnown: res.costUnknown == null,
+      tokensIn: u.tokensIn ?? null, tokensOut: u.tokensOut ?? null, toolCalls: res.toolCalls ?? 0, steps: n, elapsedMs: clock,
+    },
+    stepsRun: n, recordedSteps: rec.length, runState: out.run.runState, category: out.run.terminalReason?.category ?? null,
+    beyondRecording, sameAsRecorded: same,
+    recorded: { stoppedBecause: recording.stoppedBecause ?? null },
+  };
 }

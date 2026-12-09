@@ -1,0 +1,115 @@
+// The `experiment` kind (WP-15; owner decision D8). Input forms, by input.op:
+//   run (default)  { experiment: { ...runExperiment spec, arms: [{ armId, definition | loopRef (+ digest), params?, budget?,
+//                    estimates?, executors: { key: [attempt, ...] }, tiers?: { key: tier }, prices?: { entries, currency } }] },
+//                    loops?: { ref: definition } }
+//                  Executors are scripted as in the scenario harness (attempt { delayMs?, usage?, return | throw }); the
+//                  n-th call of a key within an arm uses entry n (the last repeats), counted across that arm's trials.
+//                  -> { status, preflight: {ok, reasons, warnings, perArm}, spend, withinCap, arms: { armId: { status,
+//                       stopCategory, runStates, categories, counted, notStarted, n, passRate, score, cost } },
+//                       schedule: [[armId, trial, started]], ranking, winner, clear, basis, reason, stoppedBecause,
+//                       schemaErrors (the record against loop-experiment.schema.json), runsValid (every LoopRun against
+//                       loop-run.schema.json), realStates (each record run state equals its LoopRun's runState) }
+//   schedule       { armIds, trials, seed }                         -> { schedule: [[armId, trial]] }
+//   interval       { wilson: [k, n] } | { mean: [x, ...] }          -> the interval
+//   compare        { arms: [{ armId, passed, n, scores?, costs?, unknownCost? }] } -> { ranking, winner, clear, basis }
+//   whatIf         a scripted run (corpus README "Scripted runs") plus { whatIf: { budget, hardCap? } }
+//                  -> { run: {runState, steps, totalCostMinor}, whatIf: replayWhatIf(...) } or { whatIf: { error } }
+//   validateRecord { record }                                       -> { valid, errors: [path] }
+import {
+  runExperiment, experimentSchedule, wilsonInterval, meanInterval, percentile, compareArms, validateExperimentRecord,
+  replayWhatIf, LoopRunDriver, PricingBook, loopRunSchema, validateJsonSchema,
+} from '../../../index.js';
+import { tierOfFrom } from '../scenario-harness.js';
+
+export const isolate = true;
+
+function scripted(executors) {
+  const calls = {};
+  const out = {};
+  for (const [key, script] of Object.entries(executors || {})) {
+    out[key] = (_node, _in, ctx) => {
+      const n = calls[key] = (calls[key] || 0) + 1;
+      const a = script[Math.min(n - 1, script.length - 1)] || {};
+      return new Promise((resolve, reject) => setTimeout(() => {
+        if (a.usage && ctx?.reportUsage) ctx.reportUsage(a.usage);
+        if (a.throw) { const e = new Error(a.throw.message || 'scripted failure'); if (a.throw.name) e.name = a.throw.name; reject(e); }
+        else resolve(a.return === undefined ? 'ok' : a.return);
+      }, a.delayMs || 0));
+    };
+  }
+  return out;
+}
+
+const bookOf = (p) => (p ? new PricingBook(p.entries || {}, p.fallback || undefined, { currency: p.currency || 'USD' }) : null);
+
+function statsFrom(a) {
+  const costs = a.costs || [];
+  return {
+    armId: a.armId,
+    stats: {
+      n: a.n, passed: a.passed, passRate: wilsonInterval(a.passed, a.n), score: meanInterval(a.scores || []),
+      cost: { measuredMinor: costs.reduce((x, y) => x + y, 0), currency: 'USD', unknownCount: a.unknownCost || 0, perRun: meanInterval(costs) },
+    },
+  };
+}
+
+async function runOp(input) {
+  const x = input.experiment || {};
+  const arms = (x.arms || []).map((a) => {
+    const { executors, tiers, prices, ...rest } = a;
+    return { ...rest, binding: { ref: a.bindingRef ?? null, executors: scripted(executors), tierOf: tiers ? tierOfFrom(tiers) : null, pricingBook: bookOf(prices) } };
+  });
+  const loops = input.loops || {};
+  const { record, runs } = await runExperiment({ ...x, arms }, { resolveLoop: async (ref) => loops[ref] ?? null, cancelGraceMs: 50 });
+  const runsValid = runs.every((r) => validateJsonSchema(loopRunSchema, r.run).length === 0);
+  const live = new Map(runs.map((r) => [r.runId, r.run.runState]));
+  const realStates = record.arms.every((a) => a.runs.every((r) => live.get(r.runId) === r.runState));
+  const armsObs = {};
+  for (const a of record.arms) {
+    armsObs[a.armId] = {
+      status: a.status, stopCategory: a.stopCategory, runStates: a.runs.map((r) => r.runState), categories: a.runs.map((r) => r.terminalCategory),
+      counted: a.runs.map((r) => r.counted), stoppedByPool: a.runs.map((r) => r.stoppedByPool), notStarted: a.notStarted, n: a.stats.n,
+      passRate: a.stats.passRate, score: a.stats.score, cost: a.stats.cost,
+    };
+  }
+  return {
+    status: record.status,
+    preflight: { ok: record.preflight.ok, reasons: record.preflight.reasons, warnings: record.preflight.warnings, perArm: record.preflight.perArm },
+    spend: record.spend, withinCap: record.spend.withinCap, arms: armsObs,
+    schedule: record.schedule.map((s) => [s.armId, s.trial, s.started]),
+    ranking: record.ranking, winner: record.comparison.winner, clear: record.comparison.clear, basis: record.comparison.basis,
+    reason: record.comparison.reason, stoppedBecause: record.stoppedBecause,
+    schemaErrors: validateExperimentRecord(record).map((e) => `${e.path} ${e.message}`), runsValid, realStates,
+  };
+}
+
+async function whatIfOp(input) {
+  const o = input.options || {};
+  const driver = new LoopRunDriver({ executors: scripted(input.executors) });
+  const out = await driver.execute(input.definition, input.objective ?? 'go', {
+    params: o.params, budget: o.budget, hardCap: o.hardCap, ...(o.tiers ? { tierOf: tierOfFrom(o.tiers) } : {}),
+  });
+  const runObs = { runState: out.run.runState, steps: out.result?.steps.length ?? 0, totalCostMinor: out.result?.totalCostMinor ?? null };
+  try { return { run: runObs, whatIf: await replayWhatIf(input.definition, out.recording, input.whatIf || {}) }; }
+  catch (e) { return { run: runObs, whatIf: { error: e?.name || 'Error', message: e?.message } }; }
+}
+
+export async function run(input) {
+  switch (input?.op) {
+    case 'schedule': return { schedule: experimentSchedule(input.armIds, input.trials, input.seed).map((s) => [s.armId, s.trial]) };
+    case 'interval':
+      if (input.wilson) return wilsonInterval(...input.wilson);
+      if (input.percentile) return { value: percentile(input.percentile[0], input.percentile[1]) };
+      return meanInterval(input.mean || []);
+    case 'compare': {
+      const { ranking, comparison } = compareArms((input.arms || []).map(statsFrom));
+      return { ranking, winner: comparison.winner, clear: comparison.clear, basis: comparison.basis, reason: comparison.reason };
+    }
+    case 'whatIf': return whatIfOp(input);
+    case 'validateRecord': {
+      const errors = validateExperimentRecord(input.record);
+      return { valid: errors.length === 0, errors: errors.map((e) => e.path) };
+    }
+    default: return JSON.parse(JSON.stringify(await runOp(input)));
+  }
+}

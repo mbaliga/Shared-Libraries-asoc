@@ -26,3 +26,6 @@ export { money, isMoney, toMinor, toMajor, currencyExponent, budgetCostOf, money
 export { priceStep, resolveCost, pricingKeys } from './pricing.js'; // WP-13
 export { measuredTotalMinor, readTag, TAG_READ_ALIASES } from './ledger.js'; // WP-13
 export { mergeUsage } from './graph-runner.js'; // WP-13
+export { replayWhatIf } from './replay.js'; // WP-15
+export { runExperiment, SharedBudgetPool, experimentSchedule, mulberry32, wilsonInterval, meanInterval, percentile, rankArms, compareArms, stepEstimate, validateExperimentRecord, EXPERIMENT_FORMAT, EXPERIMENT_SCHEMA_VERSION } from './experiment.js'; // WP-15
+export { experimentSchema } from './experiment-schema.js'; // WP-15

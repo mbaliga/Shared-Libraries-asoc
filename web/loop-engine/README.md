@@ -42,7 +42,8 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `ledger.js` | `RunLedger` (append-only), `toLedgerEntries` (step rows, tool rows, rows for charged attempts that never became a step), `measuredTotalMinor`, `toTreeNodes`, `readTag` (D3 aliases). | `GraphRunLedger`, `GraphRunLog` |
 | `budget.js` | Money (`{amountMinor, currency}`, ISO 4217 exponents, `toMinor`), `effectiveLimits`, `UsageMeter` (charges, pre/post checks, `remaining`, budget pool), the stop-reason vocabulary and alias table. WP-13, owner decision D2. | `LoopBudget` |
 | `pricing.js` | `PricingBook` (explicit entries vs the placeholder fallback), `moneyMinor`, `priceStep` (Kotlin `StepPricing.price`), `resolveCost` (the one per-attempt cost the budget and the ledger both use). | `PricingBook`, `UsagePricing`, `StepCost`, `StepPricing` |
-| `replay.js` | `replayRun`, `compareRuns`. | `RecordingGatewayPolicy` (used for replay) |
+| `replay.js` | `replayRun`, `compareRuns` (usage included in the drift report), `replayWhatIf` (would a different budget have stopped this recorded run, where, at what spend). | `RecordingGatewayPolicy` (used for replay) |
+| `experiment.js` + `experiment-schema.js` | `runExperiment`: N arms under one cap shared across all arms (`SharedBudgetPool`, the WP-13 `budgetPool`), pre-flight estimate and refusal, early stop, per-arm statistics with 95% intervals, ranking and a clear-winner-or-not verdict, the experiment record (`contracts/loops/loop-experiment.schema.json`, embedded by `tools/embed-experiment-schema.mjs`). WP-15, owner decision D8. | None yet (proposed for Fonebrew ratification) |
 | `params.js` | `${key}` placeholders; refuse-to-start when one is unbound. | `LoopParams` |
 | `loop-config.js` | The canonical proposer/critic loop as an editable config <-> LoopDefinition. | `LoopConfig`, `LoopConfigBpmn` |
 | `digest.js` | `canonicalize` (pure fb-loop-canon-1: NFC, UTF-16 key order, integers only, LOOP-PKG-003 on anything else), `parseCanonicalJson` (text-level number rules), `semanticDigest` (exclusion list, then canonicalize, then SHA-256) and `packageContentDigest` (canonical file list). Vectors: `conformance/loops/{canonicalize,semanticDigest,packageContentDigest}`. | `canonicalization.v1.json`, `semantic-digest.v1.json`, `floop-container-format.v1.json` |
@@ -236,7 +237,66 @@ measured; typed-tool steps are tool rows (`tool:<id>@<hosts>`, provider `network
 get their own rows (`RETRIED`, `FAILED`, `TIMED_OUT`). Tree nodes tag `nodeId`; `readTag` also reads Kotlin's
 `bpmnNodeId` (owner decision D3). `execute()` also returns a `recording` (every node output with its usage, every
 gateway decision); `replayRun(def, recording)` reproduces the run without calling any executor, and throws
-`ReplayDivergenceError` if the definition's digest changed or behaviour diverges.
+`ReplayDivergenceError` if the definition's digest changed or behaviour diverges. Behaviour includes usage (WP-15,
+analytics-13): `compareRuns` also reports each step's tokens, tool calls and money outcome (`unknown` and
+`not-measured` count as one class, since a replay re-reports an unmeasured step as unmeasured); durations are not
+compared.
+
+`replayWhatIf(def, recording, { budget })` answers "would this budget have stopped the run, and where?" without
+treating the budget stop as divergence. It replays through the driver with the what-if budget (a per-run override:
+`maxCostMinor`, `maxTokensTotal`, `maxSteps`, `maxWallMs`, ...) on a virtual clock advanced by each recorded step's
+`durationMs`, and returns `{ wouldStop, stopsEarlier, wouldStopAt, phase: 'before-step' | 'after-step', dimension,
+spendAtStop: { costMinor, currency, costKnown, tokensIn, tokensOut, toolCalls, steps, elapsedMs }, runState, category,
+beyondRecording, sameAsRecorded }`. A looser budget than the one that ended the recording reports `beyondRecording`
+(what would happen next is not in the recording). Spend counts recorded steps only: failed attempts are not recorded.
+
+## Experiments (WP-15, owner decision D8)
+
+```js
+const { record, runs } = await runExperiment({
+  seed: 7, trials: 5, concurrency: 1, stopRule: 'exhaust',            // or 'early-winner' (with minTrials)
+  totalBudget: { cost: { amountMinor: 100, currency: 'USD' }, tokens: 200000, wallMs: 600000 }, // ONE cap for all arms
+  perArmBudget: { cost: { amountMinor: 40, currency: 'USD' } },       // optional: no arm may take more than this
+  estimates: { default: { tokensIn: 2000, tokensOut: 800, model: 'cloud:m' } }, // per step; or costMinor; or nodes: {id: ...}
+  metrics: { score: 'output.score' },                                 // or a function of { output, run, result }
+  arms: [
+    { armId: 'base', definition: defA, params: { tone: 'plain' } },
+    { armId: 'alt-model', definition: defA, binding: { ref: 'bind:big', executors: bigExecutors } },
+    { armId: 'lib', loopRef: 'builtin:refine', digest: 'sha256:...' },  // resolved by opts.resolveLoop, digest checked
+  ],
+}, { executors, pricingBook, tierOf, resolveLoop, store, signal });
+```
+
+- **One cap, shared.** Every run gets a view of one `SharedBudgetPool` as its `budgetPool`. Before each attempt the
+  run reserves the attempt's estimate; the pool refuses (the run stops `STOPPED_BUDGET`, `BUDGET_*`) when spent plus
+  every outstanding reservation plus the estimate would pass the cap, so concurrent arms cannot overspend together.
+  Each attempt's actual usage is charged (whatever its outcome) and releases its reservation. `ctx.remaining` includes
+  the pool, so executors can clamp their own requests. A run starts only when the pool can still cover the arm's
+  cheapest path; otherwise the arm's remaining trials never start (they are counted in `notStarted`, never
+  synthesised as LoopRuns) and the arm ends `CANCELLED` with the exhausted dimension's `BUDGET_*` category.
+- **Guarantee.** The total stays within the cap whenever each attempt spends no more than its estimate. An executor
+  that spends more cannot be un-spent: the record says `spend.withinCap: false` and `overrun: { dimension, by }`.
+  With a money cap, an unknown cost stops that run (fail closed, D2) and the pool: no further run starts.
+- **Pre-flight.** Per arm: `cheapestRun` (one pass along the cheapest start-to-terminal path) and `worstRun` (the step
+  limit times the dearest step, bounded by the arm's own caps), from per-node estimates (`costMinor`, or tokens priced
+  by explicit `PricingBook` entries, rounded up; on-device nodes are free). Refused (status `REFUSED`, nothing runs)
+  when: fewer than two arms, no cap, a capped dimension has a node without an estimate, a currency differs from the
+  cap's, a definition is invalid or misses params, a pinned digest differs, or the cap cannot cover
+  `preflight.require` (`one-trial-per-arm`, the default; `any-run`; `all-trials`). A worst case above the cap is a
+  warning: the cap stops the experiment early.
+- **Order.** For each trial round the arms (sorted by id) are shuffled by Fisher-Yates with `mulberry32(seed + round -
+  1)`; the same seed gives the same schedule on every surface (`experimentSchedule`).
+- **Statistics.** Per arm, over counted runs (a run cut short by the shared cap or cancelled by the experiment is kept
+  but not counted): pass rate and verified rate (Wilson 95%), score (mean, Student t 95%), cost (measured total,
+  unknown count, per-run mean and interval), tokens, latency p50/p95 (nearest rank).
+- **Verdict.** `ranking`: pass rate, then score, then known cost per run, then arm id. `comparison.clear` only when
+  the leader clearly beats every other arm: non-overlapping pass-rate intervals; or tied pass rates and non-overlapping
+  score intervals; or tied pass rates and scores and non-overlapping cost intervals (both costs known). Otherwise "no
+  clear winner" with the overlap that prevents one.
+- **Record.** `record` follows `contracts/loops/loop-experiment.schema.json` (PROPOSED for Fonebrew ratification, D8):
+  design, cap, pre-flight, arms with each run's real terminal state, schedule, spend, ranking, comparison,
+  `stoppedBecause`. `opts.store.put(record)` (host-injected) keeps it; `runs` holds each LoopRun, result, ledger and
+  recording (so `replayWhatIf` can be asked of any run later). No network, no keys, no telemetry.
 
 ## What was not ported (and why)
 

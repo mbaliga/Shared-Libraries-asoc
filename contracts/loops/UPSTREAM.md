@@ -14,6 +14,12 @@ does not edit them.
 | `web/loop-engine/schemas/fixtures/loop-definition.v2/**`, `fixtures/loop-run/**` | `fixtures/loops/loop-definition.v2/**`, `fixtures/loops/loop-run/**` | `f23f6e4` | `a7e64b1` |
 | `conformance/loops/**` (imported vectors, see its README) | `schemas/loops/fixtures/canonicalization/*`, `fixtures/loops/loop-definition.v2/*`, `fixtures/loops/loop-package-manifest/adversarial/*`, `core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt`, `LoopParamsTest.kt` | `a7e64b1` | `a7e64b1` |
 
+Authored here, not copied: `contracts/loops/loop-experiment.schema.json` (the experiment record, `loop-experiment/1`,
+WP-15). Owner decision D8 (approved 2026-12-09) defines it in this repository as a new contract, PROPOSED for
+ratification in Fonebrew; it is Apache-2.0 (D5). Until Fonebrew ratifies it, this file is the source and Fonebrew
+would copy it from here. `web/loop-engine/experiment-schema.js` embeds it (`node web/loop-engine/tools/embed-experiment-schema.mjs`;
+a test fails if the embedded copy drifts).
+
 Not yet copied: `capability-ids.v1.json`, `floop-container-format.v1.json`, `model-capability-vocabulary.v1.json` and
 the other loop schemas. The plan (section 2.1) moves the registries into this directory (`contracts/loops/`), with
 Fonebrew keeping a read-only copy synced by script; until then this file is the record.

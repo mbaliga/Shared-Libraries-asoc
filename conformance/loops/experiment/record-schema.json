@@ -1,0 +1,263 @@
+[
+  {
+    "id": "experiment/record-minimal-valid",
+    "kind": "experiment",
+    "status": "pass",
+    "source": "WP-15 (owner decision D8)",
+    "input": {
+      "op": "validateRecord",
+      "record": {
+        "schemaVersion": "1.0.0",
+        "format": "loop-experiment/1",
+        "experimentId": "exp-min",
+        "status": "REFUSED",
+        "createdAtUtc": "2026-12-09T00:00:00.000Z",
+        "seed": 0,
+        "design": {
+          "trials": 1,
+          "concurrency": 1,
+          "stopRule": "exhaust",
+          "confidence": 0.95
+        },
+        "cap": {
+          "cost": {
+            "amountMinor": 100,
+            "currency": "USD"
+          },
+          "tokens": null,
+          "toolCalls": null,
+          "wallMs": null
+        },
+        "preflight": {
+          "ok": false,
+          "reasons": [
+            "an experiment needs at least two arms"
+          ],
+          "perArm": [],
+          "currency": "USD"
+        },
+        "arms": [],
+        "schedule": [],
+        "spend": {
+          "cost": {
+            "amountMinor": 0,
+            "currency": "USD"
+          },
+          "costKnown": true,
+          "unknownCount": 0,
+          "tokens": 0,
+          "toolCalls": 0,
+          "withinCap": true
+        },
+        "ranking": [],
+        "comparison": {
+          "clear": false,
+          "winner": null,
+          "basis": null,
+          "reason": "no clear winner: an experiment needs at least two arms"
+        }
+      }
+    },
+    "expected": {
+      "valid": true,
+      "errors": []
+    }
+  },
+  {
+    "id": "experiment/record-fractional-money-invalid",
+    "kind": "experiment",
+    "status": "pass",
+    "source": "WP-15 (owner decision D8)",
+    "notes": "Money is integer minor units (owner decision D2).",
+    "input": {
+      "op": "validateRecord",
+      "record": {
+        "schemaVersion": "1.0.0",
+        "format": "loop-experiment/1",
+        "experimentId": "exp-min",
+        "status": "REFUSED",
+        "createdAtUtc": "2026-12-09T00:00:00.000Z",
+        "seed": 0,
+        "design": {
+          "trials": 1,
+          "concurrency": 1,
+          "stopRule": "exhaust",
+          "confidence": 0.95
+        },
+        "cap": {
+          "cost": {
+            "amount": 0.05,
+            "currency": "USD"
+          },
+          "tokens": null,
+          "toolCalls": null,
+          "wallMs": null
+        },
+        "preflight": {
+          "ok": false,
+          "reasons": [
+            "an experiment needs at least two arms"
+          ],
+          "perArm": [],
+          "currency": "USD"
+        },
+        "arms": [],
+        "schedule": [],
+        "spend": {
+          "cost": {
+            "amountMinor": 0,
+            "currency": "USD"
+          },
+          "costKnown": true,
+          "unknownCount": 0,
+          "tokens": 0,
+          "toolCalls": 0,
+          "withinCap": true
+        },
+        "ranking": [],
+        "comparison": {
+          "clear": false,
+          "winner": null,
+          "basis": null,
+          "reason": "no clear winner: an experiment needs at least two arms"
+        }
+      }
+    },
+    "expected": {
+      "valid": false,
+      "errors": {
+        "$contains": "/cap/cost"
+      }
+    }
+  },
+  {
+    "id": "experiment/record-unknown-status-invalid",
+    "kind": "experiment",
+    "status": "pass",
+    "source": "WP-15 (owner decision D8)",
+    "input": {
+      "op": "validateRecord",
+      "record": {
+        "schemaVersion": "1.0.0",
+        "format": "loop-experiment/1",
+        "experimentId": "exp-min",
+        "status": "SUCCEEDED",
+        "createdAtUtc": "2026-12-09T00:00:00.000Z",
+        "seed": 0,
+        "design": {
+          "trials": 1,
+          "concurrency": 1,
+          "stopRule": "exhaust",
+          "confidence": 0.95
+        },
+        "cap": {
+          "cost": {
+            "amountMinor": 100,
+            "currency": "USD"
+          },
+          "tokens": null,
+          "toolCalls": null,
+          "wallMs": null
+        },
+        "preflight": {
+          "ok": false,
+          "reasons": [
+            "an experiment needs at least two arms"
+          ],
+          "perArm": [],
+          "currency": "USD"
+        },
+        "arms": [],
+        "schedule": [],
+        "spend": {
+          "cost": {
+            "amountMinor": 0,
+            "currency": "USD"
+          },
+          "costKnown": true,
+          "unknownCount": 0,
+          "tokens": 0,
+          "toolCalls": 0,
+          "withinCap": true
+        },
+        "ranking": [],
+        "comparison": {
+          "clear": false,
+          "winner": null,
+          "basis": null,
+          "reason": "no clear winner: an experiment needs at least two arms"
+        }
+      }
+    },
+    "expected": {
+      "valid": false,
+      "errors": [
+        "/status"
+      ]
+    }
+  },
+  {
+    "id": "experiment/record-winner-without-clear-flag-shape",
+    "kind": "experiment",
+    "status": "pass",
+    "source": "WP-15 (owner decision D8)",
+    "notes": "comparison needs clear, winner, basis and reason.",
+    "input": {
+      "op": "validateRecord",
+      "record": {
+        "schemaVersion": "1.0.0",
+        "format": "loop-experiment/1",
+        "experimentId": "exp-min",
+        "status": "REFUSED",
+        "createdAtUtc": "2026-12-09T00:00:00.000Z",
+        "seed": 0,
+        "design": {
+          "trials": 1,
+          "concurrency": 1,
+          "stopRule": "exhaust",
+          "confidence": 0.95
+        },
+        "cap": {
+          "cost": {
+            "amountMinor": 100,
+            "currency": "USD"
+          },
+          "tokens": null,
+          "toolCalls": null,
+          "wallMs": null
+        },
+        "preflight": {
+          "ok": false,
+          "reasons": [
+            "an experiment needs at least two arms"
+          ],
+          "perArm": [],
+          "currency": "USD"
+        },
+        "arms": [],
+        "schedule": [],
+        "spend": {
+          "cost": {
+            "amountMinor": 0,
+            "currency": "USD"
+          },
+          "costKnown": true,
+          "unknownCount": 0,
+          "tokens": 0,
+          "toolCalls": 0,
+          "withinCap": true
+        },
+        "ranking": [],
+        "comparison": {
+          "winner": "a"
+        }
+      }
+    },
+    "expected": {
+      "valid": false,
+      "errors": {
+        "$contains": "/comparison"
+      }
+    }
+  }
+]
