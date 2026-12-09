@@ -330,7 +330,7 @@ export class GraphRunner {
       const gateway = gwId ? (def.gateways || []).find((g) => g.gatewayId === gwId) || null : null;
       let picked;
       try {
-        picked = this.gatewayPolicy.choose({ node, gateway, output: lastOutput, outgoing, scope: makeScope({ output: lastOutput, params, round: visits[node.nodeId] || 0, usage: snapshot() }) });
+        picked = this.gatewayPolicy.choose({ node, gateway, output: lastOutput, outgoing, language: def.conditionLanguage ?? null, scope: makeScope({ output: lastOutput, params, round: visits[node.nodeId] || 0, usage: snapshot() }) });
       } catch (e) {
         return finish({ kind: 'failure', reason: `gateway error at '${node.nodeId}': ${e.message}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: e.message });
       }
@@ -342,6 +342,7 @@ export class GraphRunner {
         safeEmit('gateway', {
           nodeId: node.nodeId, gatewayId: gateway?.gatewayId ?? null, edgeId: picked.edge.edgeId, label: picked.outcome?.label ?? picked.edge.label ?? null,
           via: picked.via, alternatives: outgoing.filter((e) => e.edgeId !== picked.edge.edgeId).map((e) => e.edgeId), toNodeId: picked.edge.toNodeId,
+          reason: picked.reason ?? null, // WP-03
         });
       }
       current = byId.get(picked.edge.toNodeId);
