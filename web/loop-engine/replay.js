@@ -3,7 +3,14 @@
    in order. Replaying re-walks the same definition with executors that answer from the recording and a gateway
    policy that replays the recorded choices: no model, tool or human is consulted, and the run reproduces the same
    step sequence, outputs, terminal state and terminal reason. Divergence (a different definition, a node asked for
-   more outputs than were recorded, a gateway reached out of order) throws ReplayDivergenceError. */
+   more outputs than were recorded, a gateway reached out of order) throws ReplayDivergenceError.
+
+   runtime-12 (R10, R19): a recording also carries every attempt with how it ended, the WAITING_USER decisions, the
+   structured stop and the run options (hardCap, budget, visit caps). A failed run re-raises its recorded errors, a
+   timed-out attempt times out again, and a stop that did not come from an executor (the wall clock, a cancel, an
+   authorize refusal) is replayed where it happened instead of being re-derived from the live clock, so failed,
+   stopped and cancelled runs replay to the same terminal state. Options passed to replayRun override the recorded
+   ones. */
 
 import { LoopRunDriver } from './run-driver.js';
 import { ReplayDivergenceError } from './gateway.js';
@@ -16,7 +23,9 @@ export async function replayRun(def, recording, { driver = null, ...opts } = {})
   const d = (await semanticDigest(def)).digest;
   if (recording.definitionDigest !== d) throw new ReplayDivergenceError(`definition changed since the recording (${recording.definitionDigest} vs ${d})`);
   const drv = driver || new LoopRunDriver({});
-  const out = await drv.execute(def, recording.objective, { params: recording.params, ...opts, replay: recording });
+  const recorded = {};
+  for (const [k, v] of Object.entries(recording.options || {})) if (v != null) recorded[k] = v;
+  const out = await drv.execute(def, recording.objective, { params: recording.params, ...recorded, ...opts, replay: recording });
   const diffs = compareRuns(recording, out);
   if (diffs.length) throw new ReplayDivergenceError('replay diverged: ' + diffs.join('; '));
   return out;
@@ -35,6 +44,16 @@ export function compareRuns(recording, replayed, { usage = true } = {}) {
   // WP-15 (analytics-13): usage is part of behaviour; a replay that reproduces the steps but not their usage has drifted
   if (usage) for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i].nodeId === b[i].nodeId) diffs.push(...usageDrift(i, a[i], b[i]));
   if (JSON.stringify(recording.gateways) !== JSON.stringify(replayed.recording.gateways)) diffs.push('gateway decisions differ');
+  // runtime-12: with per-attempt records, the attempt sequence (node and outcome) must match as well
+  if (Array.isArray(recording.attempts) && Array.isArray(replayed.recording?.attempts)) {
+    // per node, in order (WP-14 branches run concurrently, so attempts of different nodes may interleave differently)
+    const sig = (xs) => {
+      const per = new Map();
+      for (const x of xs) { if (!per.has(x.nodeId)) per.set(x.nodeId, []); per.get(x.nodeId).push(x.outcome); }
+      return [...per.keys()].sort().map((k) => `${k}:${per.get(k).join('/')}`).join(',');
+    };
+    if (sig(recording.attempts) !== sig(replayed.recording.attempts)) diffs.push(`attempts '${sig(recording.attempts)}' vs '${sig(replayed.recording.attempts)}'`);
+  }
   if (recording.stoppedBecause !== replayed.result.stoppedBecause) diffs.push(`stop reason '${recording.stoppedBecause}' vs '${replayed.result.stoppedBecause}'`);
   return diffs;
 }
@@ -77,7 +96,9 @@ export async function replayWhatIf(def, recording, { budget = null, hardCap = 24
   const rec = recording.steps || [];
   const drv = new LoopRunDriver({ now: () => clock, idGenerator: () => 'run_whatif' });
   const out = await drv.execute(def, recording.objective, {
-    params: recording.params, budget, hardCap, replay: recording,
+    // a what-if replays the recorded steps under the new budget on the virtual clock: the recorded stop (WP-16
+    // attempts, decisions, stop) is not replayed, or it would override the very budget being asked about
+    params: recording.params, budget, hardCap, replay: { ...recording, attempts: undefined, decisions: undefined, stop: undefined },
     onStep: (step) => { const ms = rec[step.index]?.durationMs; clock += Number.isFinite(ms) && ms > 0 ? ms : 0; },
   });
   const res = out.result;

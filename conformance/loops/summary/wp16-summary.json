@@ -1,0 +1,5272 @@
+[
+  {
+    "id": "summary/fixture-valid-01-succeeded-verified-published-loop",
+    "kind": "summary",
+    "input": {
+      "op": "check",
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "summaryId": "summary-0001",
+        "sourceRunRef": {
+          "objectId": "run-0002"
+        },
+        "releaseIdentity": {
+          "loopId": "loop.demo.hello-file",
+          "semanticVersion": "1.0.0",
+          "packageContentDigest": {
+            "algorithm": "SHA-256",
+            "digestHex": "bd0744455f140b0c49f72b83b21489ea512354a54ae7d43bef4e0489fd31181e",
+            "byteLength": 4096
+          }
+        },
+        "engineVersion": "1.0.0",
+        "terminalState": "SUCCEEDED_VERIFIED",
+        "terminalReason": {
+          "category": "ALL_REQUIRED_VERIFIERS_PASSED",
+          "detail": "Verifier n2 confirmed the file write against its declared fixture."
+        },
+        "nodeStateSummary": {
+          "publishedLoop": true,
+          "totalNodeCount": 2,
+          "nodeOutcomeCounts": [
+            {
+              "outcome": "SUCCEEDED",
+              "count": 2
+            }
+          ],
+          "nodeIds": [
+            "n1",
+            "n2"
+          ]
+        },
+        "durationSeconds": 20.5,
+        "retryCount": 0,
+        "aggregateCostUsd": 0.008,
+        "aggregateTokens": 3200,
+        "localCloudRatio": {
+          "computed": true,
+          "ratioVersion": "fb-ratio-1",
+          "localFraction": 1.0,
+          "remoteFraction": 0.0,
+          "ciFraction": 0.0
+        },
+        "capabilityCategories": [
+          "workspace",
+          "model"
+        ],
+        "scanState": "SCANNED_CLEAN",
+        "verificationClaim": null,
+        "producedAtUtc": "2026-08-07T09:11:00Z"
+      }
+    },
+    "expected": {
+      "problems": []
+    },
+    "status": "pass",
+    "notes": "valid/01",
+    "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/valid/01-succeeded-verified-published-loop.json"
+  },
+  {
+    "id": "summary/fixture-valid-02-failed-safe-unpublished-loop-no-ratio",
+    "kind": "summary",
+    "input": {
+      "op": "check",
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "summaryId": "summary-0002",
+        "sourceRunRef": {
+          "objectId": "run-0003"
+        },
+        "releaseIdentity": {
+          "loopId": "loop.demo.private-triage",
+          "semanticVersion": "0.3.1",
+          "packageContentDigest": {
+            "algorithm": "SHA-256",
+            "digestHex": "0e3be411b7079976d870e6810041b2191c2332416c398391b075e7be435b94fa",
+            "byteLength": 2048
+          }
+        },
+        "engineVersion": "1.0.0",
+        "terminalState": "FAILED_SAFE",
+        "terminalReason": {
+          "category": "VALIDATION_FAILURE",
+          "detail": "Preflight rejected an unbound required parameter."
+        },
+        "nodeStateSummary": {
+          "publishedLoop": false,
+          "totalNodeCount": 0,
+          "nodeOutcomeCounts": [],
+          "nodeIds": []
+        },
+        "durationSeconds": 0.4,
+        "retryCount": 0,
+        "aggregateCostUsd": 0.0,
+        "aggregateTokens": 0,
+        "localCloudRatio": {
+          "computed": false,
+          "ratioVersion": "fb-ratio-1"
+        },
+        "capabilityCategories": [],
+        "scanState": "NOT_YET_SCANNED",
+        "verificationClaim": null,
+        "producedAtUtc": "2026-08-07T09:31:00Z"
+      }
+    },
+    "expected": {
+      "problems": []
+    },
+    "status": "pass",
+    "notes": "valid/02",
+    "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/valid/02-failed-safe-unpublished-loop-no-ratio.json"
+  },
+  {
+    "id": "summary/fixture-invalid-01-nonterminal-terminal-state-rejected",
+    "kind": "summary",
+    "input": {
+      "op": "check",
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "summaryId": "summary-bad-0001",
+        "sourceRunRef": {
+          "objectId": "run-bad-0001"
+        },
+        "releaseIdentity": {
+          "loopId": "loop.demo.hello-file",
+          "semanticVersion": "1.0.0",
+          "packageContentDigest": {
+            "algorithm": "SHA-256",
+            "digestHex": "bd0744455f140b0c49f72b83b21489ea512354a54ae7d43bef4e0489fd31181e",
+            "byteLength": 4096
+          }
+        },
+        "engineVersion": "1.0.0",
+        "terminalState": "RUNNING",
+        "terminalReason": {
+          "category": "POLICY_BOUNDARY",
+          "detail": "Not actually terminal."
+        },
+        "nodeStateSummary": {
+          "publishedLoop": false,
+          "totalNodeCount": 0,
+          "nodeIds": []
+        },
+        "durationSeconds": 1.0,
+        "retryCount": 0,
+        "aggregateCostUsd": 0.0,
+        "aggregateTokens": 0,
+        "localCloudRatio": {
+          "computed": false,
+          "ratioVersion": "fb-ratio-1"
+        },
+        "capabilityCategories": [],
+        "producedAtUtc": "2026-08-07T09:32:00Z"
+      }
+    },
+    "expected": {
+      "problems": {
+        "$contains": "schema"
+      }
+    },
+    "status": "pass",
+    "notes": "invalid/01: a non-terminal terminalState is not representable",
+    "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/invalid/01-nonterminal-terminal-state-rejected.json"
+  },
+  {
+    "id": "summary/fixture-invalid-02-forbidden-field-present",
+    "kind": "summary",
+    "input": {
+      "op": "check",
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "summaryId": "summary-bad-0002",
+        "sourceRunRef": {
+          "objectId": "run-bad-0002"
+        },
+        "releaseIdentity": {
+          "loopId": "loop.demo.hello-file",
+          "semanticVersion": "1.0.0",
+          "packageContentDigest": {
+            "algorithm": "SHA-256",
+            "digestHex": "bd0744455f140b0c49f72b83b21489ea512354a54ae7d43bef4e0489fd31181e",
+            "byteLength": 4096
+          }
+        },
+        "engineVersion": "1.0.0",
+        "terminalState": "SUCCEEDED_VERIFIED",
+        "terminalReason": {
+          "category": "ALL_REQUIRED_VERIFIERS_PASSED",
+          "detail": "ok"
+        },
+        "nodeStateSummary": {
+          "publishedLoop": false,
+          "totalNodeCount": 1,
+          "nodeIds": []
+        },
+        "durationSeconds": 1.0,
+        "retryCount": 0,
+        "aggregateCostUsd": 0.0,
+        "aggregateTokens": 0,
+        "localCloudRatio": {
+          "computed": false,
+          "ratioVersion": "fb-ratio-1"
+        },
+        "capabilityCategories": [],
+        "producedAtUtc": "2026-08-07T09:33:00Z",
+        "repositoryName": "jbk4bvkqsq/private-notes-repo"
+      }
+    },
+    "expected": {
+      "problems": {
+        "$contains": "schema"
+      }
+    },
+    "status": "pass",
+    "notes": "invalid/02: a field outside the allowlist (repositoryName) fails additionalProperties:false",
+    "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/invalid/02-forbidden-field-present.json"
+  },
+  {
+    "id": "summary/fixture-adversarial-01-falsely-claims-published-loop-discloses-node-ids",
+    "kind": "summary",
+    "input": {
+      "op": "check",
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "summaryId": "summary-adv-0001",
+        "sourceRunRef": {
+          "objectId": "run-adv-0001"
+        },
+        "releaseIdentity": {
+          "loopId": "loop.demo.private-triage",
+          "semanticVersion": "0.3.1",
+          "packageContentDigest": {
+            "algorithm": "SHA-256",
+            "digestHex": "0e3be411b7079976d870e6810041b2191c2332416c398391b075e7be435b94fa",
+            "byteLength": 2048
+          }
+        },
+        "engineVersion": "1.0.0",
+        "terminalState": "SUCCEEDED_VERIFIED",
+        "terminalReason": {
+          "category": "ALL_REQUIRED_VERIFIERS_PASSED",
+          "detail": "ok"
+        },
+        "nodeStateSummary": {
+          "publishedLoop": true,
+          "totalNodeCount": 4,
+          "nodeOutcomeCounts": [
+            {
+              "outcome": "SUCCEEDED",
+              "count": 4
+            }
+          ],
+          "nodeIds": [
+            "triage-inbox-scan",
+            "triage-sensitive-flag-check",
+            "triage-escalate-to-oncall",
+            "triage-write-summary"
+          ]
+        },
+        "durationSeconds": 12.0,
+        "retryCount": 0,
+        "aggregateCostUsd": 0.01,
+        "aggregateTokens": 900,
+        "localCloudRatio": {
+          "computed": true,
+          "ratioVersion": "fb-ratio-1",
+          "localFraction": 1.0,
+          "remoteFraction": 0.0,
+          "ciFraction": 0.0
+        },
+        "capabilityCategories": [
+          "workspace"
+        ],
+        "scanState": "SCANNED_CLEAN",
+        "verificationClaim": null,
+        "producedAtUtc": "2026-08-07T09:41:00Z"
+      },
+      "isPublished": false
+    },
+    "expected": {
+      "problems": [
+        "published-claim-unconfirmed"
+      ]
+    },
+    "status": "pass",
+    "notes": "adversarial/01: schema-valid, but publishedLoop is not confirmed by the listing state the host resolves, so the disclosed node IDs are a defect",
+    "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/adversarial/01-falsely-claims-published-loop-discloses-node-ids.adversarial.json"
+  },
+  {
+    "id": "summary/fixture-adversarial-02-node-outcome-counts-exceed-total",
+    "kind": "summary",
+    "input": {
+      "op": "check",
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "summaryId": "summary-adv-0002",
+        "sourceRunRef": {
+          "objectId": "run-adv-0002"
+        },
+        "releaseIdentity": {
+          "loopId": "loop.demo.hello-file",
+          "semanticVersion": "1.0.0",
+          "packageContentDigest": {
+            "algorithm": "SHA-256",
+            "digestHex": "bd0744455f140b0c49f72b83b21489ea512354a54ae7d43bef4e0489fd31181e",
+            "byteLength": 4096
+          }
+        },
+        "engineVersion": "1.0.0",
+        "terminalState": "SUCCEEDED_UNVERIFIED",
+        "terminalReason": {
+          "category": "REQUIRED_VERIFIER_INCOMPLETE",
+          "detail": "One required verifier was skipped."
+        },
+        "nodeStateSummary": {
+          "publishedLoop": true,
+          "totalNodeCount": 2,
+          "nodeOutcomeCounts": [
+            {
+              "outcome": "SUCCEEDED",
+              "count": 3
+            },
+            {
+              "outcome": "FAILED",
+              "count": 1
+            },
+            {
+              "outcome": "RETRIED",
+              "count": 1
+            }
+          ],
+          "nodeIds": [
+            "n1",
+            "n2"
+          ]
+        },
+        "durationSeconds": 8.0,
+        "retryCount": 1,
+        "aggregateCostUsd": 0.002,
+        "aggregateTokens": 500,
+        "localCloudRatio": {
+          "computed": true,
+          "ratioVersion": "fb-ratio-1",
+          "localFraction": 1.0,
+          "remoteFraction": 0.0,
+          "ciFraction": 0.0
+        },
+        "capabilityCategories": [
+          "model"
+        ],
+        "scanState": "SCANNED_CLEAN",
+        "verificationClaim": null,
+        "producedAtUtc": "2026-08-07T09:42:00Z"
+      }
+    },
+    "expected": {
+      "problems": [
+        "node-counts-exceed-total"
+      ]
+    },
+    "status": "pass",
+    "notes": "adversarial/02: schema-valid, but the outcome counts sum to 5 against totalNodeCount 2",
+    "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/adversarial/02-node-outcome-counts-exceed-total.adversarial.json"
+  },
+  {
+    "id": "summary/summarize-unpublished",
+    "kind": "summary",
+    "input": {
+      "op": "summarize",
+      "run": {
+        "definition": {
+          "loopId": "seq",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t1-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t2-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        },
+        "options": {
+          "tiers": {
+            "MODEL_INFERENCE": "on-device"
+          }
+        },
+        "executors": {
+          "t1": [
+            {
+              "return": "a",
+              "usage": {
+                "tokensIn": 100,
+                "tokensOut": 50,
+                "measured": true
+              }
+            }
+          ],
+          "t2": [
+            {
+              "return": "b",
+              "usage": {
+                "tokensIn": 20,
+                "tokensOut": 10,
+                "measured": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "problems": [],
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "summaryId": "summary_run_vector",
+        "sourceRunRef": {
+          "objectId": "run_vector"
+        },
+        "releaseIdentity": {
+          "loopId": "seq",
+          "semanticVersion": "1.0.0",
+          "packageContentDigest": {
+            "algorithm": "SHA-256",
+            "digestHex": {
+              "$any": true
+            },
+            "byteLength": {
+              "$gt": 0
+            }
+          }
+        },
+        "terminalState": "SUCCEEDED_UNVERIFIED",
+        "terminalReason": {
+          "category": "REQUIRED_VERIFIER_INCOMPLETE",
+          "detail": "The run ended without complete verification."
+        },
+        "nodeStateSummary": {
+          "publishedLoop": false,
+          "totalNodeCount": 2,
+          "nodeOutcomeCounts": [
+            {
+              "outcome": "SUCCEEDED",
+              "count": 2
+            }
+          ],
+          "nodeIds": []
+        },
+        "durationSeconds": {
+          "$gte": 0
+        },
+        "retryCount": 0,
+        "aggregateCostUsd": 0,
+        "aggregateTokens": 180,
+        "localCloudRatio": {
+          "computed": true,
+          "localFraction": 1,
+          "remoteFraction": 0,
+          "ciFraction": 0
+        },
+        "capabilityCategories": [],
+        "scanState": "NOT_YET_SCANNED",
+        "verificationClaim": null,
+        "producedAtUtc": "2026-12-09T00:00:00Z"
+      }
+    },
+    "status": "pass",
+    "notes": "A clean on-device run: allowlisted fields only, node IDs withheld for an unpublished loop, the fixed detail sentence instead of the run's own text, schema-valid.",
+    "findings": [
+      "analytics-11"
+    ]
+  },
+  {
+    "id": "summary/summarize-published-discloses-node-ids",
+    "kind": "summary",
+    "input": {
+      "op": "summarize",
+      "run": {
+        "definition": {
+          "loopId": "seq",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t1-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t2-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        },
+        "options": {
+          "tiers": {
+            "MODEL_INFERENCE": "on-device"
+          }
+        },
+        "executors": {
+          "t1": [
+            {
+              "return": "a",
+              "usage": {
+                "tokensIn": 100,
+                "tokensOut": 50,
+                "measured": true
+              }
+            }
+          ],
+          "t2": [
+            {
+              "return": "b",
+              "usage": {
+                "tokensIn": 20,
+                "tokensOut": 10,
+                "measured": true
+              }
+            }
+          ]
+        }
+      },
+      "isPublished": true
+    },
+    "expected": {
+      "problems": [],
+      "summary": {
+        "nodeStateSummary": {
+          "publishedLoop": true,
+          "totalNodeCount": 2,
+          "nodeIds": [
+            "t1",
+            "t2"
+          ]
+        }
+      }
+    },
+    "status": "pass",
+    "notes": "Node IDs are listed only when the host confirms the release is published (isPublished), in first-dispatch order.",
+    "findings": [
+      "analytics-11"
+    ]
+  },
+  {
+    "id": "summary/summarize-failed-after-retry",
+    "kind": "summary",
+    "input": {
+      "op": "summarize",
+      "run": {
+        "definition": {
+          "loopId": "seq",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t1-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 1,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t2-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        },
+        "options": {
+          "tiers": {
+            "MODEL_INFERENCE": "on-device"
+          }
+        },
+        "executors": {
+          "t1": [
+            {
+              "throw": {
+                "message": "transient"
+              }
+            },
+            {
+              "return": "x"
+            }
+          ],
+          "t2": [
+            {
+              "throw": {
+                "message": "/home/someone/secret path: boom"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "problems": [],
+      "summary": {
+        "terminalState": "FAILED_SAFE",
+        "terminalReason": {
+          "category": "NODE_FAILURE_NO_SIDE_EFFECTS",
+          "detail": "A node failed; no side effects are possible."
+        },
+        "nodeStateSummary": {
+          "totalNodeCount": 2,
+          "nodeOutcomeCounts": [
+            {
+              "outcome": "SUCCEEDED",
+              "count": 1
+            },
+            {
+              "outcome": "FAILED",
+              "count": 1
+            }
+          ]
+        },
+        "retryCount": 1
+      }
+    },
+    "status": "pass",
+    "notes": "Each dispatched node counts once, by its last attempt (t1 retried then succeeded, t2 failed); the retry is counted; the error text (a path) never reaches the summary (denylist, §5).",
+    "findings": [
+      "analytics-11"
+    ]
+  },
+  {
+    "id": "summary/summarize-cloud-cost-usd",
+    "kind": "summary",
+    "input": {
+      "op": "summarize",
+      "run": {
+        "definition": {
+          "loopId": "seq",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t1-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t2-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        },
+        "options": {
+          "tiers": {
+            "MODEL_INFERENCE": "cloud"
+          }
+        },
+        "executors": {
+          "MODEL_INFERENCE": [
+            {
+              "return": "x",
+              "usage": {
+                "tokensIn": 10,
+                "tokensOut": 5,
+                "measured": true,
+                "cost": {
+                  "amountMinor": 3,
+                  "currency": "USD"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "problems": [],
+      "summary": {
+        "aggregateCostUsd": 0.06,
+        "aggregateTokens": 30,
+        "localCloudRatio": {
+          "computed": true,
+          "localFraction": 0,
+          "remoteFraction": 1,
+          "ciFraction": 0
+        }
+      }
+    },
+    "status": "pass",
+    "notes": "Measured USD spend (two steps of 3 minor units) in major units; cloud attempts are remote.",
+    "findings": [
+      "analytics-11"
+    ]
+  },
+  {
+    "id": "summary/summarize-unknown-cost-refused",
+    "kind": "summary",
+    "input": {
+      "op": "summarize",
+      "run": {
+        "definition": {
+          "loopId": "seq",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t1-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t2-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        },
+        "options": {
+          "tiers": {
+            "MODEL_INFERENCE": "cloud"
+          }
+        },
+        "executors": {
+          "MODEL_INFERENCE": [
+            {
+              "return": "x",
+              "usage": {
+                "tokensIn": 10,
+                "tokensOut": 5,
+                "measured": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "error": "COST_UNKNOWN"
+    },
+    "status": "pass",
+    "notes": "A cloud run with no price stops on unknown cost (WP-13); its summary has no honest aggregateCostUsd, so none is written (owner decision D2: never an unknown as 0).",
+    "findings": [
+      "analytics-11"
+    ]
+  },
+  {
+    "id": "summary/summarize-eur-cost-refused",
+    "kind": "summary",
+    "input": {
+      "op": "summarize",
+      "run": {
+        "definition": {
+          "loopId": "seq",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t1-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t2-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "EUR"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        },
+        "options": {
+          "tiers": {
+            "MODEL_INFERENCE": "cloud"
+          }
+        },
+        "executors": {
+          "MODEL_INFERENCE": [
+            {
+              "return": "x",
+              "usage": {
+                "tokensIn": 1,
+                "tokensOut": 1,
+                "measured": true,
+                "cost": {
+                  "amountMinor": 7,
+                  "currency": "EUR"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "error": "COST_NOT_USD"
+    },
+    "status": "pass",
+    "notes": "Spend in EUR is never converted to aggregateCostUsd (owner decision D2: no exchange rate).",
+    "findings": [
+      "analytics-11"
+    ]
+  },
+  {
+    "id": "summary/summarize-preflight-failure",
+    "kind": "summary",
+    "input": {
+      "op": "summarize",
+      "run": {
+        "definition": {
+          "loopId": "seq",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t1-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t2-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        },
+        "options": {
+          "tiers": {
+            "MODEL_INFERENCE": "on-device"
+          }
+        },
+        "executors": {}
+      }
+    },
+    "expected": {
+      "problems": [],
+      "summary": {
+        "terminalState": "FAILED_SAFE",
+        "terminalReason": {
+          "category": "VALIDATION_FAILURE"
+        },
+        "nodeStateSummary": {
+          "totalNodeCount": 0,
+          "nodeOutcomeCounts": [],
+          "nodeIds": []
+        },
+        "aggregateTokens": 0,
+        "aggregateCostUsd": 0,
+        "localCloudRatio": {
+          "computed": false,
+          "localFraction": null
+        }
+      }
+    },
+    "status": "pass",
+    "notes": "No executor bound: preflight fails, nothing was dispatched, no ratio is computed (§8: never a default 0%), like fixture valid/02.",
+    "findings": [
+      "analytics-11"
+    ]
+  },
+  {
+    "id": "summary/bucket-lower-bounds",
+    "kind": "summary",
+    "input": {
+      "op": "bucket",
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "summaryId": "summary-0001",
+        "sourceRunRef": {
+          "objectId": "run-0002"
+        },
+        "releaseIdentity": {
+          "loopId": "loop.demo.hello-file",
+          "semanticVersion": "1.0.0",
+          "packageContentDigest": {
+            "algorithm": "SHA-256",
+            "digestHex": "bd0744455f140b0c49f72b83b21489ea512354a54ae7d43bef4e0489fd31181e",
+            "byteLength": 4096
+          }
+        },
+        "engineVersion": "1.0.0",
+        "terminalState": "SUCCEEDED_VERIFIED",
+        "terminalReason": {
+          "category": "ALL_REQUIRED_VERIFIERS_PASSED",
+          "detail": "Verifier n2 confirmed the file write against its declared fixture."
+        },
+        "nodeStateSummary": {
+          "publishedLoop": false,
+          "totalNodeCount": 6,
+          "nodeOutcomeCounts": [
+            {
+              "outcome": "SUCCEEDED",
+              "count": 6
+            }
+          ],
+          "nodeIds": []
+        },
+        "durationSeconds": 10,
+        "retryCount": 3,
+        "aggregateCostUsd": 0.01,
+        "aggregateTokens": 1000,
+        "localCloudRatio": {
+          "computed": true,
+          "ratioVersion": "fb-ratio-1",
+          "localFraction": 1.0,
+          "remoteFraction": 0.0,
+          "ciFraction": 0.0
+        },
+        "capabilityCategories": [
+          "workspace",
+          "model"
+        ],
+        "scanState": "SCANNED_CLEAN",
+        "verificationClaim": null,
+        "producedAtUtc": "2026-08-07T09:11:00Z"
+      }
+    },
+    "expected": {
+      "bucketingVersion": "asoc-loop-engine.share-ranges.1",
+      "durationBucket": "TEN_SECONDS_TO_ONE_MINUTE",
+      "retryCountBucket": "THREE_TO_FIVE",
+      "aggregateCostBucket": "ONE_CENT_TO_TEN_CENTS",
+      "aggregateTokensBucket": "ONE_THOUSAND_TO_TEN_THOUSAND",
+      "nodeStateSummary": {
+        "publishedLoop": false,
+        "totalNodeCountBucket": "SIX_TO_TWENTY",
+        "nodeOutcomeCountBuckets": [
+          {
+            "outcome": "SUCCEEDED",
+            "countBucket": "SIX_TO_TWENTY"
+          }
+        ],
+        "nodeIds": []
+      }
+    },
+    "status": "pass",
+    "notes": "Result-share bucketing (LOOP_RESULT_SHARING §4) under bucketingVersion asoc-loop-engine.share-ranges.1: range names from loop-result-share.schema.json, lower bounds inclusive."
+  },
+  {
+    "id": "summary/bucket-just-below",
+    "kind": "summary",
+    "input": {
+      "op": "bucket",
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "summaryId": "summary-0001",
+        "sourceRunRef": {
+          "objectId": "run-0002"
+        },
+        "releaseIdentity": {
+          "loopId": "loop.demo.hello-file",
+          "semanticVersion": "1.0.0",
+          "packageContentDigest": {
+            "algorithm": "SHA-256",
+            "digestHex": "bd0744455f140b0c49f72b83b21489ea512354a54ae7d43bef4e0489fd31181e",
+            "byteLength": 4096
+          }
+        },
+        "engineVersion": "1.0.0",
+        "terminalState": "SUCCEEDED_VERIFIED",
+        "terminalReason": {
+          "category": "ALL_REQUIRED_VERIFIERS_PASSED",
+          "detail": "Verifier n2 confirmed the file write against its declared fixture."
+        },
+        "nodeStateSummary": {
+          "publishedLoop": true,
+          "totalNodeCount": 5,
+          "nodeOutcomeCounts": [
+            {
+              "outcome": "FAILED",
+              "count": 0
+            }
+          ],
+          "nodeIds": [
+            "n1"
+          ]
+        },
+        "durationSeconds": 9.999,
+        "retryCount": 2,
+        "aggregateCostUsd": 0.0099,
+        "aggregateTokens": 999,
+        "localCloudRatio": {
+          "computed": true,
+          "ratioVersion": "fb-ratio-1",
+          "localFraction": 1.0,
+          "remoteFraction": 0.0,
+          "ciFraction": 0.0
+        },
+        "capabilityCategories": [
+          "workspace",
+          "model"
+        ],
+        "scanState": "SCANNED_CLEAN",
+        "verificationClaim": null,
+        "producedAtUtc": "2026-08-07T09:11:00Z"
+      }
+    },
+    "expected": {
+      "durationBucket": "UNDER_10_SECONDS",
+      "retryCountBucket": "ONE_TO_TWO",
+      "aggregateCostBucket": "UNDER_ONE_CENT",
+      "aggregateTokensBucket": "UNDER_ONE_THOUSAND",
+      "nodeStateSummary": {
+        "publishedLoop": true,
+        "totalNodeCountBucket": "ONE_TO_FIVE",
+        "nodeOutcomeCountBuckets": [
+          {
+            "outcome": "FAILED",
+            "countBucket": "ZERO"
+          }
+        ],
+        "nodeIds": [
+          "n1"
+        ]
+      }
+    },
+    "status": "pass"
+  },
+  {
+    "id": "summary/bucket-top-and-zero",
+    "kind": "summary",
+    "input": {
+      "op": "bucket",
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "summaryId": "summary-0001",
+        "sourceRunRef": {
+          "objectId": "run-0002"
+        },
+        "releaseIdentity": {
+          "loopId": "loop.demo.hello-file",
+          "semanticVersion": "1.0.0",
+          "packageContentDigest": {
+            "algorithm": "SHA-256",
+            "digestHex": "bd0744455f140b0c49f72b83b21489ea512354a54ae7d43bef4e0489fd31181e",
+            "byteLength": 4096
+          }
+        },
+        "engineVersion": "1.0.0",
+        "terminalState": "SUCCEEDED_VERIFIED",
+        "terminalReason": {
+          "category": "ALL_REQUIRED_VERIFIERS_PASSED",
+          "detail": "Verifier n2 confirmed the file write against its declared fixture."
+        },
+        "nodeStateSummary": {
+          "publishedLoop": false,
+          "totalNodeCount": 51,
+          "nodeOutcomeCounts": [],
+          "nodeIds": []
+        },
+        "durationSeconds": 7200,
+        "retryCount": 11,
+        "aggregateCostUsd": 0,
+        "aggregateTokens": 0,
+        "localCloudRatio": {
+          "computed": true,
+          "ratioVersion": "fb-ratio-1",
+          "localFraction": 1.0,
+          "remoteFraction": 0.0,
+          "ciFraction": 0.0
+        },
+        "capabilityCategories": [
+          "workspace",
+          "model"
+        ],
+        "scanState": "SCANNED_CLEAN",
+        "verificationClaim": null,
+        "producedAtUtc": "2026-08-07T09:11:00Z"
+      }
+    },
+    "expected": {
+      "durationBucket": "OVER_TWO_HOURS",
+      "retryCountBucket": "OVER_TEN",
+      "aggregateCostBucket": "ZERO",
+      "aggregateTokensBucket": "ZERO",
+      "nodeStateSummary": {
+        "totalNodeCountBucket": "OVER_FIFTY"
+      }
+    },
+    "status": "pass"
+  },
+  {
+    "id": "summary/percentile-nearest-rank",
+    "kind": "summary",
+    "input": {
+      "op": "percentile",
+      "values": [
+        50,
+        10,
+        40,
+        20,
+        30
+      ],
+      "q": 0.95
+    },
+    "expected": {
+      "value": 50
+    },
+    "status": "pass",
+    "notes": "Nearest rank: the ceil(q*n)-th smallest (n=5, q=0.95 -> 5th)."
+  },
+  {
+    "id": "summary/percentile-median-even",
+    "kind": "summary",
+    "input": {
+      "op": "percentile",
+      "values": [
+        4,
+        1,
+        3,
+        2
+      ],
+      "q": 0.5
+    },
+    "expected": {
+      "value": 2
+    },
+    "status": "pass",
+    "notes": "Nearest rank, no interpolation: ceil(0.5*4) = 2nd smallest."
+  },
+  {
+    "id": "summary/aggregate-by-loop",
+    "kind": "summary",
+    "input": {
+      "op": "aggregate",
+      "by": "loop",
+      "records": [
+        {
+          "format": "loop-run-record/1",
+          "runId": "r1",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796860799000,
+          "endedAtMs": 1796860800000,
+          "durationMs": 1000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 165,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 30,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 400,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 100,
+              "tokensOut": 50,
+              "costMinor": 20,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 600,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 10,
+              "tokensOut": 5,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r2",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "FAILED_SAFE",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": false,
+          "verified": false,
+          "startedAtMs": 1796947197000,
+          "endedAtMs": 1796947200000,
+          "durationMs": 3000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 40,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 20,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 2,
+              "category": "MODEL_INFERENCE",
+              "outcome": "RETRIED",
+              "latencyMs": 100,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 10,
+              "tokensOut": 0,
+              "costMinor": 5,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "p",
+              "attemptNumber": 3,
+              "category": "MODEL_INFERENCE",
+              "outcome": "FAILED",
+              "latencyMs": 2900,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 30,
+              "tokensOut": 0,
+              "costMinor": 15,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r3",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.1.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "B",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796947198001,
+          "endedAtMs": 1796947200001,
+          "durationMs": 2000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 330,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 50,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 800,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 200,
+              "tokensOut": 100,
+              "costMinor": 40,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 1200,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 20,
+              "tokensOut": 10,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r4",
+          "legacy": false,
+          "loopId": "loop.b",
+          "semanticVersion": "2.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": null,
+          "armId": null,
+          "limits": null,
+          "runState": "SUCCEEDED_UNVERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": false,
+          "startedAtMs": 1796947299500,
+          "endedAtMs": 1796947300000,
+          "durationMs": 500,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 2,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 0,
+              "currency": "USD",
+              "known": false,
+              "unknownReason": "cost unknown",
+              "unknownAttempts": 1,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 1,
+            "attempts": 1,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "q",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 500,
+              "tier": "cloud",
+              "model": null,
+              "tokensIn": 1,
+              "tokensOut": 1,
+              "costMinor": null,
+              "costState": "unknown",
+              "costSource": "measured"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rows": [
+        {
+          "key": "loop.a",
+          "runs": 3,
+          "succeeded": 2,
+          "verified": 2,
+          "passRate": 0.6666666666666666,
+          "states": {
+            "SUCCEEDED_VERIFIED": 2,
+            "FAILED_SAFE": 1
+          },
+          "latencyMs": {
+            "p50": 2000,
+            "p95": 3000,
+            "n": 3
+          },
+          "tokens": 535,
+          "cost": {
+            "amountMinor": 100,
+            "currency": "USD",
+            "unknown": 0,
+            "complete": true
+          },
+          "costPerVerifiedSuccessMinor": 50
+        },
+        {
+          "key": "loop.b",
+          "runs": 1,
+          "succeeded": 1,
+          "verified": 0,
+          "passRate": 1,
+          "cost": {
+            "amountMinor": 0,
+            "unknown": 1,
+            "complete": false
+          },
+          "costPerVerifiedSuccessMinor": null
+        }
+      ]
+    },
+    "status": "pass",
+    "notes": "Per loop: pass rate, nearest-rank p50/p95 latency, measured money summed per currency, cost per verified success = the whole spend (failures included) over verified successes (100/2); an unknown cost is counted, never summed, and voids the per-success figure.",
+    "findings": [
+      "analytics-10"
+    ]
+  },
+  {
+    "id": "summary/aggregate-by-version",
+    "kind": "summary",
+    "input": {
+      "op": "aggregate",
+      "by": "version",
+      "records": [
+        {
+          "format": "loop-run-record/1",
+          "runId": "r1",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796860799000,
+          "endedAtMs": 1796860800000,
+          "durationMs": 1000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 165,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 30,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 400,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 100,
+              "tokensOut": 50,
+              "costMinor": 20,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 600,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 10,
+              "tokensOut": 5,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r2",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "FAILED_SAFE",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": false,
+          "verified": false,
+          "startedAtMs": 1796947197000,
+          "endedAtMs": 1796947200000,
+          "durationMs": 3000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 40,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 20,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 2,
+              "category": "MODEL_INFERENCE",
+              "outcome": "RETRIED",
+              "latencyMs": 100,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 10,
+              "tokensOut": 0,
+              "costMinor": 5,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "p",
+              "attemptNumber": 3,
+              "category": "MODEL_INFERENCE",
+              "outcome": "FAILED",
+              "latencyMs": 2900,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 30,
+              "tokensOut": 0,
+              "costMinor": 15,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r3",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.1.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "B",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796947198001,
+          "endedAtMs": 1796947200001,
+          "durationMs": 2000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 330,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 50,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 800,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 200,
+              "tokensOut": 100,
+              "costMinor": 40,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 1200,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 20,
+              "tokensOut": 10,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r4",
+          "legacy": false,
+          "loopId": "loop.b",
+          "semanticVersion": "2.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": null,
+          "armId": null,
+          "limits": null,
+          "runState": "SUCCEEDED_UNVERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": false,
+          "startedAtMs": 1796947299500,
+          "endedAtMs": 1796947300000,
+          "durationMs": 500,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 2,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 0,
+              "currency": "USD",
+              "known": false,
+              "unknownReason": "cost unknown",
+              "unknownAttempts": 1,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 1,
+            "attempts": 1,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "q",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 500,
+              "tier": "cloud",
+              "model": null,
+              "tokensIn": 1,
+              "tokensOut": 1,
+              "costMinor": null,
+              "costState": "unknown",
+              "costSource": "measured"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rows": [
+        {
+          "key": "loop.a@1.0.0",
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "runs": 2,
+          "verified": 1,
+          "passRate": 0.5,
+          "cost": {
+            "amountMinor": 50
+          },
+          "costPerVerifiedSuccessMinor": 50,
+          "latencyMs": {
+            "p50": 1000,
+            "p95": 3000
+          }
+        },
+        {
+          "key": "loop.a@1.1.0",
+          "runs": 1,
+          "verified": 1,
+          "cost": {
+            "amountMinor": 50
+          },
+          "costPerVerifiedSuccessMinor": 50
+        },
+        {
+          "key": "loop.b@2.0.0",
+          "runs": 1
+        }
+      ]
+    },
+    "status": "pass",
+    "findings": [
+      "analytics-10"
+    ]
+  },
+  {
+    "id": "summary/aggregate-by-node",
+    "kind": "summary",
+    "input": {
+      "op": "aggregate",
+      "by": "node",
+      "records": [
+        {
+          "format": "loop-run-record/1",
+          "runId": "r1",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796860799000,
+          "endedAtMs": 1796860800000,
+          "durationMs": 1000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 165,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 30,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 400,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 100,
+              "tokensOut": 50,
+              "costMinor": 20,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 600,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 10,
+              "tokensOut": 5,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r2",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "FAILED_SAFE",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": false,
+          "verified": false,
+          "startedAtMs": 1796947197000,
+          "endedAtMs": 1796947200000,
+          "durationMs": 3000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 40,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 20,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 2,
+              "category": "MODEL_INFERENCE",
+              "outcome": "RETRIED",
+              "latencyMs": 100,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 10,
+              "tokensOut": 0,
+              "costMinor": 5,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "p",
+              "attemptNumber": 3,
+              "category": "MODEL_INFERENCE",
+              "outcome": "FAILED",
+              "latencyMs": 2900,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 30,
+              "tokensOut": 0,
+              "costMinor": 15,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r3",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.1.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "B",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796947198001,
+          "endedAtMs": 1796947200001,
+          "durationMs": 2000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 330,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 50,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 800,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 200,
+              "tokensOut": 100,
+              "costMinor": 40,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 1200,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 20,
+              "tokensOut": 10,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r4",
+          "legacy": false,
+          "loopId": "loop.b",
+          "semanticVersion": "2.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": null,
+          "armId": null,
+          "limits": null,
+          "runState": "SUCCEEDED_UNVERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": false,
+          "startedAtMs": 1796947299500,
+          "endedAtMs": 1796947300000,
+          "durationMs": 500,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 2,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 0,
+              "currency": "USD",
+              "known": false,
+              "unknownReason": "cost unknown",
+              "unknownAttempts": 1,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 1,
+            "attempts": 1,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "q",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 500,
+              "tier": "cloud",
+              "model": null,
+              "tokensIn": 1,
+              "tokensOut": 1,
+              "costMinor": null,
+              "costState": "unknown",
+              "costSource": "measured"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rows": [
+        {
+          "key": "loop.a#c",
+          "loopId": "loop.a",
+          "nodeId": "c",
+          "runs": 2,
+          "attempts": 2,
+          "succeeded": 2,
+          "failures": 0,
+          "retries": 0,
+          "latencyMs": {
+            "p50": 600,
+            "p95": 1200,
+            "n": 2
+          },
+          "tokensIn": 30,
+          "tokensOut": 15,
+          "cost": {
+            "amountMinor": 20,
+            "currency": "USD",
+            "complete": true
+          }
+        },
+        {
+          "key": "loop.a#p",
+          "runs": 3,
+          "attempts": 4,
+          "succeeded": 2,
+          "failures": 1,
+          "retries": 1,
+          "latencyMs": {
+            "p50": 400,
+            "p95": 2900,
+            "n": 4
+          },
+          "tokensIn": 340,
+          "tokensOut": 150,
+          "cost": {
+            "amountMinor": 80
+          }
+        },
+        {
+          "key": "loop.b#q",
+          "runs": 1,
+          "attempts": 1,
+          "cost": {
+            "amountMinor": 0,
+            "unknown": 1,
+            "complete": false
+          }
+        }
+      ]
+    },
+    "status": "pass",
+    "notes": "Per node: attempt-level latency (nearest rank), failures, retries, tokens and money.",
+    "findings": [
+      "analytics-10"
+    ]
+  },
+  {
+    "id": "summary/aggregate-by-model",
+    "kind": "summary",
+    "input": {
+      "op": "aggregate",
+      "by": "model",
+      "records": [
+        {
+          "format": "loop-run-record/1",
+          "runId": "r1",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796860799000,
+          "endedAtMs": 1796860800000,
+          "durationMs": 1000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 165,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 30,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 400,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 100,
+              "tokensOut": 50,
+              "costMinor": 20,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 600,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 10,
+              "tokensOut": 5,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r2",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "FAILED_SAFE",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": false,
+          "verified": false,
+          "startedAtMs": 1796947197000,
+          "endedAtMs": 1796947200000,
+          "durationMs": 3000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 40,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 20,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 2,
+              "category": "MODEL_INFERENCE",
+              "outcome": "RETRIED",
+              "latencyMs": 100,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 10,
+              "tokensOut": 0,
+              "costMinor": 5,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "p",
+              "attemptNumber": 3,
+              "category": "MODEL_INFERENCE",
+              "outcome": "FAILED",
+              "latencyMs": 2900,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 30,
+              "tokensOut": 0,
+              "costMinor": 15,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r3",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.1.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "B",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796947198001,
+          "endedAtMs": 1796947200001,
+          "durationMs": 2000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 330,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 50,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 800,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 200,
+              "tokensOut": 100,
+              "costMinor": 40,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 1200,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 20,
+              "tokensOut": 10,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r4",
+          "legacy": false,
+          "loopId": "loop.b",
+          "semanticVersion": "2.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": null,
+          "armId": null,
+          "limits": null,
+          "runState": "SUCCEEDED_UNVERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": false,
+          "startedAtMs": 1796947299500,
+          "endedAtMs": 1796947300000,
+          "durationMs": 500,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 2,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 0,
+              "currency": "USD",
+              "known": false,
+              "unknownReason": "cost unknown",
+              "unknownAttempts": 1,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 1,
+            "attempts": 1,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "q",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 500,
+              "tier": "cloud",
+              "model": null,
+              "tokensIn": 1,
+              "tokensOut": 1,
+              "costMinor": null,
+              "costState": "unknown",
+              "costSource": "measured"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rows": [
+        {
+          "key": "(unknown model)",
+          "attempts": 1,
+          "model": null
+        },
+        {
+          "key": "m-big",
+          "model": "m-big",
+          "runs": 3,
+          "attempts": 4,
+          "tokensIn": 340,
+          "cost": {
+            "amountMinor": 80
+          }
+        },
+        {
+          "key": "m-small",
+          "attempts": 2,
+          "latencyMs": {
+            "p50": 600,
+            "p95": 1200
+          },
+          "cost": {
+            "amountMinor": 20
+          }
+        }
+      ]
+    },
+    "status": "pass",
+    "findings": [
+      "analytics-10"
+    ]
+  },
+  {
+    "id": "summary/aggregate-by-arm",
+    "kind": "summary",
+    "input": {
+      "op": "aggregate",
+      "by": "arm",
+      "records": [
+        {
+          "format": "loop-run-record/1",
+          "runId": "r1",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796860799000,
+          "endedAtMs": 1796860800000,
+          "durationMs": 1000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 165,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 30,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 400,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 100,
+              "tokensOut": 50,
+              "costMinor": 20,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 600,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 10,
+              "tokensOut": 5,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r2",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "FAILED_SAFE",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": false,
+          "verified": false,
+          "startedAtMs": 1796947197000,
+          "endedAtMs": 1796947200000,
+          "durationMs": 3000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 40,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 20,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 2,
+              "category": "MODEL_INFERENCE",
+              "outcome": "RETRIED",
+              "latencyMs": 100,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 10,
+              "tokensOut": 0,
+              "costMinor": 5,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "p",
+              "attemptNumber": 3,
+              "category": "MODEL_INFERENCE",
+              "outcome": "FAILED",
+              "latencyMs": 2900,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 30,
+              "tokensOut": 0,
+              "costMinor": 15,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r3",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.1.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "B",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796947198001,
+          "endedAtMs": 1796947200001,
+          "durationMs": 2000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 330,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 50,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 800,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 200,
+              "tokensOut": 100,
+              "costMinor": 40,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 1200,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 20,
+              "tokensOut": 10,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r4",
+          "legacy": false,
+          "loopId": "loop.b",
+          "semanticVersion": "2.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": null,
+          "armId": null,
+          "limits": null,
+          "runState": "SUCCEEDED_UNVERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": false,
+          "startedAtMs": 1796947299500,
+          "endedAtMs": 1796947300000,
+          "durationMs": 500,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 2,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 0,
+              "currency": "USD",
+              "known": false,
+              "unknownReason": "cost unknown",
+              "unknownAttempts": 1,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 1,
+            "attempts": 1,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "q",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 500,
+              "tier": "cloud",
+              "model": null,
+              "tokensIn": 1,
+              "tokensOut": 1,
+              "costMinor": null,
+              "costState": "unknown",
+              "costSource": "measured"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rows": [
+        {
+          "key": "(none)/(none)",
+          "runs": 1
+        },
+        {
+          "key": "x1/A",
+          "experimentId": "x1",
+          "armId": "A",
+          "runs": 2,
+          "passRate": 0.5,
+          "cost": {
+            "amountMinor": 50
+          },
+          "costPerVerifiedSuccessMinor": 50
+        },
+        {
+          "key": "x1/B",
+          "runs": 1,
+          "passRate": 1,
+          "cost": {
+            "amountMinor": 50
+          }
+        }
+      ]
+    },
+    "status": "pass",
+    "findings": [
+      "analytics-10"
+    ]
+  },
+  {
+    "id": "summary/aggregate-by-day",
+    "kind": "summary",
+    "input": {
+      "op": "aggregate",
+      "by": "day",
+      "records": [
+        {
+          "format": "loop-run-record/1",
+          "runId": "r1",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796860799000,
+          "endedAtMs": 1796860800000,
+          "durationMs": 1000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 165,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 30,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 400,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 100,
+              "tokensOut": 50,
+              "costMinor": 20,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 600,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 10,
+              "tokensOut": 5,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r2",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "A",
+          "limits": null,
+          "runState": "FAILED_SAFE",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": false,
+          "verified": false,
+          "startedAtMs": 1796947197000,
+          "endedAtMs": 1796947200000,
+          "durationMs": 3000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 40,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 20,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 2,
+              "category": "MODEL_INFERENCE",
+              "outcome": "RETRIED",
+              "latencyMs": 100,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 10,
+              "tokensOut": 0,
+              "costMinor": 5,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "p",
+              "attemptNumber": 3,
+              "category": "MODEL_INFERENCE",
+              "outcome": "FAILED",
+              "latencyMs": 2900,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 30,
+              "tokensOut": 0,
+              "costMinor": 15,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r3",
+          "legacy": false,
+          "loopId": "loop.a",
+          "semanticVersion": "1.1.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": "x1",
+          "armId": "B",
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796947198001,
+          "endedAtMs": 1796947200001,
+          "durationMs": 2000,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 330,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 50,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 2,
+            "attempts": 2,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "p",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 800,
+              "tier": "cloud",
+              "model": "m-big",
+              "tokensIn": 200,
+              "tokensOut": 100,
+              "costMinor": 40,
+              "costState": "priced",
+              "costSource": "measured"
+            },
+            {
+              "nodeId": "c",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 1200,
+              "tier": "cloud",
+              "model": "m-small",
+              "tokensIn": 20,
+              "tokensOut": 10,
+              "costMinor": 10,
+              "costState": "priced",
+              "costSource": "measured"
+            }
+          ]
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "r4",
+          "legacy": false,
+          "loopId": "loop.b",
+          "semanticVersion": "2.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": null,
+          "armId": null,
+          "limits": null,
+          "runState": "SUCCEEDED_UNVERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": false,
+          "startedAtMs": 1796947299500,
+          "endedAtMs": 1796947300000,
+          "durationMs": 500,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 2,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 0,
+              "currency": "USD",
+              "known": false,
+              "unknownReason": "cost unknown",
+              "unknownAttempts": 1,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 1,
+            "attempts": 1,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": [
+            {
+              "nodeId": "q",
+              "attemptNumber": 1,
+              "category": "MODEL_INFERENCE",
+              "outcome": "SUCCEEDED",
+              "latencyMs": 500,
+              "tier": "cloud",
+              "model": null,
+              "tokensIn": 1,
+              "tokensOut": 1,
+              "costMinor": null,
+              "costState": "unknown",
+              "costSource": "measured"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rows": [
+        {
+          "key": "2026-12-10",
+          "runs": 1
+        },
+        {
+          "key": "2026-12-11",
+          "runs": 3,
+          "states": {
+            "FAILED_SAFE": 1,
+            "SUCCEEDED_VERIFIED": 1,
+            "SUCCEEDED_UNVERIFIED": 1
+          }
+        }
+      ]
+    },
+    "status": "pass",
+    "notes": "Over time: UTC day of the run end.",
+    "findings": [
+      "analytics-10"
+    ]
+  },
+  {
+    "id": "summary/aggregate-mixed-currency",
+    "kind": "summary",
+    "input": {
+      "op": "aggregate",
+      "by": "loop",
+      "records": [
+        {
+          "format": "loop-run-record/1",
+          "runId": "e1",
+          "legacy": false,
+          "loopId": "loop.c",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": null,
+          "armId": null,
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796860799990,
+          "endedAtMs": 1796860800000,
+          "durationMs": 10,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 0,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 500,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 0,
+            "attempts": 0,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": []
+        },
+        {
+          "format": "loop-run-record/1",
+          "runId": "e2",
+          "legacy": false,
+          "loopId": "loop.c",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": null,
+          "armId": null,
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796860799990,
+          "endedAtMs": 1796860800000,
+          "durationMs": 10,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 0,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 300,
+              "currency": "EUR",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 0,
+            "attempts": 0,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": []
+        }
+      ]
+    },
+    "expected": {
+      "rows": [
+        {
+          "key": "loop.c",
+          "cost": {
+            "amountMinor": null,
+            "currency": null,
+            "byCurrency": {
+              "$exact": {
+                "USD": 500,
+                "EUR": 300
+              }
+            },
+            "complete": false
+          },
+          "costPerVerifiedSuccessMinor": null
+        }
+      ]
+    },
+    "status": "pass",
+    "notes": "Owner decision D2: money in two currencies is never added; the totals stay per currency."
+  },
+  {
+    "id": "summary/migrate-legacy-rows",
+    "kind": "summary",
+    "input": {
+      "op": "migrate",
+      "rows": [
+        {
+          "at": 1796860800000,
+          "loopId": "loop.a",
+          "goal": "secret goal text",
+          "state": "SUCCEEDED_VERIFIED",
+          "ok": true,
+          "rounds": 2,
+          "score": 0.9,
+          "tokens": 1200,
+          "cost": 0.05,
+          "reason": "done"
+        },
+        {
+          "at": 1796860000000,
+          "loopId": "loop.a",
+          "goal": "g",
+          "state": "STOPPED_BUDGET",
+          "ok": false,
+          "rounds": 5,
+          "tokens": 9000,
+          "cost": 0.4,
+          "reason": "budget"
+        },
+        {
+          "id": "a1",
+          "kind": "run",
+          "loopId": "loop.a",
+          "startedAt": 1796860790000,
+          "endedAt": 1796860801500,
+          "state": "SUCCEEDED_VERIFIED",
+          "status": "done",
+          "rounds": 2,
+          "tokens": 1200,
+          "cost": 0.05,
+          "summary": "x"
+        },
+        {
+          "id": "s1",
+          "kind": "saved",
+          "loopId": "loop.a",
+          "endedAt": 1796860000000
+        },
+        {
+          "id": "a2",
+          "kind": "run",
+          "loopId": "loop.b",
+          "startedAt": 1796860000000,
+          "status": "running"
+        }
+      ]
+    },
+    "expected": {
+      "records": [
+        {
+          "format": "loop-run-record/1",
+          "runId": {
+            "$any": true
+          },
+          "legacy": true,
+          "loopId": "loop.a",
+          "runState": "STOPPED_BUDGET",
+          "succeeded": false,
+          "endedAtMs": 1796860000000,
+          "startedAtMs": null,
+          "usage": {
+            "tokens": 9000,
+            "rounds": 5,
+            "cost": {
+              "amountMinor": null,
+              "currency": null,
+              "known": false,
+              "legacyMajor": 0.4
+            }
+          },
+          "goal": {
+            "$absent": true
+          }
+        },
+        {
+          "legacy": true,
+          "loopId": "loop.a",
+          "runState": "SUCCEEDED_VERIFIED",
+          "verified": true,
+          "startedAtMs": 1796860790000,
+          "endedAtMs": 1796860801500,
+          "durationMs": 11500,
+          "usage": {
+            "tokens": 1200,
+            "cost": {
+              "legacyMajor": 0.05,
+              "known": false
+            }
+          }
+        }
+      ]
+    },
+    "status": "pass",
+    "notes": "Library history and Forge 'loopact' rows become legacy records: the library row covered by an activity row (same loop, ended within 3 s) is one run and the activity row wins; saved and still-running rows are skipped; the goal and reason text are not kept; a legacy cost is a display number of unknown currency, never measured money.",
+    "findings": [
+      "analytics-10"
+    ]
+  },
+  {
+    "id": "summary/export-csv-neutralises-formulas",
+    "kind": "summary",
+    "input": {
+      "op": "exportCsv",
+      "records": [
+        {
+          "format": "loop-run-record/1",
+          "runId": "c1",
+          "legacy": false,
+          "loopId": "=HYPERLINK(\"http://x\")",
+          "semanticVersion": "1.0.0",
+          "semanticDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "paramsHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "experimentId": null,
+          "armId": null,
+          "limits": null,
+          "runState": "SUCCEEDED_VERIFIED",
+          "category": null,
+          "stoppedBecause": null,
+          "succeeded": true,
+          "verified": true,
+          "startedAtMs": 1796860799995,
+          "endedAtMs": 1796860800000,
+          "durationMs": 5,
+          "usage": {
+            "tokensIn": null,
+            "tokensOut": null,
+            "tokens": 0,
+            "tokenSteps": null,
+            "cost": {
+              "amountMinor": 7,
+              "currency": "USD",
+              "known": true,
+              "unknownReason": null,
+              "unknownAttempts": 0,
+              "placeholderMinor": null
+            },
+            "toolCalls": 0,
+            "steps": 0,
+            "attempts": 0,
+            "retries": 0,
+            "rounds": 1,
+            "tierSplit": null
+          },
+          "steps": [],
+          "attempts": []
+        }
+      ]
+    },
+    "expected": {
+      "csv": {
+        "$contains": "c1,\"'=HYPERLINK(\"\"http://x\"\")\",1.0.0,"
+      }
+    },
+    "status": "pass",
+    "notes": "CSV export: RFC 4180 quoting, and text a spreadsheet would run as a formula is prefixed with an apostrophe."
+  },
+  {
+    "id": "summary/record-of-a-run",
+    "kind": "summary",
+    "input": {
+      "op": "record",
+      "experimentId": "x9",
+      "armId": "B",
+      "run": {
+        "definition": {
+          "loopId": "seq",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t1-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 1,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "t2-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        },
+        "params": {
+          "b": 2,
+          "a": 1
+        },
+        "options": {
+          "tiers": {
+            "MODEL_INFERENCE": "cloud"
+          }
+        },
+        "executors": {
+          "t1": [
+            {
+              "throw": {
+                "message": "transient"
+              },
+              "usage": {
+                "tokensIn": 5,
+                "tokensOut": 0,
+                "measured": true,
+                "cost": {
+                  "amountMinor": 1,
+                  "currency": "USD"
+                }
+              }
+            },
+            {
+              "return": "x",
+              "usage": {
+                "tokensIn": 10,
+                "tokensOut": 4,
+                "measured": true,
+                "model": "m1",
+                "cost": {
+                  "amountMinor": 2,
+                  "currency": "USD"
+                }
+              }
+            }
+          ],
+          "t2": [
+            {
+              "return": "y",
+              "usage": {
+                "tokensIn": 3,
+                "tokensOut": 2,
+                "measured": true,
+                "cost": {
+                  "amountMinor": 1,
+                  "currency": "USD"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "format": "loop-run-record/1",
+      "runId": "run_vector",
+      "loopId": "seq",
+      "semanticVersion": "1.0.0",
+      "semanticDigest": {
+        "$any": true
+      },
+      "paramsHash": "sha256:43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+      "experimentId": "x9",
+      "armId": "B",
+      "runState": "SUCCEEDED_UNVERIFIED",
+      "succeeded": true,
+      "verified": false,
+      "limits": {
+        "costMinor": 100000,
+        "currency": "USD",
+        "steps": 1000
+      },
+      "usage": {
+        "tokensIn": 18,
+        "tokensOut": 6,
+        "tokens": 24,
+        "tokenSteps": {
+          "measured": 2,
+          "estimated": 0,
+          "unreported": 0
+        },
+        "cost": {
+          "amountMinor": 4,
+          "currency": "USD",
+          "known": true,
+          "unknownAttempts": 0
+        },
+        "steps": 2,
+        "attempts": 3,
+        "retries": 1
+      },
+      "steps": [
+        {
+          "nodeId": "t1",
+          "tier": "cloud",
+          "model": "m1",
+          "tokensIn": 10,
+          "tokensOut": 4,
+          "costMinor": 2,
+          "costState": "priced",
+          "attempt": 2,
+          "latencyMs": {
+            "$gte": 0
+          }
+        },
+        {
+          "nodeId": "t2",
+          "costMinor": 1
+        }
+      ],
+      "attempts": [
+        {
+          "nodeId": "t1",
+          "attemptNumber": 1,
+          "outcome": "RETRIED",
+          "tokensIn": 5,
+          "costMinor": 1
+        },
+        {
+          "nodeId": "t1",
+          "attemptNumber": 2,
+          "outcome": "SUCCEEDED",
+          "costMinor": 2
+        },
+        {
+          "nodeId": "t2",
+          "attemptNumber": 1,
+          "outcome": "SUCCEEDED",
+          "costMinor": 1
+        }
+      ],
+      "objective": {
+        "$absent": true
+      },
+      "params": {
+        "$absent": true
+      }
+    },
+    "status": "pass",
+    "notes": "A RunRecord: identity (loopId, version, semantic digest), a hash of the stable-JSON parameters instead of the parameters, limits, terminal state, usage with provenance, one row per step and per attempt (the failed attempt's spend included), experiment arm. Never the objective, outputs or parameters.",
+    "findings": [
+      "analytics-10"
+    ]
+  }
+]

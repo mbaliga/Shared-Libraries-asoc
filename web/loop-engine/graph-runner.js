@@ -28,6 +28,21 @@ export class TimeoutError extends Error { constructor(m) { super(m); this.name =
 export class NotDispatchedError extends Error { constructor(m) { super(m); this.name = 'NotDispatchedError'; } }
 /** An executor throws this when a budget it enforces itself ran out; `dimension` is one of steps|wall|tokens|cost|toolCalls|rounds. */
 export class BudgetExhaustedError extends Error { constructor(m, dimension) { super(m); this.name = 'BudgetExhaustedError'; this.dimension = dimension; } }
+/** Replay only (runtime-12): a replayed attempt that failed. `original` is the error the recorded attempt ended with;
+ *  `timeout` says the runner's own timer ended it (so onTimeout applies, not the retryable failure classes), and
+ *  `settled: false` that it did not settle within its grace window (so it is never retried over). */
+export class ReplayedAttemptError extends Error {
+  constructor(original, { timeout = false, settled = true } = {}) { super(original?.message ?? 'replayed failure'); this.name = 'ReplayedAttemptError'; this.original = original; this.timeout = !!timeout; this.settled = settled !== false; }
+}
+/** What a failed attempt ended with, as recorded for replay: name, message, and the fields the runner reads. */
+export function errorRecord(e) {
+  if (!e) return null;
+  const out = { name: String(e.name || 'Error'), message: String(e.message ?? e) };
+  if (typeof e.failureClass === 'string') out.failureClass = e.failureClass;
+  if (typeof e.code === 'string') out.code = e.code;
+  if (typeof e.dimension === 'string') out.dimension = e.dimension;
+  return out;
+}
 
 /** Side-effect classes whose effects are visible outside the run (the §9 FAILED_SIDE_EFFECTS_POSSIBLE /
  *  TARGET_STATE_UNKNOWN rows apply to these). */
@@ -276,7 +291,7 @@ export class GraphRunner {
    * run goes on; a throwing tokenCounter stops FAILED_SAFE; a throwing authorize stops STOPPED_POLICY.
    * @returns {Promise<GraphRunResult>}
    */
-  async run(def, objective, { hardCap = 24, params = {}, budget = null, onStep = null, signal = null, control = defaultControl, emit = () => {}, authorize = null, visitCap = null, nodeVisitCap = null, idempotencyKeyBase = 'run', pricingBook = null, tierOf = null, budgetPool = null, maxParallel = null, resolveSubloop = null, subloopDepth = 0, subloopDepthLimit = Infinity } = {}) {
+  async run(def, objective, { hardCap = 24, params = {}, budget = null, onStep = null, signal = null, control = defaultControl, emit = () => {}, authorize = null, visitCap = null, nodeVisitCap = null, idempotencyKeyBase = 'run', pricingBook = null, tierOf = null, budgetPool = null, maxParallel = null, resolveSubloop = null, subloopDepth = 0, subloopDepthLimit = Infinity, replayWall = null } = {}) {
     const now = this.now;
     const runStart = now();
     const elapsed = () => now() - runStart;
@@ -288,7 +303,9 @@ export class GraphRunner {
     const resolver = resolveSubloop || this.resolveSubloop || null;
     const limits = effectiveLimits(def, budget);
     if (!limits.currency && book?.currency) limits.currency = book.currency;
-    const meter = new UsageMeter(limits, { pool: budgetPool, now, runStart, steps: () => stepsDone + childSteps });
+    // replay (runtime-12): the wall-clock budget is the recording's, not the live clock: it expires exactly when
+    // `replayWall` aborts (where the recorded run stopped), so a replay neither stops early nor runs past that point
+    const meter = new UsageMeter(replayWall ? { ...limits, wallMs: null } : limits, { pool: budgetPool, now, runStart, steps: () => stepsDone + childSteps });
     const attemptCharges = [];
     const stepCharge = new WeakMap();
     let deprecationWarned = false;
@@ -306,9 +323,10 @@ export class GraphRunner {
     // longTimeout: a budget past setTimeout's 2^31-1 ms horizon (about 24.8 days) is re-armed, never clamped to 1 ms,
     // and the timer only aborts once the real deadline has passed, so wallExpired() never trusts an early fire.
     const wallAc = new AbortController();
-    const wallDeadline = limits.wallMs != null ? Date.now() + Math.max(0, limits.wallMs - elapsed()) : null;
+    const wallDeadline = !replayWall && limits.wallMs != null ? Date.now() + Math.max(0, limits.wallMs - elapsed()) : null;
     const wallTimer = wallDeadline != null ? longTimeout(() => wallAc.abort(), wallDeadline - Date.now()) : null;
-    const wallExpired = () => limits.wallMs != null && ((wallAc.signal.aborted && Date.now() >= wallDeadline) || elapsed() >= limits.wallMs);
+    if (replayWall) { if (replayWall.aborted) wallAc.abort(); else replayWall.addEventListener('abort', () => wallAc.abort(), { once: true }); }
+    const wallExpired = () => (replayWall ? replayWall.aborted : limits.wallMs != null && ((wallAc.signal.aborted && Date.now() >= wallDeadline) || elapsed() >= limits.wallMs));
     const safeEmit = (type, data) => {
       if (closed) { late('emit', { eventType: type }); return; }
       try { emit(type, data); } catch (e) {
@@ -318,6 +336,8 @@ export class GraphRunner {
     };
 
     const finish = (stop, extra = {}) => {
+      // RunProgress v1 (WP-16): the runner's last event, whatever ended the run
+      safeEmit('run:finished', { stoppedBecause: stop.reason, reachedEnd: stop.kind === 'end', stopKind: stop.kind, stepCount: steps.length, elapsedMs: elapsed() });
       closed = true; if (wallTimer) wallTimer();
       const ins = steps.map((s) => s.tokensIn).filter((x) => x != null);
       const outs = steps.map((s) => s.tokensOut).filter((x) => x != null);
@@ -335,6 +355,7 @@ export class GraphRunner {
       };
     };
 
+    safeEmit('run:started', { objective, nodeCount: (def?.nodes || []).length, hardCap });
     const missing = Params.missing(def, objective, params);
     if (missing.length) return finish({ kind: 'params', reason: `missing params: ${missing.join(', ')}` });
     const resolvedObjective = Params.substitute(objective, params);
@@ -496,7 +517,7 @@ export class GraphRunner {
           const target = byId.get(b.pick.edge.toNodeId);
           let r;
           if (!target) r = { kind: 'dead-end', reason: `edge '${b.pick.edge.edgeId}' points at unknown node`, nodeId: node.nodeId };
-          else { try { r = await walk(b, target); } catch (e) { r = { kind: 'failure', reason: `branch '${b.key}' failed: ${e?.message ?? e}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: String(e?.message ?? e) }; } }
+          else { safeEmit('edge', { edgeId: b.pick.edge.edgeId, fromNodeId: node.nodeId, toNodeId: target.nodeId, branch: b.key }); try { r = await walk(b, target, b.pick.edge.edgeId); } catch (e) { r = { kind: 'failure', reason: `branch '${b.key}' failed: ${e?.message ?? e}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: String(e?.message ?? e) }; } }
           results[i] = r;
           if (r.kind !== 'joined' && !forkAc.signal.aborted) forkAc.abort(new Error(`branch '${b.key}' stopped: ${r.reason}`));
         }
@@ -531,8 +552,9 @@ export class GraphRunner {
 
     /** Moves `tok` from `start` until it ends the run (returns the stop) or, for a branch token, reaches its join
      *  (returns { kind: 'joined' }). */
-    const walk = async (tok, start) => {
+    const walk = async (tok, start, via = null) => {
       let current = start;
+      let viaEdgeId = via; // the edge the walk crossed to reach `current` (RunProgress node_entered, WP-16)
       while (current) {
         await tok.ctl.checkpoint(tok);
         if (tok.cancelled()) return { kind: 'cancelled', reason: 'cancelled' };
@@ -546,8 +568,9 @@ export class GraphRunner {
           if (tok.cancelled()) return { kind: 'cancelled', reason: 'cancelled' };
         }
         if (hops > maxVisits) return { kind: 'cap', reason: `hit visit cap (${maxVisits} node visits)`, dimension: 'visits', nodeId: node.nodeId };
+        safeEmit('node:entered', { nodeId: node.nodeId, category: node.category, viaEdgeId, start: node.nodeId === def.startNodeId, terminal: terminals.has(node.nodeId), ...(tok.key ? { branch: tok.key } : {}) });
         // wall clock is checked on every hop (a passthrough cycle cannot outrun it); arriving at a terminal is not a new step
-        if (!terminals.has(node.nodeId) && limits.wallMs != null && elapsed() >= limits.wallMs) return { kind: 'budget', reason: 'budget:wall', dimension: 'wall' };
+        if (!terminals.has(node.nodeId) && (replayWall ? replayWall.aborted : limits.wallMs != null && elapsed() >= limits.wallMs)) return { kind: 'budget', reason: 'budget:wall', dimension: 'wall' };
 
         if (node.config?.passthrough) {
           visits[node.nodeId] = (visits[node.nodeId] || 0) + 1;
@@ -582,7 +605,7 @@ export class GraphRunner {
             if (!ok) return { kind: 'policy', reason: `policy: node '${node.nodeId}' not authorised`, nodeId: node.nodeId };
           }
 
-          safeEmit('node:started', { nodeId: node.nodeId, category: node.category, stepIndex: tok.isRoot ? steps.length : null, round: visits[node.nodeId], role, ...(tok.key ? { branch: tok.key } : {}) });
+          safeEmit('node:started', { nodeId: node.nodeId, category: node.category, stepIndex: tok.isRoot ? steps.length : null, round: visits[node.nodeId], role, model: node.config?.model ?? null, ...(tok.key ? { branch: tok.key } : {}) });
           const waiting = WAITING.has(node.category);
           if (waiting) {
             // one human prompt at a time: a branch waits here while another branch's prompt is open
@@ -603,6 +626,9 @@ export class GraphRunner {
             idempotencyKey: node.idempotencyMode === 'IDEMPOTENT_WITH_KEY' ? `${idempotencyKeyBase}:${node.nodeId}:${visits[node.nodeId]}` : null,
             get usage() { return snapshot(); }, get remaining() { return tokenRemaining(tok); }, outputs,
             reportUsage: () => {}, subloopDepth, ...(tok.key ? { branch: tok.key } : {}),
+            // streamed output (RunProgress step_delta, WP-16): a chunk of this step's text as it is produced; the full
+            // output still arrives as the executor's return value
+            delta: (text) => { if (text == null || text === '') return; safeEmit('step:delta', { nodeId: node.nodeId, stepIndex: input.stepIndex, text: String(text), ...(tok.key ? { branch: tok.key } : {}) }); },
           };
           const charging = {
             report,
@@ -635,7 +661,7 @@ export class GraphRunner {
             const state = failureState(def, node, e, run);
             const kind = state === 'STOPPED_POLICY' ? 'policy' : 'failure';
             const dimension = state === 'STOPPED_BUDGET' && BUDGET_DIMENSIONS.has(e?.dimension) ? e.dimension : undefined;
-            safeEmit('node:failed', { nodeId: node.nodeId, message: e.message, state, ...(tok.key ? { branch: tok.key } : {}) });
+            safeEmit('node:failed', { nodeId: node.nodeId, stepIndex: input.stepIndex, message: e.message, state, ...(tok.key ? { branch: tok.key } : {}) });
             return { kind, reason: `node failed: ${node.nodeId}: ${e.message}`, nodeId: node.nodeId, state, message: e.message, dimension, dispatched: !run.notDispatched, settled: run.settled !== false, ...(e instanceof SubloopError ? { subloopError: e.code } : {}) };
           }
 
@@ -720,6 +746,7 @@ export class GraphRunner {
           if (f.stop) return f.stop;
           safeEmit('join', { nodeId: gateway.joinNodeId, gatewayId: gateway.gatewayId, branches: f.joinInput.map((b) => b.branchId), ...(tok.key ? { branch: tok.key } : {}) });
           tok.joinInput = f.joinInput;
+          viaEdgeId = null; // the join is reached by every branch, not by one edge
           current = byId.get(gateway.joinNodeId);
           continue;
         }
@@ -748,6 +775,8 @@ export class GraphRunner {
           if (limits.rounds != null && meter.rounds + 1 > limits.rounds) return { kind: 'budget', reason: stopReasonFor('rounds'), dimension: 'rounds', nodeId: node.nodeId, edgeId: picked.edge.edgeId };
           backEdges++; meter.rounds = 1 + backEdges;
         }
+        safeEmit('edge', { edgeId: picked.edge.edgeId, fromNodeId: node.nodeId, toNodeId: picked.edge.toNodeId, ...(tok.key ? { branch: tok.key } : {}) });
+        viaEdgeId = picked.edge.edgeId;
         current = byId.get(picked.edge.toNodeId);
         if (!current) return { kind: 'dead-end', reason: `edge '${picked.edge.edgeId}' points at unknown node`, nodeId: node.nodeId };
       }
@@ -815,7 +844,10 @@ export class GraphRunner {
         wallListener = () => res({ wall: true });
         if (wallSignal.aborted) wallListener(); else wallSignal.addEventListener('abort', wallListener, { once: true });
       }));
-      const r = await Promise.race(racers);
+      let r = await Promise.race(racers);
+      // replay (runtime-12): a recorded failure is re-raised as it ended live (timeout, unsettled)
+      let replayUnsettled = false;
+      if (r.e instanceof ReplayedAttemptError) { replayUnsettled = !r.e.settled; r = { e: r.e.original, timeout: r.e.timeout }; }
       cancelTimer();
       if (signal && abortListener) signal.removeEventListener('abort', abortListener);
       if (wallSignal && wallListener) wallSignal.removeEventListener('abort', wallListener);
@@ -825,7 +857,7 @@ export class GraphRunner {
         // cooperative executors settle within the grace window; non-cooperative ones are reported as unsettled
         if (!settled) await Promise.race([p.catch(() => {}), this.sleep(this.cancelGraceMs)]);
         if (signal) signal.removeEventListener('abort', linkAbort);
-        rec.outcome = 'FAILED'; rec.endedAtMs = now(); rec.settled = settled;
+        rec.outcome = 'FAILED'; rec.endedAtMs = now(); rec.settled = settled; rec.endedBy = 'cancel';
         charge();
         return { cancelled: true, settled };
       }
@@ -834,7 +866,7 @@ export class GraphRunner {
         attemptAc.abort(new Error('wall-clock budget exhausted'));
         if (!settled) await Promise.race([p.catch(() => {}), this.sleep(this.cancelGraceMs)]);
         if (signal) signal.removeEventListener('abort', linkAbort);
-        rec.outcome = 'FAILED'; rec.endedAtMs = now(); rec.settled = settled;
+        rec.outcome = 'FAILED'; rec.endedAtMs = now(); rec.settled = settled; rec.endedBy = 'wall';
         charge();
         return { wall: true, timedOut: false, settled, message: `wall-clock budget ran out while '${node.nodeId}' was in flight` };
       }
@@ -850,7 +882,9 @@ export class GraphRunner {
       if (r.timeout) attemptAc.abort(r.e);
       await waitSettle();
       if (signal) signal.removeEventListener('abort', linkAbort);
-      rec.endedAtMs = now();
+      if (replayUnsettled) settled = false;
+      // the error the attempt itself raised (a TargetStateUnknownError the runner derives from it is derived again on replay)
+      rec.endedAtMs = now(); rec.error = errorRecord(r.e);
       rec.settled = settled; rec.dispatched = !notDispatched(lastError);
       rec.outcome = r.timeout ? 'TIMED_OUT' : 'FAILED';
       charge();
@@ -907,7 +941,7 @@ export class GraphRunner {
       if (exhausted) return { budget: exhausted, settled: true };
       retriesUsed++;
       const delay = node.retryPolicy?.backoff === 'EXPONENTIAL' ? base * 2 ** (retriesUsed - 1) : node.retryPolicy?.backoff === 'FIXED' ? base : 0;
-      ctx.emit('node:retry', { nodeId: node.nodeId, attempt: n + 1, delayMs: delay, message: r.e.message, idempotencyKey: ctx.idempotencyKey ?? null });
+      ctx.emit('node:retry', { nodeId: node.nodeId, stepIndex: input.stepIndex, attempt: n + 1, delayMs: delay, message: r.e.message, idempotencyKey: ctx.idempotencyKey ?? null });
       await Promise.race([this.sleep(delay, stopSignal), onAbort(stopSignal)]);
       if (cancelled()) return { cancelled: true, settled: true }; // runtime-10: no dispatch after a cancel during backoff
       if (wallExpired()) return { wall: true, timedOut: false, settled: true, message: r.e.message };
