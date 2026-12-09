@@ -14,6 +14,51 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` is a major bump, added vectors
 are a minor bump.
 
+## Unreleased (wave 2)
+
+- **Compatibility report (WP-07).** `compat.js` evaluates per axis (LOOP_COMPATIBILITY_CONTRACT §2) and
+  `compatibilityReport(def, profile, opts)` emits the loop-compatibility-report.schema.json shape (`reportId`,
+  `packageDigest`, ten `axisOutcomes` with §11 remediation types, `overallOutcome`, the §10 `cacheKey`, `evaluatedAtUtc`).
+  The schema and its fixtures are copied from Fonebrew `a7e64b1` and embedded as `loopCompatibilityReportSchema`.
+  `evaluateCompatibility` keeps its flat fields and adds `overallOutcome`, `axisOutcomes`, `engineVersion`,
+  `phoneAuthoritative`; it now also reads a package manifest's `engineVersionRange` (`opts.manifest`).
+  **Behaviour change (finding parity-14):** an engine outside the loop's declared range is `BLOCKED` (remediation
+  `UPDATE_APP`, or `REBUILD_PACKAGE` when the engine is too new), not `UNSUPPORTED`; only an unparseable range or bound
+  is `UNSUPPORTED`. `profileFromServers` defaults `engineVersion` to `ENGINE_VERSION` (was `'1.0.0'`) and takes
+  `authoritative`, `distributionFlavor`, `deviceOsProfile`, `policy`, `policyDigest`. A profile that is not the
+  installing phone gives a report labelled `preview: true, phoneAuthoritative: false`, which deliberately fails the
+  schema (§6). Owner decision D4: the LOOP-COMPAT-SCHEMA/ENGINE/NODE/CAPABILITY/BINDING names (plus the new
+  LOOP-COMPAT-DISTRIBUTION) are ratified as aliases of LOOP-COMPAT-003..008 in
+  `contracts/loops/loop-validation-rules.v1.1-compat.proposed.json`. New exports: `compatibilityReport`,
+  `parseEngineRange`, `satisfiesEngineRange`, `deviceOsProfileIssue`, `COMPAT_AXES`, `COMPAT_CODES`,
+  `REMEDIATION_TYPES`, `ENGINE_RANGE_GRAMMAR`, `COMPAT_REPORT_SCHEMA_VERSION`, `loopCompatibilityReportSchema`.
+  `jsonschema.js` now enforces `contains` and `maxItems`. Corpus: 37 `compat` vectors (new kind handler).
+- **Library and import pipeline (WP-11).** `library.js` imports in the LOOP_IMPORT_ACTIVATION_CONTRACT §3 stages: parse
+  with the size cap, `scanPackage` over the whole file (all-or-nothing, `REJECTED_UNSAFE`), rule validation without the host
+  step kinds (`REJECTED_POLICY`), `evaluateCompatibility` against the library's profile (from `profile`, or derived from
+  `kinds` by `profileFromKinds`; `BLOCKED`/`UNSUPPORTED` stop at `BLOCKED_INCOMPATIBLE`, `DEGRADED` is installed and
+  `checkRun()` hands back the loop `withoutUnavailable`), a preview, then install. An installed definition is stored as it
+  came (its provenance and loopId are never rewritten), with its semantic digest, its definition package digest, a
+  schema-valid LoopInstallation record (INSTALLED, unsigned: `IMPORTED_UNSIGNED_NARROWED_GRANTS`) and an activation
+  receipt; the importer is a contribution. **Behaviour changes:** a loopId clash is no longer renamed `-2`: the same
+  loopId + version + digest is "already installed" (`alreadyInstalled`), other content under the same version is refused
+  with `LOOP-ID-002`, another version installs beside (`get(id)` is the newest, `get(id, version)` a given one);
+  imported loops are read-only like built-ins (`save()` throws `LibraryError` code `LOOP-ID-002`); the host step-kind
+  check runs at `save()` and `checkRun()`, not at import; import no longer sets `provenance.imported` or
+  `initiatingPrincipal`. Owner decision D6: built-ins stay read-only and are never seeded; `fork(id, {reason})` (and
+  `duplicate`, `draft`) writes a ForkLineage record (loop-fork-lineage.schema.json) with the parent's full release
+  identity, the parent's attribution and licence; your loops have the lifecycle `UNUSED -> RUNNING -> RETIRED`
+  (`trigger`, `retire`), and only UNUSED loops can be saved (`LIBRARY-NOT-EDITABLE`). Saving a changed loop bumps its
+  patch version. `list({query, source, state, category, fits})`; stats are per version. `record()` adds `runId`,
+  `semanticVersion`, `semanticDigest`. `exportLoops(defs, {licenses})` replaces a dangling `licenseFileRef` through the
+  host map. Owner decision D9: `registry.js` `createRegistryClient(transport)` is the seam for a host-injected registry,
+  off by default; the engine has no network code (a test checks the sources). Storage moves to the `loops.v2` key; the
+  old `loops` key is read once and migrated (imported rows become installed, read-only loops). New modules `lineage.js`,
+  `registry.js`, `sha256.js` (a synchronous SHA-256, so identity is decided inside synchronous calls; equal to
+  `digest.js` by test). The ForkLineage and LoopInstallation schemas and fixtures are copied from Fonebrew `a7e64b1`
+  (embedded as `loopForkLineageSchema`, `loopInstallationSchema`). Corpus: 6 `roundtrip` vectors (op `library`, new
+  kind handler).
+
 ## 1.1.0
 
 Loop-engine wave 1 (WP-01, WP-02, WP-04, WP-05, WP-06; the Kotlin module is WP-10). Not yet released, so the corpus

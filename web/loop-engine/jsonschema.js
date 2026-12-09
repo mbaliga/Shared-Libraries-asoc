@@ -1,6 +1,6 @@
 /* A small JSON Schema (draft 2020-12 subset) validator, enough for loop-definition.v2 and loop-run schemas.
    Supported: $ref (local '#/…' and '#'), type (string or array), enum, const, required, properties,
-   additionalProperties (boolean or schema), items, minItems, minLength, minimum, pattern, oneOf, anyOf, allOf, not,
+   additionalProperties (boolean or schema), items, minItems, maxItems, contains, minLength, minimum, pattern, oneOf, anyOf, allOf, not,
    if/then/else, format (date-time only). Unknown keywords are ignored (annotations: description, default, $comment…).
    Not a general-purpose validator: no patternProperties, $dynamicRef, remote refs, unevaluated*, or uniqueItems —
    none of which the loop schemas use. Returns [{ path, message, keyword }]. */
@@ -58,7 +58,9 @@ function walk(schema, value, path, errors, root) {
   }
   if (Array.isArray(value)) {
     if (schema.minItems != null && value.length < schema.minItems) err(`fewer than ${schema.minItems} items`, 'minItems');
+    if (schema.maxItems != null && value.length > schema.maxItems) err(`more than ${schema.maxItems} items`, 'maxItems');
     if (schema.items) value.forEach((v, i) => walk(schema.items, v, `${path}/${i}`, errors, root));
+    if (schema.contains !== undefined && !value.some((v) => validate(schema.contains, v, root).length === 0)) err('contains no item of the required shape', 'contains');
   }
   if (value && typeof value === 'object' && !Array.isArray(value)) {
     for (const r of schema.required || []) if (!(r in value)) err(`missing required property '${r}'`, 'required');

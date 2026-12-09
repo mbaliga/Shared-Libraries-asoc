@@ -1,63 +1,397 @@
-/* library.js: the loops an app has (the ones it ships, the ones a person made or imported) and the record of what has run, plus the one
-   file format loops travel in. No DOM; storage is injected ({ get(key) -> string|null, set(key, string) }), so any app can keep it where it
-   keeps its own settings. Loops are LoopDefinition v2 objects; nothing here changes their shape.
+/* library.js: the loops an app has (the ones it ships, the ones a person made, the ones a person imported) and the record of what has run,
+   plus the file format loops travel in. No DOM, no network; storage is injected ({ get(key) -> string|null, set(key, string) }), so any
+   app can keep it where it keeps its own settings. Loops are LoopDefinition v2 objects.
 
    FILE FORMAT. A loop file is either a bare LoopDefinition v2 (one loop) or the bundle
      { "format": "asoc.loops", "formatVersion": 1, "loops": [ LoopDefinition v2, ... ] }
-   A bare array of definitions is also read. Anything else is refused with the reason. */
+   A bare array of definitions is also read. `.floop.json` packages and legacy Fonebrew packages go through importAny (WP-12).
+
+   IMPORT (WP-11; LOOP_IMPORT_ACTIVATION_CONTRACT §3, FB-RAT-IMP-001..009). Every loop file goes through the same stages:
+     1. parse, with the size cap (package-scan.js DEFAULT_SCAN_LIMITS.maxDocumentBytes);
+     2. the content-safety scan of the whole file, all-or-nothing (LOOP-PKG-001/002/003/005/006; 008 is a warning) -> REJECTED_UNSAFE;
+     3. schema and rule validation, without the host's step kinds -> REJECTED_POLICY;
+     4. the compatibility evaluation against the app's profile (compat.js); BLOCKED or UNSUPPORTED -> BLOCKED_INCOMPATIBLE, DEGRADED is
+        kept and offered `withoutUnavailable`;
+     5. the preview (identity, objective, steps, side effects, compatibility, provenance, licence);
+     6. install: the definition is stored byte-for-byte as it came (its provenance is never rewritten), with its semantic digest, package
+        digest, a LoopInstallation record (schema-valid, INSTALLED) and an activation receipt; the importer is recorded as a contribution.
+   The host's step-kind check runs when a loop is saved or run (save(), checkRun()), not at import (findings library-04, designer-06).
+
+   IDENTITY (library-08). The same loopId + semanticVersion + semantic digest as a loop already here is "already installed" (nothing is
+   added); the same loopId + version with another digest is refused with LOOP-ID-002; another version of an installed loop installs beside
+   it; a loopId is never rewritten.
+
+   EDITING (owner decision D6, library-02/03/06). Built-in and installed (imported) loops are read-only: save() refuses them with
+   LOOP-ID-002, and editing starts from fork(), which writes a ForkLineage record (lineage.js) with the parent's full release identity and
+   keeps the parent's attribution and licence. A person's own loops have the lifecycle UNUSED -> RUNNING -> RETIRED (Fonebrew's LoopState);
+   only UNUSED loops are editable, and saving a changed loop bumps its patch version. Built-ins are never copied into storage (no seeding).
+
+   REGISTRY (owner decision D9). Off by default: `registry` is a host-injected transport (registry.js); the library never fetches. */
 import { validateLoop, nameOf, slug } from './designer.js';
+import { evaluateCompatibility, compatibilityReport, withoutUnavailable, profileFromServers } from './compat.js';
+import { scanPackage, DEFAULT_SCAN_LIMITS } from './package-scan.js';
+import { canonicalize } from './digest.js';
+import { RULESET_VERSION } from './validate.js';
+import { ENGINE_VERSION } from './version.js';
+import { releaseIdentity, integrityOfText, forkLineage, resolveLicenseRef, compareVersions, bumpVersion, INSTALLATION_SCHEMA_VERSION } from './lineage.js';
+import { createRegistryClient } from './registry.js';
 
 export const BUNDLE_FORMAT = 'asoc.loops';
 export const BUNDLE_VERSION = 1;
+export const LIBRARY_ENTRY_VERSION = 2;
+export const LIFECYCLE_STATES = Object.freeze(['UNUSED', 'RUNNING', 'RETIRED']);
+export const LIBRARY_SOURCES = Object.freeze(['built-in', 'yours', 'imported']);
+/** Where a loop stops in the import machine (LOOP_IMPORT_ACTIVATION_CONTRACT §3 terminal states, plus INSTALLED and ALREADY_INSTALLED). */
+export const IMPORT_OUTCOMES = Object.freeze(['INSTALLED', 'ALREADY_INSTALLED', 'REJECTED_UNSAFE', 'REJECTED_POLICY', 'BLOCKED_INCOMPATIBLE']);
 const clone = (o) => JSON.parse(JSON.stringify(o));
+const iso = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
 
-/** Text of one loop (bare) or several (bundle). */
-export function exportLoops(defs) { return JSON.stringify(defs.length === 1 ? defs[0] : { format: BUNDLE_FORMAT, formatVersion: BUNDLE_VERSION, loops: defs }, null, 2); }
-
-/**
- * Loops out of imported text or an object. Every loop is validated with `validate(def)` (default: validateLoop with `kinds`); ones that fail
- * are returned in `rejected` with the reasons and left out. An id that clashes with `existingIds` gets "-2", "-3". Imported loops are
- * marked `provenance.imported` and are never "built-in". Returns { loops, rejected: [{ name, errors }] }.
- */
-export function importLoops(input, { existingIds = [], kinds = null, validate = null } = {}) {
-  let j; try { j = typeof input === 'string' ? JSON.parse(input) : input; } catch (e) { return { loops: [], rejected: [{ name: 'file', errors: ['this is not JSON: ' + e.message] }] }; }
-  if (j && typeof j === 'object' && !Array.isArray(j) && j.format !== undefined && j.format !== BUNDLE_FORMAT) return { loops: [], rejected: [{ name: 'file', errors: [`this is a "${j.format}" file, not a loop file`] }] };
-  if (j && j.formatVersion !== undefined && j.formatVersion > BUNDLE_VERSION) return { loops: [], rejected: [{ name: 'file', errors: [`this file is loop format version ${j.formatVersion}; this app reads up to ${BUNDLE_VERSION}`] }] };
-  const list = Array.isArray(j) ? j : Array.isArray(j && j.loops) ? j.loops : [j];
-  const used = new Set(existingIds), loops = [], rejected = [], check = validate || ((d) => validateLoop(d, kinds));
-  for (const raw of list) {
-    const def = clone(raw || {}), nm = (def && (def.name || def.loopId)) || 'loop', v = check(def);
-    if (!v.ok) { rejected.push({ name: nm, errors: v.errors }); continue; }
-    let id = String(def.loopId || 'imported.' + slug(nm)).slice(0, 80), n = 2; const root = id; while (used.has(id)) id = `${root}-${n++}`;
-    def.loopId = id; used.add(id); def.provenance = { ...(def.provenance || {}), imported: true, initiatingPrincipal: 'user:local' }; loops.push(def);
-  }
-  return { loops, rejected };
+/** An error with a rule code: LOOP-ID-002 (installed or built-in loop), LIBRARY-NOT-EDITABLE (lifecycle), LIBRARY-INVALID, LIBRARY-NO-SUCH-LOOP. */
+export class LibraryError extends Error {
+  constructor(code, message, extra = {}) { super(message); this.name = 'LibraryError'; this.code = code; Object.assign(this, extra); }
 }
 
-/** A library over injected storage. `builtins` are definitions the app ships (read-only). */
-export function createLibrary({ storage, builtins = [], kinds = null, validate = null, keys = {} }) {
-  const kLoops = keys.loops || 'loops', kRuns = keys.runs || 'looprun', check = validate || ((d) => validateLoop(d, kinds));
+/** Text of one loop (bare) or several (bundle). opts.licenses maps a dangling licenseFileRef to an SPDX/LicenseRef id (library-10). */
+export function exportLoops(defs, { licenses = null } = {}) {
+  const out = licenses ? defs.map((d) => embedLicense(d, licenses)) : defs;
+  return JSON.stringify(out.length === 1 ? out[0] : { format: BUNDLE_FORMAT, formatVersion: BUNDLE_VERSION, loops: out }, null, 2);
+}
+function embedLicense(def, licenses) {
+  const { licenseRef, issue } = resolveLicenseRef(def.licenseRef, licenses);
+  if (issue || JSON.stringify(licenseRef) === JSON.stringify(def.licenseRef)) return def;
+  return { ...def, licenseRef };
+}
+
+/** A profile for compatibility from the app's step kinds: their categories, slots and capabilities, with models available. */
+export function profileFromKinds(kinds, extra = {}) {
+  const list = kinds && Array.isArray(kinds.list) ? kinds.list : [];
+  return profileFromServers({
+    app: extra.app || 'this app', categories: [...new Set(list.map((k) => k.category).filter(Boolean))], slots: kinds && typeof kinds.slots === 'function' ? kinds.slots() : [],
+    capabilities: [...new Set(list.flatMap((k) => k.capabilities || []))], models: extra.models === undefined ? true : extra.models, servers: extra.servers || [],
+  });
+}
+
+// ───────────────────────── stages 1 and 2: parse with the cap, scan all-or-nothing
+
+function readLoopFile(input, limits) {
+  const fail = (stage, errors, findings = []) => ({ fatal: { name: 'file', stage, errors, findings } });
+  const scan = scanPackage(input, limits ? { limits } : {});
+  if (scan.shape === null) {
+    if (typeof input === 'string' && scan.findings.some((f) => f.class === 'malformed-json')) { let msg = 'malformed'; try { JSON.parse(input); } catch (e) { msg = e.message; } return fail('REJECTED_UNSAFE', ['this is not JSON: ' + msg], scan.findings); }
+    return fail('REJECTED_UNSAFE', [`the file is larger than ${(limits && limits.maxDocumentBytes) || DEFAULT_SCAN_LIMITS.maxDocumentBytes} bytes, or could not be read (${scan.findings.map((f) => f.code + (f.class ? ' ' + f.class : '')).join(', ')})`], scan.findings);
+  }
+  const j = typeof input === 'string' ? JSON.parse(input) : input;
+  if (j && typeof j === 'object' && !Array.isArray(j) && j.format !== undefined && j.format !== BUNDLE_FORMAT) return fail('REJECTED_POLICY', [`this is a "${j.format}" file, not a loop file`]);
+  if (j && j.formatVersion !== undefined && j.formatVersion > BUNDLE_VERSION) return fail('REJECTED_POLICY', [`this file is loop format version ${j.formatVersion}; this app reads up to ${BUNDLE_VERSION}`]);
+  if (scan.shape === 'floop-json' || scan.shape === 'legacy-package') return fail('REJECTED_POLICY', ['this is a loop package (.floop.json); it is read by importAny, not as a loop file']);
+  if (!scan.ok) {
+    const errs = scan.findings.filter((f) => f.severity === 'ERROR');
+    return fail('REJECTED_UNSAFE', [...new Set(errs.map((f) => `${f.code}${f.path ? ' at ' + f.path : ''}${f.class ? ' (' + f.class + ')' : ''}`))], scan.findings);
+  }
+  const list = Array.isArray(j) ? j : Array.isArray(j && j.loops) ? j.loops : [j];
+  return { list, warnings: scan.findings.filter((f) => f.severity !== 'ERROR'), patternsVersion: scan.patternsVersion, sourceDigest: integrityOfText(typeof input === 'string' ? input : JSON.stringify(input)) };
+}
+
+// ───────────────────────── stages 3 to 5 for one definition
+
+function compatErrors(c) {
+  return c.findings.filter((f) => f.severity === 'ERROR').map((f) => (f.axis === 'NODE_TYPE' && f.node && /^the step "/.test(f.requirement)
+    ? `step "${f.node}" is not a step this app can run (slot ${f.requirement.slice(10, f.requirement.indexOf('"', 10))})`
+    : `${f.node ? `step "${f.node}": ` : ''}needs ${f.requirement}; ${f.observed}. ${f.remediation}`));
+}
+
+/** 'new' | 'update' | 'already-installed' | 'conflict' for a release against the installed ones ([{ loopId, semanticVersion, semanticDigest, source }]). */
+export function identityStatus(id, installed) {
+  const same = installed.filter((x) => x.loopId === id.loopId);
+  if (!same.length) return 'new';
+  const sameVersion = same.filter((x) => x.semanticVersion === id.semanticVersion);
+  if (sameVersion.some((x) => x.semanticDigest && x.semanticDigest === id.semanticDigest)) return 'already-installed';
+  if (sameVersion.length) return 'conflict';
+  if (same.some((x) => x.source === 'yours' || !x.semanticVersion)) return 'conflict';
+  return 'update';
+}
+
+function previewOf(def, id, compat, status, warnings, licenses) {
+  const nodes = def.nodes || [];
+  return {
+    loopId: def.loopId, semanticVersion: def.semanticVersion, name: nameOf(def), objective: def.objective || '',
+    identity: status, semanticDigest: id.semanticDigest, packageDigest: id.packageDigest,
+    publisher: (def.provenance && def.provenance.initiatingPrincipal) || null, provenance: def.provenance ? clone(def.provenance) : null,
+    stages: nodes.map((n) => ({ nodeId: n.nodeId, name: (n.config && n.config.name) || n.nodeId, category: n.category, sideEffectClass: n.sideEffectClass || 'NONE', authorityClass: n.authorityClass || null })),
+    sideEffects: nodes.filter((n) => n.sideEffectClass && n.sideEffectClass !== 'NONE').map((n) => ({ nodeId: n.nodeId, sideEffectClass: n.sideEffectClass })),
+    capabilities: [...new Set([...(def.requiredCapabilities || []), ...nodes.flatMap((n) => n.requestedCapabilities || [])])].sort(),
+    compatibility: compat ? { outcome: compat.outcome, runnable: compat.runnable, perNode: compat.perNode, findings: compat.findings, withoutUnavailable: compat.outcome === 'DEGRADED' } : null,
+    license: resolveLicenseRef(def.licenseRef, licenses || {}),
+    warnings: warnings.map((w) => `${w.code}${w.path ? ' at ' + w.path : ''}`),
+  };
+}
+
+/**
+ * Loops out of imported text (or a parsed object), through stages 1-5, without storing anything. Returns
+ *   { loops, rejected: [{ name, stage, errors, code?, findings?, compat? }], alreadyInstalled: [{ loopId, semanticVersion }], candidates }
+ * where `loops` are the definitions that would install (unchanged: provenance and loopId are never rewritten) and `candidates` carry, per
+ * loop, { def, identity, compat, validation, preview, status }. opts: { installed: [{ loopId, semanticVersion, semanticDigest, source }],
+ * existingIds (ids of unknown content: a clash is a conflict), profile (compatibility is not evaluated without one; `kinds` give a profile),
+ * kinds, validate (replaces the rule validation), limits, licenses }.
+ */
+export function importLoops(input, opts = {}) {
+  const { existingIds = [], kinds = null, validate = null, limits = null, licenses = null } = opts;
+  const profile = opts.profile !== undefined ? opts.profile : kinds ? profileFromKinds(kinds) : null;
+  const out = { loops: [], rejected: [], alreadyInstalled: [], candidates: [] };
+  const file = readLoopFile(input, limits);
+  if (file.fatal) { out.rejected.push(file.fatal); return out; }
+  const installed = [...(opts.installed || []), ...existingIds.map((loopId) => ({ loopId, semanticVersion: null, semanticDigest: null }))];
+  const check = validate || ((d) => validateLoop(d, null));
+  for (const raw of file.list) {
+    const def = clone(raw ?? {}), nm = (def && (def.name || def.loopId)) || 'loop';
+    const v = check(def);
+    if (!v.ok) { out.rejected.push({ name: nm, stage: 'REJECTED_POLICY', errors: v.errors, findings: v.findings }); continue; }
+    let id;
+    try { id = releaseIdentity(def); } catch (e) { out.rejected.push({ name: nm, stage: 'REJECTED_POLICY', code: e.code || 'LOOP-PKG-003', errors: [`${e.code || 'LOOP-PKG-003'}: ${e.message}`] }); continue; }
+    const compat = profile ? evaluateCompatibility(def, profile) : null;
+    if (compat && (compat.outcome === 'BLOCKED' || compat.outcome === 'UNSUPPORTED')) { out.rejected.push({ name: nm, stage: 'BLOCKED_INCOMPATIBLE', errors: compatErrors(compat), compat }); continue; }
+    const status = identityStatus(id, installed);
+    if (status === 'already-installed') { out.alreadyInstalled.push({ loopId: id.loopId, semanticVersion: id.semanticVersion, semanticDigest: id.semanticDigest }); continue; }
+    if (status === 'conflict') { out.rejected.push({ name: nm, stage: 'REJECTED_POLICY', code: 'LOOP-ID-002', errors: [`LOOP-ID-002: ${id.loopId}@${id.semanticVersion} is already here with different content (package digest ${id.packageDigest.digestHex.slice(0, 12)}…); an installed release is never replaced in place. Ask the author for a new version.`] }); continue; }
+    installed.push({ loopId: id.loopId, semanticVersion: id.semanticVersion, semanticDigest: id.semanticDigest, source: 'imported' });
+    const preview = previewOf(def, id, compat, status, file.warnings, licenses);
+    out.loops.push(def);
+    out.candidates.push({ def, identity: id, compat, validation: { rulesetVersion: RULESET_VERSION, findings: (v.findings || []).map((f) => ({ code: f.code, severity: f.severity, objectId: f.objectId ?? null })) }, preview, status, scan: { patternsVersion: file.patternsVersion, warnings: file.warnings }, sourceDigest: file.sourceDigest });
+  }
+  return out;
+}
+
+// ───────────────────────── the library
+
+/**
+ * A library over injected storage. opts: { storage, builtins (read-only definitions the app ships), kinds (the app's step kinds: checked
+ * at save and run), validate, keys: { loops (the pre-WP-11 key, read once to migrate), entries, runs }, profile (for compatibility;
+ * default: from kinds), licenses (licenseFileRef -> SPDX/LicenseRef id), principal (who acts here, default 'user:local'), now (() => ms),
+ * registry (a host transport, registry.js; off when absent) }.
+ */
+export function createLibrary({ storage, builtins = [], kinds = null, validate = null, keys = {}, profile = undefined, licenses = null, principal = 'user:local', now = () => Date.now(), registry = null }) {
+  const kLegacy = keys.loops || 'loops', kEntries = keys.entries || 'loops.v2', kRuns = keys.runs || 'looprun';
+  const check = validate || ((d) => validateLoop(d, kinds));
+  const prof = profile !== undefined ? profile : kinds ? profileFromKinds(kinds) : null;
   const read = (k, d) => { try { const v = JSON.parse(storage.get(k) || 'null'); return v == null ? d : v; } catch (_) { return d; } };
   const write = (k, v) => { try { storage.set(k, JSON.stringify(v)); } catch (_) { /* storage full or blocked: the library works for this visit */ } };
-  let mine = read(kLoops, []), runs = read(kRuns, []);
+  let counter = 0;
+  const newId = (prefix) => `${prefix}${now().toString(36)}${(counter++).toString(36)}`;
+  const identityOr = (def) => { try { return releaseIdentity(def); } catch (_) { return null; } };
+  const slim = (id) => id && { semanticDigest: id.semanticDigest, packageDigest: id.packageDigest };
+  const builtinRows = builtins.map((def) => ({ source: 'built-in', def, identity: slim(identityOr(def)) }));
   const builtinIds = new Set(builtins.map((l) => l.loopId));
+  const pendingLineage = new Map();
+
+  function installRecords(def, id, compat, { channel, description, sourceDigest, validation, warnings, at, scan = null }) {
+    const installationId = newId('install_'), receiptId = newId('receipt_');
+    const compatSummary = compat ? { outcome: compat.outcome, runnable: compat.runnable, perNode: compat.perNode, codes: compat.findings.map((f) => f.registryCode || f.code) } : { outcome: 'NOT_EVALUATED' };
+    const bindingProfile = { profile: prof ? { app: prof.app, slots: [...(prof.slots || [])].sort(), models: prof.models === true } : null, bindings: [] };
+    const compatRef = { objectId: 'compat_' + installationId.slice(8), digest: integrityOfText(canonicalize(compatSummary)) };
+    const bindingRef = { objectId: 'binding_' + installationId.slice(8), digest: integrityOfText(canonicalize(bindingProfile)) };
+    const pkg = id ? id.packageDigest : integrityOfText(JSON.stringify(def));
+    const installation = {
+      schemaVersion: INSTALLATION_SCHEMA_VERSION, installationId,
+      releaseIdentity: { loopId: def.loopId, semanticVersion: def.semanticVersion, packageContentDigest: { ...pkg } },
+      source: { transferChannel: channel, expectedMediaType: 'application/json', expectedDigest: { ...sourceDigest }, sourceDescription: description, initiatedByUser: true },
+      signatureState: 'IMPORTED_UNSIGNED_NARROWED_GRANTS', compatibilityReportRef: compatRef, bindingProfileRef: bindingRef, authorityGrants: [],
+      installationState: 'INSTALLED', receipts: [{ objectId: receiptId }], createdAtUtc: iso(at), updatedAtUtc: null, unknownFields: {},
+    };
+    const contribution = { contributorId: principal, contributionDescription: `imported ${def.loopId}@${def.semanticVersion} from ${description}` };
+    const receipt = {
+      receiptId, kind: 'loop-activation-receipt', release: { loopId: def.loopId, semanticVersion: def.semanticVersion, packageContentDigest: { ...pkg }, semanticDigest: id ? id.semanticDigest : null },
+      source: { transferChannel: channel, description, digest: { ...sourceDigest } }, validation, scan,
+      signature: 'UNSIGNED', compatibility: { ...compatSummary, reportRef: compatRef }, bindingProfileDigest: bindingRef.digest, authorityGrantIds: [],
+      simulation: 'NOT_RUN', installedAtUtc: iso(at), engineVersion: ENGINE_VERSION, acknowledgedWarnings: warnings, contribution,
+    };
+    return { installation, receipt, contributions: [contribution] };
+  }
+
+  // Entries: { v, entryId, source: 'yours' | 'imported', def, identity: { semanticDigest, packageDigest }, lifecycle (yours), lineage,
+  //            installation and receipt (imported), contributions, createdAt, updatedAt }
+  function migrate(def) { // a library written before WP-11 stored bare definitions; imported ones carried provenance.imported
+    const t = now(), id = identityOr(def), imported = !!(def.provenance && def.provenance.imported);
+    const e = { v: LIBRARY_ENTRY_VERSION, entryId: newId('entry_'), source: imported ? 'imported' : 'yours', def, identity: slim(id), lineage: null, contributions: [], createdAt: t, updatedAt: t, migrated: true };
+    if (imported) Object.assign(e, installRecords(def, id, prof ? evaluateCompatibility(def, prof) : null, { channel: 'FILE', description: 'a loop file imported before installation records existed', sourceDigest: id ? id.packageDigest : integrityOfText(JSON.stringify(def)), validation: { rulesetVersion: RULESET_VERSION, findings: [] }, warnings: [], at: t }));
+    else e.lifecycle = 'UNUSED';
+    return e;
+  }
+  let entries = read(kEntries, null);
+  if (!Array.isArray(entries)) { entries = read(kLegacy, []).filter((d) => d && typeof d === 'object' && Array.isArray(d.nodes)).map(migrate); if (entries.length) write(kEntries, entries); }
+  let runs = read(kRuns, []);
+  const persist = () => write(kEntries, entries);
+
+  const rowOf = (e) => ({ ...e, readOnly: e.source !== 'yours' || (e.lifecycle || 'UNUSED') !== 'UNUSED', state: e.source === 'yours' ? e.lifecycle || 'UNUSED' : null });
+  const allRows = () => [...builtinRows.map((r) => ({ ...r, readOnly: true, state: null, lineage: null })), ...entries.map(rowOf)];
+  const newest = (rows) => rows.slice().sort((a, b) => compareVersions(b.def.semanticVersion, a.def.semanticVersion))[0] || null;
+  const rowFor = (id, version) => newest(allRows().filter((r) => r.def.loopId === id && (version == null || r.def.semanticVersion === version)));
+  const installedList = () => allRows().map((r) => ({ loopId: r.def.loopId, semanticVersion: r.def.semanticVersion, semanticDigest: r.identity ? r.identity.semanticDigest : null, source: r.source }));
+  const statsOf = (r) => { const d = r.identity && r.identity.semanticDigest, xs = runs.filter((e) => e.loopId === r.def.loopId && (!e.semanticDigest || !d || e.semanticDigest === d)); return { runs: xs.length, ok: xs.filter((e) => e.ok).length, last: xs.length ? xs[xs.length - 1] : null }; };
+  const reg = createRegistryClient(registry);
+  const noSuch = () => new LibraryError('LIBRARY-NO-SUCH-LOOP', 'no such loop');
+
+  function readOnlyError(def, r) {
+    if (builtinIds.has(def.loopId)) return new LibraryError('LOOP-ID-002', `built-in loops cannot be changed: duplicate it first (LOOP-ID-002: ${def.loopId} ships with the app)`, { loopId: def.loopId });
+    const digest = r && r.identity ? r.identity.packageDigest.digestHex : 'unknown';
+    return new LibraryError('LOOP-ID-002', `LOOP-ID-002: ${def.loopId}@${(r && r.def.semanticVersion) || def.semanticVersion} (digest ${digest}) is an installed release and cannot be changed: duplicate it first (fork to edit)`, { loopId: def.loopId });
+  }
+
+  function forkDef(id, { name, reason = null, version = null, actor = 'USER' } = {}) {
+    const r = rowFor(id, version);
+    if (!r) throw noSuch();
+    const src = r.def, d = clone(src);
+    d.name = name || nameOf(src) + ' copy';
+    let loopId; do loopId = 'user.' + slug(d.name) + '-' + newId(''); while (rowFor(loopId));
+    d.loopId = loopId;
+    const parentId = r.identity;
+    const forkedFrom = { loopId: src.loopId, semanticVersion: src.semanticVersion, packageDigest: parentId ? { ...parentId.packageDigest } : null };
+    const p = src.provenance || {};
+    // the parent's provenance is kept as it is (FB-RAT-LIN-002); only the required minimum is filled in when the parent lacked it
+    d.provenance = { ...p, sourceLocation: p.sourceLocation || 'canvas', projectRevision: p.projectRevision || 'n/a', initiatingPrincipal: p.initiatingPrincipal || principal, copiedFrom: src.loopId, forkedFrom };
+    if (parentId) pendingLineage.set(loopId, forkLineage({ loopId: src.loopId, semanticVersion: src.semanticVersion, packageDigest: parentId.packageDigest }, { now: now(), actor, principal, reason, parentLicenseRef: src.licenseRef, licenses: licenses || {}, parentContributions: (r.lineage && r.lineage.authorshipContributions) || r.contributions || [] }));
+    return d;
+  }
+
+  function transition(id, from, to) {
+    if (builtinIds.has(id)) throw new LibraryError('LOOP-ID-002', 'built-in loops have no lifecycle: duplicate one first');
+    const e = entries.find((x) => x.source === 'yours' && x.def.loopId === id);
+    if (!e) throw new LibraryError('LIBRARY-NO-SUCH-LOOP', 'no such loop of yours');
+    const cur = e.lifecycle || 'UNUSED';
+    if (cur !== from) throw new LibraryError('LIBRARY-NOT-EDITABLE', `only ${from === 'UNUSED' ? 'an Unused loop can be triggered' : 'a Running loop can retire'}; this one is ${cur}`, { state: cur });
+    e.lifecycle = to; e.updatedAt = now(); persist(); return to;
+  }
+
   const lib = {
-    /** [{ def, source: 'built-in' | 'yours' | 'imported', stats: { runs, ok, last } }] */
-    list() {
-      const all = [...builtins.map((def) => ({ def, source: 'built-in' })), ...mine.map((def) => ({ def, source: def.provenance && def.provenance.imported ? 'imported' : 'yours' }))];
-      return all.map((x) => { const r = runs.filter((e) => e.loopId === x.def.loopId); return { ...x, stats: { runs: r.length, ok: r.filter((e) => e.ok).length, last: r.length ? r[r.length - 1] : null } }; });
+    /** The registry client (registry.js): `{ enabled: false }` unless the host injected a transport (D9). */
+    registry: reg,
+    /** The profile compatibility is evaluated against (null when the library has neither a profile nor kinds). */
+    profile: prof,
+    /**
+     * [{ def, source: 'built-in' | 'yours' | 'imported', state (yours: UNUSED | RUNNING | RETIRED, else null), readOnly, identity, lineage,
+     * installation, receipt, stats: { runs, ok, last } (per version: a run recorded with another version's digest is not counted) }],
+     * filtered by { query (name, loopId, objective), source (one or a list), state, category (a node category, or presentation.category),
+     * fits (true: runnable with the library's profile; a profile object: runnable with it; an outcome or a list of outcomes) }. With
+     * `fits`, rows carry `compat`.
+     */
+    list(filter = {}) {
+      let rows = allRows();
+      const { query, source, state, category, fits } = filter || {};
+      if (query) { const q = String(query).toLowerCase(); rows = rows.filter((r) => [nameOf(r.def), r.def.loopId, r.def.objective].some((s) => String(s || '').toLowerCase().includes(q))); }
+      if (source) { const ss = [].concat(source); rows = rows.filter((r) => ss.includes(r.source)); }
+      if (state) { const ss = [].concat(state); rows = rows.filter((r) => ss.includes(r.state)); }
+      if (category) rows = rows.filter((r) => (r.def.presentation && r.def.presentation.category === category) || (r.def.nodes || []).some((n) => n.category === category));
+      if (fits !== undefined && fits !== null && fits !== false) {
+        const byOutcome = typeof fits === 'string' || Array.isArray(fits), p = fits === true || byOutcome ? prof : fits;
+        if (!p) throw new LibraryError('LIBRARY-NO-PROFILE', 'list({ fits }) needs a profile: pass one, or give the library a profile or kinds');
+        rows = rows.map((r) => ({ ...r, compat: evaluateCompatibility(r.def, p) })).filter((r) => (byOutcome ? [].concat(fits).includes(r.compat.outcome) : r.compat.runnable));
+      }
+      return rows.map((r) => ({ ...r, stats: statsOf(r) }));
     },
-    get: (id) => [...builtins, ...mine].find((l) => l.loopId === id) || null,
+    /** The definition (the newest version unless `version` is given) or null. */
+    get: (id, version) => { const r = rowFor(id, version); return r ? r.def : null; },
+    /** The full row (source, state, readOnly, identity, lineage, installation, receipt, contributions) or null. */
+    entry: (id, version) => { const r = rowFor(id, version); return r ? clone(r) : null; },
     isBuiltin: (id) => builtinIds.has(id),
-    save(def) { const v = check(def); if (!v.ok) throw new Error(v.errors[0]); if (builtinIds.has(def.loopId)) throw new Error('built-in loops cannot be changed: duplicate it first'); const i = mine.findIndex((l) => l.loopId === def.loopId); if (i >= 0) mine[i] = clone(def); else mine.push(clone(def)); write(kLoops, mine); return def; },
-    duplicate(id, name) { const src = lib.get(id); if (!src) throw new Error('no such loop'); const d = clone(src); d.name = name || nameOf(src) + ' copy'; d.loopId = 'user.' + slug(d.name) + '-' + Date.now().toString(36); d.provenance = { ...(d.provenance || {}), imported: false, copiedFrom: id, initiatingPrincipal: 'user:local' }; return lib.save(d); },
-    /** An unsaved copy to start a new loop from. */
-    draft(id, name = 'New loop') { const src = lib.get(id); if (!src) throw new Error('no such loop'); const d = clone(src); d.name = name; d.loopId = 'user.' + slug(name) + '-' + Date.now().toString(36); d.provenance = { sourceLocation: 'canvas', projectRevision: 'n/a', initiatingPrincipal: 'user:local', copiedFrom: id }; return d; },
-    remove(id) { if (builtinIds.has(id)) throw new Error('built-in loops cannot be removed'); mine = mine.filter((l) => l.loopId !== id); write(kLoops, mine); },
-    importText(text) { const r = importLoops(text, { existingIds: [...builtinIds, ...mine.map((l) => l.loopId)], kinds, validate }); mine.push(...r.loops); if (r.loops.length) write(kLoops, mine); return r; },
-    exportMine: () => exportLoops(mine),
-    /** Record a finished run: a summary only (never the project); the last 100 are kept. */
-    record(e) { const { loopId, goal, state, ok, rounds, score, tokens, cost, reason } = e; runs.push({ at: Date.now(), loopId, goal: String(goal || '').slice(0, 200), state, ok: !!ok, rounds, score, tokens, cost, reason: String(reason || '').slice(0, 200) }); runs = runs.slice(-100); write(kRuns, runs); },
+    /** Built-ins, installed (imported) loops and a person's loops past UNUSED cannot be edited in place. */
+    isReadOnly: (id, version) => { const r = rowFor(id, version); return !!(r && r.readOnly); },
+    /**
+     * Save a person's loop. Refuses built-in and installed loops (LOOP-ID-002: fork them first) and loops past UNUSED
+     * (LIBRARY-NOT-EDITABLE), and checks the definition with the app's step kinds (LIBRARY-INVALID). A changed loop gets the next patch
+     * version unless the caller already raised it. Returns the stored definition (the argument is not modified).
+     */
+    save(def) {
+      const v = check(def); if (!v.ok) throw new LibraryError('LIBRARY-INVALID', v.errors[0], { errors: v.errors });
+      if (builtinIds.has(def.loopId)) throw readOnlyError(def, rowFor(def.loopId));
+      const imp = entries.find((e) => e.source === 'imported' && e.def.loopId === def.loopId);
+      if (imp) throw readOnlyError(def, rowOf(imp));
+      const i = entries.findIndex((e) => e.source === 'yours' && e.def.loopId === def.loopId), t = now(), d = clone(def);
+      let id = identityOr(d);
+      if (i >= 0) {
+        const e = entries[i];
+        if ((e.lifecycle || 'UNUSED') !== 'UNUSED') throw new LibraryError('LIBRARY-NOT-EDITABLE', `only an Unused loop can be edited; "${nameOf(e.def)}" is ${e.lifecycle.toLowerCase()}: duplicate it first`, { loopId: def.loopId, state: e.lifecycle });
+        const changed = !e.identity || !id || id.semanticDigest !== e.identity.semanticDigest;
+        if (changed && compareVersions(d.semanticVersion, e.def.semanticVersion) <= 0) { d.semanticVersion = bumpVersion(e.def.semanticVersion); id = identityOr(d); }
+        entries[i] = { ...e, def: d, identity: slim(id), updatedAt: t };
+      } else {
+        let lineage = pendingLineage.get(d.loopId) || null;
+        const from = d.provenance && d.provenance.forkedFrom;
+        if (!lineage && from && from.loopId && from.semanticVersion && from.packageDigest) lineage = forkLineage(from, { now: t, principal, parentLicenseRef: d.licenseRef, licenses: licenses || {} });
+        pendingLineage.delete(d.loopId);
+        entries.push({ v: LIBRARY_ENTRY_VERSION, entryId: newId('entry_'), source: 'yours', def: d, identity: slim(id), lifecycle: 'UNUSED', lineage, contributions: lineage ? lineage.authorshipContributions : [{ contributorId: principal, contributionDescription: 'created' }], createdAt: t, updatedAt: t });
+      }
+      persist(); return clone(d);
+    },
+    /** A saved fork of any loop (built-in, installed or yours, in any state): a new id, UNUSED, with a ForkLineage record. opts: { name, reason, version, actor }. */
+    fork(id, opts = {}) { return lib.save(forkDef(id, opts)); },
+    duplicate(id, name) { return lib.fork(id, { name, reason: 'duplicate' }); },
+    /** An unsaved fork to start a new loop from; its lineage is recorded when it is first saved. */
+    draft(id, name = 'New loop') { return forkDef(id, { name, reason: 'new loop from ' + id }); },
+    /** Lifecycle (D6): UNUSED -> RUNNING (the loop goes live; it is no longer editable). */
+    trigger(id) { return transition(id, 'UNUSED', 'RUNNING'); },
+    /** Lifecycle (D6): RUNNING -> RETIRED (it has run its course). */
+    retire(id) { return transition(id, 'RUNNING', 'RETIRED'); },
+    /** Remove a person's loop, or uninstall an imported one (every version, or one). Built-ins cannot be removed. */
+    remove(id, version) {
+      if (builtinIds.has(id)) throw new LibraryError('LOOP-ID-002', 'built-in loops cannot be removed');
+      entries = entries.filter((e) => !(e.def.loopId === id && (version == null || e.def.semanticVersion === version))); persist();
+    },
+    /** Stages 1-5 for a loop file against this library: { loops, rejected, alreadyInstalled, candidates } (nothing is stored). */
+    previewImport(text, opts = {}) { return importLoops(text, { installed: installedList(), profile: prof, validate: opts.validate || null, limits: opts.limits || null, licenses }); },
+    /**
+     * Stage 6: install candidates from previewImport (identity is checked again). opts: { channel ('FILE' | 'SHARE_SHEET' | 'HTTPS_URL' |
+     * 'QR' | 'GIT'), sourceName, acknowledgedWarnings }. Returns { installed: [definition], rejected }.
+     */
+    install(candidates, opts = {}) {
+      const out = { installed: [], rejected: [] };
+      for (const c of [].concat(candidates || [])) {
+        const st = identityStatus(c.identity, installedList());
+        if (st === 'already-installed') continue;
+        if (st === 'conflict') { out.rejected.push({ name: c.def.loopId, stage: 'REJECTED_POLICY', code: 'LOOP-ID-002', errors: [`LOOP-ID-002: ${c.def.loopId}@${c.def.semanticVersion} is already here with different content`] }); continue; }
+        const t = now();
+        const recs = installRecords(c.def, c.identity, c.compat, { channel: opts.channel || 'FILE', description: String(opts.sourceName || 'a loop file'), sourceDigest: c.sourceDigest || c.identity.packageDigest, validation: c.validation, scan: c.scan ? { patternsVersion: c.scan.patternsVersion, warnings: (c.scan.warnings || []).map((w) => w.code) } : null, warnings: opts.acknowledgedWarnings || (c.preview ? c.preview.warnings : []), at: t });
+        entries.push({ v: LIBRARY_ENTRY_VERSION, entryId: newId('entry_'), source: 'imported', def: clone(c.def), identity: slim(c.identity), lineage: null, ...recs, createdAt: t, updatedAt: t });
+        out.installed.push(clone(c.def));
+      }
+      if (out.installed.length) persist();
+      return out;
+    },
+    /** Preview and install in one step: { loops (installed), rejected, alreadyInstalled, candidates }. */
+    importText(text, opts = {}) {
+      const p = lib.previewImport(text, opts), r = lib.install(p.candidates, opts);
+      return { ...p, loops: r.installed, rejected: [...p.rejected, ...r.rejected] };
+    },
+    /** Fetch a release through the host's registry (off by default, D9) and import it like a file. */
+    async installFromRegistry(identity, opts = {}) {
+      const got = await reg.getPackage(identity);
+      const stop = (stage, reason) => ({ loops: [], rejected: [{ name: identity && identity.loopId, stage, errors: [reason] }], alreadyInstalled: [], candidates: [] });
+      if (!got.enabled) return stop('REJECTED_POLICY', got.reason);
+      if (!got.ok) return stop(got.revoked ? 'REJECTED_UNSAFE' : 'REJECTED_POLICY', got.reason);
+      return lib.importText(got.text, { ...opts, channel: opts.channel || 'HTTPS_URL', sourceName: got.sourceDescription });
+    },
+    /** Every loop that is not built-in, as one file (opts.licenses: see exportLoops; default: the library's). */
+    exportMine: (opts = {}) => exportLoops(entries.map((e) => e.def), { licenses: opts.licenses || licenses }),
+    /** How a loop fits now (the library's profile unless one is given). */
+    compatibility(id, p = prof, version) { const r = rowFor(id, version); if (!r) throw noSuch(); if (!p) throw new LibraryError('LIBRARY-NO-PROFILE', 'no profile'); return evaluateCompatibility(r.def, p); },
+    /** The loop-compatibility-report.schema.json report (async), keyed by the stored package digest. */
+    async compatibilityReport(id, p = prof, opts = {}) { const r = rowFor(id, opts.version); if (!r) throw noSuch(); return compatibilityReport(r.def, p, { ...opts, packageDigest: r.identity ? r.identity.packageDigest : undefined }); },
+    /**
+     * The run-time check (the host-kind check moved here from import): { ok, def (the definition to run: without the unavailable optional
+     * steps when DEGRADED), compat, errors, warnings, findings }.
+     */
+    checkRun(id, { profile: p = prof, version } = {}) {
+      const r = rowFor(id, version); if (!r) throw noSuch();
+      const compat = p ? evaluateCompatibility(r.def, p) : null;
+      if (compat && !compat.runnable) return { ok: false, def: null, compat, errors: compatErrors(compat), warnings: [], findings: [] };
+      const def = compat && compat.outcome === 'DEGRADED' ? withoutUnavailable(r.def, compat) : clone(r.def);
+      const v = check(def);
+      return { ok: v.ok, def: v.ok ? def : null, compat, errors: v.errors, warnings: v.warnings, findings: v.findings };
+    },
+    /** Record a finished run: a summary only (never the project); the last 100 are kept. Carries runId, semanticVersion and semanticDigest. */
+    record(e) {
+      const { loopId, goal, state, ok, rounds, score, tokens, cost, reason } = e; const r = rowFor(loopId);
+      runs.push({ runId: e.runId ? String(e.runId) : newId('run_'), at: now(), loopId, semanticVersion: e.semanticVersion ?? (r ? r.def.semanticVersion : null), semanticDigest: e.semanticDigest ?? (r && r.identity ? r.identity.semanticDigest : null), goal: String(goal || '').slice(0, 200), state, ok: !!ok, rounds, score, tokens, cost, reason: String(reason || '').slice(0, 200) });
+      runs = runs.slice(-100); write(kRuns, runs);
+    },
     history: () => runs.slice().reverse(),
     clearHistory() { runs = []; write(kRuns, runs); },
   };
