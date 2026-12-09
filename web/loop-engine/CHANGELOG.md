@@ -39,6 +39,25 @@ are a minor bump.
 - **Corpus.** 52 `condition`, `gateway` and `validate` vectors flipped from `xfail:WP-03` to `pass`; 51 new vectors in
   `condition/wp03-fb-cond-1.json`, `gateway/wp03-policy.json`, `validate/wp03-gateway-rules.json`. The `condition`
   and `gateway` handlers accept `language` (and `fields`); the gateway observation adds `via` and `reason`.
+## Unreleased (wave 2)
+
+- **Compatibility report (WP-07).** `compat.js` evaluates per axis (LOOP_COMPATIBILITY_CONTRACT §2) and
+  `compatibilityReport(def, profile, opts)` emits the loop-compatibility-report.schema.json shape (`reportId`,
+  `packageDigest`, ten `axisOutcomes` with §11 remediation types, `overallOutcome`, the §10 `cacheKey`, `evaluatedAtUtc`).
+  The schema and its fixtures are copied from Fonebrew `a7e64b1` and embedded as `loopCompatibilityReportSchema`.
+  `evaluateCompatibility` keeps its flat fields and adds `overallOutcome`, `axisOutcomes`, `engineVersion`,
+  `phoneAuthoritative`; it now also reads a package manifest's `engineVersionRange` (`opts.manifest`).
+  **Behaviour change (finding parity-14):** an engine outside the loop's declared range is `BLOCKED` (remediation
+  `UPDATE_APP`, or `REBUILD_PACKAGE` when the engine is too new), not `UNSUPPORTED`; only an unparseable range or bound
+  is `UNSUPPORTED`. `profileFromServers` defaults `engineVersion` to `ENGINE_VERSION` (was `'1.0.0'`) and takes
+  `authoritative`, `distributionFlavor`, `deviceOsProfile`, `policy`, `policyDigest`. A profile that is not the
+  installing phone gives a report labelled `preview: true, phoneAuthoritative: false`, which deliberately fails the
+  schema (§6). Owner decision D4: the LOOP-COMPAT-SCHEMA/ENGINE/NODE/CAPABILITY/BINDING names (plus the new
+  LOOP-COMPAT-DISTRIBUTION) are ratified as aliases of LOOP-COMPAT-003..008 in
+  `contracts/loops/loop-validation-rules.v1.1-compat.proposed.json`. New exports: `compatibilityReport`,
+  `parseEngineRange`, `satisfiesEngineRange`, `deviceOsProfileIssue`, `COMPAT_AXES`, `COMPAT_CODES`,
+  `REMEDIATION_TYPES`, `ENGINE_RANGE_GRAMMAR`, `COMPAT_REPORT_SCHEMA_VERSION`, `loopCompatibilityReportSchema`.
+  `jsonschema.js` now enforces `contains` and `maxItems`. Corpus: 37 `compat` vectors (new kind handler).
 
 ## 1.1.0
 

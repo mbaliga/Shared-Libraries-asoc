@@ -24,3 +24,4 @@ export { MAX_GRACE_SECONDS } from './validate.js'; // wave-1 integration
 export { deriveSideEffectState } from './run-driver.js'; // wave-1 integration
 export { CONDITION_LANGUAGE, CONDITION_LANGUAGES, INPUT_CAP as CONDITION_INPUT_CAP, MAX_TEXT as CONDITION_MAX_TEXT, RESERVED_ROOTS as CONDITION_RESERVED_ROOTS, isSupportedLanguage as isSupportedConditionLanguage, describe as describeCondition, parseClosedSet } from './conditions.js'; // WP-03
 export { SUPPORTED_GATEWAY_TYPES, gatewayTypeOf } from './gateway.js'; // WP-03
+export { loopCompatibilityReportSchema } from './schemas.js'; // WP-07 (compat.js exports come through `export * from './compat.js'`)
