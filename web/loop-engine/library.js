@@ -63,3 +63,71 @@ export function createLibrary({ storage, builtins = [], kinds = null, validate =
   };
   return lib;
 }
+
+// ───────────────────────── WP-12: every loop file through one door, and the package export
+// importAny reads whatever a person picks: a `.floop.json` package (or a legacy Fonebrew package document), BPMN 2.0 XML
+// (`.bpmn`, including Fonebrew BpmnArchive files), a legacy Fonebrew BpmnGraph JSON, or a loop file (`.loop.json`, a bare
+// LoopDefinition v2, an array, an `asoc.loops` bundle). It routes by content first and file name second, runs the package checks
+// (package.js: safety scan, manifest, integrity, identity) or the BPMN reader (bpmn.js: no DOCTYPE, no entities), and hands the
+// resulting LoopDefinition v2 to the ordinary loop-file import: `options.library.importText` when a library is given (so its own
+// identity, lineage and installation rules apply), else importLoops with the same options. Nothing is installed when a check fails.
+// Returns the import result plus { format, notes, findings, package }:
+//   format    'floop-json' | 'legacy-package' | 'bpmn' | 'bpmn-legacy' | 'bpmngraph' | 'loop-file' | null (unreadable)
+//   notes     mapping notes (bpmngraph.js / bpmn.js): where a legacy loop's routing differs from what Kotlin did, and why
+//   findings  package-scan / package findings ({ code, severity, path, class, message })
+//   package   { manifest, semanticDigest, packageContentDigest, signatureState, integrity } for a package, else null
+import { decodePackage as decodeLoopPackage, encodePackage as encodeLoopPackage, PACKAGE_FILE_EXTENSION as LOOP_PACKAGE_EXTENSION } from './package.js';
+import { fromBpmn as loopFromBpmn } from './bpmn.js';
+import { isBpmnGraph as looksLikeBpmnGraph, mapBpmnGraph as mapLegacyGraph } from './bpmngraph.js';
+import { scanDefinition as scanLoopDefinition, packageShape as loopPackageShape, DEFAULT_SCAN_LIMITS as LOOP_SCAN_LIMITS } from './package-scan.js';
+
+export async function importAny(text, name = '', options = {}) {
+  const fileName = String(name || '');
+  const base = { format: null, notes: [], findings: [], package: null };
+  const refuse = (format, errors, findings = [], notes = []) => ({ loops: [], rejected: [{ name: fileName || 'file', stage: 'package', code: (findings.find((f) => f.severity === 'ERROR') || {}).code || null, errors }], alreadyInstalled: [], ...base, format, findings, notes });
+  const hand = (def, extra) => {
+    const r = options.library ? options.library.importText(JSON.stringify(def)) : importLoops(def, options);
+    return { alreadyInstalled: [], ...r, ...base, ...extra };
+  };
+  const input = typeof text === 'string' ? text : JSON.stringify(text);
+  const limit = ((options.limits || {}).maxDocumentBytes) ?? LOOP_SCAN_LIMITS.maxDocumentBytes;
+  if (new TextEncoder().encode(input).length > limit) return refuse(null, [`this file is larger than ${limit} bytes`], [{ code: 'LOOP-PKG-003', severity: 'ERROR', path: '', nonDismissible: false, class: 'size-limit', message: `The file is larger than the ${limit}-byte safety limit.` }]);
+  const scanOrRefuse = (format, def, notes) => {
+    const scan = scanLoopDefinition(def, { limits: options.limits });
+    if (!scan.ok) return refuse(format, scan.findings.filter((f) => f.severity === 'ERROR').map((f) => `${f.code}: ${f.message}`), scan.findings, notes);
+    return null;
+  };
+
+  const trimmed = input.replace(/^﻿/, '').trimStart();
+  if (trimmed.startsWith('<') || /\.(bpmn|bpmn20\.xml|xml)$/i.test(fileName)) {
+    let read;
+    try { read = loopFromBpmn(input, { ...options, maxBytes: limit }); } catch (e) {
+      return refuse('bpmn', [`this BPMN file cannot be read: ${e.message}`], [{ code: 'LOOP-PKG-003', severity: 'ERROR', path: '', nonDismissible: false, class: e.code || 'bpmn-unreadable', message: e.message }]);
+    }
+    const format = read.format === 'v2' ? 'bpmn' : 'bpmn-legacy';
+    return scanOrRefuse(format, read.definition, read.notes) || hand(read.definition, { format, notes: read.notes });
+  }
+  let doc;
+  try { doc = JSON.parse(input); } catch (e) { return refuse(null, ['this is neither JSON nor BPMN XML: ' + e.message]); }
+  const shape = loopPackageShape(doc);
+  if (shape === 'floop-json' || shape === 'legacy-package') {
+    const r = await decodeLoopPackage(input, options);
+    const pkg = { manifest: r.manifest, semanticDigest: r.semanticDigest, packageContentDigest: r.packageContentDigest, signatureState: r.signatureState, integrity: r.integrity };
+    if (!r.ok) return { ...refuse(r.format, r.findings.filter((f) => f.severity === 'ERROR').map((f) => `${f.code}: ${f.message}`), r.findings, r.notes), package: pkg };
+    return hand(r.definition, { format: r.format, notes: r.notes, findings: r.findings, package: pkg });
+  }
+  if (shape === 'definition' && looksLikeBpmnGraph(doc)) {
+    const { definition, notes } = mapLegacyGraph(doc, { initiatingPrincipal: options.initiatingPrincipal });
+    return scanOrRefuse('bpmngraph', definition, notes) || hand(definition, { format: 'bpmngraph', notes });
+  }
+  return { alreadyInstalled: [], ...(options.library ? options.library.importText(input) : importLoops(input, options)), ...base, format: 'loop-file' };
+}
+
+/** A `.floop.json` package for one loop: { fileName, text, manifest, semanticDigest, packageContentDigest }. Options as
+ *  package.js encodePackage (readme, licenseText, license, producer, createdAtUtc, capabilityRequests, egressAllowlist, bpmn).
+ *  Throws PackageError when the loop fails the export scan or cannot be written canonically. */
+export async function exportPackage(def, options = {}) {
+  const r = await encodeLoopPackage(def, options);
+  const stem = String(def.loopId || 'loop').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[.-]+/, '') || 'loop';
+  return { fileName: `${stem}${LOOP_PACKAGE_EXTENSION}`, text: r.text, manifest: r.manifest, semanticDigest: r.semanticDigest, packageContentDigest: r.packageContentDigest };
+}

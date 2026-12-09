@@ -125,6 +125,24 @@ Durations in vectors are whole seconds, and money in definitions is whole units 
 numbers are a LOOP-PKG-003 error under fb-loop-canon-1; the `budget/d2-*` vectors read a legacy fraction through the
 money API only).
 
+### Roundtrip codec ops (`roundtrip`, WP-12)
+
+`roundtrip` vectors name an `op`; an unknown op fails the vector. The codec ops (JS: `web/loop-engine/test/conformance/roundtrip-codec.js`):
+
+| `op` | Input | Observation |
+|---|---|---|
+| `package` | `{definition, options?}` (`encodePackage` options: `readme`, `license`, `egressAllowlist`, `producer`, `createdAtUtc`, ...) | export, decode, export again: `{exported, inventory: [[path, classification]], decoded, format, signatureState, findings: [{code, class}], notes, semanticDigest, semanticDigestEqual, definitionJsonIdentical, packageContentDigestEqual, reexportIdentical, definitionEqualsCanonicalInput, valid}`, or `{exported: false, error: {code, findings}}` |
+| `decode` | `{document}` or `{text}` | `decodePackage`: `{ok, format, signatureState, findings: [{code, class}] (ERRORs), notes, integrity, semanticDigest, loopId, errorCodes}` |
+| `bpmn` | `{definition}` | v2 -> BPMN -> v2: `{written, format, notes, definitionsEqual, semanticDigestEqual, semanticDigest}` |
+| `bpmnRead` | `{xml, routes?: [{nodeId, output}]}` | `fromBpmn`: `{format: v2 \| legacy, notes, loopId, startNodeId, terminalNodeIds, nodes: [{nodeId, category, config}], errorCodes, routes}` or `{error: {code}}`; each route is the target node the shared gateway policy picks for that output |
+| `bpmngraph` | `{graph, options?, routes?}` | `mapBpmnGraph`: `{notes, suggestions, startNodeId, terminalNodeIds, nodes, gateways, errorCodes, semanticDigest, routes}` |
+| `importAny` | `{text}` or `{document}`, `name?` | `{format, loops: ['loopId@version'], rejected: [{code}], notes, findings, signatureState}` |
+
+`notes` are the sorted, distinct mapping-note classes (`legacy-*`, `bpmn-*`, `derived-bpmn-stale`); `errorCodes` the
+sorted ERROR codes of `validateDefinition` on the result. Expected digests come from the corpus (`semanticDigest/fonebrew-valid-02`)
+or from the independent Python reference, never from the engine under test. A route's expected value follows Kotlin
+`ConditionGatewayPolicy` as written in `GraphRunner.kt` at `a7e64b1`, except where a note says v2 differs on purpose.
+
 ## Adding vectors and kinds
 
 - Put vectors in your own file under `<kind>/` (the only shared edit is flipping one `status` field).
@@ -151,6 +169,11 @@ Imported from `mbaliga/android-ide-core` at `a7e64b1` (see `contracts/loops/UPST
   no-backtracking cases and the unparseable list, except `approved && x` and `x > 3`, whose legality is owner
   decision D1).
 - `params/kotlin-loop-params.json`: `LoopParamsTest`.
+- `roundtrip/wp12-decode.json`, `roundtrip/wp12-import-any.json`, `roundtrip/wp12-bpmn-read.json`: Fonebrew's bundled
+  template `core-engine/src/main/assets/loops/localization-draft.floop.json` (verbatim; its manifest declares Apache-2.0,
+  owner decision D5) and the manifest fixtures `fixtures/loops/loop-package-manifest/{valid/minimal-unsigned-valid,
+  invalid/egress-capability-missing-allowlist,invalid/missing-package-content-digest}.json`. The Kotlin BpmnArchive XML in
+  `wp12-bpmn-read-fonebrew-bpmnarchive-refine` is written out by hand from `BpmnArchive.write` and `LoopConfigBpmn.toGraph`.
 
 From the loop review (December 2026): the runtime repros r1-r4 and R1-R19 as `budget`, `scenario`, `replay`,
 `validate`, `condition` and `gateway` vectors, each with the finding it pins and its owning package. Expected digests

@@ -84,6 +84,33 @@ Owner decisions D2 (money) and D3 (run-log tag) are approved; the version bump i
   and `replay` vectors whose scripted model executors report no cost gain `options.tiers: {MODEL_INFERENCE: on-device}`
   (input only; no `expected` changed), and the unit-test mocks report the on-device tier, for the same reason.
 
+## Unreleased (WP-12, minor)
+
+- **Loop packages: `.floop.json` (package.js).** `encodePackage` / `decodePackage` (also `exportPackage` and `importAny` in
+  `library.js`). The package carries a LoopDefinition v2 `definition.json` (fb-loop-canon-1 text), a derived
+  `definition.bpmn`, docs and licence, a manifest with the per-file inventory and the floop-container-format.v1
+  `packageContentDigest`. Decoding runs the safety scan, checks the manifest (schemaVersion 1.x, LOOP-PKG-007 egress
+  allowlists), recomputes every inventory digest and the content digest, checks the identity against the definition,
+  and reports a carried signature as `SIGNED_UNVERIFIED` (designer-03). Export then import gives a byte-identical
+  `definition.json` and an equal `packageContentDigest` (library-01, designer-02, parity-01, consumers-01).
+- **Legacy Fonebrew packages** (`fonebrew-loop-package-document`, BpmnGraph inside) are read: integrity is verified
+  against the exact bytes Kotlin's org.json wrote (JVM and Android dialects), and the BpmnGraph is mapped to v2.
+- **BPMN 2.0 XML (bpmn.js, xml.js).** `toBpmn` / `fromBpmn`: exclusive gateways with `default=` and standard
+  `conditionExpression`s, priorities and every v2 field in `extensionElements` under
+  `https://fonebrew.dev/bpmn/loop-definition-v2`; v2 -> BPMN -> v2 is lossless for every definition in the repo.
+  Fonebrew BpmnArchive files (`https://fonebrew.dev/bpmn`, legacy `https://aarso.dev/bpmn`) and other tools' BPMN are
+  read through the mapper. The XML reader refuses DOCTYPE and ENTITY declarations (designer-09).
+- **BpmnGraph mapper (bpmngraph.js).** Kotlin's routing kept: closed-set conditions, then approve/approved/yes ->
+  `approved` and refine/reject/no -> `!approved`, then the first conditionless edge as the explicit default. No first-edge
+  fallback: a node whose edges all carry conditions gets a terminal-failure default, with a note naming the edge Kotlin
+  would have taken. `ext.systemPrompt` / `ext.prompt` -> `config.systemPrompt`, `arg.*` -> tool `config.args`.
+- **New exports:** `encodePackage`, `decodePackage`, `PackageError`, `PACKAGE_FORMAT`, `PACKAGE_FORMAT_VERSION`,
+  `PACKAGE_FILE_EXTENSION`, `PACKAGE_MEDIA_TYPE`, `MANIFEST_SCHEMA_VERSION`, `toBpmn`, `fromBpmn`, `BpmnError`,
+  `LOOP_V2_NS`, `FONEBREW_BPMN_NS`, `LEGACY_AARSO_BPMN_NS`, `mapBpmnGraph`, `isBpmnGraph`, `LEGACY_DEFAULT_BUDGETS`,
+  `parseXml`, `writeXml`, `XmlError`, `importAny`, `exportPackage`.
+- **Vectors:** 51 new `roundtrip/wp12-*` vectors (kind `roundtrip`, ops `package`, `decode`, `bpmn`, `bpmnRead`,
+  `bpmngraph`, `importAny`); `roundtrip/wp12-package-fonebrew-valid-01` is `xfail:WP-13` (owner decision D2: cost 0.05).
+
 ## Unreleased (WP-03, minor)
 
 - **Conditions: fb-cond-1 (owner decision D1).** The typed expression language plus Fonebrew's closed set as sugar

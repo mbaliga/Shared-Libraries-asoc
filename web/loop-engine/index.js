@@ -31,3 +31,7 @@ export { SUPPORTED_GATEWAY_TYPES, gatewayTypeOf } from './gateway.js'; // WP-03
 export { MAX_SUBLOOP_DEPTH, SubloopError, SubloopFailedError, subloopRefOf, childTerminalState, mapChildState } from './subloop.js'; // WP-14
 export { FORK_GATEWAY_TYPES, isForkGateway, chooseAllOutcomes, chooseAllWith, branchKey, compareBranchKeys } from './gateway.js'; // WP-14
 export { DEFAULT_MAX_PARALLEL } from './graph-runner.js'; // WP-14
+export { encodePackage, decodePackage, PackageError, PACKAGE_FORMAT, PACKAGE_FORMAT_VERSION, PACKAGE_FILE_EXTENSION, PACKAGE_MEDIA_TYPE, MANIFEST_SCHEMA_VERSION } from './package.js'; // WP-12
+export { toBpmn, fromBpmn, BpmnError, LOOP_V2_NS, FONEBREW_BPMN_NS, LEGACY_AARSO_BPMN_NS } from './bpmn.js'; // WP-12
+export { mapBpmnGraph, isBpmnGraph, LEGACY_DEFAULT_BUDGETS } from './bpmngraph.js'; // WP-12
+export { parseXml, writeXml, XmlError } from './xml.js'; // WP-12 (library.js importAny and exportPackage come through `export * from './library.js'`)
