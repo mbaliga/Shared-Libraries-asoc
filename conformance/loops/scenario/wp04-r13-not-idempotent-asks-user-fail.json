@@ -6,7 +6,7 @@
     "jvm": "xfail:WP-17",
     "forge": "xfail:WP-09"
   },
-  "notes": "[runtime-03 R13] A retryable (RATE_LIMITED) failure of a NOT_IDEMPOTENT node: one invocation, then WAITING_USER with a retry/fail decision; the user answers fail.",
+  "notes": "[runtime-03 R13] A retryable (RATE_LIMITED) failure of a NOT_IDEMPOTENT node: one invocation, then WAITING_USER with a retry/fail decision; the user answers fail. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
   "input": {
     "format": "loop-scenario/1",
     "surface": "driver",
@@ -223,7 +223,12 @@
     },
     "decisions": [
       "fail"
-    ]
+    ],
+    "options": {
+      "tiers": {
+        "MODEL_INFERENCE": "on-device"
+      }
+    }
   },
   "expected": {
     "runState": "FAILED_SIDE_EFFECTS_POSSIBLE",

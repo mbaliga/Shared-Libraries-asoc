@@ -39,7 +39,9 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `graph-runner.js` | `GraphRunner`: walks the graph through executors; budgets, hard cap, retries, timeouts, cancellation. | `GraphRunner` |
 | `run-driver.js` | `LoopRunDriver`: the live §9 state machine around the runner; builds the `LoopRun`. | `LoopRunDriver` |
 | `states.js` | The 17 run states, transition table, terminal reason categories, event-log checker. | `contracts/kotlin/LoopRuntimeContracts.kt` |
-| `ledger.js` | `RunLedger` (append-only), `toLedgerEntries` + `PricingBook`, `toTreeNodes`. | `GraphRunLedger`, `GraphRunLog`, `PricingBook` |
+| `ledger.js` | `RunLedger` (append-only), `toLedgerEntries` (step rows, tool rows, rows for charged attempts that never became a step), `measuredTotalMinor`, `toTreeNodes`, `readTag` (D3 aliases). | `GraphRunLedger`, `GraphRunLog` |
+| `budget.js` | Money (`{amountMinor, currency}`, ISO 4217 exponents, `toMinor`), `effectiveLimits`, `UsageMeter` (charges, pre/post checks, `remaining`, budget pool), the stop-reason vocabulary and alias table. WP-13, owner decision D2. | `LoopBudget` |
+| `pricing.js` | `PricingBook` (explicit entries vs the placeholder fallback), `moneyMinor`, `priceStep` (Kotlin `StepPricing.price`), `resolveCost` (the one per-attempt cost the budget and the ledger both use). | `PricingBook`, `UsagePricing`, `StepCost`, `StepPricing` |
 | `replay.js` | `replayRun`, `compareRuns`. | `RecordingGatewayPolicy` (used for replay) |
 | `params.js` | `${key}` placeholders; refuse-to-start when one is unbound. | `LoopParams` |
 | `loop-config.js` | The canonical proposer/critic loop as an editable config <-> LoopDefinition. | `LoopConfig`, `LoopConfigBpmn` |
@@ -82,7 +84,9 @@ Engine conventions that live in `additionalProperties` space (so the schema stay
 
 `input` = `{ objective, params, role, system, user, transcript, last, lastRole, outputs, round, stepIndex }` — the Kotlin
 runner's system/user/transcript, plus the latest output per node. `ctx` = `{ signal, params, node, round, attempt,
-now, emit, usage, outputs, idempotencyKey, reportUsage({ tokensIn, tokensOut, cost, toolCalls, estimated }) }`.
+now, emit, usage, remaining, outputs, idempotencyKey, reportUsage({ tokensIn, tokensOut, tier, provider, model,
+measured, cost, toolCalls, hosts }) }` (see Budgets below; `remaining` is what is left in every dimension, so a host can
+clamp `max_tokens`).
 `ctx.signal` is per attempt: it aborts on cancel and on timeout. `ctx.idempotencyKey` (IDEMPOTENT_WITH_KEY nodes) is
 the same for every attempt of one visit. A string result is
 trimmed (as in Kotlin); any other JSON value is kept as is. A `tokenCounter(node, input, output)` option, as in Kotlin,
@@ -103,12 +107,45 @@ stops safely (`gateway gap`). A single exit needs no gateway. Static validation 
 
 ## Budgets and stop behaviour (§18)
 
-Effective limits = the definition's `budgets` tightened by the per-run `budget` option
-(`{ maxSteps, maxWallMs, maxTokensTotal, maxCost, maxToolCalls }`). They are checked **before dispatching each step**,
-so the over-run step never starts (Kotlin behaviour; checking again "after the receipt" is equivalent because the
-next thing that can consume budget is the next dispatch). Reasons: `budget:steps|wall|tokens|cost|toolCalls`.
-`hardCap` (default 24) is the engine safety net that always applies. `tokens`, `cost` and `toolCalls` of 0 mean none
-permitted (a model node cannot start under a 0 token budget); `wallClockSeconds` of 0 means no wall-clock limit.
+Effective limits = the definition's `budgets` tightened by the per-run `budget` option (`{ maxSteps, maxWallMs,
+maxTokensTotal, maxCostMinor | maxSpendMinor | maxCost (legacy, major units), maxToolCalls, maxRounds }`). WP-13 (owner
+decision D2, approved 2026-12-09):
+
+- **Money** is `{ amountMinor, currency }` (integer minor units of an ISO 4217 currency; no exchange rate anywhere).
+  The definition budget is `budgets.cost.amountMinor` when present, else the legacy `budgets.cost.amount` (integer
+  major units or a decimal string, converted exactly; a legacy bare fraction such as `0.05` is still read).
+- **Checks.** Before each dispatch (is there room?), after every step receipt, the terminal step included (did it
+  overrun?), and again before a retry is dispatched. The wall clock is a deadline raced against the in-flight attempt,
+  which is aborted, so a pending `HUMAN_DECISION` executor is bounded too. `budgets.rounds` bounds back-edge
+  traversals (a back edge is an edge into a node on the current depth-first path from the start node).
+- **Charging.** Every attempt's usage is charged when it ends, whatever its outcome (failed, retried, timed out,
+  cancelled); a report from an abandoned attempt that arrives later is charged when it arrives, until the run ends.
+- **Fail closed.** Executors report usage (`tokensIn`, `tokensOut`, `tier: 'cloud' | 'on-device'`, `provider`,
+  `model`, `measured`) or an explicit `cost` (Money). A model step is free when it ran on-device (reported, or bound so
+  by the host's `tierOf(node)` option), priced when it reports Money or when measured provider usage meets an explicit
+  `PricingBook` entry, and otherwise **unknown** (or not measured, when it reported nothing). With a money cap (every
+  v2 definition declares one), an unknown cost stops the run `STOPPED_BUDGET` / `BUDGET_COST_EXHAUSTED` with the detail
+  `cost unknown - cannot enforce the money budget (<why>)` (Kotlin `StepPricing`); a known overspend is reported first.
+  Nodes other than model inference are free unless they report a cost (Kotlin prices tool steps at zero).
+  `reportUsage({ cost: number })` is read as major units of the budget currency, with one `usage:deprecated` event per
+  run, until Forge moves to Money (WP-19).
+- **Zero.** `tokens`, `cost` and `toolCalls` of 0 mean none permitted: a model node cannot start under a zero token cap
+  or (unless the host binds it on-device) a zero money cap, a typed tool under a zero tool-call cap.
+  `wallClockSeconds` of 0 means no wall-clock limit.
+- **Stop reasons** are structured: `result.stop = { kind: 'budget', dimension: steps | wall | tokens | cost | toolCalls
+  | rounds, detail?, costUnknown? }`; `stoppedBecause` keeps the legacy `budget:<dimension>` string. `parseStopReason`
+  maps legacy and Kotlin strings (`budget:spend`, Kotlin's unknown-cost reason) to the structured form
+  (`STOP_REASON_ALIASES`). `rounds` has no category of its own in the closed vocabulary: it is
+  `BUDGET_STEPS_EXHAUSTED`.
+- **Shared budgets.** A `budgetPool` option (`{ reserve(estimate), charge(usage), remaining() }`) is consulted on every
+  check and charged with every attempt; a pool that throws fails closed. Experiments (WP-15) use it.
+- **Results.** `GraphRunResult` gains `totalCostMinor`, `currency`, `costUnknown`, `usage` and `attemptCharges`;
+  `totalCost` stays as the known spend in major units (display only). Each step carries `tier`, `costMinor`,
+  `costState`, `costSource`. `LoopRun.usage = { tokensIn, tokensOut, cost: Money | { unknown, reason, atLeast },
+  toolCalls, steps, attempts, rounds, tierSplit }` and each `nodeAttempts[i].usage` (both additional properties the
+  LoopRun schema allows).
+
+`hardCap` (default 24) is the engine safety net that always applies.
 
 ## Run state machine (§9)
 
@@ -191,8 +228,13 @@ The content-safety rules `LOOP-PKG-001/002/003/005/006/008` are in `package-scan
 ## Ledger, log, replay
 
 `handle.ledger` is a `RunLedger`: frozen entries with a dense `seq`, `append` as the only operation. `toLedgerEntries`
-and `toTreeNodes` are the `GraphRunLedger` / `GraphRunLog` ports (cloud steps priced through `PricingBook`, on-device
-and unresolvable models never priced). `execute()` also returns a `recording` (every node output with its usage, every
+and `toTreeNodes` are the `GraphRunLedger` / `GraphRunLog` ports. WP-13: the tier comes from the step, never from
+`estimated` (a step with no declared tier is `UNKNOWN`); `measuredCostMinor` is the cost the runner charged, so
+`measuredTotalMinor(rows)` equals `result.totalCostMinor`; `estCostMinor` adds the book's estimate for a cloud step the
+runner could not price, flagged `costSource: 'explicit'`, or `'placeholder'` for the fallback rate, which is never
+measured; typed-tool steps are tool rows (`tool:<id>@<hosts>`, provider `network`); attempts that never became a step
+get their own rows (`RETRIED`, `FAILED`, `TIMED_OUT`). Tree nodes tag `nodeId`; `readTag` also reads Kotlin's
+`bpmnNodeId` (owner decision D3). `execute()` also returns a `recording` (every node output with its usage, every
 gateway decision); `replayRun(def, recording)` reproduces the run without calling any executor, and throws
 `ReplayDivergenceError` if the definition's digest changed or behaviour diverges.
 

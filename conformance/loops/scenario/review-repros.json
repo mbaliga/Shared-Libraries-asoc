@@ -6,7 +6,7 @@
     "findings": [
       "runtime-02"
     ],
-    "notes": "EXTERNAL_VISIBLE node, timeout 1 s with RETRY, an executor that takes 2.5 s and ignores abort. A retry never runs alongside the stale attempt, and an external write that cannot be confirmed is never reported as no side effects. (The repro used 0.05 s; whole seconds here.)",
+    "notes": "EXTERNAL_VISIBLE node, timeout 1 s with RETRY, an executor that takes 2.5 s and ignores abort. A retry never runs alongside the stale attempt, and an external write that cannot be confirmed is never reported as no side effects. (The repro used 0.05 s; whole seconds here.) WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -212,7 +212,12 @@
       },
       "settleMs": 9000,
       "drainMs": 3000,
-      "timeoutMs": 15000
+      "timeoutMs": 15000,
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
+      }
     },
     "expected": {
       "settled": true,
@@ -235,7 +240,7 @@
     "findings": [
       "runtime-10"
     ],
-    "notes": "Cancel while the retry backoff (1 s) sleeps: the executor is not called again.",
+    "notes": "Cancel while the retry backoff (1 s) sleeps: the executor is not called again. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -447,7 +452,12 @@
           "do": "cancel"
         }
       ],
-      "settleMs": 4000
+      "settleMs": 4000,
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
+      }
     },
     "expected": {
       "settled": true,
@@ -463,7 +473,7 @@
     "findings": [
       "runtime-03"
     ],
-    "notes": "A plain failure of an EXTERNAL-class node defaults to FAILED_SIDE_EFFECTS_POSSIBLE unless the executor throws NotDispatchedError.",
+    "notes": "A plain failure of an EXTERNAL-class node defaults to FAILED_SIDE_EFFECTS_POSSIBLE unless the executor throws NotDispatchedError. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -667,6 +677,11 @@
             }
           }
         ]
+      },
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
       }
     },
     "expected": {
@@ -682,7 +697,7 @@
     "findings": [
       "runtime-09"
     ],
-    "notes": "A host onStep hook that throws is non-fatal (logged); the run still ends in a terminal state with a LoopRun, never a rejected promise.",
+    "notes": "A host onStep hook that throws is non-fatal (logged); the run still ends in a terminal state with a LoopRun, never a rejected promise. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -932,7 +947,10 @@
         ]
       },
       "options": {
-        "onStepThrows": true
+        "onStepThrows": true,
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
       }
     },
     "expected": {
@@ -962,7 +980,7 @@
     "findings": [
       "runtime-10"
     ],
-    "notes": "WAITING_BINDING -> CANCELLING is legal; resolveBinding is raced against cancellation.",
+    "notes": "WAITING_BINDING -> CANCELLING is legal; resolveBinding is raced against cancellation. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -1166,7 +1184,10 @@
         ]
       },
       "options": {
-        "resolveBinding": "never"
+        "resolveBinding": "never",
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
       },
       "actions": [
         {
@@ -1406,7 +1427,7 @@
     "findings": [
       "runtime-10"
     ],
-    "notes": "An AbortSignal passed as options.signal behaves as handle.cancel(), including while SUSPENDED.",
+    "notes": "An AbortSignal passed as options.signal behaves as handle.cancel(), including while SUSPENDED. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -1712,7 +1733,12 @@
           "do": "abortSignal"
         }
       ],
-      "settleMs": 1500
+      "settleMs": 1500,
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
+      }
     },
     "expected": {
       "settled": true,
@@ -1730,7 +1756,7 @@
     "findings": [
       "runtime-03"
     ],
-    "notes": "Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): R13 failure-class gating comes first: an error whose class is not in retryableFailureClasses is never retried, so the run never asks the user and never enters WAITING_USER. This vector used to expect WAITING_USER after one invocation, which contradicted scenario/wp04-r13-unlisted-failure-class-not-retried (same node, same executors). The WAITING_USER path for a retryable class is pinned by scenario/r13-not-idempotent-retryable-class-waits-for-the-user. Original note: A NOT_IDEMPOTENT DESTRUCTIVE node whose failure class is not retryable is invoked once.",
+    "notes": "Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): R13 failure-class gating comes first: an error whose class is not in retryableFailureClasses is never retried, so the run never asks the user and never enters WAITING_USER. This vector used to expect WAITING_USER after one invocation, which contradicted scenario/wp04-r13-unlisted-failure-class-not-retried (same node, same executors). The WAITING_USER path for a retryable class is pinned by scenario/r13-not-idempotent-retryable-class-waits-for-the-user. Original note: A NOT_IDEMPOTENT DESTRUCTIVE node whose failure class is not retryable is invoked once. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -1952,7 +1978,12 @@
           "do": "cancel"
         }
       ],
-      "settleMs": 1500
+      "settleMs": 1500,
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
+      }
     },
     "expected": {
       "settled": true,
@@ -2427,7 +2458,7 @@
       "runtime-15",
       "runtime-08"
     ],
-    "notes": "An exhaustive gateway that matches nothing at run time is a runtime node failure, not a VALIDATION_FAILURE.",
+    "notes": "An exhaustive gateway that matches nothing at run time is a runtime node failure, not a VALIDATION_FAILURE. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "refine",
@@ -2705,6 +2736,11 @@
             "return": "meh"
           }
         ]
+      },
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
       }
     },
     "expected": {
