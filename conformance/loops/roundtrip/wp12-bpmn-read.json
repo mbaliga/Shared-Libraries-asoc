@@ -1,0 +1,241 @@
+[
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmn-read-doctype-rejected",
+    "findings": [
+      "designer-09"
+    ],
+    "input": {
+      "op": "bpmnRead",
+      "xml": "<?xml version=\"1.0\"?>\n<!DOCTYPE d [<!ENTITY x SYSTEM \"file:///etc/passwd\">]>\n<d>&x;</d>\n"
+    },
+    "expected": {
+      "error": {
+        "code": "XML-DOCTYPE"
+      }
+    },
+    "notes": "No DTD is ever read, so no external entity is resolved (XXE)."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmn-read-entity-declaration-rejected",
+    "findings": [
+      "designer-09"
+    ],
+    "input": {
+      "op": "bpmnRead",
+      "xml": "<?xml version=\"1.0\"?>\n<!ENTITY lol \"lol\">\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"/>\n"
+    },
+    "expected": {
+      "error": {
+        "code": "XML-ENTITY"
+      }
+    }
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmn-read-undefined-entity-rejected",
+    "findings": [
+      "designer-09"
+    ],
+    "input": {
+      "op": "bpmnRead",
+      "xml": "<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"><bpmn:process id=\"p\" name=\"&xxe;\"/></bpmn:definitions>"
+    },
+    "expected": {
+      "error": {
+        "code": "XML-ENTITY"
+      }
+    }
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass"
+    },
+    "source": "android-ide-core@a7e64b1 BpmnArchive.write over LoopConfigBpmn.toGraph (written out by hand from the Kotlin code)",
+    "id": "roundtrip/wp12-bpmn-read-fonebrew-bpmnarchive-refine",
+    "input": {
+      "op": "bpmnRead",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\" xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\" xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:fonebrew=\"https://fonebrew.dev/bpmn\" id=\"defs_refine-1\" targetNamespace=\"https://fonebrew.dev/loops\">\n  <bpmn:process id=\"refine-1\" name=\"Refine\" isExecutable=\"false\">\n    <bpmn:startEvent id=\"start\" name=\"Start\">\n      <bpmn:extensionElements><fonebrew:meta objective=\"Write a haiku about ${topic}.\"/></bpmn:extensionElements>\n      <bpmn:outgoing>e1</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:task id=\"proposer\" name=\"Poet\">\n      <bpmn:extensionElements><fonebrew:meta role=\"proposer\" prompt=\"Write the haiku.\nThree lines.\" model=\"m-small\"/></bpmn:extensionElements>\n      <bpmn:incoming>e1</bpmn:incoming>\n      <bpmn:incoming>e3</bpmn:incoming>\n      <bpmn:outgoing>e2</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:task id=\"critic\" name=\"Editor\">\n      <bpmn:extensionElements><fonebrew:meta role=\"critic\" prompt=\"Say APPROVE if it scans.\" iterations=\"3\"/></bpmn:extensionElements>\n      <bpmn:incoming>e2</bpmn:incoming>\n      <bpmn:outgoing>e3</bpmn:outgoing>\n      <bpmn:outgoing>e4</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:endEvent id=\"end\" name=\"End\">\n      <bpmn:incoming>e4</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:sequenceFlow id=\"e1\" sourceRef=\"start\" targetRef=\"proposer\"/>\n    <bpmn:sequenceFlow id=\"e2\" sourceRef=\"proposer\" targetRef=\"critic\"/>\n    <bpmn:sequenceFlow id=\"e3\" sourceRef=\"critic\" targetRef=\"proposer\" name=\"refine\"/>\n    <bpmn:sequenceFlow id=\"e4\" sourceRef=\"critic\" targetRef=\"end\" name=\"approve\"/>\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"diagram_refine-1\">\n    <bpmndi:BPMNPlane id=\"plane_refine-1\" bpmnElement=\"refine-1\">\n      <bpmndi:BPMNShape id=\"shape_start\" bpmnElement=\"start\">\n        <dc:Bounds x=\"40.0\" y=\"140.0\" width=\"48.0\" height=\"48.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_proposer\" bpmnElement=\"proposer\">\n        <dc:Bounds x=\"180.0\" y=\"120.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+      "routes": [
+        {
+          "nodeId": "critic",
+          "output": "APPROVE. It scans."
+        },
+        {
+          "nodeId": "critic",
+          "output": "  approve"
+        },
+        {
+          "nodeId": "critic",
+          "output": "Line two is long."
+        },
+        {
+          "nodeId": "proposer",
+          "output": "anything"
+        }
+      ]
+    },
+    "expected": {
+      "format": "legacy",
+      "notes": [
+        "legacy-budgets-defaulted"
+      ],
+      "loopId": "refine-1",
+      "startNodeId": "start",
+      "terminalNodeIds": [
+        "end"
+      ],
+      "errorCodes": [],
+      "nodes": [
+        {
+          "nodeId": "start",
+          "category": "DETERMINISTIC_TRANSFORMATION",
+          "config": {
+            "name": "Start",
+            "passthrough": true,
+            "legacyKind": "START_EVENT",
+            "legacyExt": {
+              "objective": "Write a haiku about ${topic}."
+            }
+          }
+        },
+        {
+          "nodeId": "proposer",
+          "category": "MODEL_INFERENCE",
+          "config": {
+            "$exact": {
+              "name": "Poet",
+              "role": "proposer",
+              "systemPrompt": "Write the haiku. Three lines.",
+              "model": "m-small"
+            }
+          }
+        },
+        {
+          "nodeId": "critic",
+          "category": "MODEL_INFERENCE",
+          "config": {
+            "$exact": {
+              "name": "Editor",
+              "role": "critic",
+              "systemPrompt": "Say APPROVE if it scans.",
+              "legacyExt": {
+                "iterations": "3"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "end",
+          "category": "DETERMINISTIC_TRANSFORMATION",
+          "config": {
+            "name": "End",
+            "passthrough": true,
+            "legacyKind": "END_EVENT"
+          }
+        }
+      ],
+      "routes": [
+        "end",
+        "end",
+        "proposer",
+        "critic"
+      ]
+    },
+    "notes": "A Fonebrew BPMN file (LoopConfigBpmn's refine loop): 'prompt' becomes config.systemPrompt, the approve/refine labels route exactly as Kotlin's ConditionGatewayPolicy did (approve on output starting APPROVE, ignoring case and leading whitespace; refine otherwise). The prompt's raw newline was flattened to a space by XML attribute normalization in the file itself (the designer-09 loss in Kotlin's writer), which the reader cannot undo."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass"
+    },
+    "source": "android-ide-core@a7e64b1 core-engine/src/main/assets/loops/localization-draft.floop.json (definitionBpmnXml)",
+    "id": "roundtrip/wp12-bpmn-read-legacy-aarso-namespace",
+    "input": {
+      "op": "bpmnRead",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\" xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\" xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:aarso=\"https://aarso.dev/bpmn\" id=\"defs_localization-draft\" targetNamespace=\"https://aarso.dev/loops\">\n  <bpmn:process id=\"localization-draft\" name=\"Localization draft\" isExecutable=\"false\">\n    <bpmn:startEvent id=\"start\" name=\"Start\">\n      <bpmn:outgoing>e0</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:task id=\"translate\" name=\"Translate\">\n      <bpmn:extensionElements><aarso:meta role=\"translator\" systemPrompt=\"You are a professional localization translator. Translate the field &quot;${fieldKey}&quot; into ${locale}, preserving any placeholders, tags, or formatting exactly as they appear in the source. Return only the translated text — no commentary, no surrounding quotes, no explanation.\n\nSource text:\n${sourceText}\"/></bpmn:extensionElements>\n      <bpmn:incoming>e0</bpmn:incoming>\n      <bpmn:outgoing>e1</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:endEvent id=\"end\" name=\"End\">\n      <bpmn:incoming>e1</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:sequenceFlow id=\"e0\" sourceRef=\"start\" targetRef=\"translate\"/>\n    <bpmn:sequenceFlow id=\"e1\" sourceRef=\"translate\" targetRef=\"end\"/>\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"diagram_localization-draft\">\n    <bpmndi:BPMNPlane id=\"plane_localization-draft\" bpmnElement=\"localization-draft\">\n      <bpmndi:BPMNShape id=\"shape_start\" bpmnElement=\"start\">\n        <dc:Bounds x=\"0.0\" y=\"0.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_translate\" bpmnElement=\"translate\">\n        <dc:Bounds x=\"160.0\" y=\"0.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_end\" bpmnElement=\"end\">\n        <dc:Bounds x=\"320.0\" y=\"0.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNEdge id=\"edge_e0\" bpmnElement=\"e0\"/>\n      <bpmndi:BPMNEdge id=\"edge_e1\" bpmnElement=\"e1\"/>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n"
+    },
+    "expected": {
+      "format": "legacy",
+      "loopId": "localization-draft",
+      "startNodeId": "start",
+      "terminalNodeIds": [
+        "end"
+      ],
+      "errorCodes": [],
+      "nodes": [
+        {
+          "nodeId": "start"
+        },
+        {
+          "nodeId": "translate",
+          "category": "MODEL_INFERENCE",
+          "config": {
+            "role": "translator",
+            "systemPrompt": {
+              "$contains": "explanation.  Source text: ${sourceText}"
+            }
+          }
+        },
+        {
+          "nodeId": "end"
+        }
+      ]
+    },
+    "notes": "The pre-rename https://aarso.dev/bpmn namespace is still read (Fonebrew CLAUDE.md legacy reads)."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmn-read-foreign-default-flow",
+    "input": {
+      "op": "bpmnRead",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<definitions xmlns=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" id=\"d1\" targetNamespace=\"urn:x\">\n  <process id=\"triage\" name=\"Triage\">\n    <startEvent id=\"s\"/>\n    <task id=\"classify\" name=\"Classify\"/>\n    <exclusiveGateway id=\"g\" default=\"toOther\"/>\n    <task id=\"bug\" name=\"Bug\"/>\n    <task id=\"other\" name=\"Other\"/>\n    <endEvent id=\"e\"/>\n    <sequenceFlow id=\"f1\" sourceRef=\"s\" targetRef=\"classify\"/>\n    <sequenceFlow id=\"f2\" sourceRef=\"classify\" targetRef=\"g\"/>\n    <sequenceFlow id=\"toBug\" sourceRef=\"g\" targetRef=\"bug\"><conditionExpression>contains-ci(bug)</conditionExpression></sequenceFlow>\n    <sequenceFlow id=\"toOther\" sourceRef=\"g\" targetRef=\"other\"><conditionExpression>is-not-empty</conditionExpression></sequenceFlow>\n    <sequenceFlow id=\"f3\" sourceRef=\"bug\" targetRef=\"e\"/>\n    <sequenceFlow id=\"f4\" sourceRef=\"other\" targetRef=\"e\"/>\n  </process>\n</definitions>\n",
+      "routes": [
+        {
+          "nodeId": "g",
+          "output": "A BUG report"
+        },
+        {
+          "nodeId": "g",
+          "output": "a question"
+        },
+        {
+          "nodeId": "g",
+          "output": ""
+        }
+      ]
+    },
+    "expected": {
+      "format": "legacy",
+      "startNodeId": "s",
+      "terminalNodeIds": [
+        "e"
+      ],
+      "errorCodes": [],
+      "routes": [
+        "bug",
+        "other",
+        "other"
+      ]
+    },
+    "notes": "BPMN from another tool (default namespace, no Fonebrew data). The gateway's standard default= flow is the default path, even though it carries a condition; Kotlin's reader ignored default= and would have stopped on the empty output."
+  }
+]
