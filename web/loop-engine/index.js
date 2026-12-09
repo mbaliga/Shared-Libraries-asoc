@@ -26,3 +26,5 @@ export { money, isMoney, toMinor, toMajor, currencyExponent, budgetCostOf, money
 export { priceStep, resolveCost, pricingKeys } from './pricing.js'; // WP-13
 export { measuredTotalMinor, readTag, TAG_READ_ALIASES } from './ledger.js'; // WP-13
 export { mergeUsage } from './graph-runner.js'; // WP-13
+export { CONDITION_LANGUAGE, CONDITION_LANGUAGES, INPUT_CAP as CONDITION_INPUT_CAP, MAX_TEXT as CONDITION_MAX_TEXT, RESERVED_ROOTS as CONDITION_RESERVED_ROOTS, isSupportedLanguage as isSupportedConditionLanguage, describe as describeCondition, parseClosedSet } from './conditions.js'; // WP-03
+export { SUPPORTED_GATEWAY_TYPES, gatewayTypeOf } from './gateway.js'; // WP-03

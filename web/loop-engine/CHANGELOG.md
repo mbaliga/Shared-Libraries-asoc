@@ -56,6 +56,32 @@ Owner decisions D2 (money) and D3 (run-log tag) are approved; the version bump i
   and `replay` vectors whose scripted model executors report no cost gain `options.tiers: {MODEL_INFERENCE: on-device}`
   (input only; no `expected` changed), and the unit-test mocks report the on-device tier, for the same reason.
 
+## Unreleased (WP-03, minor)
+
+- **Conditions: fb-cond-1 (owner decision D1).** The typed expression language plus Fonebrew's closed set as sugar
+  with Kotlin's meaning (`not approved`, `contains(x)`, `contains-ci(x)`, `equals(x)`, `equals-ci(x)`, `startsWith(x)`,
+  `startsWith-ci(x)`, `length>N`, `length<N`, `is-empty`, `is-not-empty`), composable with `&&`, `||` and `!`; 64 KiB
+  input cap; Kotlin whitespace, case and code-point rules. `def.conditionLanguage` (default `fb-cond-1`) is checked by
+  validation and the gateway policy and recorded by the designer when it writes a condition. `check(src, {language,
+  fields})` returns `warnings` and, given the output fields, rejects unknown roots. New exports: `CONDITION_LANGUAGE`,
+  `CONDITION_LANGUAGES`, `CONDITION_INPUT_CAP`, `CONDITION_MAX_TEXT`, `CONDITION_RESERVED_ROOTS`,
+  `isSupportedConditionLanguage`, `describeCondition`, `parseClosedSet`, `SUPPORTED_GATEWAY_TYPES`, `gatewayTypeOf`.
+- **Gateway policy.** Every decision carries a `reason`; `RecordingGatewayPolicy` stores it, replay reproduces it and
+  the runner's `gateway` event reports it (parity-06). `PARALLEL` / `INCLUSIVE` gateways throw `GatewayEvaluationError`
+  instead of running one branch (runtime-07; fork/join is WP-14).
+- **Validation (LOOP-GRAPH-003).** Errors for an outcome with a null, empty or blank condition, a `gatewayType` other
+  than `EXCLUSIVE`, and an unsupported `conditionLanguage`.
+- **Behaviour changes.** The reserved roots `params`, `round`, `usage`, `output`, `text` resolve before output fields
+  (runtime-13). Infix `startsWith` is case-sensitive (it lowercased both sides). A path rooted at `length`, `contains`,
+  `equals`, `startsWith` or `is` is a parse error (`length > 3` used to check ok and never match). The `text` root is
+  the capped (64 KiB) output text. loop-studio's `connect` / `addOutcome` write the placeholder condition `false`
+  (never taken until edited) instead of `null`, which matched unconditionally. Runtime meaning of a null-condition
+  outcome in an unvalidated run is unchanged (it still matches in priority order; the runner-level liveness vectors
+  rely on it).
+- **Corpus.** 52 `condition`, `gateway` and `validate` vectors flipped from `xfail:WP-03` to `pass`; 51 new vectors in
+  `condition/wp03-fb-cond-1.json`, `gateway/wp03-policy.json`, `validate/wp03-gateway-rules.json`. The `condition`
+  and `gateway` handlers accept `language` (and `fields`); the gateway observation adds `via` and `reason`.
+
 ## 1.1.0
 
 Loop-engine wave 1 (WP-01, WP-02, WP-04, WP-05, WP-06; the Kotlin module is WP-10). Not yet released, so the corpus
