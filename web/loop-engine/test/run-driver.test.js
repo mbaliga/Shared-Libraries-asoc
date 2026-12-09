@@ -186,7 +186,9 @@ test('cancelling a non-cooperative external-effect node ends TARGET_STATE_UNKNOW
 test('suspend pauses at the next step boundary (SUSPENDED) and resume continues; cancel while suspended works', async () => {
   const drv = new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { await new Promise((r) => setTimeout(r, 5)); return 'x'; } } });
   const h = drv.start(seqDef(4), 'o');
-  await new Promise((r) => setTimeout(r, 8));
+  // suspend is honoured only while RUNNING: wait for it instead of guessing how long preflight takes under load
+  const running = (x) => new Promise((r) => { if (x.state === 'RUNNING') r(); else x.on('state', (e) => { if (e.to === 'RUNNING') r(); }); });
+  await running(h); await new Promise((r) => setTimeout(r, 2));
   h.suspend();
   await new Promise((r) => setTimeout(r, 30));
   assert.equal(h.state, 'SUSPENDED');
@@ -196,7 +198,7 @@ test('suspend pauses at the next step boundary (SUSPENDED) and resume continues;
   assert.ok(states(run).includes('SUSPENDED'));
   assertLegal(run);
   const h2 = drv.start(seqDef(4), 'o');
-  await new Promise((r) => setTimeout(r, 8)); h2.suspend(); await new Promise((r) => setTimeout(r, 30));
+  await running(h2); await new Promise((r) => setTimeout(r, 2)); h2.suspend(); await new Promise((r) => setTimeout(r, 30));
   h2.cancel();
   const r2 = (await h2.promise).run;
   assert.equal(r2.runState, 'CANCELLED'); assert.deepEqual(r2.eventLog.map((e) => e.toState).slice(-3), ['SUSPENDED', 'CANCELLING', 'CANCELLED']);

@@ -55,6 +55,9 @@ Their digests are pinned in `test/forge-builtins.test.js`, which reads the loops
   refine-loop test and the two loop-studio tests that run mocks bind their model steps on-device (`tierOf`), as WP-13
   did for its own mocks; loop-studio's own run binds its category mocks on-device (a host executor keeps the host's
   pricing).
+- **Timing races fixed.** `scenario/r12-external-abort-while-suspended` suspended at 2 ms, and the run-driver suspend test
+  at 8 ms; a suspend before RUNNING is ignored, so both failed now and then under load. The vector's input now
+  suspends `onState: RUNNING` (expected unchanged, noted in the vector) and the test waits for RUNNING.
 - **loop-studio (WP-18)** is not part of this package: it now edits only through `designer.js` (see
   `web/loop-studio/README.md`).
 - **Schemas.** `schemas.js` regenerated with every embedded schema (definition, run, run summary, compatibility report,

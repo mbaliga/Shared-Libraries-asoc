@@ -1427,7 +1427,7 @@
     "findings": [
       "runtime-10"
     ],
-    "notes": "An AbortSignal passed as options.signal behaves as handle.cancel(), including while SUSPENDED. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
+    "notes": "An AbortSignal passed as options.signal behaves as handle.cancel(), including while SUSPENDED. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged. Wave 2 integration input amendment: the suspend fires when the run enters RUNNING (it was at 2 ms, which raced preflight under load: a suspend before RUNNING is ignored, so the vector failed intermittently); the expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -1725,7 +1725,7 @@
       },
       "actions": [
         {
-          "atMs": 2,
+          "onState": "RUNNING",
           "do": "suspend"
         },
         {
