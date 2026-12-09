@@ -112,6 +112,29 @@ Owner decision D7 is approved; the version bump is left to the integrator (minor
   `maxParallel`, inclusive sets, branch failure, branch budget share, cancel, subloop spend, carve, authority,
   mapping, digest pin, depth), `validate/wp14-fork-join-rules.json` (11), `scenario/r15-subloop-depth-is-enforced`
   flipped from `xfail:WP-14` to `pass`.
+## Unreleased (WP-15: experiments, what-if replay)
+
+Owner decision D8 is approved: the experiment record is a new contract defined here, proposed for Fonebrew
+ratification. The version bump is left to the integrator (new exports and vectors: minor).
+
+- **Experiments (`experiment.js`; analytics-01/04/08).** `runExperiment` runs N arms (loop, params or model binding
+  variants) for `trials` under ONE cap shared across all arms (`SharedBudgetPool`, consumed as the WP-13 `budgetPool`):
+  per-attempt reservations, so concurrent arms cannot overspend together; a run starts only when the pool can cover the
+  arm's cheapest path; remaining arms end `CANCELLED` with `BUDGET_*`; fail-closed on unknown cost under a money cap.
+  Pre-flight estimate (`cheapestRun`, `worstRun`) and refusal; `stopRule: 'early-winner'`; seeded arm order
+  (`experimentSchedule`, mulberry32 + Fisher-Yates); Wilson and Student t 95% intervals; ranking (pass rate, score,
+  cost) and a clear-winner-or-not verdict. Exports: `runExperiment`, `SharedBudgetPool`, `experimentSchedule`,
+  `mulberry32`, `wilsonInterval`, `meanInterval`, `percentile`, `rankArms`, `compareArms`, `stepEstimate`,
+  `validateExperimentRecord`, `experimentSchema`, `EXPERIMENT_FORMAT`, `EXPERIMENT_SCHEMA_VERSION`.
+- **Contract.** `contracts/loops/loop-experiment.schema.json` (`loop-experiment/1`, schema 1.0.0), embedded as
+  `experiment-schema.js` by `tools/embed-experiment-schema.mjs` (a test fails if it is stale).
+- **Replay (analytics-13).** `replayWhatIf(def, recording, { budget })` reports where and at what spend a different
+  budget would have stopped a recorded run, instead of throwing `ReplayDivergenceError`. `compareRuns` now includes
+  usage (tokens, tool calls, money outcome) in its drift report; `{ usage: false }` turns it off. A replay that
+  reproduces the steps but not their usage now diverges.
+- **Vectors.** `conformance/loops/experiment/*` (35 vectors): the analytics-08 repro, concurrency, token cap,
+  fail-closed unknown cost, pre-flight refusals, comparison verdicts, seeded schedule, intervals, what-if replay and
+  the record schema.
 
 ## Unreleased (WP-13: money, budgets, pricing, ledger)
 

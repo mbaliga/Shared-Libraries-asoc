@@ -22,6 +22,12 @@ The `.floop.json` codec (`web/loop-engine/package.js`, WP-12) implements `floop-
 `loop-package-manifest.schema.json` as read at `a7e64b1`; neither file is copied here yet, so the codec checks the
 manifest's structure in code.
 
+Authored here, not copied: `contracts/loops/loop-experiment.schema.json` (the experiment record, `loop-experiment/1`,
+WP-15). Owner decision D8 (approved 2026-12-09) defines it in this repository as a new contract, PROPOSED for
+ratification in Fonebrew; it is Apache-2.0 (D5). Until Fonebrew ratifies it, this file is the source and Fonebrew
+would copy it from here. `web/loop-engine/experiment-schema.js` embeds it (`node web/loop-engine/tools/embed-experiment-schema.mjs`;
+a test fails if the embedded copy drifts).
+
 Not yet copied: `capability-ids.v1.json`, `floop-container-format.v1.json`, `model-capability-vocabulary.v1.json` and
 the other loop schemas. The plan (section 2.1) moves the registries into this directory (`contracts/loops/`), with
 Fonebrew keeping a read-only copy synced by script; until then this file is the record.

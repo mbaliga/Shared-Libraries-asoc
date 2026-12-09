@@ -40,3 +40,6 @@ export { loopForkLineageSchema, loopInstallationSchema } from './schemas.js'; //
 export { MAX_SUBLOOP_DEPTH, SubloopError, SubloopFailedError, subloopRefOf, childTerminalState, mapChildState } from './subloop.js'; // WP-14
 export { FORK_GATEWAY_TYPES, isForkGateway, chooseAllOutcomes, chooseAllWith, branchKey, compareBranchKeys } from './gateway.js'; // WP-14
 export { DEFAULT_MAX_PARALLEL } from './graph-runner.js'; // WP-14
+export { replayWhatIf } from './replay.js'; // WP-15
+export { runExperiment, SharedBudgetPool, experimentSchedule, mulberry32, wilsonInterval, meanInterval, percentile, rankArms, compareArms, stepEstimate, validateExperimentRecord, EXPERIMENT_FORMAT, EXPERIMENT_SCHEMA_VERSION } from './experiment.js'; // WP-15
+export { experimentSchema } from './experiment-schema.js'; // WP-15
