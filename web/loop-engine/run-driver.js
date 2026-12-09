@@ -108,9 +108,11 @@ export class LoopRunDriver {
    * @param {Function} [cfg.idGenerator]  () => run id
    * @param {Function} [cfg.now]          () => epoch ms (injectable clock)
    * @param {Function} [cfg.sleep]
+   * @param {PricingBook} [cfg.pricingBook]  explicit rates that price reported usage (WP-13)
+   * @param {Function} [cfg.tierOf]          (node) => 'cloud' | 'on-device' | null: the tier the host binds each node to
    */
-  constructor({ executors = {}, gatewayPolicy = conditionGatewayPolicy, tokenCounter = null, idGenerator = () => rid('run_'), now = Date.now, sleep = null, cancelGraceMs } = {}) {
-    Object.assign(this, { executors, gatewayPolicy, tokenCounter, idGenerator, now, sleep, cancelGraceMs });
+  constructor({ executors = {}, gatewayPolicy = conditionGatewayPolicy, tokenCounter = null, idGenerator = () => rid('run_'), now = Date.now, sleep = null, cancelGraceMs, pricingBook = null, tierOf = null } = {}) {
+    Object.assign(this, { executors, gatewayPolicy, tokenCounter, idGenerator, now, sleep, cancelGraceMs, pricingBook, tierOf });
   }
 
   /** Convenience: the LoopRun only (Kotlin `run`). */
@@ -121,7 +123,8 @@ export class LoopRunDriver {
   /**
    * Starts a run and returns a live handle { runId, on, off, cancel, suspend, resume, state, events, ledger, promise }.
    * opts: sourceRef, bindingProfileRef, hardCap, params, budget, resolveBinding, resolveAuthority, authorize, onStep,
-   *       signal, replay (a recording from an earlier run — see replay.js), projectId
+   *       signal, replay (a recording from an earlier run — see replay.js), projectId, pricingBook, tierOf, budgetPool
+   *       (WP-13: a shared budget above this run, see GraphRunner.run)
    */
   start(def, objective, opts = {}) {
     const now = this.now;
@@ -251,10 +254,13 @@ export class LoopRunDriver {
         parameters: params, targetDecisions: [], eventLog: eventLog.map((e) => ({ ...e })), nodeAttempts: (res?.attempts || []).map((a) => ({
           nodeId: a.nodeId, attemptNumber: a.attemptNumber, startedAtUtc: iso(a.startedAtMs), endedAtUtc: a.endedAtMs != null ? iso(a.endedAtMs) : null,
           outcome: a.outcome, nodeCategory: a.nodeCategory, ...(a.idempotencyKeyUsed ? { idempotencyKeyUsed: a.idempotencyKeyUsed } : {}),
+          ...(a.charge ? { usage: attemptUsage(a.charge, res?.currency ?? null) } : {}),
         })), userInterventions, outputs: res && (res.reachedEnd || res.steps.length) ? {
           primaryResult: res.finalOutput, artifacts: [], receipts: [], warnings: [],
           humanReadableSummary: (typeof res.finalOutput === 'string' ? res.finalOutput : JSON.stringify(res.finalOutput ?? '')).slice(0, 500) || null,
         } : null, terminalReason, authorityGrants: [], sideEffectState: deriveSideEffectState(state, res, extra.sideEffectState), updatedAtUtc: iso(now()),
+        // WP-13: what the run used (loop-run.schema allows additional properties); null when nothing ran
+        usage: res?.usage ? runUsage(res) : null,
       });
       const done = (terminalReason, res, extra) => {
         const run = build(terminalReason, res, extra);
@@ -316,11 +322,11 @@ export class LoopRunDriver {
         // --- run
         const policy = opts.replay ? new ReplayGatewayPolicy(opts.replay.gateways, this.gatewayPolicy) : this.gatewayPolicy;
         recorder = new RecordingGatewayPolicy(policy);
-        const runner = new GraphRunner({ executors: execs, gatewayPolicy: recorder, tokenCounter: opts.replay ? null : this.tokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs });
+        const runner = new GraphRunner({ executors: execs, gatewayPolicy: recorder, tokenCounter: opts.replay ? null : this.tokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs, pricingBook: opts.pricingBook || this.pricingBook || null, tierOf: opts.replay ? null : (opts.tierOf || this.tierOf || null) });
         result = await runner.run(def, objective, {
           hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: opts.authorize || null,
           onStep: opts.onStep || null, emit: (t, d) => emitEvent(t, d), visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null,
-          idempotencyKeyBase: runId,
+          idempotencyKeyBase: runId, budgetPool: opts.budgetPool || null,
         });
         const stop = result.stop;
         const detail = result.stoppedBecause;
@@ -344,7 +350,11 @@ export class LoopRunDriver {
           enter('CANCELLED', 'Run cancelled mid-execution.');
           return done({ category: 'CANCELLATION_REQUESTED', detail }, result);
         }
-        if (stop.kind === 'budget' || stop.kind === 'cap') { enter('STOPPED_BUDGET', `Run stopped: ${detail}.`); return done({ category: stopCategory(stop), detail }, result); }
+        if (stop.kind === 'budget' || stop.kind === 'cap') {
+          const d = stop.detail ? `${detail}: ${stop.detail}` : detail; // e.g. budget:cost: cost unknown - cannot enforce the money budget (...)
+          enter('STOPPED_BUDGET', `Run stopped: ${d}.`);
+          return done({ category: stopCategory(stop), detail: d }, result);
+        }
         if (stop.kind === 'policy') { enter('STOPPED_POLICY', `Run stopped: ${detail}.`); return done({ category: 'POLICY_BOUNDARY', detail }, result); }
         if (stop.kind === 'failure') {
           const st = stop.state || 'FAILED_SAFE';
@@ -374,7 +384,11 @@ export class LoopRunDriver {
 function makeRecording(digest, opts, objective, result, recorder) {
   return {
     format: 'loop-recording/1', definitionDigest: digest, objective, params: opts.params || {},
-    steps: (result?.steps || []).map((s) => ({ nodeId: s.nodeId, output: s.output, tokensIn: s.tokensIn, tokensOut: s.tokensOut, cost: s.cost, toolCalls: s.toolCalls, estimated: s.estimated, durationMs: s.durationMs })),
+    steps: (result?.steps || []).map((s) => ({
+      nodeId: s.nodeId, output: s.output, tokensIn: s.tokensIn, tokensOut: s.tokensOut, cost: s.cost, toolCalls: s.toolCalls, estimated: s.estimated, durationMs: s.durationMs,
+      // WP-13: enough to reproduce the step's money outcome on replay (tier, measured Money or unknown)
+      tier: s.tier ?? null, costState: s.costState ?? null, costMinor: s.costMinor ?? null, currency: s.currency ?? null, costSource: s.costSource ?? null,
+    })),
     gateways: recorder.recorded, stoppedBecause: result?.stoppedBecause ?? null,
     verifierResults: result?.verifierResults ?? {},
   };
@@ -390,11 +404,36 @@ function replayExecutors(def, recording) {
       const q = per.get(node.nodeId);
       const s = q && q.shift();
       if (!s) { const e = new Error(`replay: no recorded output left for node '${node.nodeId}'`); e.name = 'ReplayDivergenceError'; throw e; }
-      ctx.reportUsage({ tokensIn: s.tokensIn ?? undefined, tokensOut: s.tokensOut ?? undefined, cost: s.cost ?? undefined, estimated: s.estimated });
+      ctx.reportUsage(replayUsage(s));
       return s.output;
     };
   }
   return ex;
+}
+
+/** The usage a recorded step re-reports on replay. A WP-13 recording carries the money outcome (tier, measured Money,
+ *  or nothing for an unknown cost, which then stays unknown); an older one only a legacy cost number. */
+function replayUsage(s) {
+  const u = { tokensIn: s.tokensIn ?? undefined, tokensOut: s.tokensOut ?? undefined, estimated: s.estimated };
+  if (s.tier) u.tier = s.tier;
+  if (s.costState === 'priced' && Number.isSafeInteger(s.costMinor) && s.currency) u.cost = { amountMinor: s.costMinor, currency: s.currency };
+  else if (s.costState == null && s.cost != null) u.cost = s.cost;
+  else if (s.costState === 'unknown' || s.costState === 'not-measured') u.measured = false;
+  return u;
+}
+
+/** NodeAttempt.usage (additional property): what one attempt reported and was charged. */
+function attemptUsage(c, currency) {
+  return {
+    tokensIn: c.tokensIn, tokensOut: c.tokensOut, toolCalls: c.toolCalls, tier: c.tier,
+    cost: c.cost.state === 'priced' ? { amountMinor: c.cost.minor, currency } : c.cost.state === 'free' ? { amountMinor: 0, currency } : { unknown: true, reason: c.cost.reason ?? null },
+  };
+}
+
+/** LoopRun.usage (additional property): run totals, cost as Money or { unknown, reason, atLeast }, and the tier split. */
+function runUsage(res) {
+  const u = res.usage;
+  return { tokensIn: u.tokensIn, tokensOut: u.tokensOut, cost: u.cost, toolCalls: u.toolCalls, steps: u.steps, attempts: u.attempts, rounds: u.rounds, tierSplit: u.tierSplit };
 }
 
 export { effectiveLimits };
