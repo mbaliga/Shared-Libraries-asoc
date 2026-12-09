@@ -42,12 +42,16 @@ class ConformanceTest(private val vector: Corpus.Vector) {
         } catch (e: Throwable) {
             mapOf("harnessError" to "${e::class.java.simpleName}: ${e.message}")
         }
-        val met = Corpus.matches(vector.expected, actual)
+        val custom = JvmKinds.matchers[vector.kind]
+        val problems = if (custom != null) custom(vector.expected, actual, vector.input) else null
+        val met = if (custom != null) problems == null else Corpus.matches(vector.expected, actual)
         if (status == "pass") {
             assertTrue(
-                "${vector.id}: expected ${MiniJson.write(vector.expected).take(400)}\n  got ${MiniJson.write(actual).take(400)}",
+                "${vector.id}: " + (problems?.joinToString("\n  ") ?: "expected ${MiniJson.write(vector.expected).take(400)}\n  got ${MiniJson.write(actual).take(400)}"),
                 met,
             )
+        } else if (!met && System.getenv("LOOP_CONFORMANCE_VERBOSE") != null) {
+            println("XFAIL ${vector.id} [$status]: " + (problems?.joinToString(" | ") ?: "got ${MiniJson.write(actual).take(600)}"))
         } else if (met) {
             fail("unexpected pass: ${vector.id} now meets its expected value on the JVM; flip status.jvm from '$status' to 'pass'")
         }

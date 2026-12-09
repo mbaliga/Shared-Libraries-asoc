@@ -1,0 +1,495 @@
+package com.asystemofcells.loop.engine
+
+import com.asystemofcells.loop.canon.Digest
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+
+/** The §9 run state table (port of states.js; Kotlin RunState). */
+object States {
+    val NON_TERMINAL = listOf("CREATED", "PREFLIGHT", "WAITING_BINDING", "WAITING_AUTHORITY", "READY", "RUNNING", "WAITING_USER", "SUSPENDED", "CANCELLING")
+    val TERMINAL = listOf("SUCCEEDED_VERIFIED", "SUCCEEDED_UNVERIFIED", "STOPPED_BUDGET", "STOPPED_POLICY", "FAILED_SAFE", "FAILED_SIDE_EFFECTS_POSSIBLE", "TARGET_STATE_UNKNOWN", "CANCELLED")
+    private val TRANSITIONS = mapOf(
+        "CREATED" to listOf("PREFLIGHT"),
+        "PREFLIGHT" to listOf("WAITING_BINDING", "WAITING_AUTHORITY", "FAILED_SAFE"),
+        "WAITING_BINDING" to listOf("WAITING_AUTHORITY", "CANCELLING"),
+        "WAITING_AUTHORITY" to listOf("READY", "CANCELLING"),
+        "READY" to listOf("RUNNING"),
+        "RUNNING" to listOf("WAITING_USER", "SUSPENDED", "CANCELLING", "STOPPED_BUDGET", "STOPPED_POLICY", "SUCCEEDED_VERIFIED", "SUCCEEDED_UNVERIFIED", "FAILED_SAFE", "FAILED_SIDE_EFFECTS_POSSIBLE", "TARGET_STATE_UNKNOWN"),
+        "WAITING_USER" to listOf("RUNNING", "CANCELLING"),
+        "SUSPENDED" to listOf("RUNNING", "CANCELLING"),
+        "CANCELLING" to listOf("CANCELLED", "TARGET_STATE_UNKNOWN"),
+    )
+    fun isTerminal(s: String?) = s in TERMINAL
+    fun isValidTransition(from: String?, to: String) = !isTerminal(from) && TRANSITIONS[from].orEmpty().contains(to)
+
+    /** Problems with a whole event log (states.js checkEventSequence); empty = legal. */
+    fun checkEventSequence(events: List<Map<String, Any?>>): List<String> {
+        if (events.isEmpty()) return listOf("event log is empty")
+        val p = ArrayList<String>()
+        if (events[0]["toState"] != "CREATED") p.add("first event must enter CREATED")
+        if (events[0]["fromState"] != null) p.add("initiating event must have no fromState")
+        for (i in 1 until events.size) {
+            val e = events[i]
+            if (e["fromState"] != events[i - 1]["toState"]) p.add("event $i: fromState ${e["fromState"]} does not follow ${events[i - 1]["toState"]}")
+            if (!isValidTransition(e["fromState"] as String?, e["toState"] as String)) p.add("event $i: illegal transition ${e["fromState"]} -> ${e["toState"]}")
+        }
+        return p
+    }
+}
+
+class IllegalTransitionError(a: String?, b: String) : IllegalStateException("'$a' -> '$b' is not a valid LOOP_ENGINEERING_SPEC_V2.1 §9 transition")
+
+/**
+ * The §9 lifecycle around [GraphRunner] (port of web/loop-engine/run-driver.js): the state machine is live (states
+ * are entered as they happen, so a UI sees WAITING_USER, SUSPENDED and CANCELLING), every transition is checked, and
+ * the result is a LoopRun that validates against loop-run.schema.json with real per-attempt timestamps. Preflight
+ * runs static validation, params, executor binding and the TYPED_TOOL egress plan (WP-17b) before anything runs.
+ */
+class LoopRunDriver(
+    val executors: Map<String, Executor> = emptyMap(),
+    val gatewayPolicy: Gateway.Policy = Gateway.ConditionPolicy,
+    val tokenCounter: (suspend (Map<*, *>, Map<String, Any?>, Any?) -> Map<String, Any?>?)? = null,
+    val idGenerator: () -> String = { "run_" + java.util.UUID.randomUUID().toString().replace("-", "").take(20) },
+    val now: () -> Long = System::currentTimeMillis,
+    val cancelGraceMs: Long? = null,
+    val pricingBook: Pricing.PricingBook? = null,
+    val tierOf: ((Map<*, *>) -> String?)? = null,
+) {
+    companion object {
+        private val ISO = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").withZone(ZoneOffset.UTC)
+        fun iso(ms: Long): String = ISO.format(Instant.ofEpochMilli(ms))
+        val UNKNOWN_DIGEST = "sha256:" + "0".repeat(64)
+        private val BUDGET_CATEGORY = mapOf(
+            "steps" to "BUDGET_STEPS_EXHAUSTED", "wall" to "BUDGET_WALL_CLOCK_EXHAUSTED", "tokens" to "BUDGET_TOKENS_EXHAUSTED",
+            "cost" to "BUDGET_COST_EXHAUSTED", "toolCalls" to "BUDGET_TOOL_CALLS_EXHAUSTED", "visits" to "BUDGET_STEPS_EXHAUSTED",
+        )
+        private val FAILURE_CATEGORY = mapOf(
+            "FAILED_SAFE" to "NODE_FAILURE_NO_SIDE_EFFECTS", "FAILED_SIDE_EFFECTS_POSSIBLE" to "NODE_FAILURE_SIDE_EFFECTS_POSSIBLE",
+            "TARGET_STATE_UNKNOWN" to "SIDE_EFFECT_OUTCOME_UNCONFIRMED", "STOPPED_POLICY" to "POLICY_BOUNDARY", "CANCELLED" to "CANCELLATION_REQUESTED",
+        )
+        private val SIDE_EFFECT_STATE = mapOf("FAILED_SIDE_EFFECTS_POSSIBLE" to "PARTIAL", "TARGET_STATE_UNKNOWN" to "UNKNOWN")
+        private val SIDE_EFFECT_RANK = mapOf("NONE" to 0, "PARTIAL" to 1, "UNKNOWN" to 2)
+        private val FORCED_PATH = mapOf(
+            "CREATED" to listOf("PREFLIGHT", "FAILED_SAFE"), "PREFLIGHT" to listOf("FAILED_SAFE"), "WAITING_BINDING" to listOf("CANCELLING", "CANCELLED"),
+            "WAITING_AUTHORITY" to listOf("CANCELLING", "CANCELLED"), "READY" to listOf("RUNNING", "FAILED_SAFE"), "RUNNING" to listOf("FAILED_SAFE"),
+            "WAITING_USER" to listOf("RUNNING", "FAILED_SAFE"), "SUSPENDED" to listOf("RUNNING", "FAILED_SAFE"), "CANCELLING" to listOf("CANCELLED"),
+        )
+
+        /** The terminal reason category for a structured stop (classification never parses the detail string). */
+        fun stopCategory(stop: Map<String, Any?>): String? = when (stop["kind"]) {
+            "end" -> null
+            "budget", "cap" -> BUDGET_CATEGORY[stop["dimension"]] ?: "BUDGET_STEPS_EXHAUSTED"
+            "policy" -> "POLICY_BOUNDARY"
+            "cancelled" -> "CANCELLATION_REQUESTED"
+            "dead-end" -> "NODE_FAILURE_NO_SIDE_EFFECTS"
+            "failure" -> {
+                val st = stop["state"] as String? ?: "FAILED_SAFE"
+                if (st == "STOPPED_BUDGET") BUDGET_CATEGORY[stop["dimension"]] ?: "NODE_FAILURE_NO_SIDE_EFFECTS" else FAILURE_CATEGORY[st] ?: "NODE_FAILURE_NO_SIDE_EFFECTS"
+            }
+            else -> "VALIDATION_FAILURE"
+        }
+
+        /** LoopRun.sideEffectState from what actually happened (run-driver.js deriveSideEffectState). */
+        fun deriveSideEffectState(runState: String?, res: GraphRunner.Result?, floor: String?): String {
+            if (runState == "SUCCEEDED_VERIFIED" || runState == "SUCCEEDED_UNVERIFIED") return "COMPLETED"
+            var level = SIDE_EFFECT_STATE[runState] ?: "NONE"
+            fun raise(v: String) { if (SIDE_EFFECT_RANK[v]!! > SIDE_EFFECT_RANK[level]!!) level = v }
+            if (floor != null && floor in SIDE_EFFECT_RANK) raise(floor)
+            for (a in res?.attempts.orEmpty()) {
+                if (a.sideEffectClass !in GraphRunner.EXTERNAL_SIDE_EFFECTS || !a.dispatched) continue
+                raise(if (!a.settled && a.outcome != "SUCCEEDED") "UNKNOWN" else "PARTIAL")
+            }
+            return level
+        }
+    }
+
+    /** The host's tool registry and the user's confirmation: turns on the egress preflight (WP-17b). */
+    class ToolPlan(val registry: Egress.ToolRegistry, val confirmation: Egress.Confirmation?)
+
+    class StartOptions(
+        val params: Map<String, Any?> = emptyMap(),
+        val budget: Map<*, *>? = null,
+        val hardCap: Int = 24,
+        val visitCap: Long? = null,
+        val nodeVisitCap: Long? = null,
+        val resolveBinding: (suspend () -> Boolean)? = null,
+        val resolveAuthority: (suspend () -> Boolean)? = null,
+        val authorize: (suspend (Map<*, *>, Map<String, Any?>) -> Boolean)? = null,
+        val onStep: (suspend (Map<String, Any?>) -> Unit)? = null,
+        val onDecision: (suspend (Map<String, Any?>) -> String?)? = null,
+        val signal: AbortSignal? = null,
+        val replay: Map<*, *>? = null,
+        val sourceRef: Map<String, Any?>? = null,
+        val bindingProfileRef: Map<String, Any?>? = null,
+        val pricingBook: Pricing.PricingBook? = null,
+        val tierOf: ((Map<*, *>) -> String?)? = null,
+        val budgetPool: UsageMeter.BudgetPool? = null,
+        val maxParallel: Int? = null,
+        val resolveSubloop: (suspend (String, Map<String, Any?>) -> Any?)? = null,
+        val toolPlan: ToolPlan? = null,
+    )
+
+    /** What a finished run produced. */
+    class Outcome(val run: Map<String, Any?>, val result: GraphRunner.Result?, val ledger: List<Map<String, Any?>>, val recording: Map<String, Any?>?)
+
+    /** A live run. */
+    inner class Handle internal constructor(val runId: String) {
+        internal val listeners = LinkedHashMap<String, MutableList<(Map<String, Any?>) -> Unit>>()
+        internal val ledger = ArrayList<Map<String, Any?>>()
+        internal val eventLog = ArrayList<MutableMap<String, Any?>>()
+        internal val userInterventions = ArrayList<Map<String, Any?>>()
+        @Volatile var state: String? = null
+            internal set
+        internal var cancelRequested = false
+        internal var suspendRequested = false
+        internal var resumeWaiter: CompletableDeferred<Unit>? = null
+        internal var decisionWaiter: Pair<CompletableDeferred<String>, Map<String, Any?>>? = null
+        internal val ac = AbortSignal()
+        lateinit var promise: Deferred<Outcome>
+            internal set
+
+        fun on(type: String, fn: (Map<String, Any?>) -> Unit): () -> Unit { listeners.getOrPut(type) { ArrayList() }.add(fn); return { listeners[type]?.remove(fn) } }
+        val events: List<Map<String, Any?>> get() = eventLog.toList()
+        val ledgerEntries: List<Map<String, Any?>> get() = ledger.toList()
+        val pendingDecision: Boolean get() = decisionWaiter != null
+        val decisionRequest: Map<String, Any?>? get() = decisionWaiter?.second
+
+        internal fun intervene(kind: String, extra: Map<String, Any?> = emptyMap()) {
+            userInterventions.add(linkedMapOf<String, Any?>("interventionId" to "int_${userInterventions.size + 1}", "occurredAtUtc" to iso(now()), "kind" to kind) + extra)
+        }
+
+        fun cancel(reason: String = "cancelled by user") {
+            if (States.isTerminal(state) || cancelRequested) return
+            cancelRequested = true
+            intervene("CANCELLATION_REQUESTED", mapOf("details" to reason))
+            ac.abort(reason); resumeWaiter?.complete(Unit); decisionWaiter?.first?.complete("cancelled")
+        }
+
+        /** Answers a pending WAITING_USER decision ('retry' or 'fail'); false when none is pending. */
+        fun decide(action: String): Boolean { val w = decisionWaiter ?: return false; w.first.complete(if (action == "retry") "retry" else "fail"); return true }
+
+        fun suspend() { if (state == "RUNNING") { suspendRequested = true; intervene("SUSPEND_REQUESTED") } }
+        fun resume() { if (suspendRequested) { suspendRequested = false; intervene("RESUME_REQUESTED"); resumeWaiter?.complete(Unit) } }
+    }
+
+    private object Aborted
+
+    /** Starts a run in [scope] and returns its live handle. */
+    fun start(scope: CoroutineScope, def: Map<*, *>, objective: String, opts: StartOptions = StartOptions()): Handle {
+        val runId = idGenerator()
+        val h = Handle(runId)
+        var evtN = 0
+        var doneEmitted = false
+        val runScope = CoroutineScope(scope.coroutineContext + SupervisorJob())
+
+        fun emitEvent(type: String, data: Map<String, Any?> = emptyMap()) {
+            if (doneEmitted) {
+                val lateData = if (type == "hook:late") data else mapOf("hook" to "emit", "eventType" to type)
+                for (fn in h.listeners["hook:late"].orEmpty() + h.listeners["*"].orEmpty()) try { fn(linkedMapOf<String, Any?>("type" to "hook:late", "runId" to runId) + lateData) } catch (_: Throwable) { }
+                return
+            }
+            h.ledger.add(linkedMapOf<String, Any?>("seq" to h.ledger.size, "atMs" to now(), "type" to type) + data)
+            if (type == "done") doneEmitted = true
+            for (fn in h.listeners[type].orEmpty().toList() + h.listeners["*"].orEmpty().toList()) try { fn(linkedMapOf<String, Any?>("type" to type, "runId" to runId) + data) } catch (_: Throwable) { }
+        }
+        fun enter(to: String, description: String, nodeId: String? = null, metadata: Map<String, Any?>? = null) {
+            val st = h.state
+            if (st != null && !States.isValidTransition(st, to)) throw IllegalTransitionError(st, to)
+            if (st == null && to != "CREATED") throw IllegalTransitionError("(none)", to)
+            val ev = linkedMapOf<String, Any?>("eventId" to "evt_${runId}_${++evtN}", "occurredAtUtc" to iso(now()), "toState" to to, "description" to description, "fromState" to st, "nodeId" to nodeId)
+            if (metadata != null) ev["metadata"] = LinkedHashMap(metadata)
+            h.eventLog.add(ev)
+            h.state = to
+            emitEvent("state", linkedMapOf("from" to st, "to" to to, "description" to description, "nodeId" to nodeId))
+        }
+
+        val control = object : GraphRunner.Control {
+            override fun enter(to: String, description: String, nodeId: String?, metadata: Map<String, Any?>?) {
+                if (to == "WAITING_USER") emitEvent("wait", mapOf("nodeId" to nodeId))
+                enter(to, description, nodeId, metadata)
+                if (to == "RUNNING" && nodeId != null && metadata?.get("humanDecision") == "SUPPLIED") {
+                    h.intervene(if (metadata["category"] == "WAIT_EVENT_GATE") "WAIT_EVENT_SUPPLIED" else "HUMAN_DECISION_SUPPLIED", mapOf("nodeId" to nodeId))
+                }
+            }
+            override fun isCancelled() = h.cancelRequested
+            override suspend fun decide(request: Map<String, Any?>, signal: AbortSignal?): String {
+                if (h.cancelRequested) return "cancelled"
+                val entered = h.state != "WAITING_USER"
+                val nodeId = request["nodeId"] as String?
+                if (entered) enter("WAITING_USER", "Waiting for a decision at '$nodeId': ${request["kind"]}.", nodeId, mapOf("decisionKind" to request["kind"]))
+                val answer = CompletableDeferred<String>()
+                h.decisionWaiter = answer to LinkedHashMap(request)
+                val rm = signal?.onAbort { answer.complete("stopped") }
+                emitEvent("decision", request)
+                if (opts.onDecision != null) runScope.launch {
+                    val x = try { opts.onDecision.invoke(LinkedHashMap(request)) } catch (_: Throwable) { "fail" }
+                    answer.complete(x ?: "fail")
+                }
+                val d = answer.await()
+                rm?.invoke()
+                h.decisionWaiter = null
+                if (h.cancelRequested || d == "cancelled") return "cancelled"
+                if (d == "stopped") {
+                    if (entered) enter("RUNNING", "No decision at '$nodeId' before the wall-clock budget ran out.", nodeId, mapOf("decisionKind" to request["kind"], "decision" to "NOT_SUPPLIED"))
+                    return "stopped"
+                }
+                val action = if (d == "retry") "retry" else "fail"
+                h.intervene("HUMAN_DECISION_SUPPLIED", mapOf("nodeId" to nodeId, "details" to "${request["kind"]}: $action"))
+                if (entered) enter("RUNNING", "Decision supplied at '$nodeId': $action.", nodeId, mapOf("decisionKind" to request["kind"], "decision" to action))
+                return action
+            }
+            override suspend fun checkpoint() {
+                if (h.suspendRequested && !h.cancelRequested) {
+                    enter("SUSPENDED", "Operational pause requested.")
+                    val w = CompletableDeferred<Unit>()
+                    h.resumeWaiter = w
+                    if (!h.suspendRequested || h.cancelRequested) w.complete(Unit)
+                    w.await()
+                    h.resumeWaiter = null
+                    if (!h.cancelRequested) enter("RUNNING", "Run resumed.")
+                }
+            }
+        }
+        opts.signal?.let { s -> if (s.aborted) h.cancel("external signal aborted") else s.onAbort { h.cancel("external signal aborted") } }
+
+        suspend fun <T> raceAbort(block: suspend () -> T): Any? {
+            val d = CompletableDeferred<Any?>()
+            val rm = h.ac.onAbort { d.complete(Aborted) }
+            val j = runScope.launch { try { d.complete(block()) } catch (e: Throwable) { d.completeExceptionally(e) } }
+            try { return d.await() } finally { rm(); if (!j.isCompleted) j.cancel() }
+        }
+
+        h.promise = runScope.async {
+            val params = opts.params
+            val sourceRef = opts.sourceRef ?: linkedMapOf("draftId" to "draft-local", "draftRevisionNumber" to 0)
+            val bindingProfileRef = opts.bindingProfileRef ?: linkedMapOf("objectId" to "binding-local")
+            val createdAt = iso(now())
+            var recorder: Gateway.RecordingPolicy? = null
+            var digest: String? = null
+            var result: GraphRunner.Result? = null
+
+            fun build(terminalReason: Map<String, Any?>, res: GraphRunner.Result?, floor: String?): Map<String, Any?> {
+                val run = linkedMapOf<String, Any?>(
+                    "schemaVersion" to "1.0.0", "runId" to runId, "definitionDigest" to (digest ?: UNKNOWN_DIGEST), "sourceRef" to sourceRef,
+                    "bindingProfileRef" to bindingProfileRef, "runState" to h.state, "createdAtUtc" to createdAt, "parameters" to params, "targetDecisions" to emptyList<Any?>(),
+                    "eventLog" to h.eventLog.map { LinkedHashMap(it) },
+                    "nodeAttempts" to res?.attempts.orEmpty().map { a ->
+                        linkedMapOf<String, Any?>("nodeId" to a.nodeId, "attemptNumber" to a.attemptNumber, "startedAtUtc" to iso(a.startedAtMs), "endedAtUtc" to a.endedAtMs?.let(::iso),
+                            "outcome" to a.outcome, "nodeCategory" to a.nodeCategory).apply {
+                            if (a.idempotencyKeyUsed != null) put("idempotencyKeyUsed", a.idempotencyKeyUsed)
+                            a.charge?.let { c -> put("usage", linkedMapOf("tokensIn" to c.tokensIn, "tokensOut" to c.tokensOut, "toolCalls" to c.toolCalls, "tier" to c.tier,
+                                "cost" to when (c.cost.state) { "priced" -> linkedMapOf("amountMinor" to c.cost.minor, "currency" to res?.currency); "free" -> linkedMapOf("amountMinor" to 0L, "currency" to res?.currency); else -> linkedMapOf("unknown" to true, "reason" to c.cost.reason) })) }
+                        }
+                    },
+                    "userInterventions" to h.userInterventions.toList(),
+                    "outputs" to (if (res != null && (res.reachedEnd || res.steps.isNotEmpty())) {
+                        val fo = res.finalOutput
+                        val text = (if (fo is String) fo else Js.stringify(fo ?: "")).let { if (it.length > 500) it.substring(0, 500) else it }
+                        linkedMapOf("primaryResult" to fo, "artifacts" to emptyList<Any?>(), "receipts" to emptyList<Any?>(), "warnings" to emptyList<Any?>(), "humanReadableSummary" to text.ifEmpty { null })
+                    } else null),
+                    "terminalReason" to terminalReason, "authorityGrants" to emptyList<Any?>(),
+                    "sideEffectState" to deriveSideEffectState(h.state, res, floor), "updatedAtUtc" to iso(now()),
+                    "usage" to res?.usage?.let { u -> linkedMapOf("tokensIn" to u["tokensIn"], "tokensOut" to u["tokensOut"], "cost" to u["cost"], "toolCalls" to u["toolCalls"], "steps" to u["steps"], "attempts" to u["attempts"], "rounds" to u["rounds"], "tierSplit" to u["tierSplit"]) },
+                )
+                return run
+            }
+            fun done(terminalReason: Map<String, Any?>, res: GraphRunner.Result?, floor: String? = null): Outcome {
+                val run = build(terminalReason, res, floor)
+                val recording = try { if (recorder != null && res != null) makeRecording(digest ?: UNKNOWN_DIGEST, opts, objective, res, recorder!!) else null } catch (_: Throwable) { null }
+                emitEvent("done", linkedMapOf("runState" to h.state, "terminalReason" to terminalReason))
+                return Outcome(run, res, h.ledger.toList(), recording)
+            }
+            fun tr(category: String?, detail: String) = linkedMapOf<String, Any?>("category" to category, "detail" to detail)
+            fun cancelBeforeRun(detail: String): Outcome {
+                if (h.state != "CANCELLING") enter("CANCELLING", "Cancellation requested before execution started.")
+                enter("CANCELLED", "Run cancelled before execution started.")
+                return done(tr("CANCELLATION_REQUESTED", detail), null)
+            }
+
+            try {
+                digest = Digest.semanticDigest(def).digest
+                enter("CREATED", "Run initiated.")
+                enter("PREFLIGHT", "Preflight: static validation, budget declaration, parameters, executors.")
+                val report = Validate.validateDefinition(def)
+                val problems = ArrayList<String>()
+                if (!report.valid) problems.addAll(report.findings.filter { it.severity == "ERROR" }.map { "${it.code}: ${it.message}" })
+                val missing = Params.missing(def, objective, params)
+                if (missing.isNotEmpty()) problems.add("Missing params: ${missing.joinToString(", ")}")
+                val execs = if (opts.replay != null) replayExecutors(def, opts.replay) else executors
+                val resolver = if (opts.replay != null) null else opts.resolveSubloop
+                for (n in GraphRunner.maps(def["nodes"])) {
+                    if (!Js.truthy((n["config"] as? Map<*, *>)?.get("passthrough")) && GraphRunner.resolveExecutorKey(n, execs) == null && !(resolver != null && Subloop.isSubloopNode(n))) problems.add("No executor bound for node '${n["nodeId"]}'")
+                }
+                var egress: Egress.Verdict? = null
+                if (opts.toolPlan != null) {
+                    val plan = Egress.planRun(def, opts.toolPlan.registry, params)
+                    egress = Egress.preflight(plan, opts.toolPlan.confirmation)
+                    emitEvent("preflight:tools", linkedMapOf("plan" to plan, "verdict" to egress))
+                }
+                emitEvent("preflight", linkedMapOf("findings" to report.findings.map { it.toJson() }, "missing" to missing))
+                if (problems.isEmpty() && egress != null) {
+                    enter("FAILED_SAFE", "Preflight failed: ${egress.reason}.", egress.nodeId)
+                    return@async done(tr(if (egress.code == "unconfirmed") "POLICY_BOUNDARY" else "VALIDATION_FAILURE", egress.reason), null)
+                }
+                if (problems.isNotEmpty()) {
+                    enter("FAILED_SAFE", "Preflight failed: ${problems.size} problem(s).")
+                    return@async done(tr("VALIDATION_FAILURE", if (missing.isNotEmpty() && problems.size == 1) "Missing params: ${missing.joinToString(", ")}" else problems.joinToString("; ")), null)
+                }
+                enter("WAITING_BINDING", "Awaiting execution-target binding.")
+                if (h.cancelRequested) return@async cancelBeforeRun("Cancelled while awaiting execution-target binding.")
+                val bound = raceAbort { opts.resolveBinding?.invoke() ?: true }
+                if (bound === Aborted || h.cancelRequested) return@async cancelBeforeRun("Cancelled while awaiting execution-target binding.")
+                if (bound != true) {
+                    enter("CANCELLING", "Binding could not be resolved; cancelling.")
+                    enter("CANCELLED", "Run cancelled: no execution target bound.")
+                    return@async done(tr("CANCELLATION_REQUESTED", "Execution-target binding was not resolved."), null)
+                }
+                enter("WAITING_AUTHORITY", "Awaiting authority grant.")
+                if (h.cancelRequested) return@async cancelBeforeRun("Cancelled while awaiting the authority grant.")
+                val granted = raceAbort { opts.resolveAuthority?.invoke() ?: true }
+                if (granted === Aborted || h.cancelRequested) return@async cancelBeforeRun("Cancelled while awaiting the authority grant.")
+                if (granted != true) {
+                    h.userInterventions.add(linkedMapOf("interventionId" to "int_authority", "occurredAtUtc" to iso(now()), "kind" to "AUTHORITY_GRANT_DECLINED"))
+                    enter("CANCELLING", "Authority not granted; cancelling.")
+                    enter("CANCELLED", "Run cancelled: authority grant declined.")
+                    return@async done(tr("CANCELLATION_REQUESTED", "Authority grant was declined."), null)
+                }
+                h.userInterventions.add(linkedMapOf("interventionId" to "int_authority", "occurredAtUtc" to iso(now()), "kind" to "AUTHORITY_GRANT_APPROVED"))
+                enter("READY", "Ready to run.")
+                enter("RUNNING", "Execution started.")
+
+                val policy: Gateway.Policy = if (opts.replay != null) Gateway.ReplayPolicy(GraphRunner.maps(opts.replay["gateways"]).map(Gateway.Recorded::fromJson), gatewayPolicy) else gatewayPolicy
+                recorder = Gateway.RecordingPolicy(policy)
+                val runner = GraphRunner(execs, recorder!!, if (opts.replay != null) null else tokenCounter, now, cancelGraceMs ?: 25, opts.pricingBook ?: pricingBook,
+                    if (opts.replay != null) null else (opts.tierOf ?: tierOf))
+                val toolPlan = opts.toolPlan
+                val authorize: (suspend (Map<*, *>, Map<String, Any?>) -> Boolean)? = if (toolPlan == null) opts.authorize else { node, ctx ->
+                    if (Egress.isToolNode(node)) {
+                        val gaps = Egress.callTimeGaps(node, toolPlan.registry, toolPlan.confirmation, params)
+                        if (gaps.isNotEmpty()) throw IllegalStateException("${Egress.EGRESS_NOT_CONFIRMED}: ${gaps.joinToString(", ")}")
+                    }
+                    opts.authorize?.invoke(node, ctx) ?: true
+                }
+                result = runner.run(def, objective, GraphRunner.Options(
+                    opts.hardCap, params, opts.budget, opts.onStep, h.ac, control, { t, d -> emitEvent(t, d) }, authorize, opts.visitCap, opts.nodeVisitCap,
+                    runId, null, null, opts.budgetPool, opts.maxParallel, resolver,
+                ))
+                val res = result!!
+                val st = res.stop
+                val detail = res.stoppedBecause
+                when (st["kind"]) {
+                    "end" -> {
+                        val v = Validate.evaluateVerification(def, res.verifierResults)
+                        if (v.allPassed) { enter("SUCCEEDED_VERIFIED", "Run stopped: reached end; every required verifier passed."); return@async done(tr("ALL_REQUIRED_VERIFIERS_PASSED", detail), res, "COMPLETED") }
+                        val vp = def["verificationPolicy"] as? Map<*, *>
+                        if (Js.truthy(vp?.get("requireVerificationForSuccess")) && (def["terminalStateMapping"] as? Map<*, *>)?.get("unverifiedSuccessAllowed") == false) {
+                            enter("FAILED_SAFE", "Run reached its end but required verification is incomplete and unverified success is not allowed.")
+                            return@async done(tr("REQUIRED_VERIFIER_INCOMPLETE", "$detail; verification incomplete"), res)
+                        }
+                        enter("SUCCEEDED_UNVERIFIED", "Run stopped: reached end; verification incomplete or none required.")
+                        return@async done(tr("REQUIRED_VERIFIER_INCOMPLETE", detail), res, "COMPLETED")
+                    }
+                    "cancelled" -> {
+                        enter("CANCELLING", "Cancellation requested; stopping in-flight work.")
+                        val inf = st["inFlight"] as? Map<*, *>
+                        if (inf != null && inf["settled"] == false && inf["sideEffectClass"] in GraphRunner.EXTERNAL_SIDE_EFFECTS) {
+                            enter("TARGET_STATE_UNKNOWN", "In-flight node '${inf["nodeId"]}' could not be confirmed stopped.", inf["nodeId"] as String?)
+                            return@async done(tr("CANCELLATION_TARGET_UNCONFIRMED", "node '${inf["nodeId"]}' (${inf["sideEffectClass"]}) still in flight"), res, "UNKNOWN")
+                        }
+                        enter("CANCELLED", "Run cancelled mid-execution.")
+                        return@async done(tr("CANCELLATION_REQUESTED", detail), res)
+                    }
+                    "budget", "cap" -> {
+                        val d = (st["detail"] as String?)?.let { "$detail: $it" } ?: detail
+                        enter("STOPPED_BUDGET", "Run stopped: $d.")
+                        return@async done(tr(stopCategory(st), d), res)
+                    }
+                    "policy" -> { enter("STOPPED_POLICY", "Run stopped: $detail."); return@async done(tr("POLICY_BOUNDARY", detail), res) }
+                    "failure" -> {
+                        val s = st["state"] as String? ?: "FAILED_SAFE"
+                        val nid = st["nodeId"] as String?
+                        if (s == "CANCELLED") { enter("CANCELLING", "Node '$nid' failed; mapped to cancellation.", nid); enter("CANCELLED", "Run stopped: $detail.", nid) }
+                        else enter(s, "Run stopped: $detail.", nid)
+                        return@async done(tr(stopCategory(st), detail), res, SIDE_EFFECT_STATE[s] ?: "NONE")
+                    }
+                }
+                enter("FAILED_SAFE", "Run stopped: $detail.", st["nodeId"] as String?)
+                done(tr(stopCategory(st), detail), res)
+            } catch (e: Throwable) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                val message = e.message ?: e.toString()
+                emitEvent("internal:error", mapOf("message" to message))
+                try {
+                    if (h.state == null) enter("CREATED", "Run initiated.")
+                    if (!States.isTerminal(h.state)) for (to in FORCED_PATH[h.state].orEmpty()) enter(to, if (to == "FAILED_SAFE" || to == "CANCELLED") "Run stopped: internal error: $message." else "Leaving to stop after an internal error.")
+                } catch (_: Throwable) { }
+                done(tr(if (h.state == "CANCELLED") "CANCELLATION_REQUESTED" else "NODE_FAILURE_NO_SIDE_EFFECTS", "internal error: $message"), result)
+            }
+        }
+        return h
+    }
+
+    private fun makeRecording(digest: String, opts: StartOptions, objective: String, result: GraphRunner.Result, recorder: Gateway.RecordingPolicy): Map<String, Any?> = linkedMapOf(
+        "format" to "loop-recording/1", "definitionDigest" to digest, "objective" to objective, "params" to opts.params,
+        "steps" to result.steps.map { s ->
+            linkedMapOf("nodeId" to s["nodeId"], "output" to s["output"], "tokensIn" to s["tokensIn"], "tokensOut" to s["tokensOut"], "cost" to s["cost"], "toolCalls" to s["toolCalls"],
+                "estimated" to s["estimated"], "durationMs" to s["durationMs"], "tier" to s["tier"], "costState" to s["costState"], "costMinor" to s["costMinor"], "currency" to s["currency"], "costSource" to s["costSource"])
+        },
+        "gateways" to recorder.recorded.map { it.toJson() }, "stoppedBecause" to result.stoppedBecause, "verifierResults" to result.verifierResults,
+    )
+
+    /** Executors that answer from a recording: per node, the recorded outputs in order. */
+    private fun replayExecutors(def: Map<*, *>, recording: Map<*, *>): Map<String, Executor> {
+        val per = LinkedHashMap<Any?, ArrayDeque<Map<*, *>>>()
+        for (s in GraphRunner.maps(recording["steps"])) per.getOrPut(s["nodeId"]) { ArrayDeque() }.addLast(s)
+        val ex = LinkedHashMap<String, Executor>()
+        for (n in GraphRunner.maps(def["nodes"])) {
+            val id = n["nodeId"] as String
+            ex[id] = Executor { node, _, ctx ->
+                val s = per[node["nodeId"]]?.removeFirstOrNull() ?: throw Gateway.ReplayDivergenceError("replay: no recorded output left for node '${node["nodeId"]}'")
+                ctx.reportUsage(replayUsage(s))
+                s["output"]
+            }
+        }
+        return ex
+    }
+
+    private fun replayUsage(s: Map<*, *>): Map<String, Any?> {
+        val u = LinkedHashMap<String, Any?>()
+        s["tokensIn"]?.let { u["tokensIn"] = it }; s["tokensOut"]?.let { u["tokensOut"] = it }
+        u["estimated"] = s["estimated"]
+        s["tier"]?.let { u["tier"] = it }
+        val cs = s["costState"]
+        if (cs == "priced" && Budget.safeInt(s["costMinor"]) != null && s["currency"] != null) u["cost"] = linkedMapOf("amountMinor" to Budget.safeInt(s["costMinor"]), "currency" to s["currency"])
+        else if (cs == null && s["cost"] != null) u["cost"] = s["cost"]
+        else if (cs == "unknown" || cs == "not-measured") u["measured"] = false
+        return u
+    }
+
+    /** Re-runs [def] from a recording (replay.js replayRun); throws [Gateway.ReplayDivergenceError] on divergence. */
+    suspend fun replayRun(scope: CoroutineScope, def: Map<*, *>, recording: Map<*, *>?): Outcome {
+        if (recording == null || recording["format"] != "loop-recording/1") throw Gateway.ReplayDivergenceError("not a loop recording")
+        val d = Digest.semanticDigest(def).digest
+        if (recording["definitionDigest"] != d) throw Gateway.ReplayDivergenceError("definition changed since the recording (${recording["definitionDigest"]} vs $d)")
+        @Suppress("UNCHECKED_CAST")
+        val out = LoopRunDriver().start(scope, def, recording["objective"] as String, StartOptions(params = (recording["params"] as? Map<String, Any?>) ?: emptyMap(), replay = recording)).promise.await()
+        val diffs = ArrayList<String>()
+        val a = GraphRunner.maps(recording["steps"]); val b = out.result?.steps.orEmpty()
+        if (a.size != b.size) diffs.add("step count ${a.size} vs ${b.size}")
+        for (i in 0 until minOf(a.size, b.size)) {
+            if (a[i]["nodeId"] != b[i]["nodeId"]) diffs.add("step $i: node ${a[i]["nodeId"]} vs ${b[i]["nodeId"]}")
+            else if (Js.stringify(a[i]["output"]) != Js.stringify(b[i]["output"])) diffs.add("step $i: output differs")
+        }
+        if (Js.stringify(recording["gateways"]) != Js.stringify(out.recording?.get("gateways"))) diffs.add("gateway decisions differ")
+        if (recording["stoppedBecause"] != out.result?.stoppedBecause) diffs.add("stop reason '${recording["stoppedBecause"]}' vs '${out.result?.stoppedBecause}'")
+        if (diffs.isNotEmpty()) throw Gateway.ReplayDivergenceError("replay diverged: " + diffs.joinToString("; "))
+        return out
+    }
+}

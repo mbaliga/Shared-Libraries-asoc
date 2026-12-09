@@ -19,7 +19,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "designer-04 repro: passed check but evaluated false before fb-cond-1."
   },
   {
@@ -37,7 +37,7 @@
     "expected": {
       "rejected": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "'length' is not a value; only the closed-set form length>N exists. Before WP-03 this checked ok and read an undefined path."
   },
   {
@@ -55,7 +55,7 @@
     "expected": {
       "rejected": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-length-ge-rejected",
@@ -72,7 +72,7 @@
     "expected": {
       "rejected": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Kotlin rejects it (digits '=3')."
   },
   {
@@ -90,7 +90,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "designer-04 repro."
   },
   {
@@ -108,7 +108,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "designer-04 repro; equals trims."
   },
   {
@@ -126,7 +126,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "D1: sugar composes with the typed expression language."
   },
   {
@@ -144,7 +144,7 @@
     "expected": {
       "value": false
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-not-keyword-inside-expression",
@@ -161,7 +161,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-negated-sugar-and-params",
@@ -181,7 +181,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-sugar-or-typed",
@@ -201,7 +201,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "contains-ci reads the output text (the JSON of an object output)."
   },
   {
@@ -219,7 +219,7 @@
     "expected": {
       "value": false
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Read as two closed-set calls joined by &&, not as Kotlin's single contains(\"a) && contains(b\")."
   },
   {
@@ -237,7 +237,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "The expression grammar cannot read it; the whole string is read as Kotlin reads it, text ':)'."
   },
   {
@@ -255,7 +255,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Kotlin ignores the case of the keyword forms."
   },
   {
@@ -273,7 +273,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-keyword-case-is-empty",
@@ -290,7 +290,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-sugar-text-is-literal-quotes",
@@ -307,7 +307,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Closed-set text is literal: the quotes are part of it."
   },
   {
@@ -325,7 +325,7 @@
     "expected": {
       "value": false
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-infix-startsWith-case-sensitive",
@@ -342,7 +342,7 @@
     "expected": {
       "value": false
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "fb-cond-1 fixes the case inconsistency: infix startsWith is case-sensitive like contains (it lowercased both sides before)."
   },
   {
@@ -360,7 +360,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-startsWith-ci-ignores-case",
@@ -377,7 +377,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-equals-ci-per-unit",
@@ -394,7 +394,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-length-counts-code-points-in-expr",
@@ -411,7 +411,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-is-empty-kotlin-whitespace",
@@ -428,7 +428,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Kotlin Char.isWhitespace: NBSP and EM SPACE are blank."
   },
   {
@@ -446,7 +446,7 @@
     "expected": {
       "value": false
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "U+FEFF is not whitespace for Kotlin (JS String.trim would strip it)."
   },
   {
@@ -474,7 +474,7 @@
     "expected": {
       "value": false
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "The reserved root text is the capped output text (64 KiB)."
   },
   {
@@ -492,7 +492,7 @@
     "expected": {
       "rejected": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-unknown-language-rejected",
@@ -510,7 +510,7 @@
     "expected": {
       "rejected": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A definition naming a condition language this engine does not evaluate is refused."
   },
   {
@@ -529,7 +529,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-unknown-root-with-fields",
@@ -552,7 +552,7 @@
     "expected": {
       "rejected": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "With the source node's output fields known, an unknown root is an error (a typo would otherwise read undefined)."
   },
   {
@@ -579,7 +579,7 @@
       "value": true,
       "warnings": []
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-reserved-field-name-warns",
@@ -612,7 +612,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "An output field named like a reserved root is shadowed; check() says so."
   },
   {
@@ -631,7 +631,7 @@
     "expected": {
       "value": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "condition/wp03-reserved-text-not-spoofed",
@@ -649,7 +649,7 @@
     "expected": {
       "value": false
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "text is the output's text (JSON here), not its field."
   },
   {
@@ -669,7 +669,7 @@
     "expected": {
       "value": false
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "An output object's own approved field is read before the text convention (unchanged)."
   }
 ]

@@ -16,6 +16,7 @@ import { validateDefinition, evaluateVerification } from './validate.js';
 import { semanticDigest } from './digest.js';
 import { isSubloopNode } from './subloop.js';
 import * as Params from './params.js';
+import { planRun, preflightEgress, callTimeGaps, isToolNode, EGRESS_NOT_CONFIRMED } from './egress.js';
 
 const iso = (ms) => new Date(ms).toISOString();
 let counter = 0;
@@ -114,7 +115,8 @@ export class LoopRunDriver {
    * opts: sourceRef, bindingProfileRef, hardCap, params, budget, resolveBinding, resolveAuthority, authorize, onStep,
    *       signal, replay (a recording from an earlier run — see replay.js), projectId, pricingBook, tierOf, budgetPool
    *       (WP-13: a shared budget above this run, see GraphRunner.run), maxParallel and resolveSubloop (WP-14: fork/join
-   *       concurrency and engine-run subloops, see GraphRunner.run and subloop.js)
+   *       concurrency and engine-run subloops, see GraphRunner.run and subloop.js), toolPlan (WP-17b: { registry,
+   *       confirmation } turns on the TYPED_TOOL egress preflight and the call-time host re-check, see egress.js)
    */
   start(def, objective, opts = {}) {
     const now = this.now;
@@ -290,7 +292,22 @@ export class LoopRunDriver {
         // replays the subloop step's recorded output)
         const resolver = opts.replay ? null : (opts.resolveSubloop || null);
         for (const n of def.nodes || []) if (!n.config?.passthrough && !resolveExecutorKey(n, execs) && !(resolver && isSubloopNode(n))) problems.push(`No executor bound for node '${n.nodeId}'`);
+        // WP-17b (runtime-16, parity-09): the TYPED_TOOL egress plan, when the host supplies a tool registry
+        // (opts.toolPlan = { registry, confirmation }). Checked after the static problems, so a definition that is
+        // invalid is still reported as such; an unknown tool or invalid arguments are validation failures, uncovered
+        // egress a policy boundary. Nothing has run yet either way.
+        const toolPlan = opts.toolPlan && opts.toolPlan.registry ? opts.toolPlan : null;
+        let egress = null;
+        if (toolPlan) {
+          const plan = planRun(def, toolPlan.registry, params);
+          egress = preflightEgress(plan, toolPlan.confirmation ?? null);
+          emitEvent('preflight:tools', { plan, verdict: egress });
+        }
         emitEvent('preflight', { findings: report.findings, missing });
+        if (!problems.length && egress) {
+          enter('FAILED_SAFE', `Preflight failed: ${egress.reason}.`, egress.nodeId ?? null);
+          return done({ category: egress.code === 'unconfirmed' ? 'POLICY_BOUNDARY' : 'VALIDATION_FAILURE', detail: egress.reason }, null);
+        }
         if (problems.length) {
           enter('FAILED_SAFE', `Preflight failed: ${problems.length} problem(s).`);
           return done({ category: 'VALIDATION_FAILURE', detail: missing.length && problems.length === 1 ? `Missing params: ${missing.join(', ')}` : problems.join('; ') }, null);
@@ -326,7 +343,7 @@ export class LoopRunDriver {
         recorder = new RecordingGatewayPolicy(policy);
         const runner = new GraphRunner({ executors: execs, gatewayPolicy: recorder, tokenCounter: replayCtl ? replayCtl.tokenCounter : this.tokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs, pricingBook: opts.pricingBook || this.pricingBook || null, tierOf: replayCtl ? replayCtl.tierOf : (opts.tierOf || this.tierOf || null) });
         result = await runner.run(def, objective, {
-          hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: replayCtl ? replayCtl.authorize : (opts.authorize || null),
+          hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: replayCtl ? replayCtl.authorize : egressAuthorize(toolPlan, params, opts.authorize || null),
           onStep: opts.onStep || null, emit: (t, d) => { emitEvent(t, d); if (replayCtl) replayCtl.onEmit(t, d); }, visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null,
           idempotencyKeyBase: runId, budgetPool: opts.budgetPool || null, replayWall: replayCtl ? replayCtl.wallSignal : null,
           maxParallel: opts.maxParallel ?? null, resolveSubloop: resolver, // WP-14
@@ -382,6 +399,21 @@ export class LoopRunDriver {
     })();
     return handle;
   }
+}
+
+/** The runner's authorize hook with the call-time egress re-check in front of the host's own (WP-17b): before a
+ *  TYPED_TOOL node is dispatched, the hosts it is about to contact and its tool must be confirmed, whatever path led
+ *  there. A gap throws, which the runner turns into a STOPPED_POLICY stop naming the gap. (A replay answers authorize
+ *  from the recording instead, WP-16.) */
+function egressAuthorize(toolPlan, params, hostAuthorize) {
+  if (!toolPlan) return hostAuthorize;
+  return async (node, ctx) => {
+    if (isToolNode(node)) {
+      const gaps = callTimeGaps(node, toolPlan.registry, toolPlan.confirmation ?? null, params);
+      if (gaps.length) throw new Error(`${EGRESS_NOT_CONFIRMED}: ${gaps.join(', ')}`);
+    }
+    return hostAuthorize ? hostAuthorize(node, ctx) : true;
+  };
 }
 
 function makeRecording(digest, opts, objective, result, recorder, decisions = []) {

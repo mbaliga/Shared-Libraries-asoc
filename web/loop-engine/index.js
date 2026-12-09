@@ -29,6 +29,9 @@ export { money, isMoney, toMinor, toMajor, currencyExponent, budgetCostOf, money
 export { priceStep, resolveCost, pricingKeys } from './pricing.js'; // WP-13
 export { measuredTotalMinor, readTag, TAG_READ_ALIASES } from './ledger.js'; // WP-13
 export { mergeUsage } from './graph-runner.js'; // WP-13
+export { MAX_SUBLOOP_DEPTH, SubloopError, SubloopFailedError, subloopRefOf, childTerminalState, mapChildState } from './subloop.js'; // WP-14
+export { FORK_GATEWAY_TYPES, isForkGateway, chooseAllOutcomes, chooseAllWith, branchKey, compareBranchKeys } from './gateway.js'; // WP-14
+export { DEFAULT_MAX_PARALLEL } from './graph-runner.js'; // WP-14
 export { encodePackage, decodePackage, PackageError, PACKAGE_FORMAT, PACKAGE_FORMAT_VERSION, PACKAGE_FILE_EXTENSION, PACKAGE_MEDIA_TYPE, MANIFEST_SCHEMA_VERSION } from './package.js'; // WP-12
 export { toBpmn, fromBpmn, BpmnError, LOOP_V2_NS, FONEBREW_BPMN_NS, LEGACY_AARSO_BPMN_NS } from './bpmn.js'; // WP-12
 export { mapBpmnGraph, isBpmnGraph, LEGACY_DEFAULT_BUDGETS } from './bpmngraph.js'; // WP-12
@@ -37,9 +40,6 @@ export { semanticDigestSync, definitionPackageDigest, releaseIdentity, integrity
 export { createRegistryClient, REGISTRY_DISABLED } from './registry.js'; // WP-11 (owner decision D9: host-injected, off by default)
 export { sha256HexSync } from './sha256.js'; // WP-11
 export { loopForkLineageSchema, loopInstallationSchema } from './schemas.js'; // WP-11 (library.js exports come through `export * from './library.js'`)
-export { MAX_SUBLOOP_DEPTH, SubloopError, SubloopFailedError, subloopRefOf, childTerminalState, mapChildState } from './subloop.js'; // WP-14
-export { FORK_GATEWAY_TYPES, isForkGateway, chooseAllOutcomes, chooseAllWith, branchKey, compareBranchKeys } from './gateway.js'; // WP-14
-export { DEFAULT_MAX_PARALLEL } from './graph-runner.js'; // WP-14
 export { replayWhatIf } from './replay.js'; // WP-15
 export { runExperiment, SharedBudgetPool, experimentSchedule, mulberry32, wilsonInterval, meanInterval, percentile as experimentPercentile, rankArms, compareArms, stepEstimate, validateExperimentRecord, EXPERIMENT_FORMAT, EXPERIMENT_SCHEMA_VERSION } from './experiment.js'; // WP-15 (experiment.js percentile takes p in 0..100; index `percentile` is runs.js's, q in 0..1)
 export { experimentSchema } from './experiment-schema.js'; // WP-15
@@ -48,3 +48,4 @@ export { PROGRESS_VERSION, ROOT_AGENT as PROGRESS_ROOT_AGENT, agentIdFor, BPMN_N
 export { RUN_RECORD_FORMAT, RUN_RECORDS_EXPORT_FORMAT, RUN_REPORT_FORMAT, AGGREGATE_DIMENSIONS, stableJson, paramsHash, retryCount, buildRunRecord, migrateLegacyRuns, createMemoryRunStore, createStorageRunStore, localStorageAdapter, percentile, aggregateRuns, buildRunReport, csvCell, toCsv, RUN_CSV_COLUMNS, exportRunsJson, exportRunsCsv, exportAggregateCsv } from './runs.js'; // WP-16
 export { SUMMARY_SCHEMA_VERSION, RATIO_VERSION, BUCKETING_VERSION, SummaryError, SUMMARY_DETAIL, summarizeRun, summarize, checkSummary, bucketSummary, bucketDuration, bucketRetries, bucketNodeCount, bucketTokens, bucketCostUsd } from './summary.js'; // WP-16 (definitionPackageDigest comes from lineage.js: same digest, synchronous)
 export { loopRunSummarySchema, capabilityIdsRegistry } from './schemas.js'; // WP-16
+export { planRun as planToolRun, uncovered as uncoveredEgress, accepting as acceptToolPlan, preflightEgress, callTimeGaps as egressCallTimeGaps, egressNotice, toolIdOf, toolArgs, rawToolArgs, findTool, isToolNode, EGRESS_NOT_CONFIRMED, UNSUPPORTED_TOOL } from './egress.js'; // WP-17b

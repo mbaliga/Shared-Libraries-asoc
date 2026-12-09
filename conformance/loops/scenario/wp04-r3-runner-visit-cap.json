@@ -3,7 +3,7 @@
   "kind": "scenario",
   "status": {
     "js": "pass",
-    "jvm": "xfail:WP-17",
+    "jvm": "pass",
     "forge": "xfail:WP-09"
   },
   "notes": "[runtime-01 r3] A passthrough cycle that never exits stops at the visit cap (hardCap*4 = 20 visits) well within 1 s, as a budget stop on the steps dimension.",

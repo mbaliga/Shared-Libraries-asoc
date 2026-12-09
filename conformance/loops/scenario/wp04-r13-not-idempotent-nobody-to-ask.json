@@ -3,7 +3,7 @@
   "kind": "scenario",
   "status": {
     "js": "pass",
-    "jvm": "xfail:WP-17",
+    "jvm": "pass",
     "forge": "xfail:WP-09"
   },
   "notes": "Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): the NOT_IDEMPOTENT retry question follows the R14 rule: with no decision handler and no listener the run does not answer fail itself; it waits in WAITING_USER, and here the 1 s wall-clock budget ends the wait (STOPPED_BUDGET, wall). Was: fail at once with ledger decision:unanswered, which contradicted the R14 ruling. [runtime-03 R13] WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",

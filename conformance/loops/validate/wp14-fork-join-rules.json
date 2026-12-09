@@ -481,7 +481,7 @@
       "valid": true,
       "findings": []
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A PARALLEL gateway with joinNodeId and unconditioned outcomes is valid (owner decision D7)."
   },
   {
@@ -977,7 +977,7 @@
       "valid": true,
       "findings": []
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A fork re-entered through a bounded back edge is valid."
   },
   {
@@ -1581,7 +1581,7 @@
       "valid": true,
       "findings": []
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Distiller's sample-vote topology as v2 is valid."
   },
   {
@@ -2060,7 +2060,7 @@
       "valid": true,
       "findings": []
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "An INCLUSIVE gateway with conditions, a default path and joinNodeId is valid; priorities are not required on a fork."
   },
   {
@@ -2492,7 +2492,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A PARALLEL or INCLUSIVE gateway must name its join node."
   },
   {
@@ -2925,7 +2925,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Every PARALLEL branch is taken: a condition would be ignored, so it is an error."
   },
   {
@@ -3412,7 +3412,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "An INCLUSIVE outcome needs a condition; only the default path is unconditional (the WP-03 rule)."
   },
   {
@@ -3845,7 +3845,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A branch that reaches a terminal node without passing the join would leave a token behind."
   },
   {
@@ -4278,7 +4278,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Two branches of one split may not share a node before the join."
   },
   {
@@ -4712,7 +4712,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "maxParallel must be a whole number of at least 1."
   },
   {
@@ -5145,7 +5145,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "gatewayType is EXCLUSIVE, PARALLEL or INCLUSIVE."
   }
 ]

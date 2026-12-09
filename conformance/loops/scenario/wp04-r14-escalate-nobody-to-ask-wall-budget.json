@@ -3,7 +3,7 @@
   "kind": "scenario",
   "status": {
     "js": "pass",
-    "jvm": "xfail:WP-17",
+    "jvm": "pass",
     "forge": "xfail:WP-09"
   },
   "notes": "Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): R14 ESCALATE_TO_USER with nobody listening: the wait in WAITING_USER is bounded by the wall-clock budget (2 s). The node times out at 1 s, the decision is never answered, and the run leaves WAITING_USER at the budget (humanDecision TIMED_OUT) and stops STOPPED_BUDGET (wall).",

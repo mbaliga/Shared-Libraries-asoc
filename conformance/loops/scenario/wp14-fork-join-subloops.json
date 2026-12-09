@@ -534,7 +534,7 @@
         "runState": "SUCCEEDED_UNVERIFIED"
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Distiller's fan-out-aggregate (MoA) topology as v2: a PARALLEL gateway on the fork node's edges with joinNodeId 'join'. All three proposers run at once (Kotlin GraphRunner runs one), the aggregator runs once after every branch, and the steps are recorded in branch order although the branches finish in reverse order (the ledger rows follow the steps). The recording replays."
   },
   {
@@ -1164,7 +1164,7 @@
         "proposer": 2
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "gateway.maxParallel bounds how many branches of one split run at once (default 4)."
   },
   {
@@ -1693,7 +1693,7 @@
         "ok": true
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Distiller MoA with rounds 3: the 'more' gateway's back edge re-enters the fork; each layer forks and joins again."
   },
   {
@@ -2330,7 +2330,7 @@
         "solver": 4
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Distiller's sample-vote topology as v2: five samples (at most four at once, the default maxParallel), then one vote."
   },
   {
@@ -2858,7 +2858,7 @@
         "ok": true
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "An INCLUSIVE split takes every outcome whose condition holds (alpha, gamma) and the join waits for that activated set only; beta and the default never run."
   },
   {
@@ -3375,7 +3375,7 @@
         }
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "An INCLUSIVE split where no condition holds takes the default path alone."
   },
   {
@@ -3898,7 +3898,7 @@
       },
       "steps": 0
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A branch that fails stops the run: its two siblings are cancelled and awaited, and the aggregator never runs."
   },
   {
@@ -4479,7 +4479,7 @@
         }
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Per-branch budget reservation: 90 tokens are left at the fork, so each of the three branches may spend 30. Branch p0 spends its 30 (after its siblings finished) and its second node p0b is never dispatched, although the run as a whole has spent only 36."
   },
   {
@@ -5057,7 +5057,7 @@
         }
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A cancel during a fork cancels the running branches and starts no further branch."
   },
   {
@@ -5533,7 +5533,7 @@
       },
       "ledgerAgrees": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A BOUNDED_SUBLOOP the engine runs itself (resolveSubloop): the child's two model steps cost 7 minor units each and are charged to the parent as the subloop step's usage, so the parent total, LoopRun.usage and the ledger agree."
   },
   {
@@ -6006,7 +6006,7 @@
         "child": 2
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "The child's budget is carved from the parent: the node's subloop.budget gives it 10 minor units, and its second 8-unit step overruns that share, so the child stops STOPPED_BUDGET and so does the parent. The parent is charged what the child really spent."
   },
   {
@@ -6473,7 +6473,7 @@
         "$exact": {}
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Authority is non-transitive (§17): a child node requesting a capability the subloop node does not request is refused before anything runs."
   },
   {
@@ -6945,7 +6945,7 @@
         "child": 1
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "The explicit terminal-state mapping (§17) turns the child's FAILED_SAFE into success for the subloop node, so the parent goes on to its end."
   },
   {
@@ -7414,7 +7414,7 @@
         "$exact": {}
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A REFERENCED_SUBLOOP pinned by referencedPackageDigest runs only when the resolver returns that package digest."
   },
   {
@@ -7883,7 +7883,7 @@
         "child": 2
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "The same reference with a matching package digest runs."
   },
   {
@@ -8102,7 +8102,7 @@
         "$contains": "would run at depth 3, above its depth limit of 2"
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "R15 with maxRecursionDepth 2: the depth-1 and depth-2 children run, the depth-3 one is refused, and the structural failure is not retried at any level although the node allows two retries."
   }
 ]

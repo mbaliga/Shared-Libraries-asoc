@@ -3,7 +3,7 @@
   "kind": "scenario",
   "status": {
     "js": "pass",
-    "jvm": "xfail:WP-17",
+    "jvm": "pass",
     "forge": "xfail:WP-09"
   },
   "notes": "Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): R14 ESCALATE_TO_USER with nobody listening yet: the human node times out at 1 s, the run stays in WAITING_USER (no RUNNING between WAITING_USER and CANCELLING) until the cancel at 2 s, and no HUMAN_DECISION_SUPPLIED is recorded. Replaces the earlier expectation (FAILED_SAFE at once, nobody to ask), which contradicted scenario/r14-escalate-to-user-waits-for-the-user. Rewritten with whole seconds (fb-loop-canon-1 rejects fractional numbers as LOOP-PKG-003 since WP-02), with the executor delays and maxElapsedMs rescaled so it passes for the reason it states.",

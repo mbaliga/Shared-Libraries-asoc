@@ -38,6 +38,7 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `gateway.js` | `conditionGatewayPolicy`, `RecordingGatewayPolicy`, `ReplayGatewayPolicy`. | `GatewayPolicy`, `ConditionGatewayPolicy`, `RecordingGatewayPolicy` |
 | `graph-runner.js` | `GraphRunner`: walks the graph through executors; budgets, hard cap, retries, timeouts, cancellation. | `GraphRunner` |
 | `run-driver.js` | `LoopRunDriver`: the live §9 state machine around the runner; builds the `LoopRun`. | `LoopRunDriver` |
+| `egress.js` | The `TYPED_TOOL` egress preflight (WP-17b): `planRun`, `uncovered`, `preflightEgress`, `callTimeGaps`, `egressNotice`; the driver's `toolPlan` option. | `RunPlan`, `RunConfirmation`, `EgressNotice` |
 | `states.js` | The 17 run states, transition table, terminal reason categories, event-log checker. | `contracts/kotlin/LoopRuntimeContracts.kt` |
 | `ledger.js` | `RunLedger` (append-only), `toLedgerEntries` (step rows, tool rows, rows for charged attempts that never became a step), `measuredTotalMinor`, `toTreeNodes`, `readTag` (D3 aliases). | `GraphRunLedger`, `GraphRunLog` |
 | `budget.js` | Money (`{amountMinor, currency}`, ISO 4217 exponents, `toMinor`), `effectiveLimits`, `UsageMeter` (charges, pre/post checks, `remaining`, budget pool), the stop-reason vocabulary and alias table. WP-13, owner decision D2. | `LoopBudget` |

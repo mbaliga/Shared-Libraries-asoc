@@ -85,6 +85,46 @@ are a minor bump.
   `parseEngineRange`, `satisfiesEngineRange`, `deviceOsProfileIssue`, `COMPAT_AXES`, `COMPAT_CODES`,
   `REMEDIATION_TYPES`, `ENGINE_RANGE_GRAMMAR`, `COMPAT_REPORT_SCHEMA_VERSION`, `loopCompatibilityReportSchema`.
   `jsonschema.js` now enforces `contains` and `maxItems`. Corpus: 37 `compat` vectors (new kind handler).
+## Unreleased (WP-17: Kotlin `:loop-engine` on LoopDefinition v2, minor)
+
+Owner decision D10 (retarget first): the JVM module implements the engine on v2 directly, against the corpus. No
+`expected` value changed; only `status.jvm` fields flipped (365 vectors), each one because the JVM now meets it.
+
+- **Ported** (`loop-engine/src/main/kotlin/com/asystemofcells/loop/engine`): conditions (fb-cond-1, D1), gateway
+  policies with reasons, fork decisions, recording and per-branch replay, params, money and limits (D2) with
+  `UsageMeter`, pricing, static validation with every JS rule code, the package scan on the shared pattern registry,
+  `packageContentDigest`, the ledger projection and D3 tags, the TYPED_TOOL egress preflight (WP-17b), `GraphRunner`
+  (budgets, wall clock, retries, timeouts, grace windows, fork/join with branch shares, subloops, rounds),
+  `LoopRunDriver` (the full §9 state machine, real attempt timestamps, schema-valid LoopRun, recording and replay) and
+  the BpmnGraph mapper.
+- **JVM corpus.** Every vector of `budget`, `condition`, `gateway`, `ledger`, `packageContentDigest`, `params` and
+  `scenario` passes on the JVM, plus 31 of 32 `packageScan` (the other is `xfail:WP-05` on every surface), 31 of 32
+  `validate` (`xfail:owner decision D2` everywhere), 1 of 3 `replay` (`xfail:runtime-12` everywhere) and the 9
+  `roundtrip` `bpmngraph` vectors. Still `xfail:WP-17` on the JVM: the `roundtrip` ops `package`, `decode`, `bpmn`,
+  `bpmnRead` and `importAny`. `editScript` stays `xfail:WP-20`.
+- **One pattern list.** `scan-patterns.js` is exported as `loop-engine/src/main/resources/loop-contracts/scan-patterns.json`
+  by `tools/export-scan-patterns.mjs`; `test/scan-patterns-export.test.js` fails while the copy is stale.
+
+## Unreleased (WP-17b: tool egress preflight, minor)
+
+Companion of WP-17 (the Kotlin port), so both surfaces gate tool egress the same way (runtime-16, parity-09).
+No `expected` value changed.
+
+- **`egress.js` (new).** Port of Fonebrew `RunPlan` / `RunConfirmation` / `EgressNotice` onto LoopDefinition v2:
+  `planRun(def, registry, params)` lists every `TYPED_TOOL` node's tool, hosts (after `${param}` substitution) and
+  argument summary, plus unsupported tools and invalid nodes; `uncovered`, `accepting`, `preflightEgress` (Kotlin's
+  order: unsupported, invalid, uncovered), `callTimeGaps` and `egressNotice`. A node's tool id is `config.tool`, else
+  `implementation.capabilityId`, else a `tool:` slot id.
+- **Run driver.** New option `toolPlan: { registry, confirmation }`. With it, PREFLIGHT refuses a run whose tool is
+  unknown or whose arguments are invalid (`VALIDATION_FAILURE`) or whose tools and hosts are not all confirmed
+  (`egress not confirmed: ...`, `POLICY_BOUNDARY`), before any step runs; and before every tool dispatch the hosts the
+  node is about to contact are re-checked (a gap stops the run `STOPPED_POLICY`). Without `toolPlan` nothing changes:
+  host executors own egress, as before. The engine still never calls a tool or the network itself.
+- **New exports:** `planToolRun`, `uncoveredEgress`, `acceptToolPlan`, `preflightEgress`, `egressCallTimeGaps`,
+  `egressNotice`, `toolIdOf`, `toolArgs`, `rawToolArgs`, `findTool`, `isToolNode`, `EGRESS_NOT_CONFIRMED`,
+  `UNSUPPORTED_TOOL`.
+- **Corpus.** `scenario/wp17b-egress-preflight.json` (7 vectors); the scenario harness takes `options.toolPlan`.
+
 ## Unreleased (WP-14: fork/join and bounded subloops)
 
 Owner decision D7 is approved; the version bump is left to the integrator (minor: new features and vectors, one
@@ -238,6 +278,33 @@ Owner decisions D2 (money) and D3 (run-log tag) are approved; the version bump i
   `digest.js` by test). The ForkLineage and LoopInstallation schemas and fixtures are copied from Fonebrew `a7e64b1`
   (embedded as `loopForkLineageSchema`, `loopInstallationSchema`). Corpus: 6 `roundtrip` vectors (op `library`, new
   kind handler).
+
+## Unreleased (WP-12, minor)
+
+- **Loop packages: `.floop.json` (package.js).** `encodePackage` / `decodePackage` (also `exportPackage` and `importAny` in
+  `library.js`). The package carries a LoopDefinition v2 `definition.json` (fb-loop-canon-1 text), a derived
+  `definition.bpmn`, docs and licence, a manifest with the per-file inventory and the floop-container-format.v1
+  `packageContentDigest`. Decoding runs the safety scan, checks the manifest (schemaVersion 1.x, LOOP-PKG-007 egress
+  allowlists), recomputes every inventory digest and the content digest, checks the identity against the definition,
+  and reports a carried signature as `SIGNED_UNVERIFIED` (designer-03). Export then import gives a byte-identical
+  `definition.json` and an equal `packageContentDigest` (library-01, designer-02, parity-01, consumers-01).
+- **Legacy Fonebrew packages** (`fonebrew-loop-package-document`, BpmnGraph inside) are read: integrity is verified
+  against the exact bytes Kotlin's org.json wrote (JVM and Android dialects), and the BpmnGraph is mapped to v2.
+- **BPMN 2.0 XML (bpmn.js, xml.js).** `toBpmn` / `fromBpmn`: exclusive gateways with `default=` and standard
+  `conditionExpression`s, priorities and every v2 field in `extensionElements` under
+  `https://fonebrew.dev/bpmn/loop-definition-v2`; v2 -> BPMN -> v2 is lossless for every definition in the repo.
+  Fonebrew BpmnArchive files (`https://fonebrew.dev/bpmn`, legacy `https://aarso.dev/bpmn`) and other tools' BPMN are
+  read through the mapper. The XML reader refuses DOCTYPE and ENTITY declarations (designer-09).
+- **BpmnGraph mapper (bpmngraph.js).** Kotlin's routing kept: closed-set conditions, then approve/approved/yes ->
+  `approved` and refine/reject/no -> `!approved`, then the first conditionless edge as the explicit default. No first-edge
+  fallback: a node whose edges all carry conditions gets a terminal-failure default, with a note naming the edge Kotlin
+  would have taken. `ext.systemPrompt` / `ext.prompt` -> `config.systemPrompt`, `arg.*` -> tool `config.args`.
+- **New exports:** `encodePackage`, `decodePackage`, `PackageError`, `PACKAGE_FORMAT`, `PACKAGE_FORMAT_VERSION`,
+  `PACKAGE_FILE_EXTENSION`, `PACKAGE_MEDIA_TYPE`, `MANIFEST_SCHEMA_VERSION`, `toBpmn`, `fromBpmn`, `BpmnError`,
+  `LOOP_V2_NS`, `FONEBREW_BPMN_NS`, `LEGACY_AARSO_BPMN_NS`, `mapBpmnGraph`, `isBpmnGraph`, `LEGACY_DEFAULT_BUDGETS`,
+  `parseXml`, `writeXml`, `XmlError`, `importAny`, `exportPackage`.
+- **Vectors:** 51 new `roundtrip/wp12-*` vectors (kind `roundtrip`, ops `package`, `decode`, `bpmn`, `bpmnRead`,
+  `bpmngraph`, `importAny`); `roundtrip/wp12-package-fonebrew-valid-01` is `xfail:WP-13` (owner decision D2: cost 0.05).
 
 ## Unreleased (WP-03, minor)
 

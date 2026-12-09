@@ -231,7 +231,7 @@
         "MODEL_INFERENCE": 1
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r5-no-dispatch-after-cancel-in-backoff",
@@ -464,7 +464,7 @@
       "runState": "CANCELLED",
       "callsAfterCancel": 0
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r7-destructive-failure-is-side-effects-possible",
@@ -688,7 +688,7 @@
       "settled": true,
       "runState": "FAILED_SIDE_EFFECTS_POSSIBLE"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r8-throwing-on-step-hook-still-gives-a-loop-run",
@@ -971,7 +971,7 @@
         "$absent": true
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r9-cancel-while-waiting-binding",
@@ -1201,7 +1201,7 @@
       "settled": true,
       "runState": "CANCELLED"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r11-required-verifier-failed-is-not-success",
@@ -1418,7 +1418,7 @@
         ]
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r12-external-abort-while-suspended",
@@ -1747,7 +1747,7 @@
         "$contains": "SUSPENDED"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r13-not-idempotent-destructive-is-not-auto-retried",
@@ -1995,7 +1995,7 @@
         "$notContains": "WAITING_USER"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r14-escalate-to-user-waits-for-the-user",
@@ -2222,7 +2222,7 @@
         "$notContains": "HUMAN_DECISION_SUPPLIED"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r15-subloop-depth-is-enforced",
@@ -2448,7 +2448,7 @@
         ]
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r17-gateway-gap-category",
@@ -2748,7 +2748,7 @@
       "runState": "FAILED_SAFE",
       "category": "NODE_FAILURE_NO_SIDE_EFFECTS"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "scenario/r18-failed-human-node-is-not-a-decision",
@@ -2968,6 +2968,6 @@
         "$notContains": "HUMAN_DECISION_SUPPLIED"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   }
 ]

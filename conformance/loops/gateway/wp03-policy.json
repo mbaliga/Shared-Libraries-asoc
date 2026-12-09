@@ -51,7 +51,7 @@
         "$contains": "ok"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/wp03-reason-on-default",
@@ -105,7 +105,7 @@
         "$contains": "else"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/wp03-parallel-never-one-branch",
@@ -155,7 +155,7 @@
     "expected": {
       "evaluationError": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A PARALLEL gateway is never run as an exclusive choice (Kotlin runs 1 of N): choose() throws; the runner forks through chooseAll (WP-14, owner decision D7)."
   },
   {
@@ -206,7 +206,7 @@
     "expected": {
       "evaluationError": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "An INCLUSIVE gateway is never run as an exclusive choice: choose() throws; the runner forks through chooseAll (WP-14, owner decision D7)."
   },
   {
@@ -259,7 +259,7 @@
       "targetNodeId": "x",
       "via": "condition"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/wp03-unknown-language",
@@ -309,7 +309,7 @@
     "expected": {
       "evaluationError": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "gateway/wp03-no-label-sugar",
@@ -358,7 +358,7 @@
     "expected": {
       "noRoute": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Kotlin's BpmnGraph policy would take the edge named 'approve' on an APPROVE output; v2 has no label sugar."
   }
 ]
