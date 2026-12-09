@@ -63,13 +63,21 @@ export function refineDef(over = {}) {
   });
 }
 
+/** WP-13 (owner decision D2): a model executor must say what it cost, or which tier it ran on; with the money cap every
+ *  v2 definition declares, an unmeasured model step stops the run (fail closed). The test mocks run "on device". */
+export const onDevice = (ctx) => { ctx?.reportUsage?.({ tier: 'on-device' }); };
+/** Wraps executors so each attempt reports the on-device tier before running (for tests not about money). */
+export const freeExecutors = (ex) => Object.fromEntries(Object.entries(ex).map(([k, fn]) => [k, (n, i, ctx) => { onDevice(ctx); return fn(n, i, ctx); }]));
+/** tierOf for runners and drivers in tests that are not about money: every node is bound on-device. */
+export const allOnDevice = () => 'on-device';
+
 /** Executors for the refine loop: the critic approves on its 2nd pass; the proposer always proposes. */
 export function refineExecutors() {
   let criticCalls = 0;
   return {
-    crit: async () => (++criticCalls >= 2 ? 'APPROVE looks good' : 'needs work'),
-    prop: async (n) => `proposal v${n.nodeId}`,
+    crit: async (_n, _i, ctx) => { onDevice(ctx); return ++criticCalls >= 2 ? 'APPROVE looks good' : 'needs work'; },
+    prop: async (n, _i, ctx) => { onDevice(ctx); return `proposal v${n.nodeId}`; },
   };
 }
 
-export const allMock = (out = 'out') => ({ MODEL_INFERENCE: async () => out });
+export const allMock = (out = 'out') => ({ MODEL_INFERENCE: async (_n, _i, ctx) => { onDevice(ctx); return out; } });

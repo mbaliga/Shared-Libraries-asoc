@@ -5,9 +5,8 @@
 //     legal §9 event sequence. Both run in the runner's worker thread.
 // The corpus README describes both.
 import * as engine from '../../../index.js';
-import { runScenario } from '../scenario-harness.js';
+import { runScenario, matchWithLedgerInvariant } from '../scenario-harness.js';
 import { observeScenarioV1, checkScenarioV1 } from '../scenario-v1.js';
-import { match as genericMatch } from '../match.js';
 
 export const isolate = true;
 
@@ -22,5 +21,5 @@ export function match(expected, actual, input) {
     const problems = checkScenarioV1(expected || {}, actual, input);
     return problems.length ? problems : null;
   }
-  return genericMatch(expected, actual);
+  return matchWithLedgerInvariant(expected, actual);
 }

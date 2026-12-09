@@ -22,3 +22,7 @@ export { NotDispatchedError, BudgetExhaustedError, EXTERNAL_SIDE_EFFECTS, YIELD_
 export { stopCategory } from './run-driver.js'; // WP-04
 export { MAX_GRACE_SECONDS } from './validate.js'; // wave-1 integration
 export { deriveSideEffectState } from './run-driver.js'; // wave-1 integration
+export { money, isMoney, toMinor, toMajor, currencyExponent, budgetCostOf, moneyBudgetIssue, UsageMeter, MoneyError, ISO4217_EXPONENTS, BUDGET_DIMENSIONS as BUDGET_STOP_DIMENSIONS, STOP_REASON_ALIASES, UNKNOWN_COST_STOP_REASON, parseStopReason, stopReasonFor, normalizeTier } from './budget.js'; // WP-13
+export { priceStep, resolveCost, pricingKeys } from './pricing.js'; // WP-13
+export { measuredTotalMinor, readTag, TAG_READ_ALIASES } from './ledger.js'; // WP-13
+export { mergeUsage } from './graph-runner.js'; // WP-13
