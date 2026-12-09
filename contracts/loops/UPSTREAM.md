@@ -12,6 +12,7 @@ does not edit them.
 | `web/loop-engine/schemas/registries/semantic-digest.v1.json` | `schemas/loops/registries/semantic-digest.v1.json` | `f23f6e4` | `a7e64b1` |
 | `web/loop-engine/schemas/registries/loop-validation-rules.v1.json` | `schemas/loops/registries/loop-validation-rules.v1.json` | `f23f6e4` | `a7e64b1` |
 | `web/loop-engine/schemas/fixtures/loop-definition.v2/**`, `fixtures/loop-run/**` | `fixtures/loops/loop-definition.v2/**`, `fixtures/loops/loop-run/**` | `f23f6e4` | `a7e64b1` |
+| `web/loop-engine/schemas/loop-compatibility-report.schema.json` (`$comment` licence marker replaced, D5) and `web/loop-engine/schemas/fixtures/loop-compatibility-report/**` (WP-07) | `schemas/loops/loop-compatibility-report.schema.json`, `fixtures/loops/loop-compatibility-report/**` | `a7e64b1` | `a7e64b1` |
 | `conformance/loops/**` (imported vectors, see its README) | `schemas/loops/fixtures/canonicalization/*`, `fixtures/loops/loop-definition.v2/*`, `fixtures/loops/loop-package-manifest/adversarial/*`, `core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt`, `LoopParamsTest.kt` | `a7e64b1` | `a7e64b1` |
 
 Not yet copied: `capability-ids.v1.json`, `floop-container-format.v1.json`, `model-capability-vocabulary.v1.json` and
@@ -24,3 +25,7 @@ table and `web/loop-engine/schemas/SOURCE.md`, run `node web/loop-engine/tools/e
 
 Licence: upstream marks these files `LICENSE-PENDING` (Fonebrew `docs/non_ratified/LICENSE_PENDING.md`). Owner
 decision D5 settles it.
+
+Proposed here, not upstream yet: `contracts/loops/loop-validation-rules.v1.1-compat.proposed.json` (WP-07, owner
+decision D4): the numbered LOOP-COMPAT-003..008 codes behind compat.js's ratified LOOP-COMPAT-* names, for Fonebrew
+ratification as an additive v1.1 of loop-validation-rules.

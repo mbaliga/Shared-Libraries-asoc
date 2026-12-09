@@ -59,11 +59,102 @@ test('no model set up for a required model slot: COMPATIBLE_WITH_BINDINGS, bind 
   assert.equal(evaluateCompatibility(d, { ...forge, models: { 'designer-model': true } }).outcome, 'COMPATIBLE'); assert.equal(evaluateCompatibility(d, forge).outcome, 'COMPATIBLE');
 });
 
-test('engine and schema: a loop that needs a newer engine, or is not a loop, is UNSUPPORTED; precedence puts UNSUPPORTED over BLOCKED over DEGRADED', () => {
-  const d = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { minEngineVersion: '2.0.0' }); const r = evaluateCompatibility(d, forge); assert.equal(r.outcome, 'UNSUPPORTED'); assert.equal(r.findings[0].code, 'LOOP-COMPAT-ENGINE'); assert.equal(r.findings[0].remediationType, 'UPDATE_APP');
-  assert.equal(evaluateCompatibility({ nodes: 1 }, forge).outcome, 'UNSUPPORTED'); assert.equal(evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { maxEngineVersion: '0.9.0' }), forge).outcome, 'UNSUPPORTED');
+// WP-07 (finding parity-14): an engine outside the loop's range was UNSUPPORTED here and BLOCKED on the phone; the plan ratifies BLOCKED
+// (remediation UPDATE_APP, UPDATE_ENGINE in the §11 enum). Only an unreadable range, or a document that is not a loop, is UNSUPPORTED.
+test('engine and schema: a loop that needs a newer engine is BLOCKED (update the app), one that is not a loop is UNSUPPORTED; precedence puts UNSUPPORTED over BLOCKED over DEGRADED', () => {
+  const d = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { minEngineVersion: '2.0.0' }); const r = evaluateCompatibility(d, forge); assert.equal(r.outcome, 'BLOCKED'); assert.equal(r.findings[0].code, 'LOOP-COMPAT-ENGINE'); assert.equal(r.findings[0].remediationType, 'UPDATE_APP');
+  assert.equal(evaluateCompatibility({ nodes: 1 }, forge).outcome, 'UNSUPPORTED'); assert.equal(evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { maxEngineVersion: '0.9.0' }), forge).outcome, 'BLOCKED');
+  assert.equal(evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { minEngineVersion: '2.0' }), forge).outcome, 'UNSUPPORTED');
   const mixed = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['fb.repo.read'] }), slotNode('o', 'MODEL_INFERENCE', 'zzz', { config: { optional: true, name: 'o' } })]); assert.equal(evaluateCompatibility(mixed, forge).outcome, 'BLOCKED');
   const bad = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['fb.repo.read'] }), slotNode('x', 'MODEL_INFERENCE', 'ide-plan')]); assert.equal(evaluateCompatibility(bad, forge).outcome, 'UNSUPPORTED');
   const cat = L([slotNode('h', 'HUMAN_DECISION', 'forge-approve')]); assert.equal(evaluateCompatibility(cat, { ...forge, categories: ['MODEL_INFERENCE', 'DETERMINISTIC_TRANSFORMATION'] }).findings[0].requirement, 'node category HUMAN_DECISION');
   assert.equal(evaluateCompatibility(d, ide).outcome, 'UNSUPPORTED');
+});
+
+// ---- WP-07: the loop-compatibility-report.schema.json report, the engine range, the D4 codes
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { compatibilityReport, parseEngineRange, satisfiesEngineRange, deviceOsProfileIssue, COMPAT_CODES, COMPAT_AXES, REMEDIATION_TYPES } from '../compat.js';
+import { loopCompatibilityReportSchema } from '../schemas.js';
+import { validate as validateSchema } from '../jsonschema.js';
+import { ENGINE_VERSION } from '../version.js';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const fixtureDir = path.join(here, '../schemas/fixtures/loop-compatibility-report');
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const phone = { ...forge, authoritative: true, deviceOsProfile: 'arm64-v8a-android16', distributionFlavor: 'full' };
+
+test('the copied report schema accepts the Fonebrew valid fixtures and rejects the invalid ones (contains/maxItems are enforced)', () => {
+  for (const f of fs.readdirSync(path.join(fixtureDir, 'valid'))) assert.deepEqual(validateSchema(loopCompatibilityReportSchema, readJson(path.join(fixtureDir, 'valid', f))), [], f);
+  const invalid = fs.readdirSync(path.join(fixtureDir, 'invalid'));
+  assert.equal(invalid.length, 3);
+  for (const f of invalid) assert.ok(validateSchema(loopCompatibilityReportSchema, readJson(path.join(fixtureDir, 'invalid', f))).length > 0, f);
+  const nine = readJson(path.join(fixtureDir, 'invalid', 'only-9-axes-missing-policy.invalid.json'));
+  assert.ok(validateSchema(loopCompatibilityReportSchema, nine).some((e) => e.keyword === 'minItems' || e.keyword === 'contains'));
+  const eleven = readJson(path.join(fixtureDir, 'valid', 'all-compatible-valid.json')); eleven.axisOutcomes.push({ ...eleven.axisOutcomes[0] });
+  assert.ok(validateSchema(loopCompatibilityReportSchema, eleven).some((e) => e.keyword === 'maxItems'), 'an eleventh axis is refused');
+});
+
+test('compatibilityReport emits the schema shape on a phone profile: ten axes, a cache key, digests, a deterministic reportId', async () => {
+  const d = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['fb.repo.read'] }), slotNode('o', 'MODEL_INFERENCE', 'zzz', { config: { optional: true, name: 'o' } })], { bindingSlots: [{ slotId: 'm', kind: 'MODEL', required: true }] });
+  const p = profileFromServers({ ...phone, models: false });
+  const r = await compatibilityReport(d, p, { now: '2026-12-09T12:00:00Z' });
+  assert.deepEqual(validateSchema(loopCompatibilityReportSchema, r), []);
+  assert.deepEqual(r.axisOutcomes.map((a) => a.axis), COMPAT_AXES);
+  assert.equal(r.overallOutcome, 'BLOCKED'); assert.equal(r.outcome, 'BLOCKED'); assert.equal(r.phoneAuthoritative, true); assert.equal(r.preview, undefined);
+  for (const a of r.axisOutcomes) {
+    assert.ok(a.reason.length > 1, a.axis);
+    if (a.outcome !== 'COMPATIBLE') assert.ok(REMEDIATION_TYPES.includes(a.remediationType), a.axis);
+    for (const f of a.findings) assert.match(f.code, /^LOOP-[A-Z]+-[0-9]{3}$/);
+  }
+  assert.equal(r.cacheKey.engineVersion, '1.1.0'); assert.match(r.cacheKey.packageDigest.digestHex, /^[0-9a-f]{64}$/); assert.deepEqual(r.cacheKey.packageDigest, r.packageDigest);
+  assert.equal(r.evaluatedAtUtc, '2026-12-09T12:00:00.000Z');
+  const again = await compatibilityReport(d, p, { now: new Date('2026-12-09T12:00:00Z') });
+  assert.equal(again.reportId, r.reportId); assert.match(r.reportId, /^compat_[0-9a-f]{32}$/);
+  const capped = await compatibilityReport(d, profileFromServers({ ...phone, models: false, capabilities: [...phone.capabilities, 'fb.repo.read'] }), { now: '2026-12-09T12:00:00Z' });
+  assert.notDeepEqual(capped.cacheKey.capabilityInventoryDigest, r.cacheKey.capabilityInventoryDigest, 'a new capability changes the cache key (§10)');
+  assert.notEqual(capped.reportId, r.reportId);
+  assert.deepEqual((await compatibilityReport(d, p, { now: 0, reportId: 'mine' })).reportId, 'mine');
+});
+
+test('a report from a non-phone profile is a preview: it says so and does not validate as an authoritative report (§6)', async () => {
+  const r = await compatibilityReport(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')]), forge, { now: 0 });
+  assert.equal(r.phoneAuthoritative, false); assert.equal(r.preview, true);
+  assert.deepEqual(validateSchema(loopCompatibilityReportSchema, r).map((e) => e.path), ['/phoneAuthoritative']);
+  assert.equal(profileFromServers({ app: 'a', categories: [], slots: [] }).authoritative, false);
+});
+
+test('profileFromServers defaults the engine version to ENGINE_VERSION, not a literal (consumers-09)', () => {
+  assert.equal(profileFromServers({ app: 'a', categories: [], slots: [] }).engineVersion, ENGINE_VERSION);
+  assert.equal(evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { minEngineVersion: ENGINE_VERSION }), { ...forge, engineVersion: undefined }).outcome, 'COMPATIBLE');
+  assert.throws(() => evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')]), { ...forge, engineVersion: '1.0' }), TypeError);
+});
+
+test('fb-engine-range-1: comparators joined by whitespace; the Kotlin >=A.B.C <D.E.F shapes parse; nothing else does', () => {
+  assert.deepEqual(parseEngineRange('>=1.0.0 <2.0.0'), [{ op: '>=', version: [1, 0, 0] }, { op: '<', version: [2, 0, 0] }]);
+  assert.deepEqual(parseEngineRange('>=1.0.0<2.0.0'), parseEngineRange(' >=1.0.0   <2.0.0 '));
+  assert.deepEqual(parseEngineRange('1.2.3'), [{ op: '=', version: [1, 2, 3] }]);
+  for (const bad of ['', ' ', '^1.0.0', '~1.0.0', '1.x', '1.0.0 || 2.0.0', '1.0.0 - 2.0.0', '>= 1.0.0', '1.0.0-beta', '1.0', 'v1.0.0', null, 7]) assert.equal(parseEngineRange(bad), null, String(bad));
+  assert.equal(satisfiesEngineRange('1.5.0', parseEngineRange('>=1.0.0 <2.0.0')), true);
+  assert.equal(satisfiesEngineRange('2.0.0', parseEngineRange('>=1.0.0 <2.0.0')), false);
+  assert.equal(satisfiesEngineRange('1.10.0', parseEngineRange('>1.9.0')), true, 'numeric, not string, comparison');
+});
+
+test('deviceOsProfile must not re-identify one device (Fonebrew adversarial fixture, §8)', async () => {
+  const adv = readJson(path.join(fixtureDir, 'adversarial', 'device-profile-looks-reidentifying.adversarial.json'));
+  assert.ok(deviceOsProfileIssue(adv.cacheKey.deviceOsProfile));
+  assert.equal(deviceOsProfileIssue('arm64-v8a-android16-highend-unified-ram'), null);
+  await assert.rejects(compatibilityReport(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')]), { ...phone, deviceOsProfile: adv.cacheKey.deviceOsProfile }), TypeError);
+});
+
+test('D4: the ratified LOOP-COMPAT names map to numbered codes that agree with the proposed v1.1 registry fragment', () => {
+  const reg = readJson(path.join(here, '../../../contracts/loops/loop-validation-rules.v1.1-compat.proposed.json'));
+  assert.equal(reg.status, 'PROPOSED');
+  assert.deepEqual(Object.fromEntries(reg.rules.map((x) => [x.alias, x.code])), { ...COMPAT_CODES });
+  const v1 = readJson(path.join(here, '../schemas/registries/loop-validation-rules.v1.json'));
+  for (const c of Object.values(COMPAT_CODES)) assert.ok(!v1.rules.some((x) => x.code === c), `${c} must not reuse a v1 code`);
+  const r = evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['fb.repo.read'] })]), forge);
+  assert.equal(r.findings[0].code, 'LOOP-COMPAT-CAPABILITY'); assert.equal(r.findings[0].registryCode, 'LOOP-COMPAT-006'); assert.equal(r.findings[0].axis, 'CAPABILITY');
+  assert.deepEqual(r.axisOutcomes.find((a) => a.axis === 'CAPABILITY').findings.map((f) => [f.code, f.alias]), [['LOOP-COMPAT-006', 'LOOP-COMPAT-CAPABILITY']]);
 });
