@@ -1,0 +1,68 @@
+{
+  "id": "packageScan/wp05-fixture-inventory-case-collision",
+  "kind": "packageScan",
+  "status": {
+    "js": "pass",
+    "jvm": "xfail:WP-17"
+  },
+  "input": {
+    "mode": "package",
+    "document": {
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "packageIdentity": {
+          "loopId": "loop-fb-notes-sync",
+          "semanticVersion": "1.0.0"
+        },
+        "capabilityRequests": [],
+        "compatibilityDeclaration": {
+          "engineVersionRange": ">=1.0.0 <2.0.0"
+        },
+        "packageInventory": [
+          {
+            "path": "definition.json",
+            "byteLength": 2048,
+            "sha256": "9c1a5e3f9c1a5e3f9c1a5e3f9c1a5e3f9c1a5e3f9c1a5e3f9c1a5e3f9c1a5e3f",
+            "classification": "semanticFile"
+          },
+          {
+            "path": "schemas/Input.JSON",
+            "byteLength": 512,
+            "sha256": "3f5e1a9c3f5e1a9c3f5e1a9c3f5e1a9c3f5e1a9c3f5e1a9c3f5e1a9c3f5e1a9c",
+            "classification": "semanticFile"
+          },
+          {
+            "path": "schemas/input.json",
+            "byteLength": 511,
+            "sha256": "7b2c4d6e7b2c4d6e7b2c4d6e7b2c4d6e7b2c4d6e7b2c4d6e7b2c4d6e7b2c4d6e",
+            "classification": "semanticFile"
+          }
+        ],
+        "packageContentDigest": {
+          "algorithm": "SHA-256",
+          "digestHex": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+          "byteLength": 90
+        }
+      }
+    }
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "/manifest/packageInventory/2/path",
+        "nonDismissible": false,
+        "class": "duplicate-normalized-path"
+      }
+    ]
+  },
+  "notes": "Upstream expected.txt: LOOP-PKG-003 duplicate normalized paths ('schemas/Input.JSON' vs 'schemas/input.json'); the second entry is the one reported.",
+  "source": "android-ide-core fixtures/loops/loop-package-manifest/adversarial/inventory-case-collision-duplicate-path (a7e64b1)",
+  "findings": [
+    "parity-08",
+    "designer-10",
+    "consumers-07"
+  ]
+}

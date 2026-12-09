@@ -16,3 +16,4 @@ export * from './designer.js';
 export * from './library.js';
 export * from './compat.js';
 export const ENGINE_VERSION = '1.0.0';
+export { scanDefinition, scanPackage, scanText, pathIssues, forbiddenExtension, invisibleClasses, packageShape, LEGACY_PACKAGE_FORMAT, SCAN_PATTERNS, SCAN_PATTERNS_VERSION, DEFAULT_SCAN_LIMITS } from './package-scan.js';
