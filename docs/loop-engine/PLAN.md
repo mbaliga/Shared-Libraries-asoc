@@ -1,4 +1,4 @@
-Plan from the 2026-12-09 adversarial review; owner decisions D1-D10 are open
+Plan from the 2026-12-09 adversarial review. Owner decisions D1-D10 were approved on 2026-12-09 and are recorded, with what is still open for each, in [`DECISIONS.md`](DECISIONS.md). Each work package below carries a status mark (wave 2 integration, branch `claude/loop-engine-wave2`).
 
 # Loop engine: completion and unification plan
 
@@ -218,6 +218,7 @@ Conventions for all packages:
 ### Wave 1 (no dependencies; start in parallel)
 
 **WP-01 Conformance corpus, CI, packaging hygiene.** Repo: shared-libraries-asoc.
+- **Status (2026-12-09, wave 2 integration):** done (wave 1). Left: the `loopConfig` kind still has no vectors; the provisional `SCHEMA` corpus code is not yet a registry code (D4); no Forge corpus runner yet (WP-19), so `forge` statuses that follow `js` are unverified. R10/R19 replay, which had no owner, were done by WP-16.
 - Files: `conformance/loops/README.md`, `conformance/loops/vector.schema.json`, `conformance/loops/VERSION`, `conformance/loops/{canonicalize,semanticDigest,validate,packageScan,condition,gateway,params,budget,scenario,replay,ledger,loopConfig,compat,roundtrip,progress,editScript,experiment,summary}/` (start with the first eight populated); `web/loop-engine/test/conformance.test.js` (runner with a kind→function registry; an unknown kind fails); `web/loop-engine/version.js`; `package.json` (name, version 1.1.0, exports); `CHANGELOG.md`; `.github/workflows/web-loop-engine.yml` (setup-node 20, `npm test`); README.md and MIGRATION-loop-engine.md corrections (125/143 to the real count, remove "line-for-line", the LoopBudget money claim, the conditions.js→ConditionGatewayPolicy mapping; MIGRATION marked superseded by this plan); `contracts/loops/UPSTREAM.md`.
 - Content:
   - Import Fonebrew's 6 canonicalization golden vectors (05 xfail:WP-02).
@@ -233,6 +234,7 @@ Conventions for all packages:
 - Must not change: engine runtime behaviour.
 
 **WP-02 Canonicalizer and digests.** Repo: shared-libraries-asoc. Files: `web/loop-engine/digest.js`, `validate.js` (only the LOOP-PKG-003 numeric rule), `test/digest.test.js`, vectors `conformance/loops/canonicalize|semanticDigest/*`.
+- **Status (2026-12-09, wave 2 integration):** done (wave 1). Left: the packageContentDigest tuple form awaits ratification; fixture valid/01 (cost 0.05) still fails until the D2 contract amendment (`validate/wp02-fixture-valid-01` xfail D2). The six Forge built-in digests are now pinned outside the corpus (`test/forge-builtins.test.js`, D5).
 - Split `canonicalize(value)` (NFC keys and strings, sort on the NFC key, reject non-integer numbers with `CanonicalizationError{code:'LOOP-PKG-003', path}`, keep x/y) from `semanticDigest(def)` (strip presentation, layout, x, y, notes, then canonicalize, then SHA-256; returns `{digest, version:'fb-semantic-digest-1'}`). Add `packageContentDigest(files)` per floop-container-format.v1.
 - Acceptance:
   - All 6 Fonebrew canonicalization vectors pass byte for byte (05 flips).
@@ -244,6 +246,7 @@ Conventions for all packages:
 - Fixture `valid/01-minimal-linear-loop.json cost.amount 0.05` depends on owner decision D2. Until it is decided, mark the vector xfail with the reason.
 
 **WP-03 Condition grammar and gateway policy.** Repo: shared-libraries-asoc. Files: `conditions.js`, `gateway.js`, `validate.js` (only LOOP-GRAPH gateway rules: an empty condition in `outcomes` is an error; parallel or inclusive gateway markers are refused, see WP-14), tests, vectors `condition/*`, `gateway/*`.
+- **Status (2026-12-09, wave 2 integration):** done (wave 2). 52 vectors flipped to pass, 51 added; the typed half of fb-cond-1 is on the JVM too (WP-17). Left: the unknown-root check is not wired into `validateDefinition` (v2 nodes declare no output-field list).
 - Grammar fb-cond-1, pending owner decision D1 (recommended):
   - the typed expression language plus the Kotlin closed set as sugar with identical meaning: `approved`, `!approved`/`not approved`, `contains(x)`, `contains-ci(x)`, `equals(x)`, `equals-ci(x)`, `startsWith(x)`, `startsWith-ci(x)`, `length>N`, `length<N`, `is-empty`, `is-not-empty`;
   - case-sensitive unless `-ci`; `equals` and `startsWith` trim; length counted in code points; 64 KiB input cap;
@@ -261,6 +264,7 @@ Conventions for all packages:
 - Must not change: the meaning of any expression currently valid in Forge loops.
 
 **WP-04 Runner and driver safety.** Repo: shared-libraries-asoc. Files: `graph-runner.js`, `run-driver.js`, `states.js` (no table changes), tests, vectors `scenario/*` for runtime-01/02/03/09/10/14/15.
+- **Status (2026-12-09, wave 2 integration):** done (wave 1, with the e9249bf rulings on R13, R14 and r3: r3 is refused at preflight by LOOP-GRAPH-004 and its runner-level vectors pass). No WP-04 xfail remains.
 - Liveness: every node visit (passthrough and gateway included) counts against `visitCap = hardCap*4` plus a per-node visit cap. Wall clock and cancellation are checked each iteration, and `checkpoint()` yields a macrotask every 64 hops. `round` counts passthrough visits. validate LOOP-GRAPH-004 rejects cycles made only of passthrough or gateway nodes (that one rule in validate.js; coordinate with WP-03 by giving each its own function).
 - Per-attempt AbortController linked to the run signal, aborted on timeout. Wait up to `graceSeconds` before a retry. A non-settled attempt on an EXTERNAL sideEffectClass ends TARGET_STATE_UNKNOWN; a settled error after dispatch ends FAILED_SIDE_EFFECTS_POSSIBLE. Use the unused `EXTERNAL` set.
 - Retry gating:
@@ -287,6 +291,7 @@ Conventions for all packages:
 - Must not change: the 17-state table, LoopRun schema conformance, or the executor signature `(node, input, ctx)` (only new ctx fields).
 
 **WP-05 Package safety scan.** Repo: shared-libraries-asoc. Files: new `package-scan.js`, `scan-patterns.js`, `test/package-scan.test.js`, vectors `packageScan/*`.
+- **Status (2026-12-09, wave 2 integration):** done (wave 1). Left: `packageScan/fonebrew-inventory-path-traversal` stays xfail (the extra LOOP-PKG-008 warning on manifest paths needs an owner ruling); the patterns are heuristics, not gitleaks. Wired into every import by WP-11.
 - Port LoopPackageCodec's scans, widened per designer-10:
   - a recursive walk of every string in the definition (config, ext and arg values, edge names and conditions, gateway labels, prompts, explanation, readme, licence);
   - 8 MiB size cap;
@@ -301,6 +306,7 @@ Conventions for all packages:
 - Must not change: library.js (wired up in WP-11).
 
 **WP-06 Designer fidelity and missing operations.** Repo: shared-libraries-asoc. Files: `designer.js`, `DESIGNER.md`, `test/designer.test.js`, vectors `editScript/*`.
+- **Status (2026-12-09, wave 2 integration):** partial. Done in wave 1 (fidelity, new ops, PHN-004 grammar, structured findings, 35 editScript vectors). Left: `setBudget('cost', {amountMinor})` refused until the D2 amendment (2 editScript vectors xfail D2); `DESIGNER-*` codes not in the registry (D4); no ops for the start/end steps, a node's category or onFailureTerminalState, retargeting an outcome or renaming a node (found by WP-18); editScript is `xfail:WP-20` on the JVM.
 - Wires carry the original `edgeId`, `gatewayId`, outcome label and priority. Gateways are modelled explicitly in the draft (`exhaustive`, default, ordered outcomes).
 - toDefinition starts from the existing verificationPolicy and terminalStateMapping and only adds or removes entries for added or removed steps (designer-01). It never touches budgets (designer-08) and never changes requireVerificationForSuccess or unverifiedSuccessAllowed implicitly.
 - `connect` refuses a second plain exit (it returns `{needsCondition:true}`) (designer-05).
@@ -321,6 +327,7 @@ Conventions for all packages:
 - Must not change: the exported names used by Forge (`openDraft`, `addStep`, `connect`, `setWire`, `toDefinition`, `createHistory`, `validateLoop`); keep their signatures, extending return values only.
 
 **WP-07 Compatibility evaluator.** Repo: shared-libraries-asoc. Files: `compat.js`, tests, vectors `compat/*`.
+- **Status (2026-12-09, wave 2 integration):** done in JS (wave 2; 37 compat vectors). Left: axes EXECUTION_TARGET, DEVICE, RESOURCE and POLICY are reported `evaluated:false`; MODEL_CLASS checks binding only, not capability tags; the D4 numbering LOOP-COMPAT-003..008 is proposed; the contract's section 3/7 wording on engine ranges needs amending (DECISIONS.md D4); no Kotlin port (compat vectors `xfail:WP-17` on the JVM).
 - Emit the `loop-compatibility-report.schema.json` shape (reportId, packageDigest, axisOutcomes, cacheKey, evaluatedAtUtc).
 - Engine out of range gives BLOCKED with remediation UPDATE_APP; an unparseable range gives UNSUPPORTED.
 - Read both `def.minEngineVersion`/`maxEngineVersion` and a manifest `engineVersionRange`.
@@ -329,6 +336,7 @@ Conventions for all packages:
 - Acceptance: the compat vectors (definition + profile → per-axis outcome) pass; the schema validates the report.
 
 **WP-08 Fonebrew safety fixes (independent of the migration).** Repo: android-ide-core. Files:
+- **Status (2026-12-09, wave 2 integration):** not tracked in this repository (android-ide-core).
 - `domain/loop/LoopInstallationDriver.kt` (signatureRef gives IMPORTED_SIGNED_UNVERIFIED);
 - `LoopImportPresenter.kt` (expectedDigest from the transfer source or skipped with a stated reason, never `Digest.of(packageBytes)` against itself; receipt fills validationFindings and rulesetVersion);
 - `LoopPackageCodec.kt` (recompute each inventory sha256 and packageContentDigest over the carried bytes; scan every ext value, edge name and condition);
@@ -343,6 +351,7 @@ Conventions for all packages:
 - Must not change: the legacy read of the `https://aarso.dev/bpmn` namespace and the `aarso/` layout; binding rules 1-6; on-device default.
 
 **WP-09 Forge hygiene.** Repo: Alloy (forge/). Files:
+- **Status (2026-12-09, wave 2 integration):** not tracked in this repository (Alloy).
 - `tools/vendor-loop-engine.mjs` (write a sha256 manifest into VENDORED.md);
 - new `test_loop_vendor.mjs` (recompute; fail on hand edits);
 - new `test_loop_make.mjs` (run make-loops in memory and deep-equal loops/*.loop.json), then regenerate the 4 stale asoc-* loops;
@@ -356,6 +365,7 @@ Conventions for all packages:
 - Must not change: src/loop content (hand edits are forbidden), STYLE.md conventions (labels, `i` tips), no network calls.
 
 **WP-10 Kotlin `:loop-engine` scaffold and contracts.** Repo: shared-libraries-asoc. Files: `loop-engine/build.gradle.kts`, `settings.gradle.kts`, README module table, `.github/workflows/ci.yml` (`:loop-engine:test`), `loop-engine/src/main/kotlin/com/asystemofcells/loop/contracts/*` (moved copies of LoopRuntimeContracts and the v2 definition types), `.../json/MiniJson.kt`, `.../canon/Canonical.kt` and `Digest.kt`, and `loop-engine/src/test/.../ConformanceTest.kt`. The JVM corpus runner reads `../conformance/loops`, implements kinds `canonicalize` and `semanticDigest`, and lists every other kind as `notYetImplemented` (a failure unless the vector status is xfail for Kotlin: vectors carry `"surfaces": {"js": "pass", "jvm": "xfail:WP-17"}`).
+- **Status (2026-12-09, wave 2 integration):** done (wave 1). The Gradle version is now tied to ENGINE_VERSION (1.2.0, wave 2). Left: JDK 17's Normalizer is Unicode 13; Fonebrew typealiases and pin bump are WP-20.
 - Acceptance: CI runs `:loop-engine:test`; all canonicalize and semanticDigest vectors pass on the JVM and produce the same bytes and digests as JS.
 - Must not change: other modules; Fonebrew (no pin bump yet).
 - Note: the vector status field becomes per surface. WP-01 defines it that way from the start: `status: {js, jvm, forge}`.
@@ -363,6 +373,7 @@ Conventions for all packages:
 ### Wave 2
 
 **WP-11 Library and import pipeline.** Depends on WP-02, WP-05, WP-06, WP-07. Repo: shared-libraries-asoc. Files: `library.js`, new `lineage.js`, tests, vectors `roundtrip/*` (library part).
+- **Status (2026-12-09, wave 2 integration):** done in JS (wave 2; library-02/03/04/08 repros pass, DEGRADED kept, `roundtrip` op `library`). Left: no binding or authority-grant stage (grants empty, simulation NOT_RUN, signatures UNSIGNED); the activation receipt is not checked against loop-activation-receipt.schema.json (not copied); `record()` does not yet delegate to `runs.js`; Forge's `test_loop_library.mjs`, read-only UI and lifecycle calls are WP-19.
 - Import stages per LOOP_IMPORT_ACTIVATION_CONTRACT §3:
   1. parse with size cap;
   2. scan (WP-05), all-or-nothing;
@@ -388,6 +399,7 @@ Conventions for all packages:
 - Must not change: the `asoc.loops` read path, or the built-in read-only rule.
 
 **WP-12 Package codec, BPMN and the legacy BpmnGraph mapper.** Depends on WP-02, WP-05, WP-03. Repo: shared-libraries-asoc. Files: new `package.js`, `bpmn.js`, `xml.js` (minimal, DOCTYPE/ENTITY-rejecting, namespace-aware parser and writer), `bpmngraph.js`; `library.js` (only an `importAny(text, name)` dispatcher that routes by sniffing, plus `exportPackage`; coordinate with WP-11 by adding a separate function at file end); tests; vectors `roundtrip/*`.
+- **Status (2026-12-09, wave 2 integration):** done in JS (wave 2). Left: `loop-package-manifest.schema.json` and `floop-container-format.v1.json` are not copied (the codec checks the manifest in code); `roundtrip/wp12-package-fonebrew-valid-01` waits for the D2 fixture amendment; the Kotlin codec ops (42 roundtrip vectors) are a WP-17 follow-up.
 - `.floop.json` read and write with a v2 definition.json, manifest, inventory and packageContentDigest.
 - Legacy Fonebrew `.floop.json` whose definition is a BpmnGraph maps to v2 through `bpmngraph.js`:
   - label sugar approve/approved/yes becomes `approved`, refine/reject/no becomes `!approved`;
@@ -405,6 +417,7 @@ Conventions for all packages:
 - Must not change: no XML library dependency; the browser and Node both work.
 
 **WP-13 Money model, budgets, pricing, ledger.** Depends on WP-04. Repo: shared-libraries-asoc. Files: new `budget.js`, `pricing.js`; `graph-runner.js` (only budget call sites: effectiveLimits, budgetStop, usage accumulation, post-step check, wall deadline); `ledger.js`; `run-driver.js` (LoopRun gains `usage {tokensIn, tokensOut, cost: Money|unknown, toolCalls, steps, tierSplit}` if loop-run.schema allows additional properties, else under `outputs.usage`); tests; vectors `budget/*`, `ledger/*`.
+- **Status (2026-12-09, wave 2 integration):** runtime done (wave 2; JS and JVM). Left: the D2 contract half (schema `cost.amountMinor`, fixture valid/01, designer, AMENDMENTS entry for `budgets.rounds` and stop reasons); Forge's executors that make no model call must report usage or a tier before Forge re-vendors (11 Forge tests, WP-19); 3 of 17 MoneyBudgetTest presenter cases are only partly covered.
 - Money: `{amountMinor, currency}` per owner decision D2. The definition budget is read from `cost.amountMinor` if present, else legacy `cost.amount` (an integer in major units, or a decimal string) converted to minor by the ISO 4217 exponent.
 - Executors report usage `{tokensIn, tokensOut, tier: 'cloud'|'on-device', provider, model, measured: bool, cost?: Money}`. Without an explicit cost, pricing.js prices it from PricingBook entries marked `explicit`; the fallback gives `{unknown, placeholder}`.
 - With a money cap set, Unknown or NotMeasured cost stops STOPPED_BUDGET / BUDGET_COST_EXHAUSTED with detail "cost unknown".
@@ -425,6 +438,7 @@ Conventions for all packages:
 - Must not change: Forge still runs. Old `reportUsage({cost:number})` is accepted as `Money` in the definition currency, with a deprecation warning, until WP-19.
 
 **WP-14 Fork/join and bounded subloops.** Depends on WP-04 (and WP-13 for budget carve-out; can start on WP-04 and rebase). Repo: shared-libraries-asoc. Files: `graph-runner.js` (token-based scheduler region), new `subloop.js`, `validate.js` (gatewayType rules), tests, vectors `scenario/*` (fork/join).
+- **Status (2026-12-09, wave 2 integration):** done (wave 2; JS and JVM). Left: a Fonebrew amendment for LOOP-VALIDATE-NO-CONCURRENCY and the proposed schema properties (D7); designer and compat operations for `gatewayType` and `subloop` (designer-12); Distiller emitting v2 forks (WP-20/WP-21); subloop child events are not mapped to RunProgress; per-split `maxParallel`, fixed branch shares.
 - `GatewayDefinition.gatewayType: 'EXCLUSIVE'|'PARALLEL'|'INCLUSIVE'` (additionalProperties; ratify via D7).
 - A parallel split dispatches all branches with bounded concurrency (`maxParallel`, default 4) and a per-branch budget reservation. A join waits for all incoming tokens. An inclusive split takes every matching outcome, and an inclusive join waits for the activated set.
 - BOUNDED_SUBLOOP and EMBEDDED_SUBLOOP run a child runner with a depth counter (fail at maxRecursionDepth) and a child budget carved from the parent's remaining budget. Child usage is charged to the parent, and the child terminal state is mapped through the node mapping (runtime-11). Authority is not inherited.
@@ -435,6 +449,7 @@ Conventions for all packages:
 - Owner decision D7 can defer this. If deferred, WP-03's refusal stands and templates use sequential fan-out.
 
 **WP-15 Experiments.** Depends on WP-13. Repo: shared-libraries-asoc. Files: new `experiment.js`, `replay.js` (add `replayWhatIf`, and include usage in `compareRuns` drift), new schema `contracts/loops/loop-experiment.schema.json` (owner-ratified via D8; until then engine-local under `web/loop-engine/schemas/`), tests, vectors `experiment/*`.
+- **Status (2026-12-09, wave 2 integration):** done in JS (wave 2; 35 experiment vectors, the D8 record contract PROPOSED). Left: no Kotlin port; no wall-clock pre-flight estimate; the cap holds only while attempts stay within their estimates (overruns are reported); Forge must clamp `max_tokens` to `ctx.remaining` (WP-19).
 - `runExperiment({arms:[{id, definition|loopRef+digest, params, binding, budget?}], trials, totalBudget, perArmBudget?, concurrency, stopRule: 'exhaust'|'early-winner', metrics})`. One shared budgetPool across all runs; remaining arms are cancelled when the pool cannot cover the next reservation.
 - The result has, per arm: runs (LoopRun ids), pass rate, verifier pass rate, cost (measured, unknown count), tokens, latency p50/p95, mean and interval of score. It also has the winner or "no clear winner" (non-overlapping intervals or a pass-rate difference with n), total spend against the cap, and per-arm real terminal states (never synthesised).
 - `replayWhatIf(def, recording, {budget})` returns `{wouldStopAt: stepIndex, dimension, spendAtStop}` without raising divergence (analytics-13).
@@ -445,6 +460,7 @@ Conventions for all packages:
   - a deterministic seed for arm order gives reproducible vectors.
 
 **WP-16 Run records, analytics, summary, progress events.** Depends on WP-13. Repo: shared-libraries-asoc. Files: new `runs.js`, `summary.js`, `progress.js`; `graph-runner.js` (only `ctx.delta(text)` emitting `step:delta` and a mapping of emit names to RunProgress v1); vendored `loop-run-summary.schema.json` into `web/loop-engine/schemas` via `tools/embed-schemas.mjs`; tests; vectors `progress/*`, `summary/*`.
+- **Status (2026-12-09, wave 2 integration):** done in JS (wave 2; progress, summary, RunRecord and replay of failed runs: R10/R19 pass). Left: `aggregateCostUsd` needs a D2 amendment to carry Money; the bucketing and ratio version ids are local; a stop by a shared budget pool is not replayed; no Kotlin port of progress or summary; `LoopResultShare` is WP-22.
 - RunRecord: runId, loopId, semanticVersion, semanticDigest, paramsHash, limits, runState, terminal category, usage by dimension with measured/estimated/placeholder flags, per-step `{nodeId, tier, tokens, cost+provenance, latency, attempts}`, experimentId and armId.
 - `RunStore` interface `{put, get, list(filter), migrate(legacyRows)}` with a memory implementation and a localStorage implementation (for browsers).
 - Aggregations: per loop and version, per node, per model, per arm, over time; p50/p95 latency; pass rate; cost per verified success. Export as JSON and CSV.
@@ -457,12 +473,14 @@ Conventions for all packages:
   - aggregations are pinned by vectors.
 
 **WP-17 Kotlin engine port onto v2.** Depends on WP-10, WP-03, WP-04, WP-13 (and WP-12, WP-14, WP-16 for those kinds; land incrementally, one PR per kind group). Repo: shared-libraries-asoc `loop-engine/`.
+- **Status (2026-12-09, wave 2 integration):** partial (wave 2). The runtime is ported onto v2 (conditions, gateways, validation, budgets, pricing, scan, ledger, egress, runner and driver with fork/join and subloops, the BpmnGraph mapper) and WP-17b gives JS the egress preflight. The JVM passes 412 of 608 vectors. Left: the codec ops (`package`, `decode`, `bpmn`, `bpmnRead`, `importAny`), compat, experiment, summary and progress kinds; editScript waits for WP-20. Verified with the local JDK only; the CI lane has not run on this branch yet.
 - Kotlin implementations of conditions, gateway, validate (all JS rule codes), budget and pricing (keeping StepCost semantics, now shared), GraphRunner and LoopRunDriver over v2 (full state machine: WAITING_USER, SUSPENDED, retries, timeouts, verifiers, real attempt timestamps), package and scan (shared pattern data), Bpmn and the BpmnGraph mapper, the ledger projection, the progress codec, the summary, the TYPED_TOOL egress preflight (RunPlan semantics) as a shared capability preflight.
 - Acceptance: every corpus vector passes with `jvm: pass`; no Kotlin-only kinds remain except Android adapters.
 - Must not change: stdlib, java.time and coroutines only; no org.json.
 - Mirror: the RunPlan egress preflight must also be added to JS (`run-driver.js` PREFLIGHT `toolPlan` hook) in a small companion PR, WP-17b, so both surfaces have it (runtime-16, parity-09).
 
 **WP-18 Studio on the designer.** Depends on WP-06, WP-11. Repo: shared-libraries-asoc. Files: `web/loop-studio/studio.js`, `demo.html`, `README.md`; `test/studio-ops.test.js` rewritten as designer-based tests.
+- **Status (2026-12-09, wave 2 integration):** done with regressions noted (wave 2). The studio has no edit ops of its own. Left: no designer ops for start/end steps, category, onFailureTerminalState, retarget or rename (shown read-only); import and export still use `importLoops`/`exportLoops` (switching to WP-12's async `importAny`/`exportPackage` changes the studio's sync import API, a follow-up); the other FB-RAT-WEB-001 regions; the phone palette overlap.
 - Delete studio.js's addNode, deleteNode, connect, renameNode and setOutcome ops; route through designer.js with kinds registered from the eight categories. Import and export go through `library.importAny` and `exportPackage` (WP-12, if merged; else importLoops).
 - Add search and a minimap only if cheap; the other FB-RAT-WEB-001 regions are listed as not done.
 - Acceptance: the studio has no own edit ops (grep); an `asoc.loops` bundle import yields loops, not `S.def = {format, loops}`; a raw invalid JSON is rejected with findings.
@@ -470,6 +488,7 @@ Conventions for all packages:
 ### Wave 3
 
 **WP-19 Forge adoption.** Depends on WP-11, WP-12, WP-13, WP-15, WP-16 (WP-14 optional). Repo: Alloy. One milestone PR, or split into 19a (engine use) and 19b (UI). Files: re-vendor `src/loop/*`; `src/design-loop.js`; `src/loop-library.js`; `src/loop-pane.js`; `src/loop-canvas.js`; `src/loop-activity.js`; `src/loops-page.js`; `tools/vendor-loop-engine.mjs` (copy the conformance corpus); `test_loop_conformance.mjs`; existing `test_loop*.mjs` and `test_ui_loop*.mjs` updated.
+- **Status (2026-12-09, wave 2 integration):** not started.
 - design-loop.js:
   - delete `usageOf`, `est` and `prices{inPerM,outPerM}`; executors report usage `{tokensIn, tokensOut, tier:'cloud', provider, model, measured}`, and Forge prices it with a PricingBook built from the user's price settings (converted to minor per 1k);
   - with no prices and a cost cap, the run refuses to start with a clear message, or the user removes the cap;
@@ -492,6 +511,7 @@ Conventions for all packages:
 - Must not change: the forge/loops files' loopIds; existing users' localStorage rows (migrated, not dropped).
 
 **WP-20 Fonebrew consumes `:loop-engine`.** Depends on WP-17 and WP-12. Repo: android-ide-core (plus the shared-libraries pin). Files: `settings.gradle.kts` (substitution for `com.asystemofcells:loop-engine`), `core-engine/build.gradle.kts`, submodule pin bump, `domain/loop/*` replaced by typealiases and adapters per §2.4, `data/LoopStore.kt` (write a v2 `definition` column, read legacy `bpmn` through the mapper), `LoopSyncRepo.kt` (sync `.floop.json`, still read `.bpmn` and `aarso/`), ledger and run-log adapters, ui/loops presenters pointed at shared RunProgress/RunSummary, `docs/STATE.md` and CLAUDE.md line 119-121 updated ("Loops run on the shared :loop-engine over LoopDefinition v2; BPMN is import/export").
+- **Status (2026-12-09, wave 2 integration):** not started.
 - Acceptance:
   - Fonebrew CI build-test green;
   - the existing loop tests either pass through the typealiases or are replaced by corpus coverage (with a list in the PR of every deleted Kotlin test and the vector that covers it, so 337 @Tests are accounted for);
@@ -503,8 +523,10 @@ Conventions for all packages:
 ### Wave 4 (gated by owner decisions)
 
 **WP-21 Templates, seeding, distillation topology.** Depends on WP-11, WP-14 (or sequential fan-out if D7 defers fork/join). Repo: shared-libraries-asoc. Files: new `templates.js` with the reference patterns (MoA, self-consistency, reflexion, debate, proposer/critic) as v2 definitions plus `buildTopology(DistilledSpec)`; `library.js` gets `templates()` and a seeding policy per D6; tests run every template end to end under scripted executors within budget. Then Forge's "New loop" uses `templates()` instead of the hard-coded `'asoc.quick-pass'`, and Fonebrew's LoopCatalog seeds from it (small follow-ups in WP-19 and WP-20 or separate PRs).
+- **Status (2026-12-09, wave 2 integration):** not started.
 
 **WP-22 Lineage diff, result sharing, registry client.** Depends on WP-11, WP-16. Repo: shared-libraries-asoc. Files: `lineage.js` (semantic diff with the nine categories plus an authority diff; the LOOP-LINEAGE-002 licence check), `summary.js` `buildResultShare(run, def, {published})`, and a `registry.js` signed-index client only if D9 approves (it is a network component; Alloy forbids backend calls, so it must be off by default and host-injected fetch only). Acceptance: the schemas/loops fixtures for semantic-diff, fork-lineage, result-share and listing/release validate and round-trip.
+- **Status (2026-12-09, wave 2 integration):** not started (the D9 registry client interface itself landed in WP-11).
 
 ### Dependency graph
 
@@ -532,7 +554,9 @@ File hotspots (serialise or rebase carefully):
 
 ## 4. Risks and owner decisions
 
-### Owner decisions needed
+### Owner decisions
+
+All ten were approved on 2026-12-09 with the recommendations below; [`DECISIONS.md`](DECISIONS.md) records them, where each is implemented and what is still open.
 
 - **D1 Condition language.** Kotlin's ConditionEvaluator says "A real expression language is a separate owner decision"; the JS port already made one. Recommendation: ratify `fb-cond-1` = the JS typed expressions plus the Kotlin closed set as sugar, recorded in AMENDMENTS.md and versioned in the definition (`conditionLanguage`).
 - **D2 Money representation in LoopDefinition v2.** The schema says `cost.amount: number` while the frozen canonicalization forbids fractional numbers, and the ratified fixture `valid/01` uses 0.05. Recommendation: an amendment adding `cost.amountMinor` (integer, ISO 4217 minor units). `amount` is accepted on read as integer major units or a decimal string. Writers emit `amountMinor` plus `currency`. Fix fixture 01. The same amendment records `budgets.rounds` and the stop-reason vocabulary (structured dimension; `budget:spend` as an alias of `cost`).

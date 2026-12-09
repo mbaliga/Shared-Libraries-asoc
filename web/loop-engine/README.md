@@ -62,8 +62,10 @@ await replayRun(def, recording);                     // deterministic replay, no
 
 `npm test` runs the engine's unit tests and the shared conformance corpus (`test/conformance.test.js` over
 [`conformance/loops/`](../../conformance/loops/README.md)) with `node --test` (Node 22+ for the test script's glob; the
-engine itself runs on Node 20); at 1.1.0 that is 509 tests, 304 of them the corpus (303 vectors plus the file check;
-240 pass and 63 are known failures on js). CI: `.github/workflows/web-loop-engine.yml`. To refresh the schemas, re-copy them, update
+engine itself runs on Node 20); at 1.2.0 that is 967 tests, 609 of them the corpus (608 vectors plus the file check;
+603 pass and 5 are known failures on js), with 4 skipped unless `ALLOY_FORGE_LOOPS` points at an Alloy `forge/loops`
+checkout (Forge's built-ins are not copied here: owner decision D5, `test/forge-builtins.test.js`). The owner decisions
+D1-D10 behind wave 2 are recorded in [`docs/loop-engine/DECISIONS.md`](../../docs/loop-engine/DECISIONS.md). CI: `.github/workflows/web-loop-engine.yml`. To refresh the schemas, re-copy them, update
 `schemas/SOURCE.md`, then run `node tools/embed-schemas.mjs` (a test fails if `schemas.js` drifts from the JSON).
 
 ## Definition model

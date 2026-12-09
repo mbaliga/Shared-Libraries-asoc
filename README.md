@@ -22,7 +22,7 @@ Cross-app libraries for the constellation. Each module is an independent Maven c
 | `:modelbench` | `com.asystemofcells:modelbench` | pure JVM | Local-model benchmarking domain: TTFT, prompt/decode tok/s, RSS delta, thermal hooks, `modelbench-report.v1` schema. No native code (engine adapters live with the engines). |
 | `:modelbench-ui` | `com.asystemofcells:modelbench-ui` | Android library | Two host-agnostic Compose screens (run list, run detail) over `:modelbench` reports. No material3, no navigation, no mode-reading — the embedding host owns all chrome. No consumer is wired yet. |
 | `:cell-shell-core` | `com.asystemofcells:cell-shell-core` | pure JVM | The platform-neutral maths and state behind `:cell-shell`, for hosts that are not Android. `:cell-shell` does not use it yet. |
-| `:loop-engine` | `com.asystemofcells:loop-engine` | pure JVM | The loop engine's JVM implementation, written against the shared golden vectors in `conformance/loops/` (JS reference: `web/loop-engine`). So far: the loop contracts (LoopDefinition v2, the 17-state `RunState`, `LoopRun`), the fb-loop-canon-1 canonicalizer and the semantic digest. The runtime port is still to come. Coroutines is its only dependency. See [its README](loop-engine/README.md). |
+| `:loop-engine` | `com.asystemofcells:loop-engine` | pure JVM | The loop engine's JVM implementation, written against the shared golden vectors in `conformance/loops/` (JS reference: `web/loop-engine`). It has the loop contracts (LoopDefinition v2, the 17-state `RunState`, `LoopRun`), fb-loop-canon-1 and the digests, and the WP-17 port onto v2: conditions (fb-cond-1), gateways, validation, budgets and money, pricing, the package scan, the ledger, the tool egress preflight, the graph runner and run driver (fork/join, subloops), and the legacy BpmnGraph mapper. Not yet ported: the `.floop.json`/BPMN codec, compatibility, experiments, run summaries and progress (their corpus vectors are `xfail:WP-17` on the JVM). Coroutines is its only dependency. See [its README](loop-engine/README.md). |
 | `kmp-conventions/` | n/a | data + harness | The two ruled Kotlin/Compose pin catalogs and a standalone harness. Nothing applies them yet; see its README. |
 | `packaging/` | n/a | templates | Per-OS packaging templates (Linux, Windows, macOS, iOS/iPadOS, Ubuntu Touch) with a lint script (`python3 -I packaging/lint.py`). Templates only: none is known to build an installer. |
 
@@ -46,7 +46,8 @@ minimal browser editor that runs on it. [`conformance/loops/`](conformance/loops
 corpus every loop-engine implementation runs. [`MIGRATION-loop-engine.md`](MIGRATION-loop-engine.md) is an earlier,
 superseded plan for moving the Kotlin original into a pure-JVM `:loop-engine` module here. The current plan for completing
 and unifying the loop engine (work packages, waves, owner decisions D1-D10) is
-[`docs/loop-engine/PLAN.md`](docs/loop-engine/PLAN.md).
+[`docs/loop-engine/PLAN.md`](docs/loop-engine/PLAN.md), with each package's status; the owner decisions, approved on
+2026-12-09, are recorded in [`docs/loop-engine/DECISIONS.md`](docs/loop-engine/DECISIONS.md).
 
 `local-session-core` is the reserved home for Bocal's local multiplayer/session transport. It is
 not scaffolded here: the concurrent Bocal session remains authoritative, and its implementation
