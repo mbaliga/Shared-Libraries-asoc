@@ -215,7 +215,8 @@ test('the mapped Kotlin refine loop runs on the shared runner the way GraphRunne
   assert.equal(validateDefinition(definition).valid, true);
   let n = 0;
   const executors = { 'proposer-model': async () => 'draft', 'critic-model': async () => (++n < 2 ? 'needs work' : 'APPROVE') };
-  const r = await new GraphRunner({ executors }).run(definition, 'Tighten it.');
+  // WP-13 money is fail-closed: the mapped loop carries a money cap, so the host binds its model steps on-device.
+  const r = await new GraphRunner({ executors, tierOf: () => 'on-device' }).run(definition, 'Tighten it.');
   assert.equal(r.reachedEnd, true);
   assert.deepEqual(r.steps.map((s) => s.role), ['proposer', 'critic', 'proposer', 'critic']);
   assert.equal(r.steps[0].role, 'proposer');
