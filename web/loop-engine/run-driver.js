@@ -8,7 +8,7 @@
    real binding / authority prompt. Every transition is checked against the §9 table (an illegal one throws, mirroring
    Kotlin's RunEvent constructor), and the result is a LoopRun that validates against loop-run.schema.json. */
 
-import { GraphRunner, resolveExecutorKey, effectiveLimits, EXTERNAL_SIDE_EFFECTS } from './graph-runner.js';
+import { GraphRunner, resolveExecutorKey, effectiveLimits, EXTERNAL_SIDE_EFFECTS, ReplayedAttemptError, PolicyBoundaryError, SideEffectsPossibleError, TargetStateUnknownError, TimeoutError, NotDispatchedError, BudgetExhaustedError } from './graph-runner.js';
 import { RecordingGatewayPolicy, ReplayGatewayPolicy, conditionGatewayPolicy } from './gateway.js';
 import { RunLedger } from './ledger.js';
 import { isValidTransition, isTerminal } from './states.js';
@@ -139,6 +139,10 @@ export class LoopRunDriver {
     const ac = new AbortController();
     let decisionWaiter = null; // { resolve, request } while a WAITING_USER decision is pending
     let doneEmitted = false;
+    const decisions = []; // every WAITING_USER decision and how it ended, for the recording (runtime-12)
+    // replay (runtime-12): the recorded run's own stop (wall clock, cancel, decisions, authorize) is replayed, not
+    // re-derived from the live clock or a live host
+    const replayCtl = opts.replay ? makeReplayControl(opts.replay, { cancel: () => handle.cancel('replayed cancellation') }) : null;
 
     const emitEvent = (type, data = {}) => {
       // anything after 'done' (an abandoned attempt that still emits or reports usage) is not part of the run: it is
@@ -190,10 +194,13 @@ export class LoopRunDriver {
         const stopped = new Promise((resolve) => { if (!signal) return; if (signal.aborted) resolve('stopped'); else signal.addEventListener('abort', () => resolve('stopped'), { once: true }); });
         emitEvent('decision', { ...request });
         let d;
-        if (opts.onDecision) {
-          d = await Promise.race([answer, stopped, Promise.resolve().then(() => opts.onDecision({ ...request })).then((x) => (typeof x === 'string' ? x : x?.action), () => 'fail')]);
+        const onDecision = replayCtl ? replayCtl.onDecision : opts.onDecision;
+        if (onDecision) {
+          d = await Promise.race([answer, stopped, Promise.resolve().then(() => onDecision({ ...request })).then((x) => (typeof x === 'string' ? x : x?.action), () => 'fail')]);
         } else d = await Promise.race([answer, stopped]);
         decisionWaiter = null;
+        const outcome = cancelRequested || d === 'cancelled' ? 'cancelled' : d === 'stopped' ? 'stopped' : d === 'retry' ? 'retry' : 'fail';
+        decisions.push({ nodeId: request.nodeId, kind: request.kind, attempt: request.attempt ?? null, action: outcome });
         if (cancelRequested || d === 'cancelled') return 'cancelled';
         if (d === 'stopped') {
           if (entered) enter('RUNNING', `No decision at '${request.nodeId}' before the wall-clock budget ran out.`, request.nodeId, { decisionKind: request.kind, decision: 'NOT_SUPPLIED' });
@@ -265,9 +272,10 @@ export class LoopRunDriver {
       const done = (terminalReason, res, extra) => {
         const run = build(terminalReason, res, extra);
         let recording = null;
-        try { recording = recorder && res ? makeRecording(digest?.digest ?? UNKNOWN_DIGEST, opts, objective, res, recorder) : null; } catch { recording = null; }
+        try { recording = recorder && res ? makeRecording(digest?.digest ?? UNKNOWN_DIGEST, opts, objective, res, recorder, decisions) : null; } catch { recording = null; }
         const out = { run, result: res, ledger, recording, handle };
-        emitEvent('done', { runState: state, terminalReason });
+        // RunProgress v1 run_finished (WP-16) reads the runner's stop alongside the §9 state
+        emitEvent('done', { runState: state, terminalReason, stoppedBecause: res?.stoppedBecause ?? terminalReason?.detail ?? null, reachedEnd: !!res?.reachedEnd, stepCount: res ? res.steps.length : 0, elapsedMs: res?.elapsedMs ?? 0 });
         return out;
       };
       const cancelBeforeRun = (detail) => {
@@ -287,7 +295,7 @@ export class LoopRunDriver {
         if (!report.valid) problems.push(...report.findings.filter((f) => f.severity === 'ERROR').map((f) => `${f.code}: ${f.message}`));
         const missing = Params.missing(def, objective, params);
         if (missing.length) problems.push(`Missing params: ${missing.join(', ')}`);
-        const execs = opts.replay ? replayExecutors(def, opts.replay) : this.executors;
+        const execs = opts.replay ? replayExecutors(def, opts.replay, replayCtl) : this.executors;
         for (const n of def.nodes || []) if (!n.config?.passthrough && !resolveExecutorKey(n, execs)) problems.push(`No executor bound for node '${n.nodeId}'`);
         emitEvent('preflight', { findings: report.findings, missing });
         if (problems.length) {
@@ -318,15 +326,16 @@ export class LoopRunDriver {
         userInterventions.push({ interventionId: 'int_authority', occurredAtUtc: iso(now()), kind: 'AUTHORITY_GRANT_APPROVED' });
         enter('READY', 'Ready to run.');
         enter('RUNNING', 'Execution started.');
+        if (replayCtl) replayCtl.started();
 
         // --- run
         const policy = opts.replay ? new ReplayGatewayPolicy(opts.replay.gateways, this.gatewayPolicy) : this.gatewayPolicy;
         recorder = new RecordingGatewayPolicy(policy);
-        const runner = new GraphRunner({ executors: execs, gatewayPolicy: recorder, tokenCounter: opts.replay ? null : this.tokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs, pricingBook: opts.pricingBook || this.pricingBook || null, tierOf: opts.replay ? null : (opts.tierOf || this.tierOf || null) });
+        const runner = new GraphRunner({ executors: execs, gatewayPolicy: recorder, tokenCounter: replayCtl ? replayCtl.tokenCounter : this.tokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs, pricingBook: opts.pricingBook || this.pricingBook || null, tierOf: replayCtl ? replayCtl.tierOf : (opts.tierOf || this.tierOf || null) });
         result = await runner.run(def, objective, {
-          hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: opts.authorize || null,
-          onStep: opts.onStep || null, emit: (t, d) => emitEvent(t, d), visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null,
-          idempotencyKeyBase: runId, budgetPool: opts.budgetPool || null,
+          hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: replayCtl ? replayCtl.authorize : (opts.authorize || null),
+          onStep: opts.onStep || null, emit: (t, d) => { emitEvent(t, d); if (replayCtl) replayCtl.onEmit(t, d); }, visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null,
+          idempotencyKeyBase: runId, budgetPool: opts.budgetPool || null, replayWall: replayCtl ? replayCtl.wallSignal : null,
         });
         const stop = result.stop;
         const detail = result.stoppedBecause;
@@ -381,7 +390,8 @@ export class LoopRunDriver {
   }
 }
 
-function makeRecording(digest, opts, objective, result, recorder) {
+function makeRecording(digest, opts, objective, result, recorder, decisions = []) {
+  const stop = result?.stop || {};
   return {
     format: 'loop-recording/1', definitionDigest: digest, objective, params: opts.params || {},
     steps: (result?.steps || []).map((s) => ({
@@ -391,24 +401,148 @@ function makeRecording(digest, opts, objective, result, recorder) {
     })),
     gateways: recorder.recorded, stoppedBecause: result?.stoppedBecause ?? null,
     verifierResults: result?.verifierResults ?? {},
+    // runtime-12: every attempt with how it ended (the error it raised, a timeout, a cancel or the wall clock cutting it
+    // off, whether it settled), every WAITING_USER decision, the structured stop and the run options that bound it, so a
+    // failed, stopped or cancelled run replays to the same end. Absent in older recordings, which replay as before.
+    attempts: (result?.attempts || []).map((a) => ({
+      nodeId: a.nodeId, attemptNumber: a.attemptNumber, outcome: a.outcome, error: a.error ?? null, endedBy: a.endedBy ?? null, settled: a.settled !== false,
+      usage: a.charge ? { tokensIn: a.charge.tokensIn, tokensOut: a.charge.tokensOut, toolCalls: a.charge.toolCalls, tier: a.charge.tier ?? null, costState: a.charge.cost?.state ?? null, costMinor: a.charge.cost?.minor ?? null, currency: result?.currency ?? null } : null,
+    })),
+    decisions: decisions.map((d) => ({ ...d })),
+    stop: { kind: stop.kind ?? null, reason: stop.reason ?? null, dimension: stop.dimension ?? null, nodeId: stop.nodeId ?? null, state: stop.state ?? null, hook: stop.hook ?? null, message: stop.message ?? null },
+    options: { hardCap: opts.hardCap ?? null, budget: opts.budget ?? null, visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null },
   };
 }
 
-/** Executors that answer from a recording: per node, the recorded outputs in order. Verifier results replay too. */
-function replayExecutors(def, recording) {
+const ERROR_CLASSES = { PolicyBoundaryError, SideEffectsPossibleError, TargetStateUnknownError, TimeoutError, NotDispatchedError };
+/** The recorded error of a failed attempt as an instance of the class the runner reads (failureState, retry gating). */
+function rebuildError(rec) {
+  const r = rec || { name: 'Error', message: 'replayed failure' };
+  let e;
+  if (r.name === 'BudgetExhaustedError') e = new BudgetExhaustedError(r.message, r.dimension);
+  else if (ERROR_CLASSES[r.name]) e = new ERROR_CLASSES[r.name](r.message);
+  else { e = new Error(r.message); e.name = r.name || 'Error'; }
+  if (r.failureClass) e.failureClass = r.failureClass;
+  if (r.code) e.code = r.code;
+  return e;
+}
+
+/**
+ * How a replay ends where the recorded run ended (runtime-12, R10/R19). Executor failures are re-raised by the replay
+ * executors; what did not come from an executor is replayed at the same point of the attempt sequence:
+ *  - a wall-clock stop: the replay's wall budget (runner `replayWall`) expires there, never by the live clock;
+ *  - a cancel: the replay cancels itself there;
+ *  - WAITING_USER decisions: answered from the recording;
+ *  - an authorize refusal or failure, a token-counter failure: the replayed hook refuses or throws there.
+ * "There" is: inside the attempt the stop cut off; else at the decision that the stop ended; else right after the
+ * last recorded attempt (before its error is re-raised, or once its step is recorded); with no attempt, at the start.
+ */
+function makeReplayControl(recording, { cancel }) {
+  const attempts = Array.isArray(recording.attempts) ? recording.attempts : null;
+  const stop = recording.stop || {};
+  const wallAc = new AbortController();
+  const kind = stop.kind === 'budget' && stop.dimension === 'wall' ? 'wall' : stop.kind === 'cancelled' ? 'cancel' : null;
+  let fired = false;
+  const trigger = () => { if (fired || !kind) return; fired = true; if (kind === 'wall') wallAc.abort(); else cancel(); };
+  const decisions = (recording.decisions || []).map((d) => ({ ...d }));
+  const lastDecision = decisions[decisions.length - 1];
+  const total = attempts ? attempts.length : 0;
+  let consumed = 0;
+  const allConsumed = () => attempts != null && consumed >= total;
+  const last = attempts && total ? attempts[total - 1] : null;
+  // the stop ended a pending decision on the last attempt
+  const stopAtDecision = !!(kind && last && lastDecision && (lastDecision.action === 'stopped' || lastDecision.action === 'cancelled') && lastDecision.nodeId === last.nodeId);
+  // the tier each node ran at, so the pre-dispatch "0 means none permitted" rule sees what the live run saw
+  const onDevice = new Map();
+  for (const a of attempts || []) if (a.usage) onDevice.set(a.nodeId, (onDevice.get(a.nodeId) ?? true) && a.usage.tier === 'on-device');
+  for (const s of recording.steps || []) if (s.tier) onDevice.set(s.nodeId, (onDevice.get(s.nodeId) ?? true) && s.tier === 'on-device');
+  return {
+    attempts, wallSignal: attempts ? wallAc.signal : null,
+    started() { if (attempts && total === 0) trigger(); },
+    next(nodeId) {
+      if (!attempts) return null;
+      const i = attempts.findIndex((a, k) => k >= consumed && a.nodeId === nodeId);
+      if (i !== consumed) return null; // out of order, or nothing left: divergence
+      consumed++;
+      return { a: attempts[i], isLast: consumed === total };
+    },
+    /** before the last attempt's error is re-raised */
+    beforeThrow() { if (allConsumed() && !stopAtDecision) trigger(); },
+    /** the last attempt was cut off by the stop */
+    cutOff() { trigger(); },
+    onEmit(type, data) {
+      // the last attempt succeeded: the stop came after its step was recorded
+      if (type === 'node:finished' && allConsumed() && last?.outcome === 'SUCCEEDED' && data?.step?.nodeId === last.nodeId) trigger();
+    },
+    async onDecision(request) {
+      const d = decisions.shift();
+      if (!d || d.nodeId !== request.nodeId) return 'fail';
+      if (d.action === 'stopped' || d.action === 'cancelled') { trigger(); return new Promise(() => {}); }
+      return d.action;
+    },
+    tierOf: (node) => (onDevice.get(node.nodeId) ? 'on-device' : null),
+    authorize: stop.kind === 'policy' && stop.nodeId ? (node) => {
+      if (!allConsumed() || node.nodeId !== stop.nodeId) return true;
+      if (stop.hook === 'authorize') { const prefix = `policy: authorize failed at '${stop.nodeId}': `; throw new Error(String(stop.reason || '').startsWith(prefix) ? stop.reason.slice(prefix.length) : String(stop.reason || 'authorize failed')); }
+      return false;
+    } : null,
+    tokenCounter: stop.hook === 'tokenCounter' ? async (node) => {
+      if (allConsumed() && node.nodeId === stop.nodeId) throw new Error(stop.message || 'token counter failed');
+      return null;
+    } : null,
+  };
+}
+
+/** Executors that answer from a recording. With per-attempt records (runtime-12) every attempt replays as it ended:
+ *  a success returns the recorded output, a failure re-raises the recorded error (timeouts and unsettled attempts
+ *  included), an attempt the stop cut off waits for that stop. An older recording replays the successful steps only. */
+function replayExecutors(def, recording, ctl) {
   const per = new Map();
   for (const s of recording.steps) { if (!per.has(s.nodeId)) per.set(s.nodeId, []); per.get(s.nodeId).push(s); }
   const ex = {};
+  const diverged = (node) => { const e = new Error(`replay: no recorded output left for node '${node.nodeId}'`); e.name = 'ReplayDivergenceError'; return e; };
   for (const n of def.nodes) {
     ex[n.nodeId] = async (node, _input, ctx) => {
+      if (ctl?.attempts) {
+        const got = ctl.next(node.nodeId);
+        if (!got) throw diverged(node);
+        const { a } = got;
+        if (a.outcome === 'SUCCEEDED') {
+          const s = per.get(node.nodeId)?.shift();
+          if (s) { ctx.reportUsage(replayUsage(s)); return s.output; }
+          // a success that never became a step: only the last attempt of a run whose token counter failed after it
+          if (!(got.isLast && ctl.tokenCounter)) throw diverged(node);
+          if (a.usage) ctx.reportUsage(attemptReplayUsage(a.usage));
+          return '';
+        }
+        if (a.usage) ctx.reportUsage(attemptReplayUsage(a.usage));
+        if (a.endedBy) {
+          // cut off by the wall clock or a cancel: wait for that stop (a settled attempt then ends, an unsettled one never does)
+          ctl.cutOff();
+          await new Promise((res) => { if (ctx.signal.aborted) res(); else ctx.signal.addEventListener('abort', () => res(), { once: true }); });
+          if (!a.settled) await new Promise(() => {});
+          const e = new Error('aborted'); e.name = 'AbortError'; throw e;
+        }
+        ctl.beforeThrow();
+        throw new ReplayedAttemptError(rebuildError(a.error), { timeout: a.outcome === 'TIMED_OUT', settled: a.settled });
+      }
       const q = per.get(node.nodeId);
       const s = q && q.shift();
-      if (!s) { const e = new Error(`replay: no recorded output left for node '${node.nodeId}'`); e.name = 'ReplayDivergenceError'; throw e; }
+      if (!s) throw diverged(node);
       ctx.reportUsage(replayUsage(s));
       return s.output;
     };
   }
   return ex;
+}
+
+/** The usage a recorded failed attempt re-reports on replay. */
+function attemptReplayUsage(u) {
+  const out = { tokensIn: u.tokensIn ?? undefined, tokensOut: u.tokensOut ?? undefined, toolCalls: u.toolCalls ?? undefined };
+  if (u.tier) out.tier = u.tier;
+  if (u.costState === 'priced' && Number.isSafeInteger(u.costMinor) && u.currency) out.cost = { amountMinor: u.costMinor, currency: u.currency };
+  else if (u.costState === 'unknown' || u.costState === 'not-measured') out.measured = false;
+  return out;
 }
 
 /** The usage a recorded step re-reports on replay. A WP-13 recording carries the money outcome (tier, measured Money,

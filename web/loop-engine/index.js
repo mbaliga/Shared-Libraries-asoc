@@ -26,3 +26,8 @@ export { money, isMoney, toMinor, toMajor, currencyExponent, budgetCostOf, money
 export { priceStep, resolveCost, pricingKeys } from './pricing.js'; // WP-13
 export { measuredTotalMinor, readTag, TAG_READ_ALIASES } from './ledger.js'; // WP-13
 export { mergeUsage } from './graph-runner.js'; // WP-13
+export { ReplayedAttemptError, errorRecord } from './graph-runner.js'; // WP-16 (runtime-12 replay)
+export { PROGRESS_VERSION, ROOT_AGENT as PROGRESS_ROOT_AGENT, agentIdFor, BPMN_NODE_KINDS, CATEGORY_BPMN_KIND, KOTLIN_EVENTS as PROGRESS_KOTLIN_EVENTS, JS_EVENTS as PROGRESS_JS_EVENTS, PROGRESS_EVENTS, EMIT_TO_PROGRESS, progressEvent, encodeProgress, encodeAllProgress, decodeProgress, decodeAllProgress, createProgressMapper, progressFromLedger, observeProgress } from './progress.js'; // WP-16
+export { RUN_RECORD_FORMAT, RUN_RECORDS_EXPORT_FORMAT, RUN_REPORT_FORMAT, AGGREGATE_DIMENSIONS, stableJson, paramsHash, retryCount, buildRunRecord, migrateLegacyRuns, createMemoryRunStore, createStorageRunStore, localStorageAdapter, percentile, aggregateRuns, buildRunReport, csvCell, toCsv, RUN_CSV_COLUMNS, exportRunsJson, exportRunsCsv, exportAggregateCsv } from './runs.js'; // WP-16
+export { SUMMARY_SCHEMA_VERSION, RATIO_VERSION, BUCKETING_VERSION, SummaryError, SUMMARY_DETAIL, definitionPackageDigest, summarizeRun, summarize, checkSummary, bucketSummary, bucketDuration, bucketRetries, bucketNodeCount, bucketTokens, bucketCostUsd } from './summary.js'; // WP-16
+export { loopRunSummarySchema, capabilityIdsRegistry } from './schemas.js'; // WP-16

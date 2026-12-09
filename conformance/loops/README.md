@@ -89,7 +89,9 @@ disk. Invisible, combining and bidi characters are written as `\uXXXX` escapes.
 | `ledger` (WP-13) | `{result, pricingBook?, tokenizerIds?}` (a GraphRunResult-shaped object), `{op: readTag, metadata, tag}`, `{op: treeTags, result}`, or a scripted run | `{rows: [{nodeId, model, provider, tier, inputTokens, outputTokens, estCostMinor, measuredCostMinor, costSource, status, attempt}], measuredTotalMinor}`; `{value}`; `{keys}`; or the run observation with `ledger` rows | populated (WP-13) |
 | `scenario` with `input.format: "loop-scenario/1"` | the WP-04 format (`web/loop-engine/test/conformance/scenario-v1.js` documents it) | its own expected keys (`runState`, `category`, `detailIncludes`, `maxElapsedMs`, `eventMetadata`, `sameIdempotencyKey`, `ledgerHas`, ...); every driver run must also give a schema-valid LoopRun with a legal §9 event sequence | populated (WP-04) |
 | `editScript` | `{definition, kinds?, ops}` | its own expected keys (`digestEqualsInput`, `inputSemanticDigest`, `valid`, `errorCodes`, `refused`, `equals`, `findings`, `historyUndoToInput`), described in `web/loop-engine/test/conformance/edit-script.js` | populated (WP-06) |
-| `loopConfig`, `compat`, `roundtrip`, `progress`, `experiment`, `summary` | defined by the package that adds the first vectors (WP-07, WP-11/WP-12, WP-16, WP-15) | | empty |
+| `progress` (WP-16) | `{op: decode, lines}`, `{op: roundtrip, events}`, `{op: map, mode?, emits: [{type, atMs?, data}]}` (engine emit names to RunProgress v1), or `{op: run, definition, options?, params?, executors}` (a scripted driver run, `test/conformance/scripted-driver.js`: attempts `{deltas?, usage?, return \| throw}`, no timers) | `{events}` (an event or null per line), `{identical, events}`, `{events}`, `{runState, types, events (without t), codecIdentity}` | populated |
+| `summary` (WP-16) | `{op: check, summary, isPublished?}`, `{op: summarize, run: <scripted run>, isPublished?, producedAtUtc?}`, `{op: bucket, summary}`, `{op: aggregate, records, by}`, `{op: record, run, experimentId?, armId?}`, `{op: migrate, rows}`, `{op: exportCsv, records}`, `{op: percentile, values, q}` | `{problems: [code]}` (`schema`, `node-counts-exceed-total`, `published-claim-unconfirmed`); `{summary, problems}` or `{error: code}`; the bucketed share fields; `{rows}`; the RunRecord; `{records}`; `{csv}`; `{value}` | populated |
+| `loopConfig`, `compat`, `roundtrip`, `experiment` | defined by the package that adds the first vectors (WP-07, WP-11/WP-12, WP-15) | | empty |
 
 ### Scripted runs (`scenario`, `budget`, `replay`)
 
@@ -110,7 +112,8 @@ The run goes through the public run-driver API only, unless `surface` says other
 Observation: `settled`, `runState`, `category` (terminal reason), `sideEffectState`, `states` (event-log order),
 `interventions` (kinds), `stoppedBecause`, `steps`, `totalCost`, `totalTokensIn`, `totalTokensOut`, `elapsedMs`,
 `rejected` (only when the run promise rejected), `invocations`, `completed` and `maxConcurrent` per executor key,
-`callsAfterCancel`, and for `replay` a `replay: {ok, runState, error}` object. WP-13 adds `detail` (the terminal
+`callsAfterCancel`, and for `replay` a `replay: {ok, runState, error}` object (WP-16, runtime-12: the replay of a
+failed, stopped or cancelled run reaches the same state). WP-13 adds `detail` (the terminal
 reason detail), `totalCostMinor`, `currency`, `costUnknown` (the first unknown-cost reason, or null), `usageCost`
 (`LoopRun.usage.cost`: Money, or `{unknown, reason, atLeast}`), `ledgerMeasuredMinor` and `ledgerAgrees`; the
 `budget`, `scenario`, `replay` and `ledger` handlers fail any scripted vector whose runner total differs from the

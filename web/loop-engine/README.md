@@ -42,7 +42,10 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `ledger.js` | `RunLedger` (append-only), `toLedgerEntries` (step rows, tool rows, rows for charged attempts that never became a step), `measuredTotalMinor`, `toTreeNodes`, `readTag` (D3 aliases). | `GraphRunLedger`, `GraphRunLog` |
 | `budget.js` | Money (`{amountMinor, currency}`, ISO 4217 exponents, `toMinor`), `effectiveLimits`, `UsageMeter` (charges, pre/post checks, `remaining`, budget pool), the stop-reason vocabulary and alias table. WP-13, owner decision D2. | `LoopBudget` |
 | `pricing.js` | `PricingBook` (explicit entries vs the placeholder fallback), `moneyMinor`, `priceStep` (Kotlin `StepPricing.price`), `resolveCost` (the one per-attempt cost the budget and the ledger both use). | `PricingBook`, `UsagePricing`, `StepCost`, `StepPricing` |
-| `replay.js` | `replayRun`, `compareRuns`. | `RecordingGatewayPolicy` (used for replay) |
+| `replay.js` | `replayRun`, `compareRuns`. Failed, stopped and cancelled runs replay too (runtime-12, WP-16). | `RecordingGatewayPolicy` (used for replay) |
+| `progress.js` | RunProgress v1: the live event stream (Kotlin's nine events plus `step_retry`, `verifier_result`, `wait_started`, `budget_snapshot`), its JSONL codec, the mapping from engine events (`observeProgress(handle, fn)`, `progressFromLedger(ledger)`). Executors stream text with `ctx.delta(text)`. WP-16. | `RunProgress`, `RunProgressCodec` |
+| `runs.js` | `RunRecord` (`buildRunRecord`), the `RunStore` contract (memory and injected-storage stores, legacy migration), aggregations by loop, version, node, model, arm and day, the run report, JSON and CSV export. WP-16. | `LedgerAggregations` (by loop/node/run, which Kotlin lacks) |
+| `summary.js` | `summarize` -> `LoopRunSummary` (loop-run-summary.schema.json), `checkSummary` (schema plus the cross-field rules), `bucketSummary` (the result-share ranges). WP-16. | `LoopResultAndLineageContracts.kt` data classes (no Kotlin builder) |
 | `params.js` | `${key}` placeholders; refuse-to-start when one is unbound. | `LoopParams` |
 | `loop-config.js` | The canonical proposer/critic loop as an editable config <-> LoopDefinition. | `LoopConfig`, `LoopConfigBpmn` |
 | `digest.js` | `canonicalize` (pure fb-loop-canon-1: NFC, UTF-16 key order, integers only, LOOP-PKG-003 on anything else), `parseCanonicalJson` (text-level number rules), `semanticDigest` (exclusion list, then canonicalize, then SHA-256) and `packageContentDigest` (canonical file list). Vectors: `conformance/loops/{canonicalize,semanticDigest,packageContentDigest}`. | `canonicalization.v1.json`, `semantic-digest.v1.json`, `floop-container-format.v1.json` |
@@ -236,7 +239,30 @@ measured; typed-tool steps are tool rows (`tool:<id>@<hosts>`, provider `network
 get their own rows (`RETRIED`, `FAILED`, `TIMED_OUT`). Tree nodes tag `nodeId`; `readTag` also reads Kotlin's
 `bpmnNodeId` (owner decision D3). `execute()` also returns a `recording` (every node output with its usage, every
 gateway decision); `replayRun(def, recording)` reproduces the run without calling any executor, and throws
-`ReplayDivergenceError` if the definition's digest changed or behaviour diverges.
+`ReplayDivergenceError` if the definition's digest changed or behaviour diverges. The recording also holds every
+attempt with how it ended (the error, a timeout, a cut-off by the wall clock or a cancel, whether it settled), the
+WAITING_USER decisions, the structured stop and the run options (hardCap, budget, visit caps), so a failed, timed-out,
+budget-stopped, policy-stopped or cancelled run replays to the same terminal state: recorded errors are re-raised and a
+stop that did not come from an executor is replayed where it happened, never re-derived from the live clock
+(runtime-12, R10/R19). Not replayed: a stop by a shared budget pool (`budgetPool`), which is not in the recording.
+
+## Run records, analytics, summaries, progress (WP-16)
+
+```js
+const h = driver.start(def, objective, opts);
+observeProgress(h, (ev) => socket.send(encodeProgress(ev)));   // RunProgress v1, one JSON line per event
+const out = await h.promise;
+store.put(await buildRunRecord(out, def, { experimentId, armId })); // createStorageRunStore({ storage }) in a browser
+aggregateRuns(store.list({ loopId: def.loopId }), { by: 'node' });   // per-node attempts, failures, p50/p95, tokens, money
+exportRunsCsv(store.list());                                          // or exportRunsJson, buildRunReport
+const summary = await summarize(out, def, { isPublished });          // LoopRunSummary, allowlist only
+```
+
+A record never holds the objective, parameters (only `paramsHash`), outputs or prompts. Money stays
+`{amountMinor, currency}` (D2): aggregates sum per currency and count unknown costs instead of adding them as 0. The
+summary refuses to invent `aggregateCostUsd` for a run whose spend is unknown or not in USD (`SummaryError`), lists
+node IDs only when the host's `isPublished(loopId, semanticVersion)` returns `true`, and writes a fixed detail sentence
+per terminal category instead of the run's own text.
 
 ## What was not ported (and why)
 

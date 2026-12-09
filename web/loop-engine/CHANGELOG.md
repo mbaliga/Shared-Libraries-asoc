@@ -14,6 +14,43 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` is a major bump, added vectors
 are a minor bump.
 
+## Unreleased (WP-16: run records, analytics, summary, progress; replay of failed runs)
+
+Minor (new modules, exports, kinds and vectors; two status flips); no existing `expected` value changed. The version
+bump is left to the integrator.
+
+- **Run records (`runs.js`; analytics-10).** `buildRunRecord(out, def, {experimentId, armId})`: runId, loopId,
+  semanticVersion, semantic digest, `paramsHash` (never the parameters), limits, run state and category, usage per
+  dimension with provenance (measured / estimated / unreported tokens; money known or unknown, unknown attempts,
+  placeholder spend), one row per step and per attempt (node, tier, model, tokens, cost and its source, latency,
+  attempt). The `RunStore` contract (`put`, `get`, `list(filter)`, `remove`, `clear`, `migrate(legacyRows)`) with
+  `createMemoryRunStore` and `createStorageRunStore({storage})` (`localStorageAdapter`); legacy library history and
+  Forge activity rows migrate once as `legacy` records whose cost is a display number, never measured money.
+  `aggregateRuns(records, {by})` by loop, version, node, model, arm and day (pass rate, verified rate, nearest-rank
+  p50/p95 latency, tokens, money per currency, cost per verified success); `buildRunReport`; `exportRunsJson`,
+  `exportRunsCsv`, `exportAggregateCsv` (RFC 4180, formula-looking text neutralised).
+- **LoopRunSummary (`summary.js`; analytics-11).** `summarize(out, def, opts)` builds the allowlisted, schema-valid
+  summary (node states counted once per dispatched node by its last attempt; node IDs only when the host's
+  `isPublished` confirms the release; fixed detail sentence per category; local/cloud ratio over charged attempts of
+  known tier, `RATIO_VERSION`). It throws `SummaryError` rather than write an unknown or non-USD spend into
+  `aggregateCostUsd` (D2: no conversion). `checkSummary` adds the two cross-field rules of the upstream adversarial
+  fixtures; `bucketSummary` gives the result-share ranges (`BUCKETING_VERSION`). Vendored
+  `loop-run-summary.schema.json`, `registries/capability-ids.v1.json` and the summary fixtures (`schemas/SOURCE.md`);
+  `schemas.js` now also exports `loopRunSummarySchema` and `capabilityIdsRegistry`.
+- **RunProgress v1 (`progress.js`).** The union of Kotlin's nine events and the JS-only `step_retry`,
+  `verifier_result`, `wait_started`, `budget_snapshot`; JSONL codec with Kotlin's decode rules (`v: 1`, unknown or
+  future lines decode to null, unknown fields ignored, Kotlin defaults); `createProgressMapper`, `observeProgress`,
+  `progressFromLedger`, `EMIT_TO_PROGRESS`. The runner gains `ctx.delta(text)` (`step:delta`) and the events
+  `run:started`, `node:entered`, `edge`, `run:finished`; `node:started` carries `model`, `node:failed` and `node:retry`
+  carry `stepIndex`; the driver's `done` carries `stoppedBecause`, `reachedEnd`, `stepCount`, `elapsedMs`.
+- **Replay of failed runs (runtime-12: R10, R19; no owning package in the plan, closed here).** Recordings add
+  `attempts` (outcome, error, `endedBy` wall/cancel, settled, usage), `decisions`, `stop` and `options`; replay
+  re-raises recorded errors (timeouts and unsettled attempts included) and replays the wall-clock stop, a cancel,
+  WAITING_USER answers, authorize refusals and token-counter failures where they happened (runner option
+  `replayWall`; `ReplayedAttemptError`, `errorRecord`). `compareRuns` also compares the attempt sequence. Older
+  recordings replay as before. `replay/r10-failed-run-replays` and `replay/r19-wall-stopped-run-replays` flip to pass.
+- **Corpus:** kinds `progress` and `summary` populated (`progress/wp16-progress.json`, `summary/wp16-summary.json`).
+
 ## Unreleased (WP-13: money, budgets, pricing, ledger)
 
 Owner decisions D2 (money) and D3 (run-log tag) are approved; the version bump is left to the integrator.
