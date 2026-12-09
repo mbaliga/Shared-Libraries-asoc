@@ -10,6 +10,8 @@ export const loopRunSchema = ${JSON.stringify(rd('loop-run.schema.json'))};
 export const validationRules = ${JSON.stringify(rd('registries/loop-validation-rules.v1.json'))};
 export const semanticDigestRegistry = ${JSON.stringify(rd('registries/semantic-digest.v1.json'))};
 export const loopCompatibilityReportSchema = ${JSON.stringify(rd('loop-compatibility-report.schema.json'))};
+export const loopForkLineageSchema = ${JSON.stringify(rd('loop-fork-lineage.schema.json'))};
+export const loopInstallationSchema = ${JSON.stringify(rd('loop-installation.schema.json'))};
 `;
 writeFileSync(join(root, 'schemas.js'), out);
 console.log('wrote schemas.js', out.length, 'bytes');

@@ -23,3 +23,7 @@ export { stopCategory } from './run-driver.js'; // WP-04
 export { MAX_GRACE_SECONDS } from './validate.js'; // wave-1 integration
 export { deriveSideEffectState } from './run-driver.js'; // wave-1 integration
 export { loopCompatibilityReportSchema } from './schemas.js'; // WP-07 (compat.js exports come through `export * from './compat.js'`)
+export { semanticDigestSync, definitionPackageDigest, releaseIdentity, integrityOfText, forkLineage, forkLineageIssues, installationIssues, lineageFindings, resolveLicenseRef, compareVersions, bumpVersion, LINEAGE_SCHEMA_VERSION, INSTALLATION_SCHEMA_VERSION, ACTOR_CLASSES } from './lineage.js'; // WP-11
+export { createRegistryClient, REGISTRY_DISABLED } from './registry.js'; // WP-11 (owner decision D9: host-injected, off by default)
+export { sha256HexSync } from './sha256.js'; // WP-11
+export { loopForkLineageSchema, loopInstallationSchema } from './schemas.js'; // WP-11 (library.js exports come through `export * from './library.js'`)

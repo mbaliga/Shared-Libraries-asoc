@@ -30,3 +30,18 @@ Copied from Fonebrew `mbaliga/android-ide-core` at commit `a7e64b110050e48739b37
 One edit to the schema, per owner decision D5 (Fonebrew loop schemas and fixtures are Apache-2.0): the leading
 `LICENSE-PENDING — see docs/non_ratified/LICENSE_PENDING.md.` of its `$comment` is replaced by an Apache-2.0 note. The
 fixtures carry no marker and are unmodified. `schemas.js` embeds the schema as `loopCompatibilityReportSchema`.
+
+## Added by WP-11 (library and import pipeline)
+
+Copied from Fonebrew `mbaliga/android-ide-core` at commit `a7e64b110050e48739b37d95f462a9339713e4c1`:
+
+| Here | Source path |
+|---|---|
+| `loop-fork-lineage.schema.json` | `schemas/loops/loop-fork-lineage.schema.json` |
+| `loop-installation.schema.json` | `schemas/loops/loop-installation.schema.json` |
+| `fixtures/loop-fork-lineage/**` | `fixtures/loops/loop-fork-lineage/**` |
+| `fixtures/loop-installation/**` | `fixtures/loops/loop-installation/**` |
+
+The same one edit as WP-07 (owner decision D5): the leading `LICENSE-PENDING — see docs/non_ratified/LICENSE_PENDING.md.`
+of each schema's `$comment` is replaced by an Apache-2.0 note. The fixtures are unmodified. `schemas.js` embeds the two
+schemas as `loopForkLineageSchema` and `loopInstallationSchema`.
