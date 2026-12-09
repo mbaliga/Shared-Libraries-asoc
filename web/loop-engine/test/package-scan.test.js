@@ -137,10 +137,9 @@ test('the scan is pure: it does not mutate its input and repeats exactly', () =>
   assert.deepEqual(a, b);
 });
 
-test('library.js import is unchanged by WP-05 (wired up in WP-11)', () => {
-  // The gap parity-08/consumers-07 describe still exists in importLoops until WP-11 runs scanPackage there; this test pins that the
-  // scanner itself rejects what importLoops would let through today, so WP-11 has a ready check.
+test('library.js import runs the scan (wired up in WP-11; parity-08, consumers-07)', () => {
   const def = seqDef(1, { systemPrompt: 'Key: AKIAIOSFODNN7EXAMPLE' });
   assert.equal(scanPackage(JSON.stringify(def)).ok, false);
-  assert.equal(typeof importLoops, 'function');
+  const r = importLoops(JSON.stringify(def));
+  assert.equal(r.loops.length, 0); assert.equal(r.rejected[0].stage, 'REJECTED_UNSAFE'); assert.match(r.rejected[0].errors.join(' '), /LOOP-PKG-001/);
 });

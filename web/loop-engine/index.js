@@ -33,3 +33,7 @@ export { encodePackage, decodePackage, PackageError, PACKAGE_FORMAT, PACKAGE_FOR
 export { toBpmn, fromBpmn, BpmnError, LOOP_V2_NS, FONEBREW_BPMN_NS, LEGACY_AARSO_BPMN_NS } from './bpmn.js'; // WP-12
 export { mapBpmnGraph, isBpmnGraph, LEGACY_DEFAULT_BUDGETS } from './bpmngraph.js'; // WP-12
 export { parseXml, writeXml, XmlError } from './xml.js'; // WP-12 (library.js importAny and exportPackage come through `export * from './library.js'`)
+export { semanticDigestSync, definitionPackageDigest, releaseIdentity, integrityOfText, forkLineage, forkLineageIssues, installationIssues, lineageFindings, resolveLicenseRef, compareVersions, bumpVersion, LINEAGE_SCHEMA_VERSION, INSTALLATION_SCHEMA_VERSION, ACTOR_CLASSES } from './lineage.js'; // WP-11
+export { createRegistryClient, REGISTRY_DISABLED } from './registry.js'; // WP-11 (owner decision D9: host-injected, off by default)
+export { sha256HexSync } from './sha256.js'; // WP-11
+export { loopForkLineageSchema, loopInstallationSchema } from './schemas.js'; // WP-11 (library.js exports come through `export * from './library.js'`)

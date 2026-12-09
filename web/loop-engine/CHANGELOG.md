@@ -126,6 +126,31 @@ Owner decisions D2 (money) and D3 (run-log tag) are approved; the version bump i
   and `ledgerAgrees`; every scripted vector is checked for runner total = ledger measured sum. 35 existing `scenario`
   and `replay` vectors whose scripted model executors report no cost gain `options.tiers: {MODEL_INFERENCE: on-device}`
   (input only; no `expected` changed), and the unit-test mocks report the on-device tier, for the same reason.
+- **Library and import pipeline (WP-11).** `library.js` imports in the LOOP_IMPORT_ACTIVATION_CONTRACT §3 stages: parse
+  with the size cap, `scanPackage` over the whole file (all-or-nothing, `REJECTED_UNSAFE`), rule validation without the host
+  step kinds (`REJECTED_POLICY`), `evaluateCompatibility` against the library's profile (from `profile`, or derived from
+  `kinds` by `profileFromKinds`; `BLOCKED`/`UNSUPPORTED` stop at `BLOCKED_INCOMPATIBLE`, `DEGRADED` is installed and
+  `checkRun()` hands back the loop `withoutUnavailable`), a preview, then install. An installed definition is stored as it
+  came (its provenance and loopId are never rewritten), with its semantic digest, its definition package digest, a
+  schema-valid LoopInstallation record (INSTALLED, unsigned: `IMPORTED_UNSIGNED_NARROWED_GRANTS`) and an activation
+  receipt; the importer is a contribution. **Behaviour changes:** a loopId clash is no longer renamed `-2`: the same
+  loopId + version + digest is "already installed" (`alreadyInstalled`), other content under the same version is refused
+  with `LOOP-ID-002`, another version installs beside (`get(id)` is the newest, `get(id, version)` a given one);
+  imported loops are read-only like built-ins (`save()` throws `LibraryError` code `LOOP-ID-002`); the host step-kind
+  check runs at `save()` and `checkRun()`, not at import; import no longer sets `provenance.imported` or
+  `initiatingPrincipal`. Owner decision D6: built-ins stay read-only and are never seeded; `fork(id, {reason})` (and
+  `duplicate`, `draft`) writes a ForkLineage record (loop-fork-lineage.schema.json) with the parent's full release
+  identity, the parent's attribution and licence; your loops have the lifecycle `UNUSED -> RUNNING -> RETIRED`
+  (`trigger`, `retire`), and only UNUSED loops can be saved (`LIBRARY-NOT-EDITABLE`). Saving a changed loop bumps its
+  patch version. `list({query, source, state, category, fits})`; stats are per version. `record()` adds `runId`,
+  `semanticVersion`, `semanticDigest`. `exportLoops(defs, {licenses})` replaces a dangling `licenseFileRef` through the
+  host map. Owner decision D9: `registry.js` `createRegistryClient(transport)` is the seam for a host-injected registry,
+  off by default; the engine has no network code (a test checks the sources). Storage moves to the `loops.v2` key; the
+  old `loops` key is read once and migrated (imported rows become installed, read-only loops). New modules `lineage.js`,
+  `registry.js`, `sha256.js` (a synchronous SHA-256, so identity is decided inside synchronous calls; equal to
+  `digest.js` by test). The ForkLineage and LoopInstallation schemas and fixtures are copied from Fonebrew `a7e64b1`
+  (embedded as `loopForkLineageSchema`, `loopInstallationSchema`). Corpus: 6 `roundtrip` vectors (op `library`, new
+  kind handler).
 
 ## 1.1.0
 
