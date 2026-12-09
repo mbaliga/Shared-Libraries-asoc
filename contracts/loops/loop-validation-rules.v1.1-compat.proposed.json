@@ -1,0 +1,76 @@
+{
+  "registryId": "loop-validation-rules.v1.1-compat",
+  "status": "PROPOSED",
+  "proposedFor": "loop-validation-rules.v1 -> v1.1 (additive minor bump, LOOP_COMPATIBILITY_CONTRACT §3: 'a new LOOP-COMPAT-* code is an additive minor-version bump')",
+  "ratification": "Owner decision D4 (approved 2026-12-09) ratifies compat.js's LOOP-COMPAT-SCHEMA/ENGINE/NODE/CAPABILITY/BINDING names into a v1.1 registry in this repository; this fragment is the proposed v1.1 entry set for Fonebrew ratification through docs/ratified/loops/AMENDMENTS.md. The report schema's AxisFinding.code pattern (^LOOP-[A-Z]+-[0-9]{3}$) needs numbered codes, so each ratified name is the alias of one numbered code. LOOP-COMPAT-001 and LOOP-COMPAT-002 keep their v1 meaning.",
+  "license": "Apache-2.0 (owner decision D5)",
+  "source": "web/loop-engine/compat.js COMPAT_CODES (a test checks they agree)",
+  "rules": [
+    {
+      "code": "LOOP-COMPAT-003",
+      "alias": "LOOP-COMPAT-SCHEMA",
+      "namespace": "LOOP-COMPAT",
+      "axis": "SCHEMA",
+      "severity": "ERROR",
+      "objectType": "definition",
+      "messageTemplate": "The document is not a LoopDefinition v2 this engine can read.",
+      "outcomeAndRemediation": "Ask the publisher for a loop exported from an app (axis remediation ABANDON_IMPORT).",
+      "sourceObligation": "LOOP_COMPATIBILITY_CONTRACT §2 axis SCHEMA, §3, §11"
+    },
+    {
+      "code": "LOOP-COMPAT-004",
+      "alias": "LOOP-COMPAT-ENGINE",
+      "namespace": "LOOP-COMPAT",
+      "axis": "ENGINE",
+      "severity": "ERROR",
+      "objectType": "definition|package",
+      "messageTemplate": "Installed engineVersion {engineVersion} is outside the declared range {range} ({source}), or the range is not in fb-engine-range-1.",
+      "outcomeAndRemediation": "Out of range: BLOCKED, UPDATE_ENGINE when the engine is too old, CHOOSE_ALTERNATE_RELEASE when too new. Unparseable range: UNSUPPORTED, CONTACT_PUBLISHER.",
+      "sourceObligation": "LOOP_COMPATIBILITY_CONTRACT §2 axis ENGINE, §3, §11"
+    },
+    {
+      "code": "LOOP-COMPAT-005",
+      "alias": "LOOP-COMPAT-NODE",
+      "namespace": "LOOP-COMPAT",
+      "axis": "NODE_TYPE",
+      "severity": "ERROR",
+      "objectType": "node",
+      "messageTemplate": "Node '{nodeId}' needs category {category} or typed step {slotId}, which this app cannot run.",
+      "outcomeAndRemediation": "UNSUPPORTED, ABANDON_IMPORT; WARNING and DEGRADED (CHOOSE_ALTERNATE_RELEASE) when the node is optional.",
+      "sourceObligation": "LOOP_COMPATIBILITY_CONTRACT §2 axis NODE_TYPE, §3, §11"
+    },
+    {
+      "code": "LOOP-COMPAT-006",
+      "alias": "LOOP-COMPAT-CAPABILITY",
+      "namespace": "LOOP-COMPAT",
+      "axis": "CAPABILITY",
+      "severity": "ERROR",
+      "objectType": "node|definition",
+      "messageTemplate": "Capabilities {capabilities} are requested but not provided by this app or a connected provider.",
+      "outcomeAndRemediation": "BLOCKED, INSTALL_TRUSTED_CAPABILITY; WARNING and DEGRADED when the node is optional.",
+      "sourceObligation": "LOOP_COMPATIBILITY_CONTRACT §2 axis CAPABILITY, §3, §11"
+    },
+    {
+      "code": "LOOP-COMPAT-007",
+      "alias": "LOOP-COMPAT-BINDING",
+      "namespace": "LOOP-COMPAT",
+      "axis": "MODEL_CLASS",
+      "severity": "WARNING",
+      "objectType": "bindingSlot",
+      "messageTemplate": "Required model binding slot '{slotId}' has no model bound.",
+      "outcomeAndRemediation": "COMPATIBLE_WITH_BINDINGS, BIND_RESOURCE.",
+      "sourceObligation": "LOOP_COMPATIBILITY_CONTRACT §2 axis MODEL_CLASS, §3, §11"
+    },
+    {
+      "code": "LOOP-COMPAT-008",
+      "alias": "LOOP-COMPAT-DISTRIBUTION",
+      "namespace": "LOOP-COMPAT",
+      "axis": "PLATFORM_DISTRIBUTION",
+      "severity": "ERROR",
+      "objectType": "definition",
+      "messageTemplate": "The loop allows distribution flavors {allowed}; this app is the {flavor} build.",
+      "outcomeAndRemediation": "BLOCKED, SELECT_REMOTE_TARGET (LOOP_COMPATIBILITY_CONTRACT §9).",
+      "sourceObligation": "LOOP_COMPATIBILITY_CONTRACT §2 axis PLATFORM_DISTRIBUTION, §3, §11"
+    }
+  ]
+}

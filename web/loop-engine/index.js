@@ -22,3 +22,4 @@ export { NotDispatchedError, BudgetExhaustedError, EXTERNAL_SIDE_EFFECTS, YIELD_
 export { stopCategory } from './run-driver.js'; // WP-04
 export { MAX_GRACE_SECONDS } from './validate.js'; // wave-1 integration
 export { deriveSideEffectState } from './run-driver.js'; // wave-1 integration
+export { loopCompatibilityReportSchema } from './schemas.js'; // WP-07 (compat.js exports come through `export * from './compat.js'`)
