@@ -1,0 +1,98 @@
+{
+  "id": "semanticDigest/wp02-layout-only-edit",
+  "kind": "semanticDigest",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "definition": {
+      "loopId": "wp02.digest",
+      "semanticVersion": "1.0.0",
+      "objective": "Café objective",
+      "startNodeId": "a",
+      "terminalNodeIds": [
+        "b"
+      ],
+      "nodes": [
+        {
+          "nodeId": "a",
+          "category": "MODEL_INFERENCE",
+          "explanation": "first",
+          "config": {
+            "name": "A",
+            "systemPrompt": "Do ${task}",
+            "x": 42,
+            "notes": "n"
+          },
+          "presentation": {
+            "x": 999,
+            "y": -5,
+            "collapsed": true
+          }
+        },
+        {
+          "nodeId": "b",
+          "category": "TERMINAL",
+          "explanation": "end",
+          "notes": "a different note",
+          "presentation": {
+            "x": 200,
+            "y": 20
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edgeId": "e1",
+          "fromNodeId": "a",
+          "toNodeId": "b",
+          "label": null,
+          "gatewayId": null,
+          "presentation": {
+            "bend": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "gateways": [],
+      "budgets": {
+        "steps": 10,
+        "wallClockSeconds": 60,
+        "tokens": 1000,
+        "cost": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "toolCalls": 0
+      },
+      "inputSchema": {
+        "location": "INLINE",
+        "inlineSchema": {
+          "type": "object",
+          "properties": {
+            "threshold": {
+              "type": "number",
+              "default": 7
+            }
+          }
+        }
+      },
+      "presentation": {
+        "zoom": 3,
+        "layout": "grid"
+      },
+      "layout": {
+        "mode": "auto"
+      }
+    }
+  },
+  "expected": {
+    "digest": "sha256:40a7a1c8e00fed2daf6bb366a0404bf12a1f556d5ad57b4cd4a5f777325e2e6c",
+    "version": "fb-semantic-digest-1"
+  },
+  "notes": "Same as base except presentation, layout, x, y and notes at several depths: the digest is the base digest (P0 gate: layout-only edits must not alter the semantic digest)."
+}

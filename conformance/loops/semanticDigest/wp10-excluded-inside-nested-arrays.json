@@ -1,0 +1,85 @@
+{
+  "id": "semanticDigest/wp10-excluded-inside-nested-arrays",
+  "kind": "semanticDigest",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "definition": {
+      "loopId": "wp10.semantic",
+      "semanticVersion": "1.0.0",
+      "objective": "WP-10 exclusion depth",
+      "startNodeId": "a",
+      "terminalNodeIds": [
+        "b"
+      ],
+      "nodes": [
+        {
+          "nodeId": "a",
+          "category": "MODEL_INFERENCE",
+          "explanation": "first",
+          "config": {
+            "name": "A",
+            "systemPrompt": "Do ${task}",
+            "matrix": [
+              [
+                {
+                  "x": 1,
+                  "id": "p"
+                },
+                {
+                  "y": 2,
+                  "id": "q"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "nodeId": "b",
+          "category": "TERMINAL",
+          "explanation": "end"
+        }
+      ],
+      "edges": [
+        {
+          "edgeId": "e1",
+          "fromNodeId": "a",
+          "toNodeId": "b",
+          "label": null,
+          "gatewayId": null
+        }
+      ],
+      "gateways": [],
+      "budgets": {
+        "steps": 10,
+        "wallClockSeconds": 60,
+        "tokens": 1000,
+        "cost": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "toolCalls": 0
+      },
+      "inputSchema": {
+        "location": "INLINE",
+        "inlineSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "expected": {
+    "digest": "sha256:76cb09a4970945873f402caa83e5e93d99ca645037c268b6848cc2530db89021",
+    "version": "fb-semantic-digest-1"
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "Exclusion walks into arrays of arrays: equal to the same definition with those keys removed (sha256:76cb09a4970945873f402caa83e5e93d99ca645037c268b6848cc2530db89021)."
+}

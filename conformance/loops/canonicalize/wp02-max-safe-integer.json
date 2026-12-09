@@ -1,0 +1,17 @@
+{
+  "id": "canonicalize/wp02-max-safe-integer",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\"n\":-9007199254740991,\"p\":9007199254740991}"
+  },
+  "expected": {
+    "canonical": "{\"n\":-9007199254740991,\"p\":9007199254740991}",
+    "digest": "sha256:e3da6f3ad86de963120eb89657e5318b7137cee183da8ca883a5ce662092ad8f"
+  },
+  "notes": "The edges of the integer range are allowed."
+}

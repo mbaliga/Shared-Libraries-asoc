@@ -1,0 +1,22 @@
+{
+  "id": "canonicalize/wp10-empty-and-control-keys",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "\u007f": 3,
+      "": 1,
+      "\u0000k": 2
+    }
+  },
+  "expected": {
+    "canonical": "{\"\":1,\"\\u0000k\":2,\"\u007f\":3}",
+    "digest": "sha256:e359f8f1d91730da8ad6406d1cf243cf683abad3ddee545fd70efe2e38f20ad7"
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "The empty key sorts first; keys are escaped like strings (U+0000 as \\u0000; DEL as itself)."
+}

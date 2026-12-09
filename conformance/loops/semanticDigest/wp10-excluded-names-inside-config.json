@@ -1,0 +1,88 @@
+{
+  "id": "semanticDigest/wp10-excluded-names-inside-config",
+  "kind": "semanticDigest",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "definition": {
+      "loopId": "wp10.semantic",
+      "semanticVersion": "1.0.0",
+      "objective": "WP-10 exclusion depth",
+      "startNodeId": "a",
+      "terminalNodeIds": [
+        "b"
+      ],
+      "nodes": [
+        {
+          "nodeId": "a",
+          "category": "MODEL_INFERENCE",
+          "explanation": "first",
+          "config": {
+            "name": "A",
+            "systemPrompt": "Do ${task}",
+            "x": 5,
+            "notes": "scratch",
+            "layout": "grid"
+          }
+        },
+        {
+          "nodeId": "b",
+          "category": "TERMINAL",
+          "explanation": "end"
+        }
+      ],
+      "edges": [
+        {
+          "edgeId": "e1",
+          "fromNodeId": "a",
+          "toNodeId": "b",
+          "label": null,
+          "gatewayId": null,
+          "presentation": {
+            "waypoints": [
+              [
+                0.5,
+                1.5
+              ]
+            ]
+          }
+        }
+      ],
+      "gateways": [],
+      "budgets": {
+        "steps": 10,
+        "wallClockSeconds": 60,
+        "tokens": 1000,
+        "cost": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "toolCalls": 0
+      },
+      "inputSchema": {
+        "location": "INLINE",
+        "inlineSchema": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "x": {
+              "type": "number",
+              "default": 1.5
+            }
+          }
+        }
+      }
+    }
+  },
+  "expected": {
+    "digest": "sha256:046c9328747c949acf18c316f1130f5006fb0d8e692c6dd825be6db0437c2eca",
+    "version": "fb-semantic-digest-1"
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "exclusionListV1 is matched by exact name at ANY depth (semantic-digest.v1 exclusionSemantics), so x, notes and layout inside a node's config and an input-schema property named x are dropped with their subtrees (fractions inside them included). Same digest as wp10-exclusion-base."
+}

@@ -14,8 +14,16 @@ const has = (r, code) => codes(r).includes(code);
 
 test('ruleset version is the frozen registry version', () => { assert.equal(RULESET_VERSION, 'fb-loop-validation-rules-1'); assert.equal(validationRules.rules.length, 28); });
 
-test('every valid upstream fixture validates clean', () => {
-  for (const f of readdirSync(join(FIX, 'valid'))) { const r = validateDefinition(load('valid', f)); assert.equal(r.valid, true, f + JSON.stringify(r.findings)); assert.deepEqual(r.findings, []); }
+// Known upstream conflict, pending owner decision D2 (money representation): valid/01 has budgets.cost.amount 0.05, a
+// bare fractional number that canonicalization.v1 numberPolicy says a validator MUST reject with LOOP-PKG-003. It is
+// pinned here as exactly that one finding so that this test fails, and is revisited, when D2 changes the fixture.
+const D2_PENDING = { '01-minimal-linear-loop.json': [['LOOP-PKG-003', 'ERROR', '/budgets/cost/amount']] };
+test('every valid upstream fixture validates clean (except the D2 conflict, pinned)', () => {
+  for (const f of readdirSync(join(FIX, 'valid'))) {
+    const r = validateDefinition(load('valid', f));
+    if (D2_PENDING[f]) { assert.deepEqual(r.findings.map((x) => [x.code, x.severity, x.objectId]), D2_PENDING[f], f); continue; }
+    assert.equal(r.valid, true, f + JSON.stringify(r.findings)); assert.deepEqual(r.findings, []);
+  }
 });
 
 test('every invalid upstream fixture is rejected', () => {

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import * as embedded from '../schemas.js';
-import { validateJsonSchema, loopRunSchema, checkEventSequence, RUN_STATES, TERMINAL, NON_TERMINAL, isTerminal, isValidTransition, TERMINAL_REASON_CATEGORIES, validateDefinition, canonicalize, semanticDigest } from '../index.js';
+import { validateJsonSchema, loopRunSchema, checkEventSequence, RUN_STATES, TERMINAL, NON_TERMINAL, isTerminal, isValidTransition, TERMINAL_REASON_CATEGORIES, validateDefinition, canonicalize, semanticDigest, stripExcluded } from '../index.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -40,7 +40,10 @@ test('loop-run fixtures: valid ones validate, invalid ones do not, adversarial o
 test('canonicalisation: sorted keys, excluded presentation keys at any depth, NFC, stable across key order', async () => {
   const a = { b: 1, a: { p: 2, q: 3, x: 9, y: 9, notes: 'drop', presentation: { q: 1 } }, layout: 5 };
   const b = { a: { q: 3, p: 2 }, b: 1 };
-  assert.equal(canonicalize(a), '{"a":{"p":2,"q":3},"b":1}'); // x, y, notes, presentation, layout are layout keys (exclusionListV1)
+  // WP-02 (parity-04): fb-loop-canon-1 keeps every key (Fonebrew golden vector 05 has x and y); only the semantic digest
+  // drops x, y, notes, presentation and layout (exclusionListV1). Before WP-02 canonicalize dropped them itself.
+  assert.equal(canonicalize(a), '{"a":{"notes":"drop","p":2,"presentation":{"q":1},"q":3,"x":9,"y":9},"b":1,"layout":5}');
+  assert.equal(canonicalize(stripExcluded(a)), '{"a":{"p":2,"q":3},"b":1}');
   assert.equal((await semanticDigest(a)).digest, (await semanticDigest(b)).digest);
   assert.equal(canonicalize({ s: 'é' }), canonicalize({ s: 'é' }));
   assert.match((await semanticDigest(b)).digest, /^sha256:[0-9a-f]{64}$/);

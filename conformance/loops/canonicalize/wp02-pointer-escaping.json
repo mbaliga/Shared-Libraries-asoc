@@ -1,0 +1,21 @@
+{
+  "id": "canonicalize/wp02-pointer-escaping",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "a/b~c": 1.5
+    }
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/a~1b~0c"
+    }
+  },
+  "notes": "Error paths are RFC 6901 JSON Pointers: \"/\" is written ~1 and \"~\" is written ~0."
+}

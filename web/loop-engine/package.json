@@ -1,6 +1,17 @@
 {
-  "name": "loop-engine",
+  "name": "@asoc/loop-engine",
+  "version": "1.1.0",
+  "description": "Dependency-free loop engine (LoopDefinition v2): validation, digests, gateways, runner and run driver, ledger, replay, designer, library.",
   "private": true,
   "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./version.js": "./version.js",
+    "./*.js": "./*.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["*.js", "schemas/", "README.md", "DESIGNER.md", "CHANGELOG.md"],
+  "engines": { "node": ">=20" },
   "scripts": { "test": "node --test \"test/*.test.js\"" }
 }

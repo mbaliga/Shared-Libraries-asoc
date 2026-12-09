@@ -1,0 +1,22 @@
+{
+  "id": "canonicalize/wp10-unsafe-integer-value",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "n": 9007199254740993
+    }
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/n"
+    }
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "9007199254740993 is outside \u00b1(2^53-1) whether read exactly (JVM BigInteger, Python int) or rounded to 9007199254740992 (JavaScript), so every reader rejects it."
+}
