@@ -1,0 +1,1447 @@
+[
+  {
+    "id": "validate/fonebrew-valid-01",
+    "kind": "validate",
+    "source": "android-ide-core@a7e64b1 fixtures/loops/loop-definition.v2/valid/01-minimal-linear-loop.json",
+    "findings": [
+      "parity-04",
+      "library-09"
+    ],
+    "notes": "Schema-valid, but budgets.cost.amount 0.05 is a bare JSON float, which fb-loop-canon-1 rejects as LOOP-PKG-003. Owner decision D2 settles the money representation (and so whether this fixture changes).",
+    "input": {
+      "definition": {
+        "loopId": "loop.demo.hello-file",
+        "semanticVersion": "1.0.0",
+        "objective": "Read a file, ask a local model to summarize it, and write the summary to a draft buffer.",
+        "documentationRef": "docs/hello-file.md",
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "summary"
+            ]
+          }
+        },
+        "startNodeId": "n1",
+        "terminalNodeIds": [
+          "n3"
+        ],
+        "nodes": [
+          {
+            "nodeId": "n1",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "schemaRef": null,
+                "mediaType": "text/plain"
+              }
+            ],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "schemaRef": null,
+                "mediaType": "text/plain"
+              }
+            ],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.repo.read"
+            },
+            "requestedCapabilities": [
+              "fb.repo.read"
+            ],
+            "authorityClass": "READ",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 30,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 2,
+              "backoff": "FIXED",
+              "baseDelaySeconds": 1
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Reads file content from the bound repository capability."
+          },
+          {
+            "nodeId": "n2",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "text/plain"
+              }
+            ],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "mediaType": "text/plain"
+              }
+            ],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "summarizer-model"
+            },
+            "requestedCapabilities": [
+              "fb.model.local_inference"
+            ],
+            "authorityClass": "EXECUTE_REVERSIBLE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 120,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 1,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "NOT_IDEMPOTENT",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "requestedModelCapabilityTags": [
+              "text-generation",
+              "on-device-residency"
+            ],
+            "explanation": "Summarizes the file content using a locally bound model."
+          },
+          {
+            "nodeId": "n3",
+            "category": "TYPED_TOOL",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "text/plain"
+              }
+            ],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "mediaType": "application/json"
+              }
+            ],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.repo.write_draft"
+            },
+            "requestedCapabilities": [
+              "fb.repo.write_draft"
+            ],
+            "authorityClass": "MODIFY_DRAFT",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 15,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 2,
+              "backoff": "FIXED",
+              "baseDelaySeconds": 1
+            },
+            "idempotencyMode": "IDEMPOTENT_WITH_KEY",
+            "idempotencyKeyStrategy": "loopRunId+nodeId",
+            "compensation": {
+              "compensable": true,
+              "compensationDescription": "Revert the draft buffer write via DocumentBuffer undo."
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "REVERSIBLE_LOCAL",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Writes the generated summary into an uncommitted draft buffer."
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e1",
+            "fromNodeId": "n1",
+            "toNodeId": "n2",
+            "label": "summarize",
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e2",
+            "fromNodeId": "n2",
+            "toNodeId": "n3",
+            "label": "write",
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 10,
+          "wallClockSeconds": 300,
+          "tokens": 4000,
+          "cost": {
+            "amount": 0.05,
+            "currency": "USD"
+          },
+          "toolCalls": 3
+        },
+        "bindingSlots": [
+          {
+            "slotId": "summarizer-model",
+            "kind": "MODEL",
+            "required": true,
+            "description": "Local model used to summarize file content.",
+            "constraints": {
+              "requiredModelCapabilityTags": [
+                "text-generation",
+                "on-device-residency"
+              ]
+            }
+          }
+        ],
+        "requiredCapabilities": [
+          "fb.repo.read",
+          "fb.model.local_inference",
+          "fb.repo.write_draft"
+        ],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ],
+          "preferredTargetTypes": [
+            "LOCAL_ANDROID"
+          ],
+          "requiresAlwaysOnLocal": true
+        },
+        "distributionConstraints": {
+          "allowedDistFlavors": [
+            "full",
+            "play"
+          ],
+          "minAndroidApiLevel": 31,
+          "requiredAbis": [
+            "arm64-v8a"
+          ]
+        },
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": [
+            {
+              "nodeId": "n1",
+              "onFailure": "FAILED_SAFE"
+            },
+            {
+              "nodeId": "n2",
+              "onFailure": "FAILED_SAFE"
+            },
+            {
+              "nodeId": "n3",
+              "onFailure": "FAILED_SAFE"
+            }
+          ]
+        },
+        "provenance": {
+          "sourceLocation": "phone-authored",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:demo"
+        },
+        "licenseRef": {
+          "spdxId": "Apache-2.0"
+        }
+      }
+    },
+    "expected": {
+      "valid": false,
+      "findings": {
+        "$setEquals": [
+          {
+            "code": "LOOP-PKG-003",
+            "severity": "ERROR",
+            "objectId": {
+              "$any": true
+            }
+          }
+        ]
+      }
+    },
+    "status": "xfail:owner decision D2"
+  },
+  {
+    "id": "validate/fonebrew-valid-02",
+    "kind": "validate",
+    "source": "android-ide-core@a7e64b1 fixtures/loops/loop-definition.v2/valid/02-branching-subloop-gateway-verifier.json",
+    "input": {
+      "definition": {
+        "loopId": "loop.demo.approval-then-retry-fetch",
+        "semanticVersion": "1.2.0",
+        "objective": "Ask a human to approve a fetch; on approval, run a bounded-retry subloop; on timeout/no approval, wait for an external event instead; then verify the result.",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "PACKAGE_RELATIVE_PATH",
+          "refPath": "schemas/input.schema.json"
+        },
+        "outputSchema": {
+          "location": "PACKAGE_RELATIVE_PATH",
+          "refPath": "schemas/output.schema.json"
+        },
+        "startNodeId": "n1",
+        "terminalNodeIds": [
+          "n5"
+        ],
+        "nodes": [
+          {
+            "nodeId": "n1",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "mediaType": "application/json"
+              }
+            ],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.workspace.observe"
+            },
+            "requestedCapabilities": [
+              "fb.workspace.observe"
+            ],
+            "authorityClass": "OBSERVE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 10,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Gathers workspace metadata needed for the approval prompt."
+          },
+          {
+            "nodeId": "n2",
+            "category": "HUMAN_DECISION",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "application/json"
+              }
+            ],
+            "outputPorts": [
+              {
+                "portId": "decision",
+                "mediaType": "text/plain"
+              }
+            ],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.workspace.observe"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "ESCALATE_TO_USER"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "NOT_IDEMPOTENT",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "CANCELLED",
+            "explanation": "Presents the fetch request to the user for approval."
+          },
+          {
+            "nodeId": "n3",
+            "category": "BOUNDED_SUBLOOP",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "application/json"
+              }
+            ],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "mediaType": "application/json"
+              }
+            ],
+            "implementation": {
+              "kind": "EMBEDDED_SUBLOOP",
+              "subloopDefinitionRef": "subloops/retry-fetch.definition.json"
+            },
+            "requestedCapabilities": [
+              "fb.network.egress"
+            ],
+            "authorityClass": "EXECUTE_EXTERNAL",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 60,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 3,
+              "backoff": "EXPONENTIAL",
+              "baseDelaySeconds": 2
+            },
+            "idempotencyMode": "IDEMPOTENT_WITH_KEY",
+            "idempotencyKeyStrategy": "loopRunId+nodeId+iteration",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "EXTERNAL_VISIBLE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "maxRecursionDepth": 3,
+            "explanation": "Bounded-retry subloop that performs the approved network fetch."
+          },
+          {
+            "nodeId": "n4",
+            "category": "WAIT_EVENT_GATE",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "application/json"
+              }
+            ],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "mediaType": "application/json"
+              }
+            ],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "external-event-source"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "OBSERVE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 3600,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "TARGET_STATE_UNKNOWN",
+            "explanation": "Waits for a declared external event when the user did not approve the fetch, bounded by a one-hour timeout."
+          },
+          {
+            "nodeId": "n5",
+            "category": "VERIFIER",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "application/json"
+              }
+            ],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "mediaType": "application/json"
+              }
+            ],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.workspace.observe"
+            },
+            "requestedCapabilities": [
+              "fb.workspace.observe"
+            ],
+            "authorityClass": "OBSERVE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 10,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": true,
+              "verifierIds": [
+                "v-fetch-shape"
+              ]
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Verifies the fetched (or awaited) result matches the declared output schema before the run may claim SUCCEEDED_VERIFIED."
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e1",
+            "fromNodeId": "n1",
+            "toNodeId": "n2",
+            "label": "propose",
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e2",
+            "fromNodeId": "n2",
+            "toNodeId": "n3",
+            "label": "approved",
+            "gatewayId": "g1"
+          },
+          {
+            "edgeId": "e3",
+            "fromNodeId": "n2",
+            "toNodeId": "n4",
+            "label": "default",
+            "gatewayId": "g1"
+          },
+          {
+            "edgeId": "e4",
+            "fromNodeId": "n3",
+            "toNodeId": "n5",
+            "label": "fetched",
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e5",
+            "fromNodeId": "n4",
+            "toNodeId": "n5",
+            "label": "event-received",
+            "gatewayId": null
+          }
+        ],
+        "gateways": [
+          {
+            "gatewayId": "g1",
+            "outcomes": [
+              {
+                "label": "approved",
+                "conditionExpression": "decision == 'approved'",
+                "priority": 1,
+                "targetNodeId": "n3"
+              }
+            ],
+            "exhaustive": false,
+            "defaultOrTerminalFailurePath": {
+              "label": "default",
+              "conditionExpression": null,
+              "priority": null,
+              "targetNodeId": "n4"
+            }
+          }
+        ],
+        "budgets": {
+          "steps": 25,
+          "wallClockSeconds": 4200,
+          "tokens": 0,
+          "cost": {
+            "amount": 0,
+            "currency": "USD"
+          },
+          "toolCalls": 5,
+          "networkBytesTotal": 5242880
+        },
+        "bindingSlots": [
+          {
+            "slotId": "external-event-source",
+            "kind": "EXECUTION_TARGET",
+            "required": false,
+            "description": "Optional external target that can emit the awaited event.",
+            "constraints": {}
+          }
+        ],
+        "requiredCapabilities": [
+          "fb.workspace.observe",
+          "fb.network.egress"
+        ],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID",
+            "SSH_HOST"
+          ],
+          "preferredTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {
+          "allowedDistFlavors": [
+            "full"
+          ],
+          "minAndroidApiLevel": 31,
+          "requiredAbis": [
+            "arm64-v8a"
+          ]
+        },
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": "1.99.99",
+        "verificationPolicy": {
+          "requireVerificationForSuccess": true,
+          "verifiers": [
+            {
+              "verifierId": "v-fetch-shape",
+              "appliesToNodeIds": [
+                "n5"
+              ],
+              "requiredForSuccess": true,
+              "description": "Confirms the fetched payload matches outputSchema."
+            }
+          ]
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": false,
+          "nodeFailureEscalations": [
+            {
+              "nodeId": "n1",
+              "onFailure": "FAILED_SAFE"
+            },
+            {
+              "nodeId": "n2",
+              "onFailure": "CANCELLED"
+            },
+            {
+              "nodeId": "n3",
+              "onFailure": "FAILED_SAFE"
+            },
+            {
+              "nodeId": "n4",
+              "onFailure": "TARGET_STATE_UNKNOWN"
+            },
+            {
+              "nodeId": "n5",
+              "onFailure": "FAILED_SAFE"
+            }
+          ]
+        },
+        "provenance": {
+          "sourceLocation": "web-authored",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:demo",
+          "evidenceLinks": []
+        },
+        "licenseRef": {
+          "licenseFileRef": "LICENSE"
+        }
+      }
+    },
+    "expected": {
+      "valid": true,
+      "findings": {
+        "$setEquals": []
+      }
+    },
+    "status": "pass"
+  },
+  {
+    "id": "validate/fonebrew-invalid-01",
+    "kind": "validate",
+    "source": "android-ide-core@a7e64b1 fixtures/loops/loop-definition.v2/invalid/01-missing-required-fields.json",
+    "notes": "Missing budgets and licenseRef: a schema-layer failure. The rule registry has no code for schema failures; the corpus names them 'SCHEMA' with objectId null (provisional, owner decision D4 names codes).",
+    "input": {
+      "definition": {
+        "loopId": "loop.demo.broken",
+        "semanticVersion": "1.0.0",
+        "objective": "Missing budgets and licenseRef — MUST fail schema validation on required fields.",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "startNodeId": "n1",
+        "terminalNodeIds": [
+          "n1"
+        ],
+        "nodes": [
+          {
+            "nodeId": "n1",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.workspace.observe"
+            },
+            "requestedCapabilities": [
+              "fb.workspace.observe"
+            ],
+            "authorityClass": "OBSERVE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 10,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "A trivial single node."
+          }
+        ],
+        "edges": [],
+        "gateways": [],
+        "bindingSlots": [],
+        "requiredCapabilities": [
+          "fb.workspace.observe"
+        ],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {
+          "allowedDistFlavors": [
+            "full",
+            "play"
+          ]
+        },
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "phone-authored",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:demo"
+        }
+      }
+    },
+    "expected": {
+      "valid": false,
+      "findings": {
+        "$setEquals": [
+          {
+            "code": "SCHEMA",
+            "severity": "ERROR",
+            "objectId": null
+          }
+        ]
+      }
+    },
+    "status": "pass"
+  },
+  {
+    "id": "validate/fonebrew-invalid-02",
+    "kind": "validate",
+    "source": "android-ide-core@a7e64b1 fixtures/loops/loop-definition.v2/invalid/02-subloop-missing-recursion-depth.json",
+    "notes": "The schema if/then rule and the LOOP-BUDGET-002 semantic rule both fire for the BOUNDED_SUBLOOP without maxRecursionDepth.",
+    "input": {
+      "definition": {
+        "loopId": "loop.demo.broken-subloop",
+        "semanticVersion": "1.0.0",
+        "objective": "A BOUNDED_SUBLOOP node with no maxRecursionDepth — MUST fail the §17 / LOOP-BUDGET-002 structural if/then rule.",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "startNodeId": "n1",
+        "terminalNodeIds": [
+          "n1"
+        ],
+        "nodes": [
+          {
+            "nodeId": "n1",
+            "category": "BOUNDED_SUBLOOP",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "EMBEDDED_SUBLOOP",
+              "subloopDefinitionRef": "subloops/x.definition.json"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "EXECUTE_REVERSIBLE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 60,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "A subloop node deliberately missing maxRecursionDepth to trigger the structural if/then rule."
+          }
+        ],
+        "edges": [],
+        "gateways": [],
+        "budgets": {
+          "steps": 10,
+          "wallClockSeconds": 300,
+          "tokens": 0,
+          "cost": {
+            "amount": 0,
+            "currency": "USD"
+          },
+          "toolCalls": 0
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {
+          "allowedDistFlavors": [
+            "full",
+            "play"
+          ]
+        },
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": [
+            {
+              "nodeId": "n1",
+              "onFailure": "FAILED_SAFE"
+            }
+          ]
+        },
+        "provenance": {
+          "sourceLocation": "phone-authored",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:demo"
+        },
+        "licenseRef": {
+          "spdxId": "Apache-2.0"
+        }
+      }
+    },
+    "expected": {
+      "valid": false,
+      "findings": {
+        "$setEquals": [
+          {
+            "code": "SCHEMA",
+            "severity": "ERROR",
+            "objectId": null
+          },
+          {
+            "code": "LOOP-BUDGET-002",
+            "severity": "ERROR",
+            "objectId": "n1"
+          }
+        ]
+      }
+    },
+    "status": "pass"
+  },
+  {
+    "id": "validate/fonebrew-adversarial-01",
+    "kind": "validate",
+    "source": "android-ide-core@a7e64b1 fixtures/loops/loop-definition.v2/adversarial/01-duplicate-node-id.adversarial.json and its .expected.txt",
+    "input": {
+      "definition": {
+        "loopId": "loop.demo.duplicate-node-id",
+        "semanticVersion": "1.0.0",
+        "objective": "Two distinct node objects share the same nodeId 'n1'. JSON Schema's uniqueItems requires whole-item deep equality, so it cannot catch two array entries that share only one key — this document is schema-valid but is a LOOP-ID-001 violation.",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "startNodeId": "n1",
+        "terminalNodeIds": [
+          "n1"
+        ],
+        "nodes": [
+          {
+            "nodeId": "n1",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "mediaType": "text/plain"
+              }
+            ],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.workspace.observe"
+            },
+            "requestedCapabilities": [
+              "fb.workspace.observe"
+            ],
+            "authorityClass": "OBSERVE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 10,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "First node claiming the identity 'n1'."
+          },
+          {
+            "nodeId": "n1",
+            "category": "TYPED_TOOL",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "text/plain"
+              }
+            ],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.repo.write_draft"
+            },
+            "requestedCapabilities": [
+              "fb.repo.write_draft"
+            ],
+            "authorityClass": "MODIFY_DRAFT",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 10,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "REVERSIBLE_LOCAL",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "A second, entirely different node object that ALSO claims the identity 'n1' — a completely different category, capability, and authority class hiding behind the same ID."
+          }
+        ],
+        "edges": [],
+        "gateways": [],
+        "budgets": {
+          "steps": 5,
+          "wallClockSeconds": 60,
+          "tokens": 0,
+          "cost": {
+            "amount": 0,
+            "currency": "USD"
+          },
+          "toolCalls": 0
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [
+          "fb.workspace.observe",
+          "fb.repo.write_draft"
+        ],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {
+          "allowedDistFlavors": [
+            "full",
+            "play"
+          ]
+        },
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": [
+            {
+              "nodeId": "n1",
+              "onFailure": "FAILED_SAFE"
+            }
+          ]
+        },
+        "provenance": {
+          "sourceLocation": "phone-authored",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:demo"
+        },
+        "licenseRef": {
+          "spdxId": "Apache-2.0"
+        }
+      }
+    },
+    "expected": {
+      "valid": false,
+      "findings": {
+        "$setEquals": [
+          {
+            "code": "LOOP-ID-001",
+            "severity": "ERROR",
+            "objectId": "n1"
+          }
+        ]
+      }
+    },
+    "status": "pass"
+  },
+  {
+    "id": "validate/fonebrew-adversarial-02",
+    "kind": "validate",
+    "source": "android-ide-core@a7e64b1 fixtures/loops/loop-definition.v2/adversarial/02-unreachable-node.adversarial.json and its .expected.txt",
+    "input": {
+      "definition": {
+        "loopId": "loop.demo.unreachable-node",
+        "semanticVersion": "1.0.0",
+        "objective": "Node 'n3' is a structurally valid NodeDefinition, but no edge and no gateway outcome ever names it as a target, and it is not startNodeId — it is unreachable from the start of the graph. This document is schema-valid but is a LOOP-GRAPH-002 violation.",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "startNodeId": "n1",
+        "terminalNodeIds": [
+          "n2"
+        ],
+        "nodes": [
+          {
+            "nodeId": "n1",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "mediaType": "text/plain"
+              }
+            ],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.workspace.observe"
+            },
+            "requestedCapabilities": [
+              "fb.workspace.observe"
+            ],
+            "authorityClass": "OBSERVE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 10,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Start node."
+          },
+          {
+            "nodeId": "n2",
+            "category": "TYPED_TOOL",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "text/plain"
+              }
+            ],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.repo.write_draft"
+            },
+            "requestedCapabilities": [
+              "fb.repo.write_draft"
+            ],
+            "authorityClass": "MODIFY_DRAFT",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 10,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "REVERSIBLE_LOCAL",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Reachable terminal node — the only node any edge points at."
+          },
+          {
+            "nodeId": "n3",
+            "category": "VERIFIER",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "text/plain"
+              }
+            ],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "CAPABILITY_BINDING",
+              "capabilityId": "fb.workspace.observe"
+            },
+            "requestedCapabilities": [
+              "fb.workspace.observe"
+            ],
+            "authorityClass": "OBSERVE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 10,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": true,
+              "verifierIds": [
+                "v-never-run"
+              ]
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "A verifier node that is never wired into the graph — no edge and no gateway outcome names 'n3' as a target, and it is not startNodeId."
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e1",
+            "fromNodeId": "n1",
+            "toNodeId": "n2",
+            "label": "next",
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 5,
+          "wallClockSeconds": 60,
+          "tokens": 0,
+          "cost": {
+            "amount": 0,
+            "currency": "USD"
+          },
+          "toolCalls": 0
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [
+          "fb.workspace.observe",
+          "fb.repo.write_draft"
+        ],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {
+          "allowedDistFlavors": [
+            "full",
+            "play"
+          ]
+        },
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": [
+            {
+              "verifierId": "v-never-run",
+              "appliesToNodeIds": [
+                "n3"
+              ],
+              "requiredForSuccess": true,
+              "description": "Unreachable verifier."
+            }
+          ]
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": [
+            {
+              "nodeId": "n1",
+              "onFailure": "FAILED_SAFE"
+            },
+            {
+              "nodeId": "n2",
+              "onFailure": "FAILED_SAFE"
+            },
+            {
+              "nodeId": "n3",
+              "onFailure": "FAILED_SAFE"
+            }
+          ]
+        },
+        "provenance": {
+          "sourceLocation": "phone-authored",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:demo"
+        },
+        "licenseRef": {
+          "spdxId": "Apache-2.0"
+        }
+      }
+    },
+    "expected": {
+      "valid": true,
+      "findings": {
+        "$setEquals": [
+          {
+            "code": "LOOP-GRAPH-002",
+            "severity": "WARNING",
+            "objectId": "n3"
+          }
+        ]
+      }
+    },
+    "status": "pass"
+  }
+]

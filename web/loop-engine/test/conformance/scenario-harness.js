@@ -1,0 +1,130 @@
+/* Scripted-executor harness for `scenario`, `budget` and `replay` vectors. It drives the public LoopRunDriver API
+   only (start, on, cancel, suspend, resume, promise), so the same input runs unchanged as the engine improves.
+   Runs inside a worker thread (see runner.js): a run that starves the event loop is terminated from outside.
+
+   input:
+     definition   LoopDefinition v2
+     objective    string (default 'go')
+     options      { params, budget, hardCap, resolveBinding, resolveAuthority, onStepThrows }
+                  resolveBinding/resolveAuthority: 'never' = a promise that never settles, true/false = that answer;
+                  onStepThrows: true = an onStep hook that throws (a buggy host observer);
+                  with any `abortSignal` action an AbortSignal is passed as options.signal
+     driver       { cancelGraceMs }
+     subloops     { ref: LoopDefinition | 'SELF' }   offered to the engine as options.resolveSubloop(ref);
+                  'SELF' is the vector's own definition
+     executors    { key: [attempt, ...] }   key = nodeId | capabilityId | slotId | category (engine resolution);
+                  attempt n of that key uses the n-th entry, the last entry repeats. An attempt is
+                  { delayMs?, usage?: {tokensIn, tokensOut, cost, toolCalls}, abortable?: bool,
+                    and one of  return: <value> | throw: {message, name?} | hang: true }
+                  abortable (default false) ends the attempt with an AbortError as soon as ctx.signal aborts;
+                  a non-abortable attempt ignores the signal, as a careless or remote executor would.
+     actions      [{ atMs, do } | { onState, do } | { onEvent, count?, do }]   do: cancel | suspend | resume | abortSignal
+     settleMs     how long to wait for the run to settle before reporting settled:false (default 2000)
+     replay       true: after the run, replay its recording (replayRun) and report it under `replay`
+
+   observation:
+     settled, runState, category, sideEffectState, states (eventLog toState order), interventions (kinds),
+     stoppedBecause, steps, totalCost, totalTokensIn, totalTokensOut, elapsedMs, rejected (message, when the run
+     promise rejected), invocations {key: n}, completed {key: n}, maxConcurrent {key: n}, callsAfterCancel,
+     replay { ok, runState, error } */
+
+import { LoopRunDriver, replayRun } from '../../index.js';
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export async function runScenario(input) {
+  const objective = input.objective ?? 'go';
+  const counters = { invocations: {}, completed: {}, concurrent: {}, maxConcurrent: {}, callsAfterCancel: 0 };
+  let cancelIssued = false;
+
+  const executors = {};
+  for (const [key, script] of Object.entries(input.executors || {})) {
+    executors[key] = (node, _in, ctx) => {
+      const n = counters.invocations[key] = (counters.invocations[key] || 0) + 1;
+      if (cancelIssued) counters.callsAfterCancel++;
+      counters.concurrent[key] = (counters.concurrent[key] || 0) + 1;
+      counters.maxConcurrent[key] = Math.max(counters.maxConcurrent[key] || 0, counters.concurrent[key]);
+      const a = script[Math.min(n - 1, script.length - 1)] || {};
+      const leave = () => { counters.concurrent[key]--; };
+      return new Promise((resolve, reject) => {
+        let done = false;
+        const settle = (fn) => { if (done) return; done = true; leave(); fn(); };
+        if (a.abortable && ctx?.signal) {
+          const onAbort = () => { const e = new Error('aborted'); e.name = 'AbortError'; settle(() => reject(e)); };
+          if (ctx.signal.aborted) return onAbort();
+          ctx.signal.addEventListener('abort', onAbort, { once: true });
+        }
+        if (a.hang) return;
+        setTimeout(() => settle(() => {
+          if (a.usage && ctx?.reportUsage) ctx.reportUsage(a.usage);
+          counters.completed[key] = (counters.completed[key] || 0) + 1;
+          if (a.throw) { const e = new Error(a.throw.message || 'scripted failure'); if (a.throw.name) e.name = a.throw.name; reject(e); }
+          else resolve(a.return === undefined ? 'ok' : a.return);
+        }), a.delayMs || 0);
+      });
+    };
+  }
+
+  const ac = new AbortController();
+  const o = input.options || {};
+  const answer = (v) => (v === 'never' ? () => new Promise(() => {}) : v === undefined ? undefined : () => Promise.resolve(v));
+  const opts = {
+    params: o.params, budget: o.budget, hardCap: o.hardCap,
+    resolveBinding: answer(o.resolveBinding), resolveAuthority: answer(o.resolveAuthority),
+  };
+  if (o.onStepThrows) opts.onStep = () => { throw new Error('scripted onStep failure'); };
+  for (const k of Object.keys(opts)) if (opts[k] === undefined) delete opts[k];
+  if ((input.actions || []).some((x) => x.do === 'abortSignal')) opts.signal = ac.signal;
+  if (input.subloops) opts.resolveSubloop = async (ref) => (input.subloops[ref] === 'SELF' ? input.definition : input.subloops[ref] ?? null);
+
+  const driver = new LoopRunDriver({ executors, ...(input.driver || {}) });
+  const t0 = Date.now();
+  const h = driver.start(input.definition, objective, opts);
+
+  const act = (what) => {
+    if (what === 'cancel') { cancelIssued = true; h.cancel(); }
+    else if (what === 'abortSignal') { cancelIssued = true; ac.abort(); }
+    else if (what === 'suspend') h.suspend();
+    else if (what === 'resume') h.resume();
+  };
+  const timers = [];
+  for (const a of input.actions || []) {
+    if (a.atMs != null) timers.push(setTimeout(() => act(a.do), a.atMs));
+    else if (a.onState) { let fired = false; h.on('state', (e) => { if (!fired && e.to === a.onState) { fired = true; setTimeout(() => act(a.do), 0); } }); }
+    else if (a.onEvent) { let n = 0; let fired = false; h.on(a.onEvent, () => { if (!fired && ++n >= (a.count || 1)) { fired = true; act(a.do); } }); }
+  }
+
+  let outcome; let rejected = null;
+  try {
+    outcome = await Promise.race([h.promise, sleep(input.settleMs ?? 2000).then(() => null)]);
+  } catch (e) { rejected = String(e && e.message || e); outcome = null; }
+  const elapsedMs = Date.now() - t0;
+  // Let stale attempts finish so completed/maxConcurrent count them, then stop timers.
+  await sleep(input.drainMs ?? 150);
+  for (const t of timers) clearTimeout(t);
+
+  const run = outcome?.run;
+  const result = outcome?.result;
+  const obs = {
+    settled: !!outcome,
+    runState: run ? run.runState : h.state,
+    category: run?.terminalReason?.category ?? null,
+    sideEffectState: run?.sideEffectState ?? null,
+    states: run ? run.eventLog.map((e) => e.toState) : h.events.map((e) => e.toState),
+    interventions: run ? run.userInterventions.map((i) => i.kind) : null,
+    stoppedBecause: result?.stoppedBecause ?? null,
+    steps: result ? result.steps.length : null,
+    totalCost: result?.totalCost ?? null,
+    totalTokensIn: result?.totalTokensIn ?? null,
+    totalTokensOut: result?.totalTokensOut ?? null,
+    elapsedMs,
+    invocations: counters.invocations, completed: counters.completed, maxConcurrent: counters.maxConcurrent,
+    callsAfterCancel: counters.callsAfterCancel,
+  };
+  if (rejected != null) obs.rejected = rejected;
+  if (input.replay && outcome) {
+    try { const r = await replayRun(input.definition, outcome.recording); obs.replay = { ok: true, runState: r.run.runState, error: null }; }
+    catch (e) { obs.replay = { ok: false, runState: null, error: e && e.name || 'Error' }; }
+  }
+  return JSON.parse(JSON.stringify(obs));
+}

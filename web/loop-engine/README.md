@@ -1,7 +1,10 @@
 # loop-engine — Fonebrew's loop engine, on the web
 
-A dependency-free ES-module port of the loop engine in Fonebrew's `domain/loop` (`mbaliga/android-ide-core`, commit
-`f23f6e491f449fc8acf3ee77adc0d44916dde945`, the read-only source of truth for loop semantics). It loads and statically
+A dependency-free ES-module loop engine modelled on Fonebrew's `domain/loop` (`mbaliga/android-ide-core`, commit
+`f23f6e491f449fc8acf3ee77adc0d44916dde945`, whose ratified docs and registries are the source of truth for loop
+semantics). It is not a line-for-line port: Fonebrew runs a BpmnGraph model with a closed set of label conditions, this
+engine runs LoopDefinition v2 with typed conditions, and the two still differ (see the conformance corpus in
+[`conformance/loops/`](../../conformance/loops/README.md), whose xfail vectors list the known gaps). It loads and statically
 validates a **LoopDefinition v2**, runs it through host-supplied executors, drives the **§9 run state machine**, and
 keeps an append-only ledger. No runtime dependencies, no bundler, no network: the engine never calls a model, tool or
 person itself — the host does, through executors. Consumed by copying, like the other `web/` modules.
@@ -28,9 +31,10 @@ await replayRun(def, recording);                     // deterministic replay, no
 | File | What it is | Kotlin counterpart |
 |---|---|---|
 | `index.js` | Public surface (re-exports everything below). | — |
+| `version.js` | `ENGINE_VERSION`, equal to `package.json` `version` (rules in `CHANGELOG.md`). | — |
 | `validate.js` | JSON Schema layer + the `LOOP-*` semantic rules (table below), deterministic findings. | rule registry `loop-validation-rules.v1.json` |
 | `jsonschema.js` | A small draft-2020-12-subset validator (`$ref`, `if/then`, `oneOf`, …) enough for the two schemas. | — |
-| `conditions.js` | Typed gateway conditions: tokenizer, parser, static type check, evaluator. | `ConditionGatewayPolicy` |
+| `conditions.js` | Typed gateway conditions: tokenizer, parser, static type check, evaluator. | None yet: Kotlin `ConditionSyntax`/`ConditionEvaluator` is a different, closed grammar (`contains(x)`, `length>N`, ...); only `approved`/`!approved` mean the same on both (corpus `condition/*`) |
 | `gateway.js` | `conditionGatewayPolicy`, `RecordingGatewayPolicy`, `ReplayGatewayPolicy`. | `GatewayPolicy`, `ConditionGatewayPolicy`, `RecordingGatewayPolicy` |
 | `graph-runner.js` | `GraphRunner`: walks the graph through executors; budgets, hard cap, retries, timeouts, cancellation. | `GraphRunner` |
 | `run-driver.js` | `LoopRunDriver`: the live §9 state machine around the runner; builds the `LoopRun`. | `LoopRunDriver` |
@@ -45,7 +49,9 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `compat.js` | Can this app run this loop? Outcome levels per node against an app profile; MCP servers map to capability IDs. | `LOOP_COMPATIBILITY_CONTRACT.md` §3 (partial) |
 | `schemas/` + `schemas.js` | The copied schemas, registries and fixtures, and their embedded form. See `schemas/SOURCE.md`. | `schemas/loops/**`, `fixtures/loops/**` |
 
-`npm test` runs 125 tests with `node --test` (Node 20+). To refresh the schemas, re-copy them, update
+`npm test` runs the engine's unit tests and the shared conformance corpus (`test/conformance.test.js` over
+[`conformance/loops/`](../../conformance/loops/README.md)) with `node --test` (Node 20+); at 1.1.0 that is 309 tests,
+151 of them corpus vectors. CI: `.github/workflows/web-loop-engine.yml`. To refresh the schemas, re-copy them, update
 `schemas/SOURCE.md`, then run `node tools/embed-schemas.mjs` (a test fails if `schemas.js` drifts from the JSON).
 
 ## Definition model
