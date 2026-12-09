@@ -6601,7 +6601,7 @@
     "expected": {
       "state": "free"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-price-on-device-without-usage-is-free",
@@ -6625,7 +6625,7 @@
     "expected": {
       "state": "free"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-price-cloud-from-provider-usage",
@@ -6653,7 +6653,7 @@
       "state": "priced",
       "minor": 50
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-price-cloud-without-explicit-price-is-unknown",
@@ -6683,7 +6683,7 @@
         "$contains": "no price"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-price-cloud-without-usage-is-unknown",
@@ -6707,7 +6707,7 @@
     "expected": {
       "state": "unknown"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-price-cloud-zero-usage-is-unknown",
@@ -6734,7 +6734,7 @@
     "expected": {
       "state": "unknown"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-price-cloud-without-model-is-unknown",
@@ -6761,7 +6761,7 @@
     "expected": {
       "state": "unknown"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/resolve-cost-money-in-another-currency-is-unknown",
@@ -6791,7 +6791,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/resolve-cost-estimated-usage-is-not-a-price",
@@ -6830,7 +6830,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/resolve-cost-cloud-priced-from-the-book",
@@ -6867,7 +6867,7 @@
         "source": "explicit-price"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/resolve-cost-tool-node-is-free",
@@ -6885,7 +6885,7 @@
         "state": "free"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/resolve-cost-declared-on-device-is-free",
@@ -6905,7 +6905,7 @@
         "state": "free"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-money-integer-major-units",
@@ -6920,7 +6920,7 @@
     "expected": {
       "amountMinor": 500
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-money-decimal-string",
@@ -6935,7 +6935,7 @@
     "expected": {
       "amountMinor": 5
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-money-legacy-fraction",
@@ -6950,7 +6950,7 @@
     "expected": {
       "amountMinor": 5
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-money-zero-exponent-currency",
@@ -6965,7 +6965,7 @@
     "expected": {
       "amountMinor": 500
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-money-three-exponent-currency",
@@ -6980,7 +6980,7 @@
     "expected": {
       "amountMinor": 1234
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-money-excess-precision-is-refused",
@@ -6995,7 +6995,7 @@
     "expected": {
       "error": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-money-not-a-currency",
@@ -7010,7 +7010,7 @@
     "expected": {
       "error": true
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-limits-amount-minor",
@@ -7218,7 +7218,7 @@
       "cost": 5,
       "currency": "USD"
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-limits-legacy-fraction",
@@ -7427,7 +7427,7 @@
       "currency": "USD",
       "costMajor": 0.05
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-limits-legacy-integer",
@@ -7634,7 +7634,7 @@
     "expected": {
       "cost": 100000
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-limits-override-tightens",
@@ -7846,7 +7846,7 @@
       "cost": 40,
       "rounds": 3
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/d2-limits-rounds",
@@ -8054,7 +8054,7 @@
     "expected": {
       "rounds": 4
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/stop-reason-budget-spend",
@@ -8073,7 +8073,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/stop-reason-cost-unknown---cannot-enforce-the-money-",
@@ -8093,7 +8093,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/stop-reason-budget-steps",
@@ -8112,7 +8112,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/stop-reason-budget-wall",
@@ -8131,7 +8131,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/stop-reason-budget-tokens",
@@ -8150,7 +8150,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/stop-reason-budget-cost",
@@ -8169,7 +8169,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/stop-reason-budget-toolCalls",
@@ -8188,7 +8188,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/stop-reason-budget-rounds",
@@ -8207,7 +8207,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/stop-reason-reached-end",
@@ -8221,6 +8221,6 @@
     "expected": {
       "stop": null
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   }
 ]
