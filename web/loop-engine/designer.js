@@ -15,7 +15,7 @@
    still being drawn (a step not wired yet, so no end is reachable) is reported by `validateLoop`, not refused. `validateLoop` returns
    structured findings ({ code, severity, message, objectId }) and keeps the string lists as views. */
 import { validateDefinition, verifierMatches } from './validate.js';
-import { check as checkCondition } from './conditions.js';
+import { check as checkCondition, CONDITION_LANGUAGE } from './conditions.js';
 import { semanticDigestRegistry } from './schemas.js';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -155,7 +155,9 @@ const freeEdgeId = (def) => freeOf(def.edges.map((e) => e.edgeId), 'e' + (def.ed
 const labelsOf = (g, except) => new Set([...(g.outcomes || []), g.defaultOrTerminalFailurePath].filter((o) => o && o !== except).map((o) => o.label));
 const uniqueLabel = (g, want, except = null) => freeOf(labelsOf(g, except), want);
 const maxPriority = (g) => Math.max(0, ...(g.outcomes || []).map((o) => (Number.isInteger(o.priority) ? o.priority : 0)));
-const checked = (cond) => { const c = checkCondition(cond); if (!c.ok) refuse(`that test is not a valid condition: ${c.error}`, 'invalidCondition'); return cond; };
+const checked = (cond, def = null) => { const c = checkCondition(cond, { language: def ? def.conditionLanguage ?? null : null }); if (!c.ok) refuse(`that test is not a valid condition: ${c.error}`, 'invalidCondition'); return cond; };
+/** WP-03 (owner decision D1): a definition the designer writes a condition into names its condition language. */
+const recordLanguage = (def) => { if (def.conditionLanguage == null) def.conditionLanguage = CONDITION_LANGUAGE; };
 
 /** Keep a gateway meaningful after an edge left it: gone with its last edge, dissolved into a plain wire when one way out is left. */
 function normalizeGateway(def, gid) {
@@ -286,7 +288,7 @@ export function setNodeField(d, id, field, value) {
 export function connect(d, from, to, opts = {}) {
   if (from === to) throw new Error('a step cannot lead to itself'); if (!d.steps.some((s) => s.id === from) || !d.steps.some((s) => s.id === to)) throw new Error('no such step');
   if (d.wires.some((w) => w.from === from && w.to === to)) throw new Error('those two steps are already wired');
-  const cond = opts.cond != null ? String(opts.cond).trim() : ''; if (cond) checked(cond);
+  const cond = opts.cond != null ? String(opts.cond).trim() : ''; if (cond) checked(cond, d.def);
   const outs = d.def.edges.filter((e) => e.fromNodeId === from), g0 = gatewayOf(d.def, from);
   const K = d.kinds.get((d.steps.find((s) => s.id === from) || {}).kind), kc = K && K.conditions && K.conditions[0];
   const needs = (message) => Object.assign(make(d.def, d.kinds, d), { needsCondition: true, pending: { from, to }, message });
@@ -303,11 +305,11 @@ export function connect(d, from, to, opts = {}) {
       const gid = freeOf((def.gateways || []).map((x) => x.gatewayId), 'g-' + from), first = es[0];
       def.gateways = def.gateways || [];
       if (cond) g = { gatewayId: gid, exhaustive: false, outcomes: [], defaultOrTerminalFailurePath: { label: first.label || 'otherwise', conditionExpression: null, priority: null, targetNodeId: first.toNodeId } };
-      else { first.label = first.label || 'pass'; g = { gatewayId: gid, exhaustive: false, outcomes: [{ label: first.label, conditionExpression: kc[0], priority: 1, targetNodeId: first.toNodeId }], defaultOrTerminalFailurePath: null }; }
+      else { first.label = first.label || 'pass'; g = { gatewayId: gid, exhaustive: false, outcomes: [{ label: first.label, conditionExpression: kc[0], priority: 1, targetNodeId: first.toNodeId }], defaultOrTerminalFailurePath: null }; recordLanguage(def); }
       def.gateways.push(g); for (const e of es) e.gatewayId = gid;
     }
     const edge = { edgeId, fromNodeId: from, toNodeId: to, label, gatewayId: g.gatewayId };
-    if (cond) g.outcomes.push({ label: uniqueLabel(g, label || 'then'), conditionExpression: cond, priority: Number.isInteger(opts.priority) ? opts.priority : maxPriority(g) + 1, targetNodeId: to });
+    if (cond) { g.outcomes.push({ label: uniqueLabel(g, label || 'then'), conditionExpression: cond, priority: Number.isInteger(opts.priority) ? opts.priority : maxPriority(g) + 1, targetNodeId: to }); recordLanguage(def); }
     else { edge.label = label || 'otherwise'; g.defaultOrTerminalFailurePath = { label: uniqueLabel(g, edge.label), conditionExpression: null, priority: null, targetNodeId: to }; }
     def.edges.push(edge);
   });
@@ -334,7 +336,7 @@ export function setWire(d, wireRef, patch = {}) {
   return edit(d, (def) => {
     const e = edgeOfWire(def, w); let g = e.gatewayId ? gatewayById(def, e.gatewayId) : null;
     if (patch.cond != null) {
-      const cond = String(patch.cond).trim(); if (cond) checked(cond);
+      const cond = String(patch.cond).trim(); if (cond) { checked(cond, def); recordLanguage(def); }
       if (!g) {
         if (cond) {
           const sib = def.edges.filter((x) => x.fromNodeId === e.fromNodeId && x !== e);
@@ -389,7 +391,7 @@ export function setGateway(d, ref, patch = {}) {
   return edit(d, (def) => {
     const g = gatewayById(def, gid);
     for (const { wire, cond } of patch.conditions || []) {
-      const w = inG(wire), c = String(cond || '').trim(); if (!c) refuse('a test cannot be empty; use defaultWire to make a wire the default', 'invalid'); checked(c);
+      const w = inG(wire), c = String(cond || '').trim(); if (!c) refuse('a test cannot be empty; use defaultWire to make a wire the default', 'invalid'); checked(c, def); recordLanguage(def);
       const o = outcomeFor(g, w.to);
       if (o) o.conditionExpression = c;
       else if (isDefaultFor(g, w.to)) { g.outcomes.push({ label: g.defaultOrTerminalFailurePath.label, conditionExpression: c, priority: maxPriority(g) + 1, targetNodeId: w.to }); g.defaultOrTerminalFailurePath = null; }

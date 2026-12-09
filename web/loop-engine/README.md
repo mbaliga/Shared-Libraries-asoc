@@ -34,7 +34,7 @@ await replayRun(def, recording);                     // deterministic replay, no
 | `version.js` | `ENGINE_VERSION`, equal to `package.json` `version` (rules in `CHANGELOG.md`). | — |
 | `validate.js` | JSON Schema layer + the `LOOP-*` semantic rules (table below), deterministic findings. | rule registry `loop-validation-rules.v1.json` |
 | `jsonschema.js` | A small draft-2020-12-subset validator (`$ref`, `if/then`, `oneOf`, …) enough for the two schemas. | — |
-| `conditions.js` | Typed gateway conditions: tokenizer, parser, static type check, evaluator. | None yet: Kotlin `ConditionSyntax`/`ConditionEvaluator` is a different, closed grammar (`contains(x)`, `length>N`, ...); only `approved`/`!approved` mean the same on both (corpus `condition/*`) |
+| `conditions.js` | Gateway conditions, language fb-cond-1 (owner decision D1): typed expressions plus Fonebrew's closed set as sugar; tokenizer, parser, static check, evaluator. | `ConditionSyntax`/`ConditionEvaluator`: the closed set (`contains(x)`, `length>N`, ...) means the same here (corpus `condition/*`); the Kotlin side still lacks the typed expressions until WP-17 |
 | `gateway.js` | `conditionGatewayPolicy`, `RecordingGatewayPolicy`, `ReplayGatewayPolicy`. | `GatewayPolicy`, `ConditionGatewayPolicy`, `RecordingGatewayPolicy` |
 | `graph-runner.js` | `GraphRunner`: walks the graph through executors; budgets, hard cap, retries, timeouts, cancellation. | `GraphRunner` |
 | `run-driver.js` | `LoopRunDriver`: the live §9 state machine around the runner; builds the `LoopRun`. | `LoopRunDriver` |
@@ -95,11 +95,20 @@ human decision and wait/event gate (the run sits in `WAITING_USER` while the exe
 
 ## Gateways
 
-Conditions are typed expressions evaluated against the source node's output (fields are top-level identifiers; also
-`output`, `text`, `params`, `round`, `usage`): comparisons, `&& || !`, `in [..]`, `contains`, `startsWith`, dotted paths
-and indices. No calls, no assignment. `approved` is Fonebrew's legacy sugar (output starts with `APPROVE`). Outcomes
-are tried by ascending `priority`; the first match wins; otherwise `defaultOrTerminalFailurePath`; otherwise the run
-stops safely (`gateway gap`). A single exit needs no gateway. Static validation parses and type-checks every condition.
+Conditions use language fb-cond-1 (owner decision D1), named by `def.conditionLanguage` (absent means fb-cond-1; any
+other value is a `LOOP-GRAPH-003` error). It is a typed expression language (comparisons, `&& || !` and `not`,
+`in [..]`, infix `contains` and `startsWith`, both case-sensitive, dotted paths and indices; no calls, no assignment)
+plus Fonebrew's closed set as sugar with Kotlin's exact meaning: `approved`, `!approved` / `not approved`,
+`contains(x)`, `contains-ci(x)`, `equals(x)`, `equals-ci(x)`, `startsWith(x)`, `startsWith-ci(x)`, `length>N`,
+`length<N`, `is-empty`, `is-not-empty` (64 KiB input cap, code-point lengths, trimmed `equals`, no regular expressions).
+The reserved roots `output`, `text`, `params`, `round` and `usage` always mean the run's values; output object fields
+come after them and are always reachable as `output.<field>`, so a node output cannot spoof a parameter. `length`,
+`contains`, `equals` and `startsWith` are not values. Outcomes are tried by ascending `priority`; the first match wins;
+otherwise `defaultOrTerminalFailurePath`; otherwise the run stops safely (`gateway gap`). There is no label sugar and
+no first-edge fallback, and only the default path may be unconditional (an outcome with an empty condition is a
+`LOOP-GRAPH-003` error). Every decision carries a `reason` (on the `gateway` event and in the recorded decisions).
+Parallel and inclusive gateways (`gatewayType`) are refused until token fork/join (WP-14). A single exit needs no
+gateway. Static validation parses and type-checks every condition.
 
 ## Budgets and stop behaviour (§18)
 
