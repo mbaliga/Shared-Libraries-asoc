@@ -64,6 +64,7 @@ export function priceStep({ isCloud, tokensIn = null, tokensOut = null, tokenize
  * The StepCost of one attempt from what its executor reported (`u`, accumulated reportUsage calls; null = nothing
  * reported), the node category, the host's tier declaration (`tierOf(node)`), the run's PricingBook and the budget
  * currency. Returns { cost, tier, deprecated? }.
+ *  - `costUnknown` (a reason string; a subloop step whose child cost is unknown) is unknown;
  *  - an explicit cost (Money, or a legacy number of major units in the budget currency: deprecated) is measured;
  *    a Money in another currency is unknown (no exchange rate);
  *  - an on-device tier is free;
@@ -74,6 +75,8 @@ export function priceStep({ isCloud, tokensIn = null, tokensOut = null, tokenize
  */
 export function resolveCost({ u = null, category = null, declaredTier = null, book = null, currency = null }) {
   const tier = normalizeTier(u?.tier) ?? normalizeTier(declaredTier);
+  // WP-14: a subloop step whose child run could not measure its money reports why; it is unknown, never free
+  if (u && typeof u.costUnknown === 'string' && u.costUnknown) return { tier, cost: { state: 'unknown', reason: u.costUnknown } };
   if (u && u.cost != null) {
     if (isMoney(u.cost)) {
       if (currency && u.cost.currency !== currency) return { tier, cost: { state: 'unknown', reason: `cost reported in ${u.cost.currency}, budget is in ${currency}; there is no exchange rate` } };

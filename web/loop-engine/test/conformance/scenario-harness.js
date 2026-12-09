@@ -15,8 +15,8 @@
                   executor key (nodeId, capabilityId, slotId, category); WP-13: an on-device node costs zero;
                   with any `abortSignal` action an AbortSignal is passed as options.signal
      driver       { cancelGraceMs }
-     subloops     { ref: LoopDefinition | 'SELF' }   offered to the engine as options.resolveSubloop(ref);
-                  'SELF' is the vector's own definition
+     subloops     { ref: LoopDefinition | { definition, packageDigest } | 'SELF' }   offered to the engine as
+                  options.resolveSubloop(ref); 'SELF' is the vector's own definition
      executors    { key: [attempt, ...] }   key = nodeId | capabilityId | slotId | category (engine resolution);
                   attempt n of that key uses the n-th entry, the last entry repeats. An attempt is
                   { delayMs?, usage?: {tokensIn, tokensOut, cost, toolCalls}, abortable?: bool,

@@ -37,3 +37,6 @@ export { semanticDigestSync, definitionPackageDigest, releaseIdentity, integrity
 export { createRegistryClient, REGISTRY_DISABLED } from './registry.js'; // WP-11 (owner decision D9: host-injected, off by default)
 export { sha256HexSync } from './sha256.js'; // WP-11
 export { loopForkLineageSchema, loopInstallationSchema } from './schemas.js'; // WP-11 (library.js exports come through `export * from './library.js'`)
+export { MAX_SUBLOOP_DEPTH, SubloopError, SubloopFailedError, subloopRefOf, childTerminalState, mapChildState } from './subloop.js'; // WP-14
+export { FORK_GATEWAY_TYPES, isForkGateway, chooseAllOutcomes, chooseAllWith, branchKey, compareBranchKeys } from './gateway.js'; // WP-14
+export { DEFAULT_MAX_PARALLEL } from './graph-runner.js'; // WP-14

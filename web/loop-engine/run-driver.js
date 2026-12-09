@@ -12,8 +12,9 @@ import { GraphRunner, resolveExecutorKey, effectiveLimits, EXTERNAL_SIDE_EFFECTS
 import { RecordingGatewayPolicy, ReplayGatewayPolicy, conditionGatewayPolicy } from './gateway.js';
 import { RunLedger } from './ledger.js';
 import { isValidTransition, isTerminal } from './states.js';
-import { validateDefinition, verifierMatches } from './validate.js';
+import { validateDefinition, evaluateVerification } from './validate.js';
 import { semanticDigest } from './digest.js';
+import { isSubloopNode } from './subloop.js';
 import * as Params from './params.js';
 
 const iso = (ms) => new Date(ms).toISOString();
@@ -84,20 +85,8 @@ export function deriveSideEffectState(runState, res, floor) {
 const ABORTED = Symbol('aborted');
 const UNKNOWN_DIGEST = 'sha256:' + '0'.repeat(64);
 
-/** Required-verifier evaluation for a run that reached a terminal node (§9 rows SUCCEEDED_*). */
-export function evaluateVerification(def, verifierResults) {
-  const nodes = new Map((def.nodes || []).map((n) => [n.nodeId, n]));
-  const required = [];
-  for (const v of def.verificationPolicy?.verifiers || []) if (v.requiredForSuccess) {
-    const matching = [...nodes.values()].filter((n) => n.category === 'VERIFIER' && verifierMatches(v, n));
-    required.push({ id: v.verifierId, nodeIds: matching.map((n) => n.nodeId) });
-  }
-  for (const n of nodes.values()) if (n.category === 'VERIFIER' && n.verificationRequirements?.requiredForSuccess && !required.some((r) => r.nodeIds.includes(n.nodeId))) {
-    required.push({ id: n.nodeId, nodeIds: [n.nodeId] });
-  }
-  const results = required.map((r) => ({ ...r, passed: r.nodeIds.length > 0 && r.nodeIds.some((id) => verifierResults[id]?.passed) }));
-  return { required: results, allPassed: results.length > 0 && results.every((r) => r.passed) };
-}
+/** Required-verifier evaluation (§9 rows SUCCEEDED_*): moved to validate.js (WP-14, shared with subloop.js); re-exported. */
+export { evaluateVerification };
 
 export class LoopRunDriver {
   /**
@@ -124,7 +113,8 @@ export class LoopRunDriver {
    * Starts a run and returns a live handle { runId, on, off, cancel, suspend, resume, state, events, ledger, promise }.
    * opts: sourceRef, bindingProfileRef, hardCap, params, budget, resolveBinding, resolveAuthority, authorize, onStep,
    *       signal, replay (a recording from an earlier run — see replay.js), projectId, pricingBook, tierOf, budgetPool
-   *       (WP-13: a shared budget above this run, see GraphRunner.run)
+   *       (WP-13: a shared budget above this run, see GraphRunner.run), maxParallel and resolveSubloop (WP-14: fork/join
+   *       concurrency and engine-run subloops, see GraphRunner.run and subloop.js)
    */
   start(def, objective, opts = {}) {
     const now = this.now;
@@ -288,7 +278,10 @@ export class LoopRunDriver {
         const missing = Params.missing(def, objective, params);
         if (missing.length) problems.push(`Missing params: ${missing.join(', ')}`);
         const execs = opts.replay ? replayExecutors(def, opts.replay) : this.executors;
-        for (const n of def.nodes || []) if (!n.config?.passthrough && !resolveExecutorKey(n, execs)) problems.push(`No executor bound for node '${n.nodeId}'`);
+        // a BOUNDED_SUBLOOP node needs no executor when the engine can resolve its child (WP-14; never on replay, which
+        // replays the subloop step's recorded output)
+        const resolver = opts.replay ? null : (opts.resolveSubloop || null);
+        for (const n of def.nodes || []) if (!n.config?.passthrough && !resolveExecutorKey(n, execs) && !(resolver && isSubloopNode(n))) problems.push(`No executor bound for node '${n.nodeId}'`);
         emitEvent('preflight', { findings: report.findings, missing });
         if (problems.length) {
           enter('FAILED_SAFE', `Preflight failed: ${problems.length} problem(s).`);
@@ -327,6 +320,7 @@ export class LoopRunDriver {
           hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: opts.authorize || null,
           onStep: opts.onStep || null, emit: (t, d) => emitEvent(t, d), visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null,
           idempotencyKeyBase: runId, budgetPool: opts.budgetPool || null,
+          maxParallel: opts.maxParallel ?? null, resolveSubloop: resolver, // WP-14
         });
         const stop = result.stop;
         const detail = result.stoppedBecause;
