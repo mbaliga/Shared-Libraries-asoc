@@ -14,6 +14,34 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` is a major bump, added vectors
 are a minor bump.
 
+## Unreleased (WP-14: fork/join and bounded subloops)
+
+Owner decision D7 is approved; the version bump is left to the integrator (minor: new features and vectors, one
+`xfail` flip; no `expected` value changed).
+
+- **Fork/join (runtime-07).** `GatewayDefinition.gatewayType` `PARALLEL` / `INCLUSIVE` with `joinNodeId` and optional
+  `maxParallel` run as block-structured token fork/join in `GraphRunner`: bounded concurrency (default 4), a budget
+  share per branch, sibling cancel on a branch stop, results and recordings merged in branch order, per-branch replay
+  queues, one human prompt at a time. Policies gain `chooseAll` (`chooseAllOutcomes`, `chooseAllWith`); `choose`
+  still throws at a fork. New run options `maxParallel` (GraphRunner, LoopRunDriver). WP-03's validation refusal of
+  the two types becomes the fork/join structure rules (`LOOP-GRAPH-003`); WP-03's refusal vectors still hold (their
+  gateways have no join) and only their notes changed.
+- **Bounded subloops (runtime-11, §17).** New `subloop.js`; run option `resolveSubloop`. Depth limit (R15 flips to
+  `pass`), child budget carved from the parent and charged to it, non-transitive authority, explicit input/output and
+  terminal-state mappings, package-digest pinning for `REFERENCED_SUBLOOP`. `evaluateVerification` moved to
+  `validate.js` (still exported from `run-driver.js`). `resolveCost` reads a `costUnknown` reason.
+- **New exports:** `MAX_SUBLOOP_DEPTH`, `SubloopError`, `SubloopFailedError`, `subloopRefOf`, `childTerminalState`,
+  `mapChildState`, `FORK_GATEWAY_TYPES`, `isForkGateway`, `chooseAllOutcomes`, `chooseAllWith`, `branchKey`,
+  `compareBranchKeys`, `DEFAULT_MAX_PARALLEL`.
+- **Behaviour a host sees.** Steps and events inside a branch carry `branch`; `onStep` receives a branch step with
+  `index` null (assigned at the join). Recorded fork decisions have `chosenEdgeRef: null` and `chosenEdgeRefs`. A
+  `BOUNDED_SUBLOOP` node with a resolver no longer calls a category-keyed executor. Fonebrew's
+  `LOOP-VALIDATE-NO-CONCURRENCY` needs an amendment for D7.
+- **Corpus.** `scenario/wp14-fork-join-subloops.json` (16 vectors: Distiller MoA and sample-vote topologies, layers,
+  `maxParallel`, inclusive sets, branch failure, branch budget share, cancel, subloop spend, carve, authority,
+  mapping, digest pin, depth), `validate/wp14-fork-join-rules.json` (11), `scenario/r15-subloop-depth-is-enforced`
+  flipped from `xfail:WP-14` to `pass`.
+
 ## Unreleased (WP-13: money, budgets, pricing, ledger)
 
 Owner decisions D2 (money) and D3 (run-log tag) are approved; the version bump is left to the integrator.

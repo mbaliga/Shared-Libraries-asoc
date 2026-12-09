@@ -1746,7 +1746,7 @@
       }
     },
     "status": "pass",
-    "notes": "Until token fork/join (WP-14, owner decision D7)."
+    "notes": "Owner decision D7 (WP-14): PARALLEL gateways run as token fork/join, but this one is still invalid: it names no joinNodeId and its outcomes carry conditions (a PARALLEL split takes every branch). See validate/wp14-* for the fork/join rules."
   },
   {
     "id": "validate/wp03-inclusive-gateway-refused",
@@ -2040,7 +2040,8 @@
         ]
       }
     },
-    "status": "pass"
+    "status": "pass",
+    "notes": "Owner decision D7 (WP-14): INCLUSIVE gateways run as token fork/join, but this one is still invalid: it names no joinNodeId. See validate/wp14-* for the fork/join rules."
   },
   {
     "id": "validate/wp03-exclusive-gateway-valid",

@@ -156,7 +156,7 @@
       "evaluationError": true
     },
     "status": "pass",
-    "notes": "A PARALLEL gateway is never run as an exclusive choice (Kotlin runs 1 of N); refused until WP-14 (owner decision D7)."
+    "notes": "A PARALLEL gateway is never run as an exclusive choice (Kotlin runs 1 of N): choose() throws; the runner forks through chooseAll (WP-14, owner decision D7)."
   },
   {
     "id": "gateway/wp03-inclusive-never-one-branch",
@@ -206,7 +206,8 @@
     "expected": {
       "evaluationError": true
     },
-    "status": "pass"
+    "status": "pass",
+    "notes": "An INCLUSIVE gateway is never run as an exclusive choice: choose() throws; the runner forks through chooseAll (WP-14, owner decision D7)."
   },
   {
     "id": "gateway/wp03-explicit-exclusive",
