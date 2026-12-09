@@ -1,0 +1,20 @@
+{
+  "id": "canonicalize/wp10-exponent-in-nested-array",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "[1,[2,3E0]]"
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/1/1"
+    }
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "The literal rule applies at any depth; the pointer names the array element."
+}
