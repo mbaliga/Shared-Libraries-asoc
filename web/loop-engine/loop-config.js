@@ -1,6 +1,6 @@
 /* LoopConfig — the editable contents of the canonical refine loop (objective, proposer, critic, iterations), mapped
    to and from a LoopDefinition v2. Port of Kotlin LoopConfig / LoopConfigBpmn (which maps to a BPMN graph; here the
-   target is the v2 definition and the carrier is JSON, BPMN XML being deferred — see README).
+   target is the v2 definition; BPMN XML is bpmn.js, and LoopConfigBpmn files are read by bpmn.js + bpmngraph.js).
 
    Shape produced: start(passthrough) > proposer(MODEL_INFERENCE) > critic(MODEL_INFERENCE) > gateway g1
      g1: 'approve' (condition `approved`, priority 1) > end(passthrough)   |   'refine' (default) > proposer

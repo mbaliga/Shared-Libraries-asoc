@@ -29,3 +29,7 @@ export { money, isMoney, toMinor, toMajor, currencyExponent, budgetCostOf, money
 export { priceStep, resolveCost, pricingKeys } from './pricing.js'; // WP-13
 export { measuredTotalMinor, readTag, TAG_READ_ALIASES } from './ledger.js'; // WP-13
 export { mergeUsage } from './graph-runner.js'; // WP-13
+export { encodePackage, decodePackage, PackageError, PACKAGE_FORMAT, PACKAGE_FORMAT_VERSION, PACKAGE_FILE_EXTENSION, PACKAGE_MEDIA_TYPE, MANIFEST_SCHEMA_VERSION } from './package.js'; // WP-12
+export { toBpmn, fromBpmn, BpmnError, LOOP_V2_NS, FONEBREW_BPMN_NS, LEGACY_AARSO_BPMN_NS } from './bpmn.js'; // WP-12
+export { mapBpmnGraph, isBpmnGraph, LEGACY_DEFAULT_BUDGETS } from './bpmngraph.js'; // WP-12
+export { parseXml, writeXml, XmlError } from './xml.js'; // WP-12 (library.js importAny and exportPackage come through `export * from './library.js'`)

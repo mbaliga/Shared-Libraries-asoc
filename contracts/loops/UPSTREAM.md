@@ -15,6 +15,12 @@ does not edit them.
 | `web/loop-engine/schemas/loop-compatibility-report.schema.json` (`$comment` licence marker replaced, D5) and `web/loop-engine/schemas/fixtures/loop-compatibility-report/**` (WP-07) | `schemas/loops/loop-compatibility-report.schema.json`, `fixtures/loops/loop-compatibility-report/**` | `a7e64b1` | `a7e64b1` |
 | `conformance/loops/**` (imported vectors, see its README) | `schemas/loops/fixtures/canonicalization/*`, `fixtures/loops/loop-definition.v2/*`, `fixtures/loops/loop-package-manifest/adversarial/*`, `core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt`, `LoopParamsTest.kt` | `a7e64b1` | `a7e64b1` |
 
+| `conformance/loops/roundtrip/wp12-*.json` (inputs) | `core-engine/src/main/assets/loops/localization-draft.floop.json`, `fixtures/loops/loop-package-manifest/{valid,invalid}/*` (three files) | `a7e64b1` | `a7e64b1` |
+
+The `.floop.json` codec (`web/loop-engine/package.js`, WP-12) implements `floop-container-format.v1.json` and
+`loop-package-manifest.schema.json` as read at `a7e64b1`; neither file is copied here yet, so the codec checks the
+manifest's structure in code.
+
 Not yet copied: `capability-ids.v1.json`, `floop-container-format.v1.json`, `model-capability-vocabulary.v1.json` and
 the other loop schemas. The plan (section 2.1) moves the registries into this directory (`contracts/loops/`), with
 Fonebrew keeping a read-only copy synced by script; until then this file is the record.
