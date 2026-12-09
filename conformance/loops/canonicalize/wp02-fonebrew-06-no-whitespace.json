@@ -1,0 +1,17 @@
+{
+  "id": "canonicalize/wp02-fonebrew-06-no-whitespace",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    2,\n    3\n  ],\n  \"c\": {\n    \"d\": true\n  }\n}\n"
+  },
+  "expected": {
+    "canonical": "{\"a\":1,\"b\":[1,2,3],\"c\":{\"d\":true}}",
+    "digest": "sha256:101def37357142c4e992940a1f3d20d7c63c44707e5642ce3d7713f24e229969"
+  },
+  "notes": "Fonebrew golden vector schemas/loops/fixtures/canonicalization/06-no-whitespace (android-ide-core a7e64b1), copied verbatim. Canonical form has zero insignificant whitespace: no spaces after ':' or ','."
+}

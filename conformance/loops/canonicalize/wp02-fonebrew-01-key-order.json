@@ -1,0 +1,17 @@
+{
+  "id": "canonicalize/wp02-fonebrew-01-key-order",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\n  \"b\": 1,\n  \"a\": 2,\n  \"A\": 3,\n  \"aa\": 4\n}\n"
+  },
+  "expected": {
+    "canonical": "{\"A\":3,\"a\":2,\"aa\":4,\"b\":1}",
+    "digest": "sha256:c49d6915d0f7a61424ec51dd6cc254ea277dea8e09b37745573d41c2e0098fb8"
+  },
+  "notes": "Fonebrew golden vector schemas/loops/fixtures/canonicalization/01-key-order (android-ide-core a7e64b1), copied verbatim. Proves object-key sorting by UTF-16 code unit; uppercase A (0x41) sorts before lowercase a (0x61)."
+}

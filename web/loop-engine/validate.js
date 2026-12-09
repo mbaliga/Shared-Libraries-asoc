@@ -16,13 +16,16 @@
      LOOP-VERIFY-001  destructive node with no compensation and no non-compensability acknowledgement
      LOOP-VERIFY-002  verified success required, but no verifier can produce it
      LOOP-COMPAT-001  node permitted targets disjoint from the definition's permitted target types
-   Package-level rules (PKG, TEST, LINEAGE, ID-002, COMPAT-002) concern packages, installs and updates, not a bare
-   definition, and are out of scope here. Findings are sorted deterministically (§19). */
+     LOOP-PKG-003     a value anywhere in the definition that fb-loop-canon-1 forbids (a fractional, non-finite or
+                      out-of-range number, a lone surrogate, keys equal after NFC); objectId is its JSON Pointer
+   The other package-level rules (PKG, TEST, LINEAGE, ID-002, COMPAT-002) concern packages, installs and updates, not
+   a bare definition, and are out of scope here. Findings are sorted deterministically (§19). */
 
 import { loopDefinitionSchema, validationRules } from './schemas.js';
 import { validate as validateSchema } from './jsonschema.js';
 import { check as checkCondition } from './conditions.js';
 import { placeholdersIn } from './params.js';
+import { canonicalizationIssues } from './digest.js';
 
 export const RULESET_VERSION = validationRules.rulesetVersion;
 const RULES = Object.fromEntries(validationRules.rules.map((r) => [r.code, r]));
@@ -103,6 +106,7 @@ export function validateDefinition(def, options = {}) {
   }
   const structurallyUsable = def && typeof def === 'object' && Array.isArray(def.nodes) && Array.isArray(def.edges ?? []);
   if (structurallyUsable && !options.schemaOnly) semantic(def, options, findings);
+  if (!options.schemaOnly) numberPolicy(def, findings);
 
   findings.sort((a, b) =>
     (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) || String(a.code).localeCompare(String(b.code)) ||
@@ -270,6 +274,15 @@ function semantic(def, options, out) {
     if (nt.length && !nt.some((t) => permitted.has(t))) out.push(finding('LOOP-COMPAT-001', `Target constraint at node '${n.nodeId}' cannot be satisfied by any declared execution target class.`, { objectType: 'node', objectId: n.nodeId }));
   }
   void byId;
+}
+
+/** LOOP-PKG-003 over the whole definition (canonicalization.v1.json numberPolicy: "a validator encountering a bare
+ *  JSON number with a '.', 'e', or 'E' in it anywhere under definition.json MUST reject"). Excluded presentation keys
+ *  are checked too: packageContentDigest canonicalizes definition.json whole. */
+function numberPolicy(def, out) {
+  for (const i of canonicalizationIssues(def)) {
+    out.push(finding('LOOP-PKG-003', `Path or canonicalization error at '${i.path || '/'}': ${i.detail}.`, { objectType: 'definition', objectId: i.path || '/', path: i.path || '/' }));
+  }
 }
 
 /** A VERIFIER node N can satisfy verifier reference V when N.nodeId == V.verifierId, N.nodeId ∈ V.appliesToNodeIds,

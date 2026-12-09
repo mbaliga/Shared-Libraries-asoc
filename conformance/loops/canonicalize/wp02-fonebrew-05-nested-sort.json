@@ -1,0 +1,17 @@
+{
+  "id": "canonicalize/wp02-fonebrew-05-nested-sort",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\n  \"z\": {\n    \"y\": 1,\n    \"x\": 2\n  },\n  \"a\": {\n    \"c\": 3,\n    \"b\": 4\n  }\n}\n"
+  },
+  "expected": {
+    "canonical": "{\"a\":{\"b\":4,\"c\":3},\"z\":{\"x\":2,\"y\":1}}",
+    "digest": "sha256:73a365d113f2ec1a88ed9cf0e41da4fdc2ab76168d073aa1c49e8dd1ec71fc62"
+  },
+  "notes": "Fonebrew golden vector schemas/loops/fixtures/canonicalization/05-nested-sort (android-ide-core a7e64b1), copied verbatim. Recursive key sorting applies at every depth, independently per object. Failed before WP-02: the JS canonicalizer dropped x and y (parity-04)."
+}

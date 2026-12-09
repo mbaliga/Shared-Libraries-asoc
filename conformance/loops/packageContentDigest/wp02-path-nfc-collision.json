@@ -1,0 +1,32 @@
+{
+  "id": "packageContentDigest/wp02-path-nfc-collision",
+  "kind": "packageContentDigest",
+  "status": {
+    "js": "pass",
+    "jvm": "xfail:WP-17",
+    "forge": "pass"
+  },
+  "input": {
+    "files": [
+      {
+        "path": "definition.json",
+        "text": "{\"budgets\":{\"cost\":{\"amount\":2,\"currency\":\"USD\"},\"steps\":10,\"tokens\":1000,\"toolCalls\":0,\"wallClockSeconds\":60},\"edges\":[{\"edgeId\":\"e1\",\"fromNodeId\":\"a\",\"gatewayId\":null,\"label\":null,\"toNodeId\":\"b\"}],\"gateways\":[],\"inputSchema\":{\"inlineSchema\":{\"properties\":{\"threshold\":{\"default\":7,\"type\":\"number\"}},\"type\":\"object\"},\"location\":\"INLINE\"},\"loopId\":\"wp02.digest\",\"nodes\":[{\"category\":\"MODEL_INFERENCE\",\"config\":{\"name\":\"A\",\"systemPrompt\":\"Do ${task}\"},\"explanation\":\"first\",\"nodeId\":\"a\",\"presentation\":{\"x\":10,\"y\":20}},{\"category\":\"TERMINAL\",\"explanation\":\"end\",\"nodeId\":\"b\",\"notes\":\"authoring note\",\"presentation\":{\"x\":200,\"y\":20}}],\"objective\":\"Café objective\",\"presentation\":{\"zoom\":1},\"semanticVersion\":\"1.0.0\",\"startNodeId\":\"a\",\"terminalNodeIds\":[\"b\"]}"
+      },
+      {
+        "path": "docs/é.md",
+        "text": "x"
+      },
+      {
+        "path": "docs/é.md",
+        "text": "y"
+      }
+    ]
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "docs/é.md"
+    }
+  },
+  "notes": "pathRules: two entries that are the same after NFC are a duplicate normalized path (LOOP-PKG-003)."
+}

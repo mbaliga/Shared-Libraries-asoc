@@ -1,0 +1,26 @@
+{
+  "id": "canonicalize/wp02-keeps-excluded-keys",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "presentation": {
+        "x": 1
+      },
+      "notes": "n",
+      "layout": {},
+      "x": 1,
+      "y": 2,
+      "k": 0
+    }
+  },
+  "expected": {
+    "canonical": "{\"k\":0,\"layout\":{},\"notes\":\"n\",\"presentation\":{\"x\":1},\"x\":1,\"y\":2}",
+    "digest": "sha256:acf576bcb62d74c0865dcacf61ebf2091aa91e833a67d9b9bcdaa723f65ef443"
+  },
+  "notes": "fb-loop-canon-1 keeps every key. Only semanticDigest drops presentation/layout/x/y/notes (parity-04)."
+}
