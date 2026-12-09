@@ -282,7 +282,7 @@
       "valid": true,
       "findings": []
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "The refine loop with approved / !approved outcomes is clean."
   },
   {
@@ -569,7 +569,7 @@
       "valid": true,
       "findings": []
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Kotlin closed-set conditions validate in fb-cond-1."
   },
   {
@@ -863,7 +863,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A null condition in outcomes would match unconditionally in priority order; only the default path may be unconditional."
   },
   {
@@ -1157,7 +1157,7 @@
         ]
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "validate/wp03-length-with-spaces",
@@ -1450,7 +1450,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Checked ok before WP-03 and then never matched at runtime."
   },
   {
@@ -1745,7 +1745,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Owner decision D7 (WP-14): PARALLEL gateways run as token fork/join, but this one is still invalid: it names no joinNodeId and its outcomes carry conditions (a PARALLEL split takes every branch). See validate/wp14-* for the fork/join rules."
   },
   {
@@ -2040,7 +2040,7 @@
         ]
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Owner decision D7 (WP-14): INCLUSIVE gateways run as token fork/join, but this one is still invalid: it names no joinNodeId. See validate/wp14-* for the fork/join rules."
   },
   {
@@ -2327,7 +2327,7 @@
       "valid": true,
       "findings": []
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "validate/wp03-unknown-condition-language",
@@ -2621,6 +2621,6 @@
         ]
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   }
 ]

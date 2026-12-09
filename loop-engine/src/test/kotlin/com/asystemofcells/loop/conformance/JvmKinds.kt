@@ -5,6 +5,7 @@ import com.asystemofcells.loop.canon.CanonicalizationError
 import com.asystemofcells.loop.canon.Digest
 import com.asystemofcells.loop.conformance.kinds.BudgetKinds
 import com.asystemofcells.loop.conformance.kinds.ConditionKinds
+import com.asystemofcells.loop.conformance.kinds.ValidateKinds
 import com.asystemofcells.loop.json.MiniJson
 
 /**
@@ -23,6 +24,7 @@ object JvmKinds {
         "gateway" to ConditionKinds::gateway,
         "params" to ConditionKinds::params,
         "budget" to BudgetKinds::budget,
+        "validate" to ValidateKinds::validate,
     )
 
     /** input {value} or {json: text} -> {canonical, digest} | {error: {code, path, name}} */

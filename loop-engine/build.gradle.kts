@@ -39,6 +39,18 @@ publishing {
     }
 }
 
+// The contract files the engine reads at run time (the LoopDefinition v2 and LoopRun schemas and the frozen registries)
+// come from the single copy in web/loop-engine/schemas, so the two implementations cannot drift apart. They are packed
+// into the jar under loop-contracts/.
+val loopContracts = tasks.register<Sync>("loopContracts") {
+    from(rootProject.file("web/loop-engine/schemas")) {
+        include("loop-definition.v2.schema.json", "loop-run.schema.json", "registries/*.json")
+        into("loop-contracts")
+    }
+    into(layout.buildDirectory.dir("generated/loop-contracts"))
+}
+sourceSets.main { resources.srcDir(loopContracts) }
+
 dependencies {
     implementation(libs.kotlinx.coroutines.core)
     testImplementation(libs.junit)
