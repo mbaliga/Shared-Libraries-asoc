@@ -8,7 +8,7 @@ import {
   checkCondition, evalCondition, makeScope, parseCondition, CONDITION_LANGUAGE, CONDITION_INPUT_CAP, describeCondition,
   validateDefinition, openDraft, toDefinition, connect, setWire, createKinds,
 } from '../index.js';
-import { refineDef, refineExecutors, baseDef, node, passthrough, edge } from './helpers.js';
+import { refineDef, refineExecutors, baseDef, node, passthrough, edge, allOnDevice } from './helpers.js';
 
 test('fb-cond-1 is the default and only language; the 64 KiB cap matches Kotlin', () => {
   assert.equal(CONDITION_LANGUAGE, 'fb-cond-1');
@@ -80,7 +80,7 @@ test('a Kotlin closed-set loop runs on the JS engine and routes as Kotlin would'
   ];
   assert.deepEqual(validateDefinition(def).findings.filter((f) => f.severity === 'ERROR'), []);
   let n = 0;
-  const run = await new LoopRunDriver({ executors: { prop: async () => 'p', crit: async () => (++n >= 3 ? 'ok, LGTM' : 'not yet') } }).run(def, 'x');
+  const run = await new LoopRunDriver({ tierOf: allOnDevice, executors: { prop: async () => 'p', crit: async () => (++n >= 3 ? 'ok, LGTM' : 'not yet') } }).run(def, 'x'); // WP-13: an unpriced model node needs a tier under the money cap
   assert.equal(run.runState, 'SUCCEEDED_UNVERIFIED');
   assert.equal(n, 3);
 });
