@@ -37,6 +37,23 @@ export const YIELD_EVERY_HOPS = 64;
 const macrotask = () => new Promise((res) => setTimeout(res, 0));
 /** Upper bound on timeoutPolicy.graceSeconds (validate reports a larger value as an ERROR; the runner clamps too). */
 export { MAX_GRACE_SECONDS };
+/** The longest delay setTimeout honours (2^31-1 ms, about 24.8 days); a longer one is clamped to 1 ms by every JS
+ *  runtime, so longer delays are split into re-armed chunks. */
+export const MAX_TIMER_MS = 2 ** 31 - 1;
+/** setTimeout for any delay: chunks of at most MAX_TIMER_MS, re-armed until the real (Date.now) deadline has passed.
+ *  A delay that is not a finite number (Infinity, NaN from overflowing arithmetic) never fires. Returns a cancel. */
+export function longTimeout(fn, ms) {
+  let t = null; let done = false;
+  if (!(typeof ms === 'number' && ms < Infinity)) return () => {};
+  const deadline = Date.now() + Math.max(0, ms);
+  const arm = () => {
+    const left = deadline - Date.now();
+    if (left <= 0 && t !== null) { done = true; fn(); return; }
+    t = setTimeout(arm, Math.min(Math.max(0, left), MAX_TIMER_MS));
+  };
+  arm();
+  return () => { if (!done) clearTimeout(t); done = true; };
+}
 /** Resolves when `signal` aborts (never, without a signal). */
 const onAbort = (signal) => new Promise((res) => { if (!signal) return; if (signal.aborted) res(); else signal.addEventListener('abort', () => res(), { once: true }); });
 /** An AbortSignal that aborts when any of `signals` does (AbortSignal.any is not in every supported runtime). */
@@ -100,8 +117,9 @@ export class GraphRunner {
     this.executors = executors; this.gatewayPolicy = gatewayPolicy; this.tokenCounter = tokenCounter; this.now = now;
     this.cancelGraceMs = cancelGraceMs;
     this.sleep = sleep || ((ms, signal) => new Promise((res) => {
-      if (!ms) return res();
-      const t = setTimeout(res, ms); signal?.addEventListener('abort', () => { clearTimeout(t); res(); }, { once: true });
+      if (!ms || ms < 0) return res();
+      if (signal?.aborted) return res();
+      const cancel = longTimeout(res, ms); signal?.addEventListener('abort', () => { cancel(); res(); }, { once: true });
     }));
   }
 
@@ -133,9 +151,12 @@ export class GraphRunner {
     const late = (hook, data) => { try { emit('hook:late', { hook, ...data }); } catch { /* the observer itself is broken */ } };
     // the wall-clock budget also interrupts waits inside an attempt: the grace window, retry backoff and a pending
     // WAITING_USER decision (runtime-10). The timer is a backstop; the injected clock still decides at every hop.
+    // longTimeout: a budget past setTimeout's 2^31-1 ms horizon (about 24.8 days) is re-armed, never clamped to 1 ms,
+    // and the timer only aborts once the real deadline has passed, so wallExpired() never trusts an early fire.
     const wallAc = new AbortController();
-    const wallTimer = limits.wallMs != null ? setTimeout(() => wallAc.abort(), Math.max(0, limits.wallMs - elapsed())) : null;
-    const wallExpired = () => wallAc.signal.aborted || (limits.wallMs != null && elapsed() >= limits.wallMs);
+    const wallDeadline = limits.wallMs != null ? Date.now() + Math.max(0, limits.wallMs - elapsed()) : null;
+    const wallTimer = wallDeadline != null ? longTimeout(() => wallAc.abort(), wallDeadline - Date.now()) : null;
+    const wallExpired = () => limits.wallMs != null && ((wallAc.signal.aborted && Date.now() >= wallDeadline) || elapsed() >= limits.wallMs);
     const safeEmit = (type, data) => {
       if (closed) { late('emit', { eventType: type }); return; }
       try { emit(type, data); } catch (e) {
@@ -145,7 +166,7 @@ export class GraphRunner {
     };
 
     const finish = (stop, extra = {}) => {
-      closed = true; if (wallTimer) clearTimeout(wallTimer);
+      closed = true; if (wallTimer) wallTimer();
       const ins = steps.map((s) => s.tokensIn).filter((x) => x != null);
       const outs = steps.map((s) => s.tokensOut).filter((x) => x != null);
       return {
@@ -367,18 +388,18 @@ export class GraphRunner {
       const attemptAc = new AbortController();
       const linkAbort = () => attemptAc.abort(signal?.reason);
       if (signal) { if (signal.aborted) linkAbort(); else signal.addEventListener('abort', linkAbort, { once: true }); }
-      let timer; let settled = false;
+      let cancelTimer = () => {}; let settled = false;
       const p = Promise.resolve().then(() => exec(node, input, { ...ctx, signal: attemptAc.signal, attempt: n + 1 })).finally(() => { settled = true; });
       p.catch(() => {});
       const racers = [p.then((v) => ({ v }), (e) => ({ e }))];
-      if (timeoutS > 0) racers.push(new Promise((res) => { timer = setTimeout(() => res({ e: new TimeoutError(`node '${node.nodeId}' timed out after ${timeoutS}s`), timeout: true }), timeoutS * 1000); }));
+      if (timeoutS > 0) racers.push(new Promise((res) => { cancelTimer = longTimeout(() => res({ e: new TimeoutError(`node '${node.nodeId}' timed out after ${timeoutS}s`), timeout: true }), timeoutS * 1000); }));
       let abortListener;
       if (signal) racers.push(new Promise((res) => {
         abortListener = () => res({ aborted: true });
         if (signal.aborted) abortListener(); else signal.addEventListener('abort', abortListener, { once: true });
       }));
       const r = await Promise.race(racers);
-      clearTimeout(timer);
+      cancelTimer();
       if (signal && abortListener) signal.removeEventListener('abort', abortListener);
       // runtime-10: the grace window yields to a cancel and to the wall-clock budget
       const waitSettle = async () => { if (!settled) await Promise.race([p.catch(() => {}), this.sleep(graceMs, stopSignal), onAbort(stopSignal)]); };

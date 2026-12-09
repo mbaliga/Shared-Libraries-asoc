@@ -276,11 +276,13 @@ Conventions for all packages:
   - r3 ends STOPPED_BUDGET within 1 s and the cancel timer fires;
   - R4 gives max concurrent 1 and TARGET_STATE_UNKNOWN or SIDE_EFFECTS_POSSIBLE;
   - R13 gives 1 invocation and then WAITING_USER;
+    *Wave-1 ruling on R13:* failure-class gating comes first. A failure whose class is outside `retryableFailureClasses` fails without asking (1 invocation, no WAITING_USER); only a retryable failure on a NOT_IDEMPOTENT node goes to WAITING_USER with the retry/fail decision (1 invocation, then WAITING_USER).
   - R7 gives FAILED_SIDE_EFFECTS_POSSIBLE;
   - R8 gives a terminal LoopRun;
   - R9 and R12 settle CANCELLED;
   - R5 gives 0 calls after cancel;
   - R14 and R18 give correct interventions.
+  *Wave-1 note (R16):* the wall-clock budget interrupts the waits between attempts (grace window, retry backoff, a pending WAITING_USER decision), but not an attempt in flight. A HUMAN_DECISION node whose executor is still waiting for a person is therefore bounded by the wall budget only after WP-13 races the wall deadline against the in-flight attempt (R16); until then it is bounded by its own `timeoutSeconds`, a cancel, or nothing. Timers are re-armed past setTimeout's 2^31-1 ms horizon, so a wall budget, `maxWallMs`, `timeoutSeconds` or backoff above about 24.8 days is honoured instead of firing after 1 ms.
   All 144 existing tests still pass, with changes to expected values listed in the PR.
 - Must not change: the 17-state table, LoopRun schema conformance, or the executor signature `(node, input, ctx)` (only new ctx fields).
 

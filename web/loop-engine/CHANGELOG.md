@@ -37,6 +37,10 @@ starts at 1.0.0 with this content.
   signal cancels every waiting state. `LOOP-GRAPH-004` is an error for passthrough-only cycles. New exports:
   `NotDispatchedError`, `BudgetExhaustedError`, `EXTERNAL_SIDE_EFFECTS`, `YIELD_EVERY_HOPS`, `failureClassOf`,
   `stopCategory`.
+  Delays past setTimeout's 2^31-1 ms horizon (about 24.8 days) are re-armed in chunks instead of being clamped to 1 ms:
+  a 30-day wall budget, a `maxWallMs` override, a huge `timeoutSeconds` or retry backoff no longer fire at once, and
+  the wall budget counts as spent only once its real deadline has passed (`longTimeout`, `MAX_TIMER_MS` in
+  `graph-runner.js`).
 - **Package scan (WP-05).** `package-scan.js` and `scan-patterns.js`: `scanDefinition`, `scanPackage` and helpers for
   `LOOP-PKG-001/002/003/005/006/008`. Not yet called by `library.js` (WP-11).
 - **Designer fidelity (WP-06).** The draft's definition is the only source of truth (open and save is the identity),
