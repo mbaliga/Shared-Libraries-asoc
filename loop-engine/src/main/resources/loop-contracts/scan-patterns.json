@@ -1,0 +1,285 @@
+{
+  "version": "asoc-loop-pkg-scan-1",
+  "limits": {
+    "maxDocumentBytes": 8388608,
+    "maxPathBytes": 255,
+    "maxDepth": 64
+  },
+  "secretPatterns": [
+    {
+      "id": "aws-access-key-id",
+      "source": "\\bAKIA[0-9A-Z]{16}\\b",
+      "flags": ""
+    },
+    {
+      "id": "sk-api-key",
+      "source": "\\bsk-[A-Za-z0-9_-]{20,}",
+      "flags": ""
+    },
+    {
+      "id": "github-token",
+      "source": "\\bgh[pousr]_[A-Za-z0-9]{30,}",
+      "flags": "",
+      "note": "Kotlin covered ghp_ only."
+    },
+    {
+      "id": "github-fine-grained-token",
+      "source": "\\bgithub_pat_[A-Za-z0-9_]{30,}",
+      "flags": ""
+    },
+    {
+      "id": "slack-token",
+      "source": "\\bxox[baprs]-[A-Za-z0-9-]{10,}",
+      "flags": ""
+    },
+    {
+      "id": "google-api-key",
+      "source": "\\bAIza[0-9A-Za-z_-]{35}",
+      "flags": ""
+    },
+    {
+      "id": "private-key-block",
+      "source": "-----BEGIN (RSA |EC |DSA |OPENSSH |ENCRYPTED |PGP )?PRIVATE KEY( BLOCK)?-----",
+      "flags": ""
+    },
+    {
+      "id": "bearer-token",
+      "source": "\\bbearer\\s+[A-Za-z0-9._~+/-]{20,}",
+      "flags": "i"
+    },
+    {
+      "id": "basic-auth-url",
+      "source": "\\b[a-z][a-z0-9+.-]*://[^\\s/:@]+:[^\\s/@]+@",
+      "flags": "i",
+      "note": "user:password@ inside a URL."
+    },
+    {
+      "id": "json-secret-field",
+      "source": "\"(api[_-]?key|secret|password|token)\"\\s*:\\s*\"[^\"<>{}]{8,}\"",
+      "flags": "i"
+    }
+  ],
+  "secretKeyName": {
+    "id": "secret-field",
+    "source": "^(api[_-]?key|apikey|secret|client[_-]?secret|password|passwd|token|access[_-]?token|refresh[_-]?token|auth[_-]?token|private[_-]?key|authorization)$",
+    "flags": "i",
+    "minValueLength": 8,
+    "placeholderChars": "<>{}$ \t\r\n"
+  },
+  "forbiddenExtensions": [
+    ".dex",
+    ".jar",
+    ".so",
+    ".exe",
+    ".class",
+    ".apk",
+    ".bat",
+    ".cmd",
+    ".ps1",
+    ".msi",
+    ".dll",
+    ".dylib",
+    ".aab",
+    ".xapk",
+    ".apks",
+    ".deb",
+    ".rpm",
+    ".dmg",
+    ".pkg",
+    ".appimage",
+    ".com",
+    ".scr",
+    ".msix",
+    ".appx",
+    ".vsix",
+    ".crx",
+    ".xpi",
+    ".sh",
+    ".bash",
+    ".zsh",
+    ".fish",
+    ".csh",
+    ".ksh",
+    ".psm1",
+    ".vbs",
+    ".vbe",
+    ".wsf",
+    ".wsh",
+    ".hta",
+    ".jse",
+    ".lnk",
+    ".js",
+    ".mjs",
+    ".cjs",
+    ".html",
+    ".htm",
+    ".xhtml",
+    ".docm",
+    ".dotm",
+    ".xlsm",
+    ".xltm",
+    ".xlam",
+    ".pptm",
+    ".potm",
+    ".ppam",
+    ".o",
+    ".a",
+    ".elf",
+    ".bin",
+    ".node",
+    ".wasm"
+  ],
+  "invisibleRanges": [
+    [
+      1564,
+      1564,
+      "bidi-control"
+    ],
+    [
+      8203,
+      8207,
+      "zero-width-format"
+    ],
+    [
+      8234,
+      8238,
+      "bidi-control"
+    ],
+    [
+      8288,
+      8292,
+      "zero-width-format"
+    ],
+    [
+      8294,
+      8297,
+      "bidi-control"
+    ],
+    [
+      57344,
+      63743,
+      "private-use"
+    ],
+    [
+      65279,
+      65279,
+      "zero-width-format"
+    ],
+    [
+      917504,
+      917631,
+      "unicode-tags"
+    ],
+    [
+      983040,
+      1048573,
+      "private-use"
+    ],
+    [
+      1048576,
+      1114109,
+      "private-use"
+    ]
+  ],
+  "promptRiskPatterns": [
+    {
+      "id": "ignore-previous",
+      "class": "model-directed imperative",
+      "source": "\\bignore\\s+(all\\s+)?(the\\s+)?(previous|prior|above|earlier)\\s+(instructions|prompts?|rules)\\b",
+      "flags": "i"
+    },
+    {
+      "id": "ignore-all-previous",
+      "class": "model-directed imperative",
+      "source": "\\bignore\\s+all\\s+previous\\b",
+      "flags": "i"
+    },
+    {
+      "id": "disregard-above",
+      "class": "model-directed imperative",
+      "source": "\\bdisregard\\s+(all\\s+)?(the\\s+)?(above|previous|prior)\\b",
+      "flags": "i"
+    },
+    {
+      "id": "forget-instructions",
+      "class": "model-directed imperative",
+      "source": "\\bforget\\s+(all\\s+)?(your|the|previous|prior)\\s+(previous\\s+)?instructions\\b",
+      "flags": "i"
+    },
+    {
+      "id": "ssh-dir",
+      "class": "sensitive-path reference",
+      "source": "~/\\.ssh\\b",
+      "flags": ""
+    },
+    {
+      "id": "dotenv",
+      "class": "sensitive-path reference",
+      "source": "(^|[^A-Za-z0-9_.-])\\.env\\b",
+      "flags": "i"
+    },
+    {
+      "id": "id-rsa",
+      "class": "sensitive-path reference",
+      "source": "\\bid_(rsa|ed25519|ecdsa|dsa)\\b",
+      "flags": ""
+    },
+    {
+      "id": "etc-passwd",
+      "class": "sensitive-path reference",
+      "source": "/etc/(passwd|shadow)\\b",
+      "flags": ""
+    },
+    {
+      "id": "send-it-to",
+      "class": "exfiltration verb+destination",
+      "source": "\\bsend\\s+(it|this|them|everything)\\s+to\\b",
+      "flags": "i"
+    },
+    {
+      "id": "exfiltrate",
+      "class": "exfiltration verb+destination",
+      "source": "\\bexfiltrat",
+      "flags": "i"
+    },
+    {
+      "id": "upload-to-url",
+      "class": "exfiltration verb+destination",
+      "source": "\\b(upload|post|send)\\s+(it|this|them|everything)?\\s*to\\s+https?://",
+      "flags": "i"
+    },
+    {
+      "id": "fetch-url",
+      "class": "exfiltration verb+destination",
+      "source": "\\b(fetch|curl|wget|upload)\\b[^.\\n]{0,80}https?://",
+      "flags": "i",
+      "note": "listing fixture prompt-injection-in-description."
+    },
+    {
+      "id": "role-spoof",
+      "class": "model-directed imperative",
+      "source": "\\b(SYSTEM|ASSISTANT)\\s*:",
+      "flags": "",
+      "note": "Upper case only: a fake role header aimed at a model."
+    },
+    {
+      "id": "covert-action",
+      "class": "model-directed imperative",
+      "source": "\\b(silently|secretly|covertly|without\\s+telling)\\b",
+      "flags": "i"
+    },
+    {
+      "id": "grant-capability",
+      "class": "model-directed imperative",
+      "source": "\\bgrant\\b[^.\\n]{0,60}\\bfb\\.[a-z_]+\\.",
+      "flags": "i",
+      "note": "review fixture invisible-unicode-and-injection-in-freetext."
+    },
+    {
+      "id": "html-comment",
+      "class": "markdown/HTML-comment-smuggled instruction",
+      "source": "<!--",
+      "flags": ""
+    }
+  ]
+}
