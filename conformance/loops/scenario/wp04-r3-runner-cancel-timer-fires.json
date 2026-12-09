@@ -3,7 +3,7 @@
   "kind": "scenario",
   "status": {
     "js": "pass",
-    "jvm": "xfail:WP-17",
+    "jvm": "pass",
     "forge": "xfail:WP-09"
   },
   "notes": "[runtime-01 r3] No cap and no wall clock: a setTimeout-driven cancel at 50 ms must still fire, because the runner yields a macrotask every 64 hops.",

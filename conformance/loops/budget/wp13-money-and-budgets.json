@@ -222,7 +222,7 @@
         "$lt": 2500
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-r16-wall-deadline-does-not-wait-for-a-careless-executor",
@@ -451,7 +451,7 @@
       },
       "steps": 0
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-r1-token-overspend-on-terminal-step",
@@ -682,7 +682,7 @@
       "steps": 1,
       "totalTokensIn": 50000
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-r1-cost-overspend-on-terminal-step",
@@ -916,7 +916,7 @@
       "currency": "USD",
       "costUnknown": null
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-r2-unmeasured-cost-detail",
@@ -1245,7 +1245,7 @@
         "MODEL_INFERENCE": 1
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-r6-failed-retries-cannot-spend-past-the-cap",
@@ -1477,7 +1477,7 @@
       "totalCostMinor": 200,
       "steps": 0
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-r6-failed-attempt-tokens-count",
@@ -1713,7 +1713,7 @@
         "currency": "USD"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-zero-cost-cap-blocks-an-unbound-model-node",
@@ -1941,7 +1941,7 @@
         "$exact": {}
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-zero-cost-cap-allows-free-steps",
@@ -2208,7 +2208,7 @@
       "steps": 2,
       "totalCostMinor": 0
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-zero-cost-cap-stops-after-any-spend",
@@ -2528,7 +2528,7 @@
       "stoppedBecause": "budget:cost",
       "steps": 1
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-zero-token-cap-blocks-a-model-node",
@@ -2752,7 +2752,7 @@
         "$exact": {}
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-zero-token-cap-lets-a-tool-node-run",
@@ -2967,7 +2967,7 @@
       "runState": "SUCCEEDED_UNVERIFIED",
       "steps": 1
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-rounds-bound-back-edges",
@@ -3275,7 +3275,7 @@
         "crit": 2
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/wp13-legacy-cost-number-is-major-units",
@@ -3593,7 +3593,7 @@
       "totalCostMinor": 120,
       "totalCost": 1.2
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-on-device-steps-never-trip-a-money-cap",
@@ -3959,7 +3959,7 @@
       "steps": 4,
       "totalCostMinor": 0
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-stops-once-spend-reaches-the-cap",
@@ -4372,7 +4372,7 @@
       "steps": 2,
       "totalCostMinor": 80
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-a-single-step-can-overshoot",
@@ -4693,7 +4693,7 @@
       "steps": 1,
       "totalCostMinor": 500
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-unknown-cloud-price-stops-the-run",
@@ -5064,7 +5064,7 @@
         "$contains": "no price"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-no-resolver-wired-stops",
@@ -5379,7 +5379,7 @@
         "$contains": "cost unknown"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-unknown-price-without-a-money-budget-runs",
@@ -5653,7 +5653,7 @@
         "unknown": true
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-known-overspend-is-reported-ahead-of-unknown",
@@ -6072,7 +6072,7 @@
       "costUnknown": null,
       "steps": 1
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-tool-steps-cost-zero",
@@ -6296,7 +6296,7 @@
         "currency": "USD"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-summary-never-shows-unknown-as-exact",
@@ -6574,7 +6574,7 @@
         }
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "budget/kotlin-price-on-device-costs-exactly-zero",

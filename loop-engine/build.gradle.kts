@@ -67,6 +67,8 @@ tasks.test {
     // DigestTest compares the exclusion list with the registry copies in the repository
     // (contracts/loops/registries once WP-01 moves them, web/loop-engine/schemas/registries today).
     systemProperty("loop.repo.root", rootDir.absolutePath)
+    // LOOP_CONFORMANCE_VERBOSE=1 prints why each xfail vector still fails
+    System.getenv("LOOP_CONFORMANCE_VERBOSE")?.let { environment("LOOP_CONFORMANCE_VERBOSE", it) }
     testLogging {
         events("failed")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL

@@ -4,7 +4,7 @@
     "kind": "scenario",
     "status": {
       "js": "pass",
-      "jvm": "xfail:WP-17",
+      "jvm": "pass",
       "forge": "xfail:WP-19"
     },
     "notes": "[WP-17b runtime-16 parity-09] Kotlin RunPlan default: with a tool registry and no confirmation, a loop with a tool node refuses to start, naming every uncovered tool and host (after ${param} substitution); no step runs. Egress is a policy boundary, reported from PREFLIGHT as FAILED_SAFE.",
@@ -252,7 +252,7 @@
     "kind": "scenario",
     "status": {
       "js": "pass",
-      "jvm": "xfail:WP-17",
+      "jvm": "pass",
       "forge": "xfail:WP-19"
     },
     "notes": "[WP-17b] The confirmation the run-start sheet gives by accepting exactly the plan (RunConfirmation.accepting) covers it: the run starts and the call-time re-check passes.",
@@ -502,7 +502,7 @@
     "kind": "scenario",
     "status": {
       "js": "pass",
-      "jvm": "xfail:WP-17",
+      "jvm": "pass",
       "forge": "xfail:WP-19"
     },
     "notes": "[WP-17b] Confirming the tool but not the host it would contact is not enough (RunPlan.uncovered lists hosts after tools).",
@@ -751,7 +751,7 @@
     "kind": "scenario",
     "status": {
       "js": "pass",
-      "jvm": "xfail:WP-17",
+      "jvm": "pass",
       "forge": "xfail:WP-19"
     },
     "notes": "[WP-17b] The plan is computed from the substituted arguments: a confirmation given for one host does not cover a run whose ${site} parameter points elsewhere.",
@@ -1000,7 +1000,7 @@
     "kind": "scenario",
     "status": {
       "js": "pass",
-      "jvm": "xfail:WP-17",
+      "jvm": "pass",
       "forge": "xfail:WP-19"
     },
     "notes": "[WP-17b] A tool id the host registry does not know stops the run before any step (Kotlin \"unsupported in this version\"); it is a validation failure, not a policy one.",
@@ -1248,7 +1248,7 @@
     "kind": "scenario",
     "status": {
       "js": "pass",
-      "jvm": "xfail:WP-17",
+      "jvm": "pass",
       "forge": "xfail:WP-19"
     },
     "notes": "[WP-17b] A tool that rejects the node's arguments stops the run before any step (Kotlin \"tool node ... is invalid\").",
@@ -1498,7 +1498,7 @@
     "kind": "scenario",
     "status": {
       "js": "pass",
-      "jvm": "xfail:WP-17",
+      "jvm": "pass",
       "forge": "xfail:WP-19"
     },
     "notes": "[WP-17b] Without a tool registry the preflight is off and the host executor owns egress, as before WP-17b (existing hosts keep working).",

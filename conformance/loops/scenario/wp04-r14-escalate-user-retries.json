@@ -3,7 +3,7 @@
   "kind": "scenario",
   "status": {
     "js": "pass",
-    "jvm": "xfail:WP-17",
+    "jvm": "pass",
     "forge": "xfail:WP-09"
   },
   "notes": "[runtime-14 R14] ESCALATE_TO_USER: the user chooses retry, the second ask is answered, the node succeeds. Rewritten with whole seconds (fb-loop-canon-1 rejects fractional numbers as LOOP-PKG-003 since WP-02), with the executor delays and maxElapsedMs rescaled so it passes for the reason it states. (timeoutSeconds 0.02 -> 1.)",

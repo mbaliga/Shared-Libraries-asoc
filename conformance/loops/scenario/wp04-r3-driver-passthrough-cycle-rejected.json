@@ -3,7 +3,7 @@
   "kind": "scenario",
   "status": {
     "js": "pass",
-    "jvm": "xfail:WP-17",
+    "jvm": "pass",
     "forge": "xfail:WP-09"
   },
   "notes": "[runtime-01 r3] The r3 definition (a cycle of passthrough nodes only) validated as clean and hung the host. LOOP-GRAPH-004 now rejects it, so the driver stops in PREFLIGHT.",

@@ -3,7 +3,7 @@
   "kind": "scenario",
   "status": {
     "js": "pass",
-    "jvm": "xfail:WP-17",
+    "jvm": "pass",
     "forge": "xfail:WP-09"
   },
   "notes": "[runtime-03 R13] The R13 node: '500 after commit' is not in retryableFailureClasses ['RATE_LIMITED'], so it is not retried at all (was 3 destructive invocations and SUCCEEDED). One invocation, FAILED_SIDE_EFFECTS_POSSIBLE, no WAITING_USER. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",

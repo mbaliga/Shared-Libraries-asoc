@@ -3,7 +3,7 @@
   "kind": "scenario",
   "status": {
     "js": "pass",
-    "jvm": "xfail:WP-17",
+    "jvm": "pass",
     "forge": "xfail:WP-09"
   },
   "notes": "[runtime-01 r3] GraphRunner without preflight: `round` now counts passthrough visits, so `round > 3` exits on the 4th visit of a (it stayed 0 forever before).",

@@ -166,13 +166,13 @@ object Gateway {
     }
 
     /** Records every genuine decision: a node with more than one outgoing edge, and every fork. */
-    class RecordingPolicy(private val inner: Policy = ConditionPolicy) : Policy {
+    class RecordingPolicy(val innerPolicy: Policy = ConditionPolicy) : Policy {
         private val log = ArrayList<Recorded>()
         val recorded: List<Recorded>
             @Synchronized get() = if (log.any { it.branch != null }) log.sortedWith { a, b -> compareBranchKeys(a.branch, b.branch) } else log.toList()
 
         override fun choose(ctx: Context): Choice? {
-            val picked = inner.choose(ctx) ?: return null
+            val picked = innerPolicy.choose(ctx) ?: return null
             if (ctx.outgoing.size > 1) {
                 val chosen = picked.edge["edgeId"] as String
                 synchronized(this) {
@@ -183,7 +183,7 @@ object Gateway {
         }
 
         override fun chooseAll(ctx: Context): Fork? {
-            val picked = inner.chooseAll(ctx) ?: return null
+            val picked = innerPolicy.chooseAll(ctx) ?: return null
             val chosen = picked.picks.map { it.edge["edgeId"] as String }
             synchronized(this) {
                 log.add(Recorded(ctx.nodeId, ctx.gateway!!["gatewayId"] as String?, null, ctx.outgoing.map { it["edgeId"] as String }.filter { it !in chosen }, picked.reason, gatewayTypeOf(ctx.gateway), chosen, ctx.branch?.ifEmpty { null }))
@@ -193,7 +193,7 @@ object Gateway {
     }
 
     /** Deterministic replay of recorded decisions, one queue per branch. */
-    class ReplayPolicy(recorded: List<Recorded>, private val inner: Policy = ConditionPolicy) : Policy {
+    class ReplayPolicy(recorded: List<Recorded>, val innerPolicy: Policy = ConditionPolicy) : Policy {
         private val queues = LinkedHashMap<String, ArrayDeque<Recorded>>()
         var consumed = 0
             private set
@@ -219,7 +219,7 @@ object Gateway {
         }
 
         override fun choose(ctx: Context): Choice? {
-            if (ctx.outgoing.size <= 1) return inner.choose(ctx)
+            if (ctx.outgoing.size <= 1) return innerPolicy.choose(ctx)
             val n = next(ctx)
             if (n.chosenEdgeRefs != null) throw ReplayDivergenceError("replay: the recording forks at '${n.nodeId}', the run made a single choice")
             val edge = ctx.outgoing.firstOrNull { it["edgeId"] == n.chosenEdgeRef }
