@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LoopRunDriver, GraphRunner, validateDefinition, MAX_GRACE_SECONDS } from '../index.js';
-import { seqDef } from './helpers.js';
+import { seqDef, allOnDevice } from './helpers.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Fails the test instead of hanging when `p` takes longer than `ms`. */
@@ -22,7 +22,7 @@ function oneNode(over = {}, defOver = {}) {
 
 test('a cancel interrupts the grace window of a timed-out attempt (graceSeconds 30)', async () => {
   const d = oneNode({ timeoutPolicy: { timeoutSeconds: 1, onTimeout: 'FAIL_SAFE', graceSeconds: 30 } });
-  const h = new LoopRunDriver({ executors: { MODEL_INFERENCE: hang } }).start(d, 'go');
+  const h = new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: hang } }).start(d, 'go');
   const t0 = Date.now();
   setTimeout(() => h.cancel(), 1300);
   const { run } = await within(h.promise, 5000, 'cancelled run');
@@ -35,7 +35,7 @@ test('the wall-clock budget interrupts the grace window (graceSeconds 30, wall 2
   const d = oneNode({ timeoutPolicy: { timeoutSeconds: 1, onTimeout: 'FAIL_SAFE', graceSeconds: 30 } });
   d.budgets.wallClockSeconds = 2;
   const t0 = Date.now();
-  const { run, result } = await within(new LoopRunDriver({ executors: { MODEL_INFERENCE: hang } }).execute(d, 'go'), 5000, 'wall-bounded run');
+  const { run, result } = await within(new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: hang } }).execute(d, 'go'), 5000, 'wall-bounded run');
   assert.equal(run.runState, 'STOPPED_BUDGET');
   assert.equal(run.terminalReason.category, 'BUDGET_WALL_CLOCK_EXHAUSTED');
   assert.equal(result.stop.dimension, 'wall');
@@ -47,7 +47,7 @@ test('the wall-clock budget interrupts a retry backoff on the runner surface', a
   d.budgets.wallClockSeconds = 1;
   let calls = 0;
   const t0 = Date.now();
-  const res = await within(new GraphRunner({ executors: { MODEL_INFERENCE: async () => { calls++; throw new Error('flaky'); } } }).run(d, 'go'), 4000, 'runner');
+  const res = await within(new GraphRunner({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { calls++; throw new Error('flaky'); } } }).run(d, 'go'), 4000, 'runner');
   assert.equal(res.stop.kind, 'budget');
   assert.equal(res.stop.dimension, 'wall');
   assert.equal(calls, 1);
@@ -92,7 +92,7 @@ function humanDef(defOver = {}) {
 test('R14: ESCALATE_TO_USER with no listener waits in WAITING_USER; a host answering later retries the node', async () => {
   let calls = 0;
   const executors = { HUMAN_DECISION: () => (++calls === 1 ? hang() : Promise.resolve({ decision: 'approved' })) };
-  const h = new LoopRunDriver({ executors }).start(humanDef(), 'go');
+  const h = new LoopRunDriver({ tierOf: allOnDevice, executors }).start(humanDef(), 'go');
   await wait(1600);
   assert.equal(h.state, 'WAITING_USER', 'still waiting after the timeout, with nobody listening');
   assert.equal(h.pendingDecision, true);
@@ -106,7 +106,7 @@ test('R14: ESCALATE_TO_USER with no listener waits in WAITING_USER; a host answe
 });
 
 test('R14: an escalation answered fail through onDecision ends FAILED_SAFE with the timeout on the event', async () => {
-  const { run, ledger } = await within(new LoopRunDriver({ executors: { HUMAN_DECISION: hang } })
+  const { run, ledger } = await within(new LoopRunDriver({ tierOf: allOnDevice, executors: { HUMAN_DECISION: hang } })
     .execute(humanDef(), 'go', { onDecision: () => 'fail' }), 4000, 'run');
   assert.equal(run.runState, 'FAILED_SAFE');
   assert.ok(run.eventLog.some((e) => e.toState === 'RUNNING' && e.metadata?.humanDecision === 'TIMED_OUT'));
@@ -115,7 +115,7 @@ test('R14: an escalation answered fail through onDecision ends FAILED_SAFE with 
 });
 
 test('R14: the unanswered escalation is cancellable', async () => {
-  const h = new LoopRunDriver({ executors: { HUMAN_DECISION: hang } }).start(humanDef(), 'go');
+  const h = new LoopRunDriver({ tierOf: allOnDevice, executors: { HUMAN_DECISION: hang } }).start(humanDef(), 'go');
   await wait(1300);
   assert.equal(h.state, 'WAITING_USER');
   h.cancel();
@@ -126,7 +126,7 @@ test('R14: the unanswered escalation is cancellable', async () => {
 
 test('sideEffectState: a throwing tokenCounter after an EXTERNAL step succeeded is PARTIAL, not NONE', async () => {
   const d = oneNode({ sideEffectClass: 'EXTERNAL_VISIBLE', idempotencyMode: 'NOT_IDEMPOTENT' });
-  const { run } = await new LoopRunDriver({ executors: { MODEL_INFERENCE: async () => 'posted' }, tokenCounter: () => { throw new Error('counter broke'); } }).execute(d, 'go');
+  const { run } = await new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => 'posted' }, tokenCounter: () => { throw new Error('counter broke'); } }).execute(d, 'go');
   assert.equal(run.runState, 'FAILED_SAFE');
   assert.equal(run.nodeAttempts[0].outcome, 'SUCCEEDED');
   assert.equal(run.sideEffectState, 'PARTIAL');
@@ -136,11 +136,11 @@ test('sideEffectState: an EXTERNAL step that completed before a later side-effec
   const d = seqDef(2);
   Object.assign(d.nodes[1], { sideEffectClass: 'EXTERNAL_VISIBLE', idempotencyMode: 'NOT_IDEMPOTENT' });
   const executors = { t1: async () => 'posted', t2: async () => { throw new Error('later failure'); } };
-  const { run } = await new LoopRunDriver({ executors }).execute(d, 'go');
+  const { run } = await new LoopRunDriver({ tierOf: allOnDevice, executors }).execute(d, 'go');
   assert.equal(run.runState, 'FAILED_SAFE');
   assert.equal(run.sideEffectState, 'PARTIAL');
   // the same failure with no external step stays NONE
-  const plain = await new LoopRunDriver({ executors }).execute(seqDef(2), 'go');
+  const plain = await new LoopRunDriver({ tierOf: allOnDevice, executors }).execute(seqDef(2), 'go');
   assert.equal(plain.run.runState, 'FAILED_SAFE');
   assert.equal(plain.run.sideEffectState, 'NONE');
 });
@@ -158,7 +158,7 @@ test('emits and usage reports from an attempt still running after done are dropp
       return 'too late';
     },
   };
-  const h = new LoopRunDriver({ executors }).start(d, 'go');
+  const h = new LoopRunDriver({ tierOf: allOnDevice, executors }).start(d, 'go');
   const late = [];
   h.on('hook:late', (e) => late.push(e));
   const { run, result, ledger } = await h.promise;

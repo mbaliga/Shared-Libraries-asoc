@@ -6,7 +6,7 @@
     "jvm": "xfail:WP-17",
     "forge": "xfail:WP-09"
   },
-  "notes": "[runtime-10 R12] An external AbortSignal aborted while SUSPENDED routes through handle.cancel and settles CANCELLED (was: hung in SUSPENDED).",
+  "notes": "[runtime-10 R12] An external AbortSignal aborted while SUSPENDED routes through handle.cancel and settles CANCELLED (was: hung in SUSPENDED). WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
   "input": {
     "format": "loop-scenario/1",
     "surface": "driver",
@@ -318,7 +318,12 @@
         "delayMs": 20,
         "do": "abortSignal"
       }
-    ]
+    ],
+    "options": {
+      "tiers": {
+        "MODEL_INFERENCE": "on-device"
+      }
+    }
   },
   "expected": {
     "runState": "CANCELLED",

@@ -6,7 +6,7 @@
     "findings": [
       "runtime-12"
     ],
-    "notes": "A run that failed on its second step replays to the same terminal state (the recording carries attempt errors).",
+    "notes": "A run that failed on its second step replays to the same terminal state (the recording carries attempt errors). WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -260,7 +260,12 @@
           }
         ]
       },
-      "replay": true
+      "replay": true,
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
+      }
     },
     "expected": {
       "settled": true,
@@ -279,7 +284,7 @@
     "findings": [
       "runtime-12"
     ],
-    "notes": "A run stopped by the wall-clock budget replays to the same stop (the recording carries the stop decision, not the live clock).",
+    "notes": "A run stopped by the wall-clock budget replays to the same stop (the recording carries the stop decision, not the live clock). WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "seq",
@@ -576,7 +581,12 @@
         ]
       },
       "replay": true,
-      "settleMs": 5000
+      "settleMs": 5000,
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
+      }
     },
     "expected": {
       "settled": true,
@@ -592,7 +602,7 @@
     "id": "replay/clean-run-replays",
     "kind": "replay",
     "source": "web/loop-engine replay.js",
-    "notes": "The refine loop approves on the second critique: four steps, replayed exactly.",
+    "notes": "The refine loop approves on the second critique: four steps, replayed exactly. WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
     "input": {
       "definition": {
         "loopId": "refine",
@@ -879,7 +889,12 @@
           }
         ]
       },
-      "replay": true
+      "replay": true,
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
+      }
     },
     "expected": {
       "settled": true,

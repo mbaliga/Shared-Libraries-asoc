@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loopConfigToDefinition, definitionToLoopConfig, expert, validateDefinition, LoopRunDriver } from '../index.js';
+import { allOnDevice } from './helpers.js'; // WP-13: these tests are not about money; nodes run on-device
 
 const config = {
   id: 'loop-1', name: 'Tighten an argument', objective: 'Make the case airtight.',
@@ -35,8 +36,8 @@ test('config survives serialisation to JSON and back', () => {
 
 test('the canonical loop runs: refine until the critic approves, bounded by iterations', async () => {
   let c = 0;
-  const ok = await new LoopRunDriver({ executors: { MODEL_INFERENCE: async (n) => (n.nodeId === 'critic' ? (++c >= 2 ? 'APPROVE' : 'again') : 'draft') } }).run(loopConfigToDefinition(config), 'go');
+  const ok = await new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async (n) => (n.nodeId === 'critic' ? (++c >= 2 ? 'APPROVE' : 'again') : 'draft') } }).run(loopConfigToDefinition(config), 'go');
   assert.equal(ok.runState, 'SUCCEEDED_UNVERIFIED'); assert.equal(ok.nodeAttempts.length, 4);
-  const never = await new LoopRunDriver({ executors: { MODEL_INFERENCE: async (n) => (n.nodeId === 'critic' ? 'no' : 'draft') } }).run(loopConfigToDefinition({ ...config, iterations: 2 }), 'go');
+  const never = await new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async (n) => (n.nodeId === 'critic' ? 'no' : 'draft') } }).run(loopConfigToDefinition({ ...config, iterations: 2 }), 'go');
   assert.equal(never.runState, 'STOPPED_BUDGET'); assert.equal(never.nodeAttempts.length, 4); // iterations * 2
 });

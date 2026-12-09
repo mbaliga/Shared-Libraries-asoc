@@ -1,0 +1,287 @@
+/* Money and budgets (WP-13; owner decision D2, approved 2026-12-09).
+
+   Money is { amountMinor: integer, currency: ISO 4217 code }, in the currency's minor units (cents for USD, yen for
+   JPY, fils for BHD). There is no exchange rate anywhere: a charge in a different currency from the budget is an
+   unknown cost, never a converted one (Kotlin LoopBudget: "the currency label is the user's CurrencyPref, with no
+   exchange rate ever").
+
+   The definition's money budget is read from `budgets.cost.amountMinor` when present, else from the legacy
+   `budgets.cost.amount`: an integer in major units or a decimal string ("0.05"), converted exactly by the currency's
+   exponent. A legacy bare fraction (0.05, a LOOP-PKG-003 error under fb-loop-canon-1) is still read, through its
+   shortest decimal form, so existing files keep loading.
+
+   Budget accounting lives in UsageMeter: every attempt's usage is charged whatever its outcome (runtime-06); limits
+   are checked before dispatch ("is there room for another step?") and after every step receipt ("did the step that
+   just finished overrun?", §18), and with a money cap an unknown or unmeasured cost stops the run (Kotlin StepCost
+   semantics, runtime-05 / parity-03). */
+
+/** ISO 4217 minor-unit exponents that differ from 2 (every other code uses 2). */
+export const ISO4217_EXPONENTS = Object.freeze({
+  BIF: 0, CLP: 0, DJF: 0, GNF: 0, ISK: 0, JPY: 0, KMF: 0, KRW: 0, PYG: 0, RWF: 0, UGX: 0, UYI: 0, VND: 0, VUV: 0,
+  XAF: 0, XOF: 0, XPF: 0,
+  BHD: 3, IQD: 3, JOD: 3, KWD: 3, LYD: 3, OMR: 3, TND: 3,
+  CLF: 4, UYW: 4,
+});
+const CURRENCY_RE = /^[A-Z]{3}$/;
+
+export class MoneyError extends Error { constructor(m, code = 'LOOP-MONEY') { super(m); this.name = 'MoneyError'; this.code = code; } }
+
+/** Minor-unit exponent of an ISO 4217 code (2 unless listed in ISO4217_EXPONENTS). */
+export function currencyExponent(currency) {
+  if (!CURRENCY_RE.test(String(currency ?? ''))) throw new MoneyError(`'${currency}' is not an ISO 4217 currency code`);
+  return Object.prototype.hasOwnProperty.call(ISO4217_EXPONENTS, currency) ? ISO4217_EXPONENTS[currency] : 2;
+}
+
+export function money(amountMinor, currency) {
+  if (!Number.isSafeInteger(amountMinor) || amountMinor < 0) throw new MoneyError(`amountMinor must be a non-negative integer, got ${amountMinor}`);
+  currencyExponent(currency);
+  return { amountMinor, currency };
+}
+
+export function isMoney(x) {
+  return !!x && typeof x === 'object' && Number.isSafeInteger(x.amountMinor) && x.amountMinor >= 0 && CURRENCY_RE.test(String(x.currency ?? ''));
+}
+
+const DECIMAL_RE = /^(\d+)(?:\.(\d+))?$/;
+
+/**
+ * Major units to integer minor units of `currency`. `amount` is an integer, a decimal string ("12.5", "0.05") or, for
+ * legacy values only, a fractional number (read through its shortest decimal form, so 0.05 is exactly 5 cents).
+ * `rounding` applies only when the value has more decimals than the currency allows: 'exact' (default) throws,
+ * 'up' rounds a charge up (a spend is never under-counted), 'down' rounds a cap down (a cap is never loosened).
+ */
+export function toMinor(amount, currency, { rounding = 'exact' } = {}) {
+  const exp = currencyExponent(currency);
+  let text;
+  if (typeof amount === 'number') {
+    if (!Number.isFinite(amount) || amount < 0) throw new MoneyError(`money amount must be a finite non-negative number, got ${amount}`);
+    text = Number.isInteger(amount) ? BigInt(amount).toString() : decimalText(amount);
+  } else if (typeof amount === 'string') text = amount.trim();
+  else throw new MoneyError(`money amount must be a number or a decimal string, got ${typeof amount}`);
+  const m = DECIMAL_RE.exec(text);
+  if (!m) throw new MoneyError(`'${amount}' is not a decimal amount`);
+  const [, whole, frac = ''] = m;
+  const kept = frac.slice(0, exp).padEnd(exp, '0');
+  const dropped = frac.slice(exp);
+  let minor = BigInt(whole) * 10n ** BigInt(exp) + BigInt(kept || '0');
+  if (/[1-9]/.test(dropped)) {
+    if (rounding === 'up') minor += 1n;
+    else if (rounding !== 'down') throw new MoneyError(`${amount} ${currency} has more than ${exp} decimal places`);
+  }
+  if (minor > BigInt(Number.MAX_SAFE_INTEGER)) throw new MoneyError(`${amount} ${currency} is too large`);
+  return Number(minor);
+}
+
+/** Shortest round-tripping decimal text of a finite non-negative number, without exponent notation. */
+function decimalText(n) {
+  const s = String(n);
+  if (!/e/i.test(s)) return s;
+  const [mant, e] = s.split(/e/i);
+  const exp = Number(e);
+  const [i, f = ''] = mant.split('.');
+  const digits = i + f;
+  const point = i.length + exp;
+  if (point <= 0) return '0.' + '0'.repeat(-point) + digits;
+  if (point >= digits.length) return digits + '0'.repeat(point - digits.length);
+  return digits.slice(0, point) + '.' + digits.slice(point);
+}
+
+/** Minor units to a major-unit number (display and the legacy `totalCost` field only; never used for arithmetic). */
+export function toMajor(amountMinor, currency) {
+  return amountMinor / 10 ** currencyExponent(currency);
+}
+
+/** The definition's money budget as Money, or null when it declares none (or an unreadable one: see moneyBudgetIssue). */
+export function budgetCostOf(def) {
+  const c = def?.budgets?.cost;
+  if (!c || typeof c !== 'object') return null;
+  try {
+    if (c.amountMinor != null) return money(c.amountMinor, c.currency);
+    if (c.amount != null) return money(toMinor(c.amount, c.currency, { rounding: 'down' }), c.currency);
+  } catch { return null; }
+  return null;
+}
+
+/** Why the definition's money budget cannot be read (null when it can, or when there is none). */
+export function moneyBudgetIssue(def) {
+  const c = def?.budgets?.cost;
+  if (!c || typeof c !== 'object') return null;
+  try {
+    if (c.amountMinor != null) { money(c.amountMinor, c.currency); return null; }
+    if (c.amount != null) { toMinor(c.amount, c.currency, { rounding: 'down' }); return null; }
+  } catch (e) { return e.message; }
+  return null;
+}
+
+/** Budget dimensions, in the order checks report them. `rounds` is the D2 amendment's cycle bound (budgets.rounds). */
+export const BUDGET_DIMENSIONS = Object.freeze(['steps', 'wall', 'tokens', 'cost', 'toolCalls', 'rounds']);
+
+/** Kotlin StepPricing.UNKNOWN_STOP_REASON: the stop detail when a money cap cannot be enforced. */
+export const UNKNOWN_COST_STOP_REASON = 'cost unknown - cannot enforce the money budget';
+
+/** Legacy and cross-surface stop-reason strings -> the structured dimension (D2 stop-reason vocabulary). */
+export const STOP_REASON_ALIASES = Object.freeze({
+  'budget:steps': 'steps', 'budget:wall': 'wall', 'budget:tokens': 'tokens', 'budget:cost': 'cost',
+  'budget:toolCalls': 'toolCalls', 'budget:rounds': 'rounds',
+  'budget:spend': 'cost', // Kotlin LoopBudget.maxSpendMinor
+  [UNKNOWN_COST_STOP_REASON]: 'cost', // Kotlin StepPricing.UNKNOWN_STOP_REASON
+});
+
+/** The structured budget stop for a stop-reason string: {kind:'budget', dimension, costUnknown?} or null. */
+export function parseStopReason(reason) {
+  const s = String(reason ?? '');
+  if (Object.prototype.hasOwnProperty.call(STOP_REASON_ALIASES, s)) {
+    return { kind: 'budget', dimension: STOP_REASON_ALIASES[s], ...(s === UNKNOWN_COST_STOP_REASON ? { costUnknown: true } : {}) };
+  }
+  return null;
+}
+
+/** The canonical stop-reason string the JS engine emits for a dimension. */
+export const stopReasonFor = (dimension) => `budget:${dimension}`;
+
+const nonNegInt = (x) => (Number.isSafeInteger(x) && x >= 0 ? x : null);
+const min = (a, c) => (a == null ? c : c == null ? a : Math.min(a, c));
+
+/**
+ * Limits from the definition's budgets, tightened by an optional per-run override. Override keys (Kotlin LoopBudget
+ * names where they exist): maxSteps, maxWallMs, maxTokensTotal, maxToolCalls, maxRounds, and money as maxCostMinor or
+ * maxSpendMinor (minor units of the budget currency) or the legacy maxCost (major units, deprecated).
+ * 0 tokens / cost / toolCalls means "none permitted"; 0 wall-clock means "no wall-clock limit declared".
+ * `cost` is the money cap in minor units; `costMajor` the same in major units (display only).
+ */
+export function effectiveLimits(def, override) {
+  const b = def?.budgets || {};
+  const declared = budgetCostOf(def);
+  const currency = declared?.currency ?? (CURRENCY_RE.test(String(override?.currency ?? '')) ? override.currency : null);
+  let overrideCost = override?.maxCostMinor ?? override?.maxSpendMinor ?? null;
+  if (overrideCost == null && typeof override?.maxCost === 'number' && override.maxCost >= 0) {
+    overrideCost = currency ? toMinor(override.maxCost, currency, { rounding: 'down' }) : null;
+  }
+  const cost = min(declared ? declared.amountMinor : null, nonNegInt(overrideCost));
+  const limits = {
+    steps: min(Number.isFinite(b.steps) ? b.steps : null, override?.maxSteps ?? null),
+    wallMs: min(b.wallClockSeconds > 0 ? b.wallClockSeconds * 1000 : null, override?.maxWallMs ?? null),
+    tokens: min(Number.isFinite(b.tokens) ? b.tokens : null, override?.maxTokensTotal ?? null),
+    cost, currency,
+    toolCalls: min(Number.isFinite(b.toolCalls) ? b.toolCalls : null, override?.maxToolCalls ?? null),
+    rounds: min(Number.isSafeInteger(b.rounds) && b.rounds >= 1 ? b.rounds : null, Number.isSafeInteger(override?.maxRounds) && override.maxRounds >= 1 ? override.maxRounds : null),
+  };
+  limits.costMajor = cost != null && currency ? toMajor(cost, currency) : null;
+  return limits;
+}
+
+const TIERS = new Set(['cloud', 'on-device']);
+export const normalizeTier = (t) => (TIERS.has(t) ? t : t === 'ON_DEVICE' || t === 'onDevice' || t === 'local' ? 'on-device' : t === 'CLOUD' ? 'cloud' : null);
+
+/**
+ * Run-level usage and budget accounting. One instance per run; the runner charges every attempt through charge() and
+ * asks exhausted() before dispatch ('pre'), after each step receipt ('post') and between retries ('pre').
+ * A `pool` ({ reserve(estimate), charge(usage), remaining() }, all optional) is a shared budget above this run
+ * (experiments, WP-15): it is charged with every attempt and consulted on every check.
+ */
+export class UsageMeter {
+  constructor(limits, { pool = null, now = Date.now, runStart = now(), steps = () => 0 } = {}) {
+    this.limits = limits; this.pool = pool; this.now = now; this.runStart = runStart; this.stepCount = steps;
+    this.tokensIn = 0; this.tokensOut = 0; this.tokensCounted = false;
+    this.costMinor = 0; this.unknownCost = null; this.unknownCostCount = 0;
+    this.toolCalls = 0; this.rounds = 1; this.attempts = 0;
+    this.tierSplit = { cloud: blankTier(), 'on-device': blankTier(), unknown: blankTier() };
+    this.poolErrors = [];
+  }
+  get tokens() { return this.tokensIn + this.tokensOut; }
+  elapsed() { return this.now() - this.runStart; }
+
+  /** Charges one resolved attempt (or a late report of one): { tokensIn, tokensOut, toolCalls, tier, cost:{state, minor, reason} }. */
+  charge(c) {
+    if (c.tokensIn != null) { this.tokensIn += c.tokensIn; this.tokensCounted = true; }
+    if (c.tokensOut != null) { this.tokensOut += c.tokensOut; this.tokensCounted = true; }
+    this.toolCalls += c.toolCalls || 0;
+    const st = c.cost?.state;
+    if (st === 'priced') this.costMinor += c.cost.minor;
+    else if (st === 'unknown' || st === 'not-measured') { this.unknownCostCount++; if (this.unknownCost == null) this.unknownCost = c.cost.reason || 'cost unknown'; }
+    const t = this.tierSplit[c.tier === 'cloud' || c.tier === 'on-device' ? c.tier : 'unknown'];
+    t.attempts++; t.tokensIn += c.tokensIn || 0; t.tokensOut += c.tokensOut || 0;
+    if (st === 'priced') t.costMinor += c.cost.minor;
+    if (st === 'unknown' || st === 'not-measured') t.unknownCostAttempts++;
+    if (this.pool?.charge) {
+      try { this.pool.charge({ tokensIn: c.tokensIn ?? 0, tokensOut: c.tokensOut ?? 0, toolCalls: c.toolCalls || 0, tier: c.tier ?? null, cost: c.cost ? { ...c.cost } : null, currency: this.limits.currency }); }
+      catch (e) { this.poolErrors.push(String(e?.message ?? e)); }
+    }
+  }
+
+  /** The pool's remaining allowance ({tokens?, costMinor?, toolCalls?, steps?}); a throwing pool is exhausted (fail closed). */
+  #poolRemaining() {
+    if (!this.pool?.remaining) return null;
+    try { return this.pool.remaining() || null; } catch (e) { this.poolErrors.push(String(e?.message ?? e)); return { tokens: 0, costMinor: 0, toolCalls: 0, steps: 0, failed: true }; }
+  }
+
+  /** What is left in each dimension (null = no limit), the pool included: passed to executors as ctx.remaining. */
+  remaining() {
+    const l = this.limits; const p = this.#poolRemaining() || {};
+    const left = (lim, used) => (lim == null ? null : Math.max(0, lim - used));
+    const out = {
+      steps: min(left(l.steps, this.stepCount()), p.steps ?? null),
+      wallMs: l.wallMs == null ? null : Math.max(0, l.wallMs - this.elapsed()),
+      tokens: min(left(l.tokens, this.tokens), p.tokens ?? null),
+      costMinor: min(left(l.cost, this.costMinor), p.costMinor ?? null),
+      toolCalls: min(left(l.toolCalls, this.toolCalls), p.toolCalls ?? null),
+      rounds: l.rounds == null ? null : Math.max(0, l.rounds - this.rounds),
+      currency: l.currency, costKnown: this.unknownCost == null,
+    };
+    out.cost = out.costMinor != null && l.currency ? { amountMinor: out.costMinor, currency: l.currency } : null;
+    return out;
+  }
+
+  /**
+   * The exhausted dimension, or null. phase 'pre' (before a dispatch: is there room?) treats used >= limit as
+   * exhausted and a 0 limit as blocking the node kinds that spend it; phase 'post' (after a receipt: did it overrun?)
+   * treats used > limit as exhausted. With a money cap, a known overspend is reported ahead of an unknown cost, and an
+   * unknown cost stops the run (fail closed). Returns { dimension, detail?, costUnknown? }.
+   * `blocks` = { tokens, cost, toolCalls }: whether the node about to run spends that dimension (pre only).
+   */
+  exhausted(phase, blocks = {}) {
+    const l = this.limits; const pre = phase === 'pre';
+    const over = (lim, used, blocking) => (lim == null ? false : pre ? (lim === 0 ? used > 0 || !!blocking : used >= lim) : used > lim);
+    if (pre && l.steps != null && this.stepCount() >= l.steps) return { dimension: 'steps' };
+    if (l.wallMs != null && this.elapsed() >= l.wallMs) return { dimension: 'wall' };
+    if (over(l.tokens, this.tokens, blocks.tokens)) return { dimension: 'tokens' };
+    if (l.cost != null) {
+      if (over(l.cost, this.costMinor, blocks.cost)) return { dimension: 'cost' };
+      if (this.unknownCost != null) return { dimension: 'cost', costUnknown: true, detail: `${UNKNOWN_COST_STOP_REASON} (${this.unknownCost})` };
+    }
+    if (over(l.toolCalls, this.toolCalls, blocks.toolCalls)) return { dimension: 'toolCalls' };
+    const p = this.#poolRemaining();
+    if (p) {
+      const pover = (left) => left != null && (pre ? left <= 0 : left < 0);
+      for (const [k, dim] of [['steps', 'steps'], ['tokens', 'tokens'], ['costMinor', 'cost'], ['toolCalls', 'toolCalls']]) {
+        if (k === 'steps' && !pre) continue;
+        if (pover(p[k])) return { dimension: dim, pool: true, detail: p.failed ? 'the shared budget pool failed' : 'the shared budget pool is exhausted' };
+      }
+    }
+    return null;
+  }
+
+  /** Before a dispatch: the pool may refuse the reservation. Returns null or { dimension, pool: true, detail }. */
+  reserve(estimate) {
+    if (!this.pool?.reserve) return null;
+    let r;
+    try { r = this.pool.reserve(estimate); } catch (e) { this.poolErrors.push(String(e?.message ?? e)); return { dimension: 'cost', pool: true, detail: `the shared budget pool failed: ${e?.message ?? e}` }; }
+    if (r === false) return { dimension: 'cost', pool: true, detail: 'the shared budget pool refused the reservation' };
+    if (r && typeof r === 'object' && r.ok === false) return { dimension: BUDGET_DIMENSIONS.includes(r.dimension) ? r.dimension : 'cost', pool: true, detail: r.reason || 'the shared budget pool refused the reservation' };
+    return null;
+  }
+
+  /** LoopRun.usage / GraphRunResult.usage: { tokensIn, tokensOut, cost: Money | {unknown, reason, atLeast}, toolCalls, steps, rounds, tierSplit }. */
+  summary() {
+    const cur = this.limits.currency;
+    const known = cur ? { amountMinor: this.costMinor, currency: cur } : { amountMinor: this.costMinor, currency: null };
+    return {
+      tokensIn: this.tokensCounted ? this.tokensIn : null, tokensOut: this.tokensCounted ? this.tokensOut : null,
+      cost: this.unknownCost == null ? known : { unknown: true, reason: this.unknownCost, atLeast: known },
+      toolCalls: this.toolCalls, steps: this.stepCount(), attempts: this.attempts, rounds: this.rounds,
+      tierSplit: JSON.parse(JSON.stringify(this.tierSplit)),
+    };
+  }
+}
+
+function blankTier() { return { attempts: 0, tokensIn: 0, tokensOut: 0, costMinor: 0, unknownCostAttempts: 0 }; }

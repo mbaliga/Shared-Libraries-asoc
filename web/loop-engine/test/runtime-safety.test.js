@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateDefinition, stopCategory, GraphRunner, YIELD_EVERY_HOPS, failureClassOf, TimeoutError } from '../index.js';
-import { baseDef, passthrough, node, edge, refineDef, seqDef } from './helpers.js';
+import { baseDef, passthrough, node, edge, refineDef, seqDef, allOnDevice } from './helpers.js';
 
 const cycleDef = (bNode) => baseDef({
   nodes: [passthrough('start'), passthrough('a'), bNode, passthrough('end')],
@@ -56,7 +56,7 @@ test('the runner yields a macrotask every YIELD_EVERY_HOPS visits', async () => 
   d.gateways[0].outcomes[0].conditionExpression = 'round > 1000000';
   let ticks = 0;
   const iv = setInterval(() => ticks++, 0);
-  const res = await new GraphRunner({}).run(d, 'go', { hardCap: 1000, visitCap: YIELD_EVERY_HOPS * 20, nodeVisitCap: 1e9 });
+  const res = await new GraphRunner({ tierOf: allOnDevice,}).run(d, 'go', { hardCap: 1000, visitCap: YIELD_EVERY_HOPS * 20, nodeVisitCap: 1e9 });
   clearInterval(iv);
   assert.equal(res.stop.kind, 'cap');
   assert.equal(res.totalVisits, YIELD_EVERY_HOPS * 20 + 1);
@@ -64,7 +64,7 @@ test('the runner yields a macrotask every YIELD_EVERY_HOPS visits', async () => 
 });
 
 test('a throwing emit observer does not break a run', async () => {
-  const res = await new GraphRunner({ executors: { MODEL_INFERENCE: async () => 'x' } }).run(seqDef(2), 'go', { emit: () => { throw new Error('bad listener'); } });
+  const res = await new GraphRunner({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => 'x' } }).run(seqDef(2), 'go', { emit: () => { throw new Error('bad listener'); } });
   assert.equal(res.stop.kind, 'end');
   assert.ok(res.hookErrors.length > 0);
 });

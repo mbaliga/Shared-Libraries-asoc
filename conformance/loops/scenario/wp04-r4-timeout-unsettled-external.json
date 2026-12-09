@@ -6,7 +6,7 @@
     "jvm": "xfail:WP-17",
     "forge": "xfail:WP-09"
   },
-  "notes": "[runtime-02 R4] A timed-out EXTERNAL_VISIBLE attempt that ignores the abort is still running after the grace window: no retry is dispatched over it and the run ends TARGET_STATE_UNKNOWN (was: 3 overlapping writes and FAILED_SAFE / NONE). Rewritten with whole seconds (fb-loop-canon-1 rejects fractional numbers as LOOP-PKG-003 since WP-02), with the executor delays and maxElapsedMs rescaled so it passes for the reason it states. (timeoutSeconds 0.05 -> 1, delay 120 -> 1500 ms, still longer than timeout + the default grace.)",
+  "notes": "[runtime-02 R4] A timed-out EXTERNAL_VISIBLE attempt that ignores the abort is still running after the grace window: no retry is dispatched over it and the run ends TARGET_STATE_UNKNOWN (was: 3 overlapping writes and FAILED_SAFE / NONE). Rewritten with whole seconds (fb-loop-canon-1 rejects fractional numbers as LOOP-PKG-003 since WP-02), with the executor delays and maxElapsedMs rescaled so it passes for the reason it states. (timeoutSeconds 0.05 -> 1, delay 120 -> 1500 ms, still longer than timeout + the default grace.) WP-13 input amendment (owner decision D2, fail-closed money): the scripted model executors stand for on-device engines, so options.tiers binds MODEL_INFERENCE on-device (zero cost); without it the definition's money cap would stop the run as unmeasured (budget/r2). The expected observation is unchanged.",
   "input": {
     "format": "loop-scenario/1",
     "surface": "driver",
@@ -212,6 +212,11 @@
           "return": "posted"
         }
       ]
+    },
+    "options": {
+      "tiers": {
+        "MODEL_INFERENCE": "on-device"
+      }
     }
   },
   "expected": {
