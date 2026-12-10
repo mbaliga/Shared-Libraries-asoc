@@ -203,6 +203,7 @@ export function childUsage(result) {
     if (used.length === 1 && used[0] !== 'unknown') u.tier = used[0];
   }
   if (result.usage?.tokensUnknown) u.usageInvalid = `subloop: ${result.usage.tokensUnknown}`;
+  if (result.usage?.toolCallsUnknown) { u.toolCallsInvalid = `subloop: ${result.usage.toolCallsUnknown}`; if (!u.usageInvalid) u.usageInvalid = u.toolCallsInvalid; }
   if (result.costUnknown) u.costUnknown = `subloop cost unknown: ${result.costUnknown}`;
   else if (!(result.totalCostMinor > 0)) u.costKnownZero = true; // the child's meter knows it spent nothing (never free by default)
   else {

@@ -90,8 +90,10 @@ function usageDrift(i, r, p) {
  * A BOUNDED_SUBLOOP step is recorded as one step carrying its whole child's spend, so the what-if cannot re-apply the
  * child's own budget carve under the asked budget: it charges the whole recorded child at once, and the answer is
  * conservative (it may report more spend at the stop than the live run, whose child would have been cut off earlier
- * by its carve; it never reports less, and a stop the live run would make is never missed). A changed definition, or a
- * replay that departs from the recording before the budget stops it, still throws ReplayDivergenceError.
+ * by its carve; it never reports less, and a stop the live run would make is never missed). Steps are matched to the
+ * recording by node and occurrence, not by index: a budget stop at a fork can cut one branch (a retried proposer, say)
+ * while another branch's later step completes, and that is still the budget answer. A changed definition, a changed
+ * output or usage, a step the recording never made, or a decision out of order still throws ReplayDivergenceError.
  */
 export async function replayWhatIf(def, recording, { budget = null, hardCap = 24 } = {}) {
   if (!recording || recording.format !== 'loop-recording/1') throw new ReplayDivergenceError('not a loop recording');
@@ -99,24 +101,35 @@ export async function replayWhatIf(def, recording, { budget = null, hardCap = 24
   if (recording.definitionDigest !== d) throw new ReplayDivergenceError(`definition changed since the recording (${recording.definitionDigest} vs ${d})`);
   let clock = 0;
   const rec = recording.steps || [];
+  // node-attempt identity: the k-th completed step of a node is the k-th recorded step of that node. A budget stop at
+  // a fork can drop one branch's step while another branch's later step completes, so the what-if steps need not be
+  // an index prefix of the recording; each is matched to its recorded step by node and occurrence instead
+  const recIdx = new Map();
+  rec.forEach((s, j) => { if (!recIdx.has(s.nodeId)) recIdx.set(s.nodeId, []); recIdx.get(s.nodeId).push(j); });
+  const seen = new Map();
+  const matchStep = (nodeId) => { const k = seen.get(nodeId) ?? 0; seen.set(nodeId, k + 1); return recIdx.get(nodeId)?.[k] ?? null; };
   const drv = new LoopRunDriver({ now: () => clock, idGenerator: () => 'run_whatif' });
   const out = await drv.execute(def, recording.objective, {
     // a what-if replays every recorded attempt (failed and retried ones with their spend, review MAJOR 3) and the
     // recorded decisions under the new budget on the virtual clock; the recorded stop is not replayed (whatIf), or it
     // would override the very budget being asked about
     params: recording.params, budget, hardCap, replay: { ...recording, stop: undefined, whatIf: true },
-    onStep: (step) => { const ms = rec[step.index]?.durationMs; clock += Number.isFinite(ms) && ms > 0 ? ms : 0; },
+    onStep: (step) => { const j = matchStep(step.nodeId); const ms = j == null ? null : rec[j]?.durationMs; clock += Number.isFinite(ms) && ms > 0 ? ms : 0; },
   });
   const res = out.result;
   if (!res) throw new ReplayDivergenceError(`what-if replay did not run: ${out.run.terminalReason?.detail ?? out.run.runState}`);
   const steps = res.steps;
   const n = steps.length;
-  // the what-if run must be a prefix of the recording up to the point where the budget stops it
+  // every what-if step must be a recorded step of the same node (by occurrence) with the same output and usage, and
+  // the decisions must be a prefix of the recorded ones; a step the recording never made is a divergence
   const diffs = [];
-  for (let i = 0; i < Math.min(n, rec.length); i++) {
-    if (rec[i].nodeId !== steps[i].nodeId) diffs.push(`step ${i}: node ${rec[i].nodeId} vs ${steps[i].nodeId}`);
-    else if (JSON.stringify(rec[i].output) !== JSON.stringify(steps[i].output)) diffs.push(`step ${i}: output differs`);
-    else diffs.push(...usageDrift(i, rec[i], steps[i]));
+  seen.clear();
+  const mapped = steps.map((s) => matchStep(s.nodeId));
+  for (let i = 0; i < n; i++) {
+    const j = mapped[i];
+    if (j == null) diffs.push(`step ${i}: node ${steps[i].nodeId} was not recorded${recIdx.has(steps[i].nodeId) ? ' that often' : ''}`);
+    else if (JSON.stringify(rec[j].output) !== JSON.stringify(steps[i].output)) diffs.push(`step ${i}: output differs`);
+    else diffs.push(...usageDrift(i, rec[j], steps[i]));
   }
   const got = out.recording?.gateways || [];
   const want = recording.gateways || [];
@@ -124,9 +137,17 @@ export async function replayWhatIf(def, recording, { budget = null, hardCap = 24
   const stop = res.stop || {};
   const beyondRecording = stop.kind === 'failure' && /replay: no recorded output left/.test(stop.message || '') && n >= rec.length;
   if (diffs.length || (n > rec.length)) throw new ReplayDivergenceError('what-if replay diverged: ' + (diffs.join('; ') || `ran ${n} steps, ${rec.length} recorded`));
+  // a failure raised by the replay itself (a recorded decision the definition cannot take, a node asked for an output
+  // the recording does not have while recorded steps remain) is a divergence, not an answer
+  const replayFailure = stop.kind === 'failure' && !beyondRecording && /replay: /.test(`${stop.message ?? ''} ${res.stoppedBecause ?? ''}`);
+  if (replayFailure) throw new ReplayDivergenceError('what-if replay diverged: ' + (stop.message || res.stoppedBecause));
   const budgetStop = stop.kind === 'budget' || stop.kind === 'cap';
   const after = budgetStop && stop.kind === 'budget' && stop.nodeId != null && stop.dimension !== 'rounds';
-  const wouldStopAt = budgetStop ? (after ? n - 1 : n) : null;
+  // the recorded index of the step the run stops after (the last step it completed), or of the first recorded step it
+  // never completed (before-step); for a run that is a prefix of the recording these are n - 1 and n
+  const ran = new Set(mapped);
+  let firstMissing = 0; while (ran.has(firstMissing)) firstMissing++;
+  const wouldStopAt = budgetStop ? (after ? (n ? mapped[n - 1] : -1) : firstMissing) : null;
   const same = n === rec.length && res.stoppedBecause === recording.stoppedBecause;
   const u = res.usage || {};
   return {

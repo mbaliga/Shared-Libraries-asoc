@@ -13,7 +13,7 @@ import {
 } from './studio.js';
 import { validateDefinition, LoopRunDriver, semanticDigest } from '../loop-engine/index.js';
 import { DESIGNER_OPS, openDraft, toDefinition } from '../loop-engine/designer.js';
-import { BUNDLE_FORMAT } from '../loop-engine/library.js';
+import { BUNDLE_FORMAT, exportLoops } from '../loop-engine/library.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = readFileSync(join(here, 'studio.js'), 'utf8');
@@ -150,7 +150,9 @@ test('JSON that is not a valid loop is rejected at the policy stage with its rul
 test('a content-unsafe file is rejected by the scan, all or nothing (no clean loop slips through)', async () => {
   const secret = newDefinition('loop.secret'); secret.objective = 'use key AKIA' + 'ABCDEFGHIJKLMNOP'; // LOOP-PKG-001
   const m = createStudioModel(); const d0 = JSON.stringify(m.def);
-  const r = await m.importText(await exportStudioText([newDefinition('loop.fine'), secret]));
+  // exportStudioText now refuses to write it (every export format is scanned), so the file is written by the raw bundle writer
+  await assert.rejects(exportStudioText([newDefinition('loop.fine'), secret]), (e) => e.name === 'PackageError');
+  const r = await m.importText(exportLoops([newDefinition('loop.fine'), secret]));
   assert.equal(r.loops.length, 0);
   const codes = r.findings.map((f) => f.code);
   assert.ok(codes.includes('LOOP-PKG-001'), codes.join()); assert.ok(codes.includes('LOOP-PKG-005'), codes.join());
@@ -269,4 +271,29 @@ test('budgets: the studio writes cost in minor units (D2) and reads a legacy maj
   assert.equal(costMinorOf(null), null);
   const m = createStudioModel(); ok(m.apply('setBudget', 'cost', { amountMinor: 75, currency: 'USD' }));
   assert.deepEqual(m.def.budgets.cost, { amountMinor: 75, currency: 'USD' });
+});
+
+// wave-2 fix 3 minors (verify:parity minor 6, verify:io): the cost field shows the cap the engine enforces, an empty file
+// says so, a BOM-prefixed loop file imports, and every export format is scanned.
+test('the cost field shows the stricter cap when amountMinor and amount disagree', () => {
+  assert.equal(costMinorOf({ amountMinor: 500, amount: 1, currency: 'USD' }), 100);
+  assert.equal(costMinorOf({ amountMinor: 50, amount: 1, currency: 'USD' }), 50);
+  assert.equal(costMinorOf({ amountMinor: 100, amount: '1.00', currency: 'USD' }), 100);
+});
+
+test('an empty bundle or array imports nothing and says so; a BOM-prefixed loop file imports', async () => {
+  for (const text of [JSON.stringify({ format: BUNDLE_FORMAT, formatVersion: 1, loops: [] }), '[]']) {
+    const r = await importStudioText(text, { name: 'empty.loop.json' });
+    assert.equal(r.loops.length, 0); assert.equal(r.empty, true); assert.match(r.notice, /nothing to import/);
+  }
+  const def = newDefinition();
+  const r = await importStudioText('﻿' + JSON.stringify(def), { name: 'bom.loop.json' });
+  assert.equal(r.loops.length, 1, JSON.stringify(r.rejected)); assert.equal(r.empty, undefined);
+});
+
+test('exportStudioFile scans the loop-file and BPMN formats as it scans a package', async () => {
+  const def = newDefinition();
+  def.nodes[1] = { ...def.nodes[1], config: { ...(def.nodes[1].config || {}), apiKey: 'sk-live-abcdefghijklmnopqrstuvwxyz0123456789' } };
+  for (const format of ['loop-file', 'bpmn', 'floop-json']) await assert.rejects(exportStudioFile(def, { format }), (e) => e.name === 'PackageError' && /export safety scan/.test(e.message), format);
+  for (const format of ['loop-file', 'bpmn']) assert.ok((await exportStudioFile(newDefinition(), { format })).text.length > 0);
 });

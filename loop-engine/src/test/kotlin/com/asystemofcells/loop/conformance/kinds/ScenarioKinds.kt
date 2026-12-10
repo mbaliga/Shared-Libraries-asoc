@@ -207,7 +207,7 @@ object ScenarioKinds {
             "detail" to m(run?.get("terminalReason"))["detail"], "totalCostMinor" to result?.totalCostMinor, "currency" to result?.currency,
             "costUnknown" to result?.costUnknown, "usageCost" to m(run?.get("usage"))["cost"],
             "usageOvershoot" to m(run?.get("usage"))["overshoot"], "usageTokens" to usageTokens(result?.usage), "usageRounds" to m(run?.get("usage"))["rounds"],
-            "usageTokensUnknown" to result?.let { it.usage["tokensUnknown"] != null }, "hookErrorCodes" to result?.let { r -> r.hookErrors.mapNotNull { it["code"] } },
+            "usageTokensUnknown" to result?.let { it.usage["tokensUnknown"] != null }, "usageToolCallsUnknown" to result?.let { it.usage["toolCallsUnknown"] != null }, "hookErrorCodes" to result?.let { r -> r.hookErrors.mapNotNull { it["code"] } },
         )
         if (result != null) {
             val lv = ledgerView(result)
@@ -252,7 +252,7 @@ object ScenarioKinds {
             "detail" to st?.get("detail"), "totalCostMinor" to res?.totalCostMinor, "totalCost" to res?.totalCost, "currency" to res?.currency,
             "costUnknown" to res?.costUnknown, "usageCost" to res?.usage?.get("cost"),
             "usageOvershoot" to res?.usage?.get("overshoot"), "usageTokens" to usageTokens(res?.usage), "usageRounds" to res?.usage?.get("rounds"),
-            "usageTokensUnknown" to res?.let { it.usage["tokensUnknown"] != null }, "hookErrorCodes" to res?.let { r -> r.hookErrors.mapNotNull { it["code"] } },
+            "usageTokensUnknown" to res?.let { it.usage["tokensUnknown"] != null }, "usageToolCallsUnknown" to res?.let { it.usage["toolCallsUnknown"] != null }, "hookErrorCodes" to res?.let { r -> r.hookErrors.mapNotNull { it["code"] } },
         )
         if (res != null) {
             val lv = ledgerView(res)

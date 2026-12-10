@@ -141,9 +141,16 @@ export function mergeUsage(acc, u) {
     if (issue) bad.push(`${k} ${typeof u[k] === 'string' ? JSON.stringify(u[k]) : String(u[k])} is ${issue}`);
     else add(k);
   }
-  if (typeof u.usageInvalid === 'string' && u.usageInvalid) bad.push(u.usageInvalid); // a subloop's child had a rejected report
+  // tool-call counts get the same check (LOOP-USAGE-INVALID): a rejected count is never added, and the tool-call count
+  // becomes unknown, so a toolCalls cap fails closed (toolCallsInvalid)
+  const tcIssue = tokenCountIssue(u.toolCalls);
+  const tcBad = tcIssue ? `toolCalls ${typeof u.toolCalls === 'string' ? JSON.stringify(u.toolCalls) : String(u.toolCalls)} is ${tcIssue}` : null;
+  if (tcBad) bad.push(tcBad); else add('toolCalls');
+  // passed through from a subloop's child or a replayed recording: a report that was rejected when it was made
+  if (typeof u.usageInvalid === 'string' && u.usageInvalid) bad.push(u.usageInvalid);
   if (bad.length) out.usageInvalid = [...(out.usageInvalid ? [out.usageInvalid] : []), ...bad].join('; ');
-  add('toolCalls');
+  const tcPass = typeof u.toolCallsInvalid === 'string' && u.toolCallsInvalid ? u.toolCallsInvalid : null;
+  if (tcBad || tcPass) out.toolCallsInvalid = [out.toolCallsInvalid, tcBad, tcPass].filter(Boolean).join('; ');
   if (u.costKnownZero === true && out.costKnownZero !== false) out.costKnownZero = true;
   if (u.tier != null) out.tier = out.tier == null || out.tier === u.tier ? u.tier : 'mixed';
   for (const k of ['provider', 'model', 'pricingKey']) if (u[k] != null && out[k] == null) out[k] = u[k];
@@ -442,6 +449,7 @@ export class GraphRunner {
         tier: r.tier, provider: u?.provider ?? null, model: u?.model ?? node.config?.model ?? null, hosts: Array.isArray(u?.hosts) ? [...u.hosts] : [],
         cost: r.cost, outcome: rec?.outcome ?? null, stepIndex: null, ...(late ? { late: true } : {}), ...(tok?.key ? { branch: tok.key } : {}),
         ...(u?.usageInvalid ? { usageInvalid: u.usageInvalid } : {}),
+        ...(u?.toolCallsInvalid ? { toolCallsInvalid: u.toolCallsInvalid } : {}),
       };
       if (!late) meter.attempts++;
       meter.charge(charge);
@@ -730,6 +738,8 @@ export class GraphRunner {
             ...(node.category === 'TYPED_TOOL' ? { toolId: node.implementation?.capabilityId ?? node.implementation?.slotId ?? node.nodeId, hosts: charge.hosts } : {}),
             durationMs: run.durationMs, estimated: est ?? true, round: visits[node.nodeId], attempt: run.attempt,
             ...(tok.key ? { branch: tok.key } : {}), ...(run.buf.subloop ? { subloop: run.buf.subloop } : {}),
+            // a rejected usage report (LOOP-USAGE-INVALID) stays on the step, so a recording replays it as rejected
+            ...(charge.usageInvalid ? { usageInvalid: charge.usageInvalid } : {}), ...(charge.toolCallsInvalid ? { toolCallsInvalid: charge.toolCallsInvalid } : {}),
           };
           stepCharge.set(step, charge);
           tok.steps.push(step); stepsDone++;

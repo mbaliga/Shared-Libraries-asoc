@@ -430,6 +430,9 @@ function makeRecording(digest, opts, objective, result, recorder, decisions = []
       // WP-13: enough to reproduce the step's money outcome on replay (tier, measured Money or unknown)
       tier: s.tier ?? null, costState: s.costState ?? null, costMinor: s.costMinor ?? null, currency: s.currency ?? null, costSource: s.costSource ?? null,
       ...(Number.isSafeInteger(s.costMicro) ? { costMicro: s.costMicro } : {}),
+      // a usage report rejected when the run was made (LOOP-USAGE-INVALID; the message names the rejected values) is
+      // re-reported as rejected on replay, so the replay stops where the run stopped, on the same dimension
+      ...(s.usageInvalid ? { usageInvalid: s.usageInvalid } : {}), ...(s.toolCallsInvalid ? { toolCallsInvalid: s.toolCallsInvalid } : {}),
     })),
     gateways: recorder.recorded, stoppedBecause: result?.stoppedBecause ?? null,
     verifierResults: result?.verifierResults ?? {},
@@ -438,7 +441,7 @@ function makeRecording(digest, opts, objective, result, recorder, decisions = []
     // failed, stopped or cancelled run replays to the same end. Absent in older recordings, which replay as before.
     attempts: (result?.attempts || []).map((a) => ({
       nodeId: a.nodeId, attemptNumber: a.attemptNumber, outcome: a.outcome, error: a.error ?? null, endedBy: a.endedBy ?? null, settled: a.settled !== false,
-      usage: a.charge ? { tokensIn: a.charge.tokensIn, tokensOut: a.charge.tokensOut, toolCalls: a.charge.toolCalls, tier: a.charge.tier ?? null, costState: a.charge.cost?.state ?? null, costMinor: a.charge.cost?.minor ?? null, ...(a.charge.cost?.state === 'priced' ? { costMicro: costMicroOf(a.charge.cost) } : {}), currency: result?.currency ?? null } : null,
+      usage: a.charge ? { tokensIn: a.charge.tokensIn, tokensOut: a.charge.tokensOut, toolCalls: a.charge.toolCalls, tier: a.charge.tier ?? null, costState: a.charge.cost?.state ?? null, costMinor: a.charge.cost?.minor ?? null, ...(a.charge.cost?.state === 'priced' ? { costMicro: costMicroOf(a.charge.cost) } : {}), currency: result?.currency ?? null, ...(a.charge.usageInvalid ? { usageInvalid: a.charge.usageInvalid } : {}), ...(a.charge.toolCallsInvalid ? { toolCallsInvalid: a.charge.toolCallsInvalid } : {}) } : null,
     })),
     decisions: decisions.map((d) => ({ ...d })),
     stop: { kind: stop.kind ?? null, reason: stop.reason ?? null, dimension: stop.dimension ?? null, nodeId: stop.nodeId ?? null, state: stop.state ?? null, hook: stop.hook ?? null, message: stop.message ?? null },
@@ -581,10 +584,17 @@ function replayExecutors(def, recording, ctl) {
   return ex;
 }
 
+/** A recorded rejected usage report (LOOP-USAGE-INVALID) is re-reported as rejected (mergeUsage passes it through). */
+function replayRejected(out, r) {
+  if (typeof r.usageInvalid === 'string' && r.usageInvalid) out.usageInvalid = r.usageInvalid;
+  if (typeof r.toolCallsInvalid === 'string' && r.toolCallsInvalid) out.toolCallsInvalid = r.toolCallsInvalid;
+}
+
 /** The usage a recorded failed attempt re-reports on replay. */
 function attemptReplayUsage(u) {
   const out = { tokensIn: u.tokensIn ?? undefined, tokensOut: u.tokensOut ?? undefined, toolCalls: u.toolCalls ?? undefined };
   if (u.tier) out.tier = u.tier;
+  replayRejected(out, u);
   if (u.costState === 'priced' && Number.isSafeInteger(u.costMinor) && u.currency) out.cost = { amountMinor: u.costMinor, currency: u.currency, ...(Number.isSafeInteger(u.costMicro) ? { microMinor: u.costMicro } : {}) };
   else if (u.costState === 'unknown' || u.costState === 'not-measured') out.measured = false;
   return out;
@@ -595,6 +605,7 @@ function attemptReplayUsage(u) {
 function replayUsage(s) {
   const u = { tokensIn: s.tokensIn ?? undefined, tokensOut: s.tokensOut ?? undefined, estimated: s.estimated };
   if (s.tier) u.tier = s.tier;
+  replayRejected(u, s);
   if (s.costState === 'priced' && Number.isSafeInteger(s.costMinor) && s.currency) u.cost = { amountMinor: s.costMinor, currency: s.currency, ...(Number.isSafeInteger(s.costMicro) ? { microMinor: s.costMicro } : {}) };
   else if (s.costState == null && s.cost != null) u.cost = s.cost;
   else if (s.costState === 'unknown' || s.costState === 'not-measured') u.measured = false;

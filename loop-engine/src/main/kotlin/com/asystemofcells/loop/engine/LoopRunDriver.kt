@@ -458,14 +458,21 @@ class LoopRunDriver(
             "format" to "loop-recording/1", "definitionDigest" to digest, "objective" to objective, "params" to opts.params,
             "steps" to result.steps.map { s ->
                 linkedMapOf("nodeId" to s["nodeId"], "output" to s["output"], "tokensIn" to s["tokensIn"], "tokensOut" to s["tokensOut"], "cost" to s["cost"], "toolCalls" to s["toolCalls"],
-                    "estimated" to s["estimated"], "durationMs" to s["durationMs"], "tier" to s["tier"], "costState" to s["costState"], "costMinor" to s["costMinor"], "currency" to s["currency"], "costSource" to s["costSource"]).apply { s["costMicro"]?.let { put("costMicro", it) } }
+                    "estimated" to s["estimated"], "durationMs" to s["durationMs"], "tier" to s["tier"], "costState" to s["costState"], "costMinor" to s["costMinor"], "currency" to s["currency"], "costSource" to s["costSource"]).apply {
+                    s["costMicro"]?.let { put("costMicro", it) }
+                    // a usage report rejected when the run was made (its message names the rejected values) replays as rejected
+                    s["usageInvalid"]?.let { put("usageInvalid", it) }; s["toolCallsInvalid"]?.let { put("toolCallsInvalid", it) }
+                }
             },
             "gateways" to recorder.recorded.map { it.toJson() }, "stoppedBecause" to result.stoppedBecause, "verifierResults" to result.verifierResults,
             // runtime-12: every attempt with how it ended, every WAITING_USER decision, the structured stop and the run options
             "attempts" to result.attempts.map { a ->
                 linkedMapOf("nodeId" to a.nodeId, "attemptNumber" to a.attemptNumber, "outcome" to a.outcome, "error" to a.error, "endedBy" to a.endedBy, "settled" to a.settled,
                     "usage" to a.charge?.let { c -> linkedMapOf<String, Any?>("tokensIn" to c.tokensIn, "tokensOut" to c.tokensOut, "toolCalls" to c.toolCalls, "tier" to c.tier, "costState" to c.cost.state, "costMinor" to c.cost.minor)
-                        .apply { if (c.cost.state == "priced") put("costMicro", Budget.costMicroOf(c.cost)); put("currency", result.currency) } })
+                        .apply {
+                        if (c.cost.state == "priced") put("costMicro", Budget.costMicroOf(c.cost)); put("currency", result.currency)
+                        c.usageInvalid?.let { put("usageInvalid", it) }; c.toolCallsInvalid?.let { put("toolCallsInvalid", it) }
+                    } })
             },
             "decisions" to decisions.map { LinkedHashMap(it) },
             "stop" to linkedMapOf("kind" to stop["kind"], "reason" to stop["reason"], "dimension" to stop["dimension"], "nodeId" to stop["nodeId"], "state" to stop["state"], "hook" to stop["hook"], "message" to stop["message"]),

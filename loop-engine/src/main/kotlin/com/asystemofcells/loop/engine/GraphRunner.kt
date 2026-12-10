@@ -72,12 +72,16 @@ class GraphRunner(
                 if (issue != null) bad.add("$k ${if (v is String) Js.stringify(v) else Js.toStringValue(v)} is $issue")
                 else if (v is Number) out[k] = ((out[k] as? Number)?.toLong() ?: 0L) + v.toLong()
             }
+            // tool-call counts get the same check: a rejected count is never added or truncated, and the tool-call count becomes
+            // unknown, so a toolCalls cap fails closed (toolCallsInvalid)
+            val tcV = u["toolCalls"]
+            val tcBad = Budget.tokenCountIssue(tcV)?.let { "toolCalls ${if (tcV is String) Js.stringify(tcV) else Js.toStringValue(tcV)} is $it" }
+            if (tcBad != null) bad.add(tcBad) else if (tcV is Number) out["toolCalls"] = ((out["toolCalls"] as? Number)?.toLong() ?: 0L) + tcV.toLong()
+            // passed through from a subloop's child or a replayed recording: a report that was rejected when it was made
             (u["usageInvalid"] as? String)?.takeIf { it.isNotEmpty() }?.let { bad.add(it) }
             if (bad.isNotEmpty()) out["usageInvalid"] = (listOfNotNull(out["usageInvalid"] as? String) + bad).joinToString("; ")
-            run {
-                val v = u["toolCalls"]
-                if (v is Number && !v.toDouble().isNaN() && !v.toDouble().isInfinite()) out["toolCalls"] = ((out["toolCalls"] as? Number)?.toLong() ?: 0L) + v.toLong()
-            }
+            val tcPass = (u["toolCallsInvalid"] as? String)?.takeIf { it.isNotEmpty() }
+            if (tcBad != null || tcPass != null) out["toolCallsInvalid"] = listOfNotNull(out["toolCallsInvalid"] as? String, tcBad, tcPass).joinToString("; ")
             if (u["costKnownZero"] == true && out["costKnownZero"] != false) out["costKnownZero"] = true
             if (u["tier"] != null) out["tier"] = if (out["tier"] == null || out["tier"] == u["tier"]) u["tier"] else "mixed"
             for (k in listOf("provider", "model", "pricingKey")) if (u[k] != null && out[k] == null) out[k] = u[k]
@@ -372,7 +376,7 @@ class GraphRunner(
                 node["nodeId"] as String, rec?.attemptNumber, node["category"] as String?, (u?.get("tokensIn") as? Number)?.toLong(), (u?.get("tokensOut") as? Number)?.toLong(),
                 (u?.get("toolCalls") as? Number)?.toLong() ?: (if (node["category"] == "TYPED_TOOL" && dispatched && !isLate) 1L else 0L),
                 r.tier, u?.get("provider"), u?.get("model") ?: (node["config"] as? Map<*, *>)?.get("model"), (u?.get("hosts") as? List<*>)?.map { Js.toStringValue(it) } ?: emptyList(),
-                r.cost, rec?.outcome, null, isLate, tok?.key?.ifEmpty { null }, invalid,
+                r.cost, rec?.outcome, null, isLate, tok?.key?.ifEmpty { null }, invalid, u?.get("toolCallsInvalid") as? String,
             )
             if (!isLate) meter.attempts++
             meter.charge(c)
@@ -623,6 +627,8 @@ class GraphRunner(
                         "toolCalls" to ((su["toolCalls"] as? Number)?.toLong() ?: (if (node["category"] == "TYPED_TOOL") 1L else null)),
                     )
                     if (c.state == "priced") step["costMicro"] = Budget.costMicroOf(c)
+                    // a rejected usage report (LOOP-USAGE-INVALID) stays on the step, so a recording replays it as rejected
+                    charge.usageInvalid?.let { step["usageInvalid"] = it }; charge.toolCallsInvalid?.let { step["toolCallsInvalid"] = it }
                     if (node["category"] == "TYPED_TOOL") {
                         val impl = node["implementation"] as? Map<*, *>
                         step["toolId"] = impl?.get("capabilityId") ?: impl?.get("slotId") ?: nodeId

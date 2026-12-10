@@ -187,6 +187,9 @@ export const BUDGET_DIMENSIONS = Object.freeze(['steps', 'wall', 'tokens', 'cost
 /** The stop detail when a token cap cannot be enforced because a usage report was rejected (LOOP-USAGE-INVALID). */
 export const UNKNOWN_TOKENS_STOP_REASON = 'token count unknown - cannot enforce the token budget';
 
+/** The stop detail when a tool-call cap cannot be enforced because a tool-call count was rejected (LOOP-USAGE-INVALID). */
+export const UNKNOWN_TOOL_CALLS_STOP_REASON = 'tool-call count unknown - cannot enforce the tool-call budget';
+
 /** Kotlin StepPricing.UNKNOWN_STOP_REASON: the stop detail when a money cap cannot be enforced. */
 export const UNKNOWN_COST_STOP_REASON = 'cost unknown - cannot enforce the money budget';
 
@@ -263,7 +266,7 @@ export const normalizeTier = (t) => (TIERS.has(t) ? t : t === 'ON_DEVICE' || t =
 export class UsageMeter {
   constructor(limits, { pool = null, now = Date.now, runStart = now(), steps = () => 0 } = {}) {
     this.limits = limits; this.pool = pool; this.now = now; this.runStart = runStart; this.stepCount = steps;
-    this.tokensIn = 0; this.tokensOut = 0; this.tokensCounted = false; this.unknownTokens = null;
+    this.tokensIn = 0; this.tokensOut = 0; this.tokensCounted = false; this.unknownTokens = null; this.unknownToolCalls = null;
     this.costMicro = 0; this.unknownCost = null; this.unknownCostCount = 0;
     this.toolCalls = 0; this.rounds = 1; this.attempts = 0;
     this.tierSplit = { cloud: blankTier(), 'on-device': blankTier(), unknown: blankTier() };
@@ -277,7 +280,9 @@ export class UsageMeter {
   /** Charges one resolved attempt (or a late report of one): { tokensIn, tokensOut, toolCalls, tier, cost:{state, minor, reason} }. */
   charge(c) {
     // a rejected usage report (LOOP-USAGE-INVALID): the token count is unknown, so a token cap can no longer be enforced
-    if (c.usageInvalid && this.unknownTokens == null) this.unknownTokens = String(c.usageInvalid);
+    // (a report whose only rejected field is toolCalls leaves the token count known: usageInvalid is then toolCallsInvalid)
+    if (c.usageInvalid && c.usageInvalid !== c.toolCallsInvalid && this.unknownTokens == null) this.unknownTokens = String(c.usageInvalid);
+    if (c.toolCallsInvalid && this.unknownToolCalls == null) this.unknownToolCalls = String(c.toolCallsInvalid);
     if (c.tokensIn != null) { this.tokensIn += c.tokensIn; this.tokensCounted = true; }
     if (c.tokensOut != null) { this.tokensOut += c.tokensOut; this.tokensCounted = true; }
     this.toolCalls += c.toolCalls || 0;
@@ -339,6 +344,7 @@ export class UsageMeter {
       if (this.unknownCost != null) return { dimension: 'cost', costUnknown: true, detail: `${UNKNOWN_COST_STOP_REASON} (${this.unknownCost})` };
     }
     if (over(l.toolCalls, this.toolCalls, blocks.toolCalls)) return { dimension: 'toolCalls' };
+    if (l.toolCalls != null && this.unknownToolCalls != null) return { dimension: 'toolCalls', toolCallsUnknown: true, detail: `${UNKNOWN_TOOL_CALLS_STOP_REASON} (${this.unknownToolCalls})` };
     const p = this.#poolRemaining();
     if (p) {
       const pover = (left) => left != null && (pre ? left <= 0 : left < 0);
@@ -387,6 +393,7 @@ export class UsageMeter {
       toolCalls: this.toolCalls, steps: this.stepCount(), attempts: this.attempts, rounds: this.rounds,
       tierSplit, overshoot: this.overshoot(),
       ...(this.unknownTokens != null ? { tokensUnknown: this.unknownTokens } : {}),
+      ...(this.unknownToolCalls != null ? { toolCallsUnknown: this.unknownToolCalls } : {}),
     };
   }
 }

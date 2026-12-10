@@ -176,6 +176,8 @@ object Budget {
     const val UNKNOWN_COST_STOP_REASON = "cost unknown - cannot enforce the money budget"
     /** The stop detail when a token cap cannot be enforced because a usage report was rejected (budget.js). */
     const val UNKNOWN_TOKENS_STOP_REASON = "token count unknown - cannot enforce the token budget"
+    /** The stop detail when a tool-call cap cannot be enforced because a tool-call count was rejected (budget.js). */
+    const val UNKNOWN_TOOL_CALLS_STOP_REASON = "tool-call count unknown - cannot enforce the tool-call budget"
     /** The code of a rejected usage report (proposed v1.1 LOOP-USAGE-001; budget.js USAGE_INVALID_CODE). */
     const val USAGE_INVALID_CODE = "LOOP-USAGE-INVALID"
 

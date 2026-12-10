@@ -27,20 +27,24 @@ class UsageMeter(
         val nodeId: String, var attemptNumber: Int?, val category: String?, val tokensIn: Long?, val tokensOut: Long?, val toolCalls: Long,
         val tier: String?, val provider: Any?, val model: Any?, val hosts: List<String>, val cost: Pricing.StepCost, var outcome: String?,
         var stepIndex: Int? = null, val late: Boolean = false, val branch: String? = null, val usageInvalid: String? = null,
+        val toolCallsInvalid: String? = null,
     ) {
         fun toJson(): Map<String, Any?> = LinkedHashMap<String, Any?>().apply {
             put("nodeId", nodeId); put("attemptNumber", attemptNumber); put("category", category); put("tokensIn", tokensIn); put("tokensOut", tokensOut)
             put("toolCalls", toolCalls); put("tier", tier); put("provider", provider); put("model", model); put("hosts", hosts); put("cost", cost.toJson())
             put("outcome", outcome); put("stepIndex", stepIndex); if (late) put("late", true); if (branch != null) put("branch", branch)
             if (usageInvalid != null) put("usageInvalid", usageInvalid)
+            if (toolCallsInvalid != null) put("toolCallsInvalid", toolCallsInvalid)
         }
     }
 
-    data class Exhausted(val dimension: String, val detail: String? = null, val costUnknown: Boolean = false, val pool: Boolean = false, val branch: String? = null, val tokensUnknown: Boolean = false)
+    data class Exhausted(val dimension: String, val detail: String? = null, val costUnknown: Boolean = false, val pool: Boolean = false, val branch: String? = null, val tokensUnknown: Boolean = false, val toolCallsUnknown: Boolean = false)
 
     var tokensIn = 0L; var tokensOut = 0L; var tokensCounted = false
     /** Set by a rejected usage report (LOOP-USAGE-INVALID): the token count is unknown, so a token cap cannot be enforced. */
     var unknownTokens: String? = null
+    /** Set by a rejected tool-call count (LOOP-USAGE-INVALID): a toolCalls cap cannot be enforced. */
+    var unknownToolCalls: String? = null
     /** Known spend, exact, in micro-minor units; [costMinor] is its ceiling (D2 rounding ruling). */
     var costMicro = 0L; var unknownCost: String? = null; var unknownCostCount = 0
     val costMinor: Long get() = Budget.microToMinor(costMicro)
@@ -54,7 +58,9 @@ class UsageMeter(
     fun elapsed(): Long = now() - runStart
 
     fun charge(c: Charge) {
-        if (c.usageInvalid != null && unknownTokens == null) unknownTokens = c.usageInvalid
+        // a report whose only rejected field is toolCalls leaves the token count known (usageInvalid is then toolCallsInvalid)
+        if (c.usageInvalid != null && c.usageInvalid != c.toolCallsInvalid && unknownTokens == null) unknownTokens = c.usageInvalid
+        if (c.toolCallsInvalid != null && unknownToolCalls == null) unknownToolCalls = c.toolCallsInvalid
         if (c.tokensIn != null) { tokensIn += c.tokensIn; tokensCounted = true }
         if (c.tokensOut != null) { tokensOut += c.tokensOut; tokensCounted = true }
         toolCalls += c.toolCalls
@@ -116,6 +122,7 @@ class UsageMeter(
             if (unknownCost != null) return Exhausted("cost", "${Budget.UNKNOWN_COST_STOP_REASON} ($unknownCost)", costUnknown = true)
         }
         if (over(limits.toolCalls, toolCalls, blockToolCalls)) return Exhausted("toolCalls")
+        if (limits.toolCalls != null && unknownToolCalls != null) return Exhausted("toolCalls", "${Budget.UNKNOWN_TOOL_CALLS_STOP_REASON} ($unknownToolCalls)", toolCallsUnknown = true)
         val p = poolRemaining()
         if (p != null) {
             fun pover(left: Long?) = left != null && (if (pre) left <= 0 else left < 0)
@@ -156,6 +163,6 @@ class UsageMeter(
             "costMicroMinor" to costMicro,
             "toolCalls" to toolCalls, "steps" to stepCount(), "attempts" to attempts, "rounds" to rounds,
             "tierSplit" to tierSplit.mapValues { LinkedHashMap(it.value) }, "overshoot" to overshoot(),
-        ).apply { if (unknownTokens != null) put("tokensUnknown", unknownTokens) }
+        ).apply { if (unknownTokens != null) put("tokensUnknown", unknownTokens); if (unknownToolCalls != null) put("toolCallsUnknown", unknownToolCalls) }
     }
 }

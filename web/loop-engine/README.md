@@ -62,8 +62,8 @@ await replayRun(def, recording);                     // deterministic replay, no
 
 `npm test` runs the engine's unit tests and the shared conformance corpus (`test/conformance.test.js` over
 [`conformance/loops/`](../../conformance/loops/README.md)) with `node --test` (Node 22+ for the test script's glob; the
-engine itself runs on Node 20); at 2.0.0 that is 1070 tests, 677 of them the corpus (676 vectors plus the file check;
-675 pass and 1 is a known failure on js, `packageScan/fonebrew-inventory-path-traversal`, WP-05), with 4 skipped unless
+engine itself runs on Node 20); at 2.0.0 that is 1091 tests, 694 of them the corpus (693 vectors plus the file check;
+692 pass and 1 is a known failure on js, `packageScan/fonebrew-inventory-path-traversal`, WP-05), with 4 skipped unless
 `ALLOY_FORGE_LOOPS` points at an Alloy `forge/loops` checkout (Forge's built-ins are not copied here: owner decision D5,
 `test/forge-builtins.test.js`) and 1 unless `FONEBREW_CHECKOUT` points at an android-ide-core checkout
 (`test/codes-registry.test.js`). The owner decisions
@@ -329,7 +329,14 @@ beyondRecording, sameAsRecorded }`. A looser budget than the one that ended the 
 (what would happen next is not in the recording). Spend counts every recorded attempt, failed and retried ones
 included. A `BOUNDED_SUBLOOP` step is recorded as one step with its whole child's spend, so the what-if cannot re-apply
 the child's budget carve: over a subloop step the answer is conservative (it can report more spend at the stop than the
-live run would have, never less, and never misses a stop the live run would make).
+live run would have, never less, and never misses a stop the live run would make). What-if steps are matched to the
+recording by node and occurrence (the k-th completed step of a node is its k-th recorded step), not by index: a budget
+that cuts one fork branch (say a proposer that retried) while another branch's later step completes is answered, and
+`wouldStopAt` is then the recorded index of the last step that ran (after-step) or of the first recorded step that never
+completed (before-step). A step the recording never made, a decision out of order, or a failure raised by the replay
+itself still throws `ReplayDivergenceError`. A recording keeps a usage report that was rejected when the run was made
+(`usageInvalid`, `toolCallsInvalid`, whose messages name the rejected values), and replay re-reports it as rejected, so
+`replayRun` and `replayWhatIf` stop where the run stopped and on the same dimension.
 
 ## Experiments (WP-15, owner decision D8)
 

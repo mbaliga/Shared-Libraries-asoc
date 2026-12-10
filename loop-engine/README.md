@@ -7,7 +7,7 @@ plain `kotlin("jvm")` with JDK 17. Its only runtime dependency is `kotlinx-corou
 in-module `MiniJson`.
 
 Status: WP-10 built the scaffold; WP-17 ports the engine onto LoopDefinition v2 (owner decision D10: retarget
-first, no BpmnGraph move). At 2.0.0 (corpus 3.0.0) the JVM passes 638 of 676 vectors. The other 38: the 37
+first, no BpmnGraph move). At 2.0.0 (corpus 3.0.0) the JVM passes 655 of 693 vectors. The other 38: the 37
 `editScript` vectors (the designer, WP-20) and `packageScan/fonebrew-inventory-path-traversal` (fails on every surface,
 WP-05). The Kotlin `LoopLibrary` follows `library.js` after wave-2 fix B (built-in ids are protected, reads return
 copies, `install()` re-checks each candidate), so the 4 `roundtrip/w2fix-library-*` vectors pass on the JVM. The engine works on the JSON shapes the corpus uses

@@ -33,6 +33,36 @@ and fix B's check now refuses only a negative, non-finite or non-number rate. Fi
 the priced result; their notes say so). Both were added in this same release, so
 no released vector's `expected` changed for this.
 
+### Wave-2 fix 3: what-if over forks, tool-call counts, replay of rejected usage
+
+Folded into the unreleased 2.0.0 (corpus 3.0.0): no existing vector's `expected` changed; 17 vectors were added
+(`budget/w2fix3-*`, `replay/w2fix3-*`, `experiment/w2fix3-*`, pass on js and jvm; 16 of them fail on the previous head on
+both surfaces, the 17th is a control).
+
+- **replayWhatIf over a cut fork branch (verify:parity MAJOR).** The what-if required its steps to be an index prefix of
+  the recording, so a budget that cut a fork branch with a retried proposer (MoA, maxRetries 2, caps 150/100/75/45) threw
+  "what-if replay diverged: step 1: node p1 vs p2" although the budget answer existed. Steps are now matched by node and
+  occurrence (JS `replay.js`, Kotlin `Replay.kt`); the answers equal the live runs. `wouldStopAt` is the recorded index of
+  the last step that ran (after-step) or of the first recorded step that never completed (before-step); for a prefix run
+  these are `n - 1` and `n` as before. Divergence is still raised for a step the recording never made, out-of-order
+  decisions and a changed definition, and now also for a failure the replay itself raised (a recorded edge the definition
+  does not have, a node asked for an output the recording lost), which used to come back as a plain FAILED_SAFE answer.
+- **toolCalls counts are validated like token counts (verify:parity minor 1, verify:money minor 1).** A negative,
+  fractional, string, boolean or non-finite `toolCalls` report is rejected (`LOOP-USAGE-INVALID`, hook error
+  `LOOP-USAGE-001`), never added or truncated (the JVM truncated 0.6 to 0; both surfaces added negatives and JS dropped
+  strings). The attempt's usage is not measured, the tool-call count becomes unknown (`usage.toolCallsUnknown`) and a
+  `toolCalls` cap stops the run ("tool-call count unknown - cannot enforce the tool-call budget"); a report whose only
+  bad field is `toolCalls` leaves the token count known. A subloop child's unknown tool-call count reaches the parent.
+  The scenario harnesses report `usageToolCallsUnknown`.
+- **Recordings keep rejected usage (verify:money minor 2).** Steps and attempt usage in a recording carry `usageInvalid`
+  and `toolCallsInvalid` (the messages name the rejected values), and replay re-reports them as rejected, so `replayRun`
+  and `replayWhatIf` reproduce a run with a rejected report exactly (stop reason and dimension), on-device and cloud.
+- **Minors.** The studio cost field shows the stricter cap when `amountMinor` and `amount` disagree (`costMinorOf` uses
+  `budgetCostOf`); the library's loop-file door and `importAny` accept a leading UTF-8 BOM (as Kotlin's MiniJson does;
+  the source digest still covers the file as picked); `exportAny` scans the `loop-file` and `bpmn` formats as it scans a
+  package and throws `PackageError` on an ERROR finding; the studio reports "nothing to import" (`empty`, `notice`) for
+  an empty bundle or array.
+
 ### Wave-2 fix 2: contract text, JVM library, usage inputs
 
 Folded into the unreleased 2.0.0 (corpus 3.0.0): no existing vector's `expected` changed; vectors were added and four

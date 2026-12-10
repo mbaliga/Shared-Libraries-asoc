@@ -133,6 +133,7 @@ object Subloop {
             if (used.size == 1 && used[0] != "unknown") u["tier"] = used[0]
         }
         (result.usage["tokensUnknown"] as? String)?.let { u["usageInvalid"] = "subloop: $it" }
+        (result.usage["toolCallsUnknown"] as? String)?.let { u["toolCallsInvalid"] = "subloop: $it"; if (u["usageInvalid"] == null) u["usageInvalid"] = u["toolCallsInvalid"] }
         if (result.costUnknown != null) u["costUnknown"] = "subloop cost unknown: ${result.costUnknown}"
         else if (result.totalCostMinor <= 0) u["costKnownZero"] = true // the child's meter knows it spent nothing (never free by default)
         else {

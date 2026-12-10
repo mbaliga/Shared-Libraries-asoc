@@ -16,7 +16,7 @@
    engine against MOCK executors (scripted outputs, a human prompt for human-decision nodes). Hosts may pass their own
    `executors` — that is the host's decision, not the studio's. */
 
-import { LoopRunDriver, replayRun, checkCondition, RUN_STATES, TERMINAL, effectiveLimits, toMinor } from '../loop-engine/index.js';
+import { LoopRunDriver, replayRun, checkCondition, RUN_STATES, TERMINAL, effectiveLimits, budgetCostOf } from '../loop-engine/index.js';
 import { openDraft, toDefinition, createKinds, typedSlotNode, createHistory, DESIGNER_OPS, applyProposal, validateLoop } from '../loop-engine/designer.js';
 import { importAny, exportAny, EXPORT_FORMATS } from '../loop-engine/library.js';
 
@@ -75,6 +75,9 @@ export function importFindings(rejected = []) {
   return out;
 }
 
+/** What the studio says when a file holds no loops. */
+export const EMPTY_IMPORT_NOTICE = 'nothing to import: this file holds no loops';
+
 /** Read any loop file through the library's one door, `importAny` (async): a `.floop.json` package, BPMN 2.0 XML (`.bpmn`), a legacy
  *  Fonebrew BpmnGraph, or a loop file (a bare definition, an `asoc.loops` bundle or an array), then the import stages 1-5. Nothing is
  *  installed: the studio edits a copy. opts: { name (the file name, which helps routing), profile, limits, licenses }. Returns
@@ -82,7 +85,9 @@ export function importFindings(rejected = []) {
  *  `packageFindings` (importAny's package and scan findings). */
 export async function importStudioText(text, opts = {}) {
   const r = await importAny(text, opts.name || '', { profile: opts.profile ?? null, limits: opts.limits ?? null, licenses: opts.licenses ?? null });
-  return { ...r, packageFindings: r.findings || [], findings: importFindings(r.rejected) };
+  // a file that holds no loops at all (an empty `asoc.loops` bundle, an empty array) imports nothing: say so instead of nothing
+  const empty = !r.loops.length && !(r.rejected || []).length && !(r.alreadyInstalled || []).length;
+  return { ...r, packageFindings: r.findings || [], findings: importFindings(r.rejected), ...(empty ? { empty: true, notice: EMPTY_IMPORT_NOTICE } : {}) };
 }
 /** One loop (or several, as an `asoc.loops` bundle) out through the library's `exportAny` (async): { format, fileName, mediaType, text }.
  *  opts.format: 'loop-file' (default), 'floop-json' or 'bpmn' (EXPORT_FORMATS); the other options go to exportAny. */
@@ -92,11 +97,12 @@ export async function exportStudioText(defs, opts = {}) { return (await exportSt
 
 /** FailureTerminalState (loop-definition.v2): what a step's failure may end the run as. */
 export const FAILURE_STATES = Object.freeze(['FAILED_SAFE', 'FAILED_SIDE_EFFECTS_POSSIBLE', 'TARGET_STATE_UNKNOWN', 'STOPPED_POLICY', 'STOPPED_BUDGET', 'CANCELLED']);
-/** A cost cap in minor units (owner decision D2): amountMinor, else a legacy integer `amount` in major units converted; null otherwise. */
+/** A cost cap in minor units (owner decision D2): the cap the engine enforces (budgetCostOf), so when `amountMinor` and the
+ *  legacy `amount` disagree the field shows the stricter (smaller) one; null when there is none or it cannot be read. */
 export function costMinorOf(cost) {
   if (!cost || typeof cost !== 'object') return null;
-  if (Number.isSafeInteger(cost.amountMinor)) return cost.amountMinor;
-  try { return toMinor(cost.amount, cost.currency); } catch (_) { return null; }
+  const m = budgetCostOf({ budgets: { cost } });
+  return m ? m.amountMinor : null;
 }
 
 /** Node ids whose id, name, category or explanation contains `query` (case-insensitive). */
@@ -507,7 +513,7 @@ export function mountStudio(root, options = {}) {
     if (S.bundle) body.append(h('div', { class: 'prompt', style: 'display:block' }, h('div', { class: 'lb' }, `The file had ${S.bundle.length} loops; open one`), h('div', { class: 'row', style: 'flex-wrap:wrap' }, ...S.bundle.map((L) => btn(L.loopId, () => { M.open(L); S.sel = null; changed('open'); fit(); render(); }))), btn('Close', () => { S.bundle = null; render(); })));
     if (S.tab === 'findings') {
       if (!S.report) body.append(h('div', { class: 'gx' }, 'Press Validate.'));
-      else if (!S.report.findings.length) body.append(h('div', { class: 'ok lb' }, S.report.source === 'import' ? 'Imported.' : 'Valid.'));
+      else if (!S.report.findings.length) body.append(h('div', { class: 'ok lb' }, S.report.empty ? 'Nothing to import: this file holds no loops.' : S.report.source === 'import' ? 'Imported.' : 'Valid.'));
       else for (const f of S.report.findings) body.append(h('div', { class: `fd ${f.severity}`, onclick: () => { if (f.objectId != null) { const isNode = D().nodes.some((n) => n.nodeId === f.objectId); S.sel = isNode ? { kind: 'node', id: f.objectId } : f.objectType === 'edge' ? { kind: 'edge', id: f.objectId } : null; render(); } } }, h('span', { class: 'c' }, f.code), (f.stage ? `[${f.stage}${f.loop ? ' ' + f.loop : ''}] ` : '') + f.message));
     } else {
       const obj = h('input', { value: S.objective }); obj.addEventListener('change', () => { S.objective = obj.value; });
@@ -565,7 +571,7 @@ export function mountStudio(root, options = {}) {
   /** Import any loop file through importAny: the first loop opens (undoable), a bundle offers its other loops, rejections are findings. */
   async function importText(text, name = '') {
     const r = await M.importText(text, { name });
-    S.report = { source: 'import', findings: r.findings }; S.tab = 'findings'; S.bundle = r.loops.length > 1 ? r.loops : null;
+    S.report = { source: 'import', findings: r.findings, empty: !!r.empty }; S.tab = 'findings'; S.bundle = r.loops.length > 1 ? r.loops : null;
     if (r.loops.length) { S.sel = null; changed('import'); fit(); }
     blip(r.loops.length ? 760 : 220); render(); return r;
   }

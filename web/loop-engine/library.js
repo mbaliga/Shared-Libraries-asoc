@@ -75,8 +75,11 @@ export function profileFromKinds(kinds, extra = {}) {
 
 // ───────────────────────── stages 1 and 2: parse with the cap, scan all-or-nothing
 
-function readLoopFile(input, limits) {
+function readLoopFile(original, limits) {
   const fail = (stage, errors, findings = []) => ({ fatal: { name: 'file', stage, errors, findings } });
+  // a leading UTF-8 byte-order mark is not part of the JSON (Kotlin MiniJson skips it too); the source digest still covers
+  // the file as it was picked
+  const input = typeof original === 'string' && original.charCodeAt(0) === 0xfeff ? original.slice(1) : original;
   const scan = scanPackage(input, limits ? { limits } : {});
   if (scan.shape === null) {
     if (typeof input === 'string' && scan.findings.some((f) => f.class === 'malformed-json')) { let msg = 'malformed'; try { JSON.parse(input); } catch (e) { msg = e.message; } return fail('REJECTED_UNSAFE', ['this is not JSON: ' + msg], scan.findings); }
@@ -91,7 +94,7 @@ function readLoopFile(input, limits) {
     return fail('REJECTED_UNSAFE', [...new Set(errs.map((f) => `${f.code}${f.path ? ' at ' + f.path : ''}${f.class ? ' (' + f.class + ')' : ''}`))], scan.findings);
   }
   const list = Array.isArray(j) ? j : Array.isArray(j && j.loops) ? j.loops : [j];
-  return { list, warnings: scan.findings.filter((f) => f.severity !== 'ERROR'), patternsVersion: scan.patternsVersion, sourceDigest: integrityOfText(typeof input === 'string' ? input : JSON.stringify(input)) };
+  return { list, warnings: scan.findings.filter((f) => f.severity !== 'ERROR'), patternsVersion: scan.patternsVersion, sourceDigest: integrityOfText(typeof original === 'string' ? original : JSON.stringify(original)) };
 }
 
 // ───────────────────────── stages 3 to 5 for one definition
@@ -433,7 +436,7 @@ export function createLibrary({ storage, builtins = [], kinds = null, validate =
 //   notes     mapping notes (bpmngraph.js / bpmn.js): where a legacy loop's routing differs from what Kotlin did, and why
 //   findings  package-scan / package findings ({ code, severity, path, class, message })
 //   package   { manifest, semanticDigest, packageContentDigest, signatureState, integrity } for a package, else null
-import { decodePackage as decodeLoopPackage, encodePackage as encodeLoopPackage, PACKAGE_FILE_EXTENSION as LOOP_PACKAGE_EXTENSION } from './package.js';
+import { decodePackage as decodeLoopPackage, encodePackage as encodeLoopPackage, PACKAGE_FILE_EXTENSION as LOOP_PACKAGE_EXTENSION, PackageError as LoopPackageError } from './package.js';
 import { fromBpmn as loopFromBpmn, toBpmn as loopToBpmn } from './bpmn.js';
 import { isBpmnGraph as looksLikeBpmnGraph, mapBpmnGraph as mapLegacyGraph } from './bpmngraph.js';
 import { scanDefinition as scanLoopDefinition, packageShape as loopPackageShape, DEFAULT_SCAN_LIMITS as LOOP_SCAN_LIMITS } from './package-scan.js';
@@ -471,10 +474,11 @@ export async function importAny(text, name = '', options = {}) {
   }
   let doc;
   // not JSON (and not XML): the loop-file door reports it as the scan does, REJECTED_UNSAFE with LOOP-PKG-003 (malformed-json)
-  try { doc = JSON.parse(input); } catch (e) { return { alreadyInstalled: [], ...(options.library ? options.library.importText(input, libraryOpts) : importLoops(input, options)), ...base, format: null }; }
+  const unmarked = input.charCodeAt(0) === 0xfeff ? input.slice(1) : input; // a UTF-8 BOM is not part of the JSON
+  try { doc = JSON.parse(unmarked); } catch (e) { return { alreadyInstalled: [], ...(options.library ? options.library.importText(input, libraryOpts) : importLoops(input, options)), ...base, format: null }; }
   const shape = loopPackageShape(doc);
   if (shape === 'floop-json' || shape === 'legacy-package') {
-    const r = await decodeLoopPackage(input, options);
+    const r = await decodeLoopPackage(unmarked, options);
     const pkg = { manifest: r.manifest, semanticDigest: r.semanticDigest, packageContentDigest: r.packageContentDigest, signatureState: r.signatureState, integrity: r.integrity };
     if (!r.ok) return { ...refuse(r.format, r.findings.filter((f) => f.severity === 'ERROR').map((f) => `${f.code}: ${f.message}`), r.findings, r.notes), package: pkg };
     return hand(r.definition, { format: r.format, notes: r.notes, findings: r.findings, package: pkg });
@@ -502,7 +506,8 @@ export const EXPORT_FORMATS = Object.freeze(['loop-file', 'floop-json', 'bpmn'])
  *   'loop-file'   a bare LoopDefinition v2 (`.loop.json`), or an `asoc.loops` bundle for several (options.licenses as exportLoops);
  *   'floop-json'  a `.floop.json` package (one loop; options as exportPackage; throws PackageError when the export scan refuses it);
  *   'bpmn'        BPMN 2.0 XML (one loop; bpmn.js toBpmn).
- * Every format reads back through importAny.
+ * Every format reads back through importAny, and every format is scanned first (package-scan.js): a loop the scan refuses
+ * throws PackageError with the findings.
  */
 export async function exportAny(defs, format = 'loop-file', options = {}) {
   const list = Array.isArray(defs) ? defs : [defs];
@@ -511,6 +516,10 @@ export async function exportAny(defs, format = 'loop-file', options = {}) {
   const one = () => { if (list.length !== 1) throw new TypeError(`exportAny: a ${format} file holds one loop, got ${list.length}`); return list[0]; };
   const stemOf = (d) => String((d && d.loopId) || 'loop').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[.-]+/, '') || 'loop';
   if (format === 'floop-json') { const r = await exportPackage(one(), options); return { format, fileName: r.fileName, mediaType: 'application/json', text: r.text }; }
+  // every format is scanned on the way out, as the package export is (export is scanned like import, designer-10): a loop
+  // file or BPMN file carrying a secret or a hidden instruction is refused, never written
+  const scanErrors = list.flatMap((d) => scanLoopDefinition(d, { limits: options.limits }).findings.filter((f) => f.severity === 'ERROR'));
+  if (scanErrors.length) throw new LoopPackageError(`the loop failed the export safety scan (${[...new Set(scanErrors.map((f) => f.code))].join(', ')})`, scanErrors);
   if (format === 'bpmn') { const d = one(); return { format, fileName: `${stemOf(d)}.bpmn`, mediaType: 'application/xml', text: loopToBpmn(d) }; }
   return { format, fileName: list.length === 1 ? `${stemOf(list[0])}.loop.json` : 'loops.loop.json', mediaType: 'application/json', text: exportLoops(list, { licenses: options.licenses || null }) };
 }
