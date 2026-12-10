@@ -457,7 +457,7 @@
   {
     "kind": "roundtrip",
     "status": {
-      "js": "xfail:owner decision D2 (WP-13 is merged; fixture valid/01 still carries cost 0.05 until the D2 amendment to amountMinor 5 USD)"
+      "js": "pass"
     },
     "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
     "id": "roundtrip/wp12-package-fonebrew-valid-01",
@@ -683,7 +683,7 @@
           "wallClockSeconds": 300,
           "tokens": 4000,
           "cost": {
-            "amount": 0.05,
+            "amountMinor": 5,
             "currency": "USD"
           },
           "toolCalls": 3
@@ -766,7 +766,7 @@
       "definitionJsonIdentical": true,
       "reexportIdentical": true
     },
-    "notes": "Fixture valid/01 carries budgets.cost.amount 0.05, which fb-loop-canon-1 cannot write (LOOP-PKG-003), so it cannot be packaged today. Owner decision D2 moves money to integer amountMinor and fixes this fixture to amountMinor 5 USD; WP-13 implements the money model and flips this vector."
+    "notes": "Fixture valid/01 carries budgets.cost.amount 0.05, which fb-loop-canon-1 cannot write (LOOP-PKG-003), so it cannot be packaged today. Owner decision D2 moves money to integer amountMinor and fixes this fixture to amountMinor 5 USD; WP-13 implements the money model and flips this vector. Owner decision D2 (approved 2026-12-09) amended fixture valid/01 from cost.amount 0.05 to cost.amountMinor 5 USD; the vector's copy of the fixture (input) was amended the same way in w2fix-b, which is the one change to it, and the status flipped."
   },
   {
     "kind": "roundtrip",

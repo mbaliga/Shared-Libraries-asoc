@@ -2,11 +2,11 @@
   "id": "editScript/noop-fixture-01",
   "kind": "editScript",
   "status": {
-    "js": "xfail:owner decision D2",
+    "js": "pass",
     "jvm": "xfail:WP-20",
     "forge": "xfail:WP-19"
   },
-  "notes": "Open and write back with no edit: the definition comes back unchanged (FB-RAT-PKG-009). Its cost.amount 0.05 is a fractional number: if canonicalization starts rejecting it (WP-02), this vector depends on owner decision D2.",
+  "notes": "Open and write back with no edit: the definition comes back unchanged (FB-RAT-PKG-009). Its cost.amount 0.05 is a fractional number: if canonicalization starts rejecting it (WP-02), this vector depends on owner decision D2. Owner decision D2 (approved 2026-12-09) amended fixture valid/01 from cost.amount 0.05 to cost.amountMinor 5 USD; the vector's copy of the fixture (input and the expected /definition, which must equal it) was amended the same way in w2fix-b, which is the one change to it, and the status flipped.",
   "input": {
     "kinds": [],
     "ops": [],
@@ -230,7 +230,7 @@
         "wallClockSeconds": 300,
         "tokens": 4000,
         "cost": {
-          "amount": 0.05,
+          "amountMinor": 5,
           "currency": "USD"
         },
         "toolCalls": 3
@@ -529,7 +529,7 @@
           "wallClockSeconds": 300,
           "tokens": 4000,
           "cost": {
-            "amount": 0.05,
+            "amountMinor": 5,
             "currency": "USD"
           },
           "toolCalls": 3

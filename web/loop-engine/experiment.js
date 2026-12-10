@@ -587,7 +587,7 @@ export async function runExperiment(spec, opts = {}) {
     if (cap.cost) runBudget.maxCostMinor = Math.min(runBudget.maxCostMinor ?? Infinity, cap.cost.amountMinor);
     if (cap.tokens != null) runBudget.maxTokensTotal = Math.min(runBudget.maxTokensTotal ?? Infinity, cap.tokens);
     if (cap.toolCalls != null) runBudget.maxToolCalls = Math.min(runBudget.maxToolCalls ?? Infinity, cap.toolCalls);
-    if (deadline != null) runBudget.maxWallMs = Math.min(runBudget.maxWallMs ?? Infinity, Math.max(1, deadline - now()));
+    if (deadline != null) runBudget.maxWallMs = Math.min(runBudget.maxWallMs ?? Infinity, Math.max(1, Math.floor(deadline - now()))); // whole ms (overrides are integers)
     const view = pool.view(arm.armId, runId, (req) => arm.estOf(req.nodeId));
     const driver = new LoopRunDriver({ executors: arm.executors, now, sleep: opts.sleep ?? null, cancelGraceMs: opts.cancelGraceMs, pricingBook: arm.pricingBook, tierOf: arm.tierOf, idGenerator: () => runId });
     emit('run:started', { armId: arm.armId, trial: item.trial, runId });

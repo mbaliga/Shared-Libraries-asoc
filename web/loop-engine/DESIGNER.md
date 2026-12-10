@@ -73,7 +73,11 @@ renumbers a priority it was not asked to change.
 | `disconnect(d, wire)`, `setWire(d, wire, { label, cond, priority, outcomeLabel })` | a wire and its gateway outcome |
 | `setGateway(d, gatewayId or from, { conditions, defaultWire, order, priorities, exhaustive })` | a gateway as a decision group; free-form tests are checked with `checkCondition` |
 | `setMeta(d, { name, objective })` | name and objective (so undo covers them) |
-| `setBudget(d, dim, value)` | one budget dimension (steps, wallClockSeconds, tokens, cost, toolCalls and the optional ones) |
+| `setBudget(d, dim, value)` | one budget dimension (steps, wallClockSeconds, tokens, cost, toolCalls and the optional ones); `cost` takes Money `{ amountMinor, currency }` (owner decision D2) or the legacy `{ amount, currency }`, and the written cost keeps one amount field |
+| `setStart(d, id)`, `setEnd(d, id, isEnd = true)` | the start step; mark or unmark an end step (the last end step stays) |
+| `setCategory(d, id, category)`, `setOnFailure(d, id, state)` | a node's category; its `onFailureTerminalState` (its escalation entry follows) |
+| `retarget(d, wire, to)` | point a wire at another step; a gateway outcome or default on it follows, keeping its test and label |
+| `renameStep(d, id, newId)` | a step's id; every edge, outcome, default, `joinNodeId`, start/end, verifier reference and escalation follows |
 | `setVerification(d, { requireVerificationForSuccess, unverifiedSuccessAllowed })` | the verification flags; nothing else changes them |
 | `setNodeField(d, id, field, value)` | explanation, config, timeoutPolicy, retryPolicy, idempotencyMode, idempotencyKeyStrategy, sideEffectClass, requestedCapabilities, authorityClass (or `authorityRung`), maxRecursionDepth |
 | `addParam`, `removeParam`, `setParam` | the inline input schema's parameters |
@@ -107,10 +111,8 @@ The edit-script vectors in `conformance/loops/editScript/` pin all of this; `tes
 
 ## Not done
 
-- `web/loop-studio` runs on this core since WP-18 (its own editing functions are gone). It has no operation for the start and end steps,
-  a node's category or `onFailureTerminalState`, or retargeting a gateway outcome, because this core has none; it shows those read-only.
+- `web/loop-studio` runs on this core since WP-18 (its own editing functions are gone), including the structure operations above (w2fix-b).
 - Forge's canvas (WP-19) still has to handle `needsCondition`, use `setMeta`, `setBudget` and structured findings, and offer free-form tests.
-- Budgets in minor money units wait for owner decision D2 (`setBudget('cost', { amountMinor })` is refused; its vector is xfail).
 - Forge's shipped loops are checked by `test/designer-ops.test.js` and `test/forge-builtins.test.js` only when `ALLOY_FORGE_LOOPS`
   points at them: they are PolyForm-NC in Alloy and are not copied into this repository (owner decision D5).
 - The Kotlin phone editor (`domain/loop/authoring`) is not changed; the shared fixtures (`test/`) are what keeps the two in agreement, and

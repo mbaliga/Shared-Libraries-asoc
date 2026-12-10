@@ -226,3 +226,30 @@ test('no network code in the library, lineage or registry modules (D9; the engin
 test('profileFromKinds: the app profile the library derives from its step kinds', () => {
   const p = profileFromKinds(KINDS); assert.deepEqual(p.slots.sort(), ['crit-slot', 'end-slot', 'prop-slot', 'start-slot', 't1-slot', 't2-slot']); assert.deepEqual(p.categories.sort(), ['DETERMINISTIC_TRANSFORMATION', 'MODEL_INFERENCE']); assert.equal(p.models, true);
 });
+
+// w2fix-b (verify:io MINOR 2 and 3): what previewImport hands out is a copy, and importAny's options reach the library.
+test('previewImport: the preview loops are copies of the candidates, and install() re-identifies what it stores', () => {
+  const lib = createLibrary({ storage: mem(), now: clock() });
+  const p = lib.previewImport(exportLoops([B]));
+  assert.notEqual(p.loops[0], p.candidates[0].def, 'loops[i] is not the candidate definition');
+  p.loops[0].objective = 'edited preview';
+  assert.notEqual(p.candidates[0].def.objective, 'edited preview');
+  p.candidates[0].def.objective = 'edited candidate';
+  lib.install(p.candidates);
+  const e = lib.entry('a.two');
+  assert.equal(e.def.objective, 'edited candidate');
+  assert.equal(e.identity.semanticDigest, semanticDigestSync(e.def), 'identity recomputed from the stored definition, not the stale candidate identity');
+});
+
+test('importAny with a library honours channel and sourceName, and digests the picked file', async () => {
+  const { importAny } = await import('../library.js');
+  const { integrityOfText } = await import('../lineage.js');
+  const text = JSON.stringify(B, null, 4);
+  const lib = createLibrary({ storage: mem(), now: clock() });
+  const r = await importAny(text, 'two.loop.json', { library: lib, channel: 'SHARE_SHEET', sourceName: 'from a friend' });
+  assert.equal(r.loops.length, 1);
+  const inst = lib.entry('a.two').installation;
+  assert.equal(inst.source.transferChannel, 'SHARE_SHEET');
+  assert.equal(inst.source.sourceDescription, 'from a friend');
+  assert.deepEqual(inst.source.expectedDigest, integrityOfText(text));
+});

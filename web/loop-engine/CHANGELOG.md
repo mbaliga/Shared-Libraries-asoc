@@ -14,6 +14,44 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` or a removed vector id is a
 major bump (other repositories cite vector ids), added vectors are a minor bump.
 
+## Unreleased (w2fix-b, on 1.2.0)
+
+Fixes for the wave-2 verifiers' findings (library, contracts, studio, parity minors). **Version note for the integrator:**
+three existing vectors had their copy of fixture `valid/01` (input, and `noop-fixture-01`'s expected `/definition`)
+amended from `cost.amount 0.05` to `cost.amountMinor 5 USD`, which owner decision D2 explicitly orders; by the rules
+above that is a **major corpus bump** (3.0.0). The contract amendment is additive (the v2 schema now also accepts
+`amountMinor`; the summary schema gains an optional `aggregateCost`), and two behaviours tighten (the `-ci` folding of
+U+0130/U+0131, integer-only overrides and pricing rates), so the engine bump is the integrator's call (minor at least).
+Neither `VERSION` nor `version.js` is bumped on this branch, to avoid conflicts between the parallel fix branches.
+
+- **Library (verify:io MAJOR):** an import can never take over a built-in loopId: another version of a built-in, or the
+  same version with other content, is refused with LOOP-ID-002; a built-in id never resolves to a stored row; `remove()`
+  deletes stored rows that share a built-in id (migration for rows imported before), the built-in itself still cannot be
+  removed. Vectors `roundtrip/w2fix-library-*`.
+- **Library minors:** `get()`/`list()` return deep copies and built-ins are frozen copies; `install()` re-copies, re-scans,
+  re-validates and recomputes the identity of each candidate; `previewImport`'s `loops` are copies of the candidates;
+  `importAny` passes its options (channel, sourceName, limits, validate) to a library and records the digest of the
+  file the person picked. New `exportAny(defs, format)` (`loop-file`, `floop-json`, `bpmn`) and `EXPORT_FORMATS`;
+  `importAny` reports text that is neither JSON nor XML as the loop-file scan does (`REJECTED_UNSAFE`, LOOP-PKG-003).
+- **D2 contract half:** the shared copy of `loop-definition.v2.schema.json` accepts `amountMinor` + `currency` (legacy
+  `amount` still read); fixture `valid/01` amended to `amountMinor` 5 USD; LOOP-BUDGET-001 counts `amountMinor` (JS and
+  Kotlin); `setBudget('cost', { amountMinor, currency })`; `summarize` adds `aggregateCost` in minor units (summary schema
+  copy amended); `bucketCostMinor`. Four vectors flipped from `xfail:owner decision D2` to pass.
+  `docs/loop-engine/AMENDMENTS-PROPOSED.md` holds the text for Fonebrew ratification (D2, D4, D7, D8, D5).
+- **D4:** `codes.js` (`SCHEMA_CODES`, `STAGE_PRESENTER_CODES`, `DESIGNER_CODES`, `LIBRARY_CODES`, `V1_1_CODES`,
+  `registryCodeOf`); the proposed v1.1 registry lists them as aliases of numbered codes; designer findings and
+  `LibraryError` carry `registryCode`; `test/codes-registry.test.js` ties constants, registry and emitted codes.
+- **Designer and studio (WP-18 regressions):** new ops `setStart`, `setEnd`, `setCategory`, `setOnFailure`, `retarget`,
+  `renameStep` (in `DESIGNER_OPS`); the studio inspector uses them and imports/exports through `importAny`/`exportAny`
+  (`importStudioText`, `exportStudioText` and the model's `importText`/`exportText` are now async; new `exportStudioFile`,
+  `costMinorOf`, `FAILURE_STATES`).
+- **Parity minors:** `-ci` conditions use Unicode simple case folding on JS and JVM (U+0130/U+0131 match only themselves);
+  `validateDefinition` never throws on a field of the wrong type (JS reads arrays as Validate.kt does; sweeps on both
+  surfaces); pricing rates and per-run budget overrides must be whole numbers on both surfaces (`MoneyError`
+  `LOOP-PRICING-RATE` / `LOOP-BUDGET-OVERRIDE`; the JVM used to truncate, JS kept the fraction); the subloop carve and the
+  experiment deadline round wall time down to whole ms; the JVM condition harness keeps `output: null`; the JVM status
+  of `packageScan/fonebrew-inventory-path-traversal` names its WP-05 owner.
+
 ## 1.2.0
 
 Wave 2 of the loop-engine programme (`docs/loop-engine/PLAN.md`), with the owner decisions D1-D10 approved on

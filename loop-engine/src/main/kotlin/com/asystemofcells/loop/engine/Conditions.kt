@@ -43,8 +43,16 @@ object Conditions {
     private fun isBlankK(s: String) = trimK(s).isEmpty()
     private fun regionMatches(s: String, off: Int, t: String, ci: Boolean): Boolean {
         if (off < 0 || off + t.length > s.length) return false
-        for (i in t.indices) if (!s[off + i].equals(t[i], ignoreCase = ci)) return false
+        for (i in t.indices) if (!charEq(s[off + i], t[i], ci)) return false
         return true
+    }
+    /** The -ci forms use Unicode simple case folding per UTF-16 unit, as conditions.js does (w2fix-b): Char.equals(ignoreCase),
+     *  except U+0130 and U+0131, which simple folding leaves alone (Turkic-only foldings), so each matches only itself. */
+    private fun charEq(a: Char, b: Char, ci: Boolean): Boolean {
+        if (a == b) return true
+        if (!ci) return false
+        if (a == '\u0130' || a == '\u0131' || b == '\u0130' || b == '\u0131') return false
+        return a.equals(b, ignoreCase = true)
     }
     private fun containsK(s: String, t: String, ci: Boolean): Boolean {
         if (!ci) return s.contains(t)

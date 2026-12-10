@@ -2,9 +2,9 @@
   "id": "validate/wp02-fixture-valid-01",
   "kind": "validate",
   "status": {
-    "js": "xfail:owner decision D2",
-    "jvm": "xfail:owner decision D2",
-    "forge": "xfail:owner decision D2"
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "xfail:WP-19"
   },
   "input": {
     "definition": {
@@ -227,7 +227,7 @@
         "wallClockSeconds": 300,
         "tokens": 4000,
         "cost": {
-          "amount": 0.05,
+          "amountMinor": 5,
           "currency": "USD"
         },
         "toolCalls": 3
@@ -307,5 +307,5 @@
     "valid": true,
     "findings": []
   },
-  "notes": "Upstream fixture loop-definition.v2/valid/01 is filed as valid but has budgets.cost.amount 0.05, which numberPolicy forbids, so the engine reports LOOP-PKG-003. xfail until owner decision D2 settles the money representation; the expected value is the fixture's own claim and must not be edited to match."
+  "notes": "Upstream fixture loop-definition.v2/valid/01 is filed as valid but has budgets.cost.amount 0.05, which numberPolicy forbids, so the engine reports LOOP-PKG-003. xfail until owner decision D2 settles the money representation; the expected value is the fixture's own claim and must not be edited to match. Owner decision D2 (approved 2026-12-09) amended fixture valid/01 from cost.amount 0.05 to cost.amountMinor 5 USD; the vector's copy of the fixture (input) was amended the same way in w2fix-b, which is the one change to it, and the status flipped."
 }

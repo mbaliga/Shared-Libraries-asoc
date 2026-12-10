@@ -8,7 +8,8 @@ import com.asystemofcells.loop.engine.Params
 /** JVM handlers for the `condition`, `gateway` and `params` kinds (same inputs and observations as the JS handlers). */
 object ConditionKinds {
 
-    private fun Map<*, *>.opt(k: String, default: Any?): Any? = if (containsKey(k) && this[k] != null) this[k] else default
+    // as a JS destructuring default: only an absent key takes the default; an explicit null stays null (w2fix-b, verify:parity minor 4)
+    private fun Map<*, *>.opt(k: String, default: Any?): Any? = if (containsKey(k)) this[k] else default
 
     /** input { expression, output, params?, round?, usage?, language?, fields? } -> { value, warnings? } | { rejected, error } */
     fun condition(input: Any?): Any? {

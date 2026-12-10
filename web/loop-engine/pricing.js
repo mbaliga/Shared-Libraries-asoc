@@ -11,15 +11,25 @@
    The PricingBook's fallback rate is a labelled placeholder, never a quote: the budget never uses it, and the ledger
    flags it (costSource 'placeholder') and never sums it as measured. */
 
-import { toMinor, isMoney, currencyExponent, normalizeTier } from './budget.js';
+import { toMinor, isMoney, currencyExponent, normalizeTier, MoneyError } from './budget.js';
 
 export const ON_DEVICE_PRICING = Object.freeze({ centsPer1kInput: 0, centsPer1kOutput: 0 });
 export const CONSERVATIVE_DEFAULT_PRICING = Object.freeze({ centsPer1kInput: 1, centsPer1kOutput: 3 });
+
+/** A rate is whole minor units per 1000 tokens: a fractional, negative or non-number rate throws MoneyError LOOP-PRICING-RATE on
+ *  every surface (Kotlin ModelPricing is Long; it used to truncate where JS kept the fraction). w2fix-b, verify:parity minor 3. */
+function checkRate(p) {
+  for (const k of ['centsPer1kInput', 'centsPer1kOutput']) {
+    const v = p ? p[k] : undefined;
+    if (!(Number.isSafeInteger(v) && v >= 0)) throw new MoneyError(`pricing ${k} must be a whole number of minor units per 1000 tokens, at least 0, got ${JSON.stringify(v)}`, 'LOOP-PRICING-RATE');
+  }
+}
 
 /** Per-model rates in minor units of `currency` per 1000 tokens. Entries given to the constructor or with() are
  *  explicit; the fallback is a placeholder. */
 export class PricingBook {
   constructor(byModel = {}, fallback = CONSERVATIVE_DEFAULT_PRICING, { currency = 'USD' } = {}) {
+    for (const p of [...Object.values(byModel || {}), fallback]) checkRate(p);
     this.byModel = { ...byModel }; this.fallback = fallback; this.currency = currency;
   }
   /** An explicit entry, else ON_DEVICE for a non-`cloud:` id, else the fallback (placeholder). */

@@ -11,6 +11,9 @@ object BudgetKinds {
 
     private fun long(x: Any?): Long? = (x as? Number)?.toDouble()?.toLong()
 
+    /** A MoneyError (a fractional override or pricing rate, w2fix-b) is { error: true, code, message }, as the JS handler gives. */
+    private fun moneyErr(f: () -> Any?): Any? = try { f() } catch (e: Budget.MoneyError) { linkedMapOf("error" to true, "code" to e.code, "message" to e.message) }
+
     @Suppress("UNCHECKED_CAST")
     fun budget(input: Any?): Any? {
         val m = input as Map<*, *>
@@ -20,13 +23,13 @@ object BudgetKinds {
             } catch (e: Budget.MoneyError) {
                 linkedMapOf("error" to true, "message" to e.message)
             }
-            "limits" -> Budget.effectiveLimits(m["definition"] as Map<*, *>?, m["budget"] as Map<*, *>?).toJson()
+            "limits" -> moneyErr { Budget.effectiveLimits(m["definition"] as Map<*, *>?, m["budget"] as Map<*, *>?).toJson() }
             "stopReason" -> mapOf("stop" to Budget.parseStopReason(m["reason"]))
-            "price" -> {
+            "price" -> moneyErr {
                 val u = m["usage"] as Map<*, *>?
                 Pricing.priceStep(m["isCloud"] == true, long(u?.get("tokensIn")), long(u?.get("tokensOut")), m["tokenizerId"] as String?, Pricing.PricingBook.fromJson(m["book"] as Map<*, *>?)).toJson()
             }
-            "resolveCost" -> Pricing.resolveCost(m["usage"] as Map<*, *>?, m["category"] as String?, m["declaredTier"], Pricing.PricingBook.fromJson(m["book"] as Map<*, *>?), m["currency"] as String?).toJson()
+            "resolveCost" -> moneyErr { Pricing.resolveCost(m["usage"] as Map<*, *>?, m["category"] as String?, m["declaredTier"], Pricing.PricingBook.fromJson(m["book"] as Map<*, *>?), m["currency"] as String?).toJson() }
             else -> scripted(m)
         }
     }

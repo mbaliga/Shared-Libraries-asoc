@@ -230,3 +230,21 @@ test('importAny routes by content before name, and refuses oversize input before
   assert.equal(big.loops.length, 0);
   assert.equal(big.findings[0].class, 'size-limit');
 });
+
+// w2fix-b: exportAny is importAny's counterpart; every format reads back to the same semantic digest, and malformed JSON is
+// reported as the loop-file scan reports it.
+import { semanticDigestSync } from '../lineage.js';
+test('exportAny writes a loop file, a package and BPMN that importAny reads back unchanged', async () => {
+  const { exportAny, EXPORT_FORMATS } = await import('../library.js');
+  const def = refine();
+  for (const format of EXPORT_FORMATS) {
+    const f = await exportAny(def, format);
+    const r = await importAny(f.text, f.fileName);
+    assert.equal(r.loops.length, 1, `${format}: ${JSON.stringify(r.rejected)}`);
+    assert.equal(semanticDigestSync(r.loops[0]), semanticDigestSync(def), format);
+  }
+  await assert.rejects(exportAny([def, def], 'bpmn'), TypeError);
+  await assert.rejects(exportAny(def, 'docx'), TypeError);
+  const bad = await importAny('{"loopId": nope', 'x.json');
+  assert.equal(bad.rejected[0].stage, 'REJECTED_UNSAFE'); assert.ok(bad.rejected[0].findings.some((f) => f.code === 'LOOP-PKG-003'));
+});

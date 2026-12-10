@@ -30,10 +30,17 @@ object Pricing {
         fun sourceFor(modelId: String): String = if (isExplicit(modelId)) "explicit" else if (modelId.startsWith("cloud:")) "placeholder" else "on-device"
 
         companion object {
+            /** A rate is whole minor units per 1000 tokens: a fractional, negative or non-number rate throws MoneyError
+             *  LOOP-PRICING-RATE, as pricing.js PricingBook does (it used to be truncated here; w2fix-b, verify:parity minor 3). */
+            fun rate(x: Any?, name: String): Long {
+                val i = Budget.safeInt(x)
+                if (i == null || i < 0) throw Budget.MoneyError("pricing $name must be a whole number of minor units per 1000 tokens, at least 0, got ${Js.stringify(x)}", "LOOP-PRICING-RATE")
+                return i
+            }
             /** From the corpus shape {entries: {model: {centsPer1kInput, centsPer1kOutput}}, fallback?, currency?}. */
             fun fromJson(b: Map<*, *>?): PricingBook? {
                 if (b == null) return null
-                fun mp(x: Any?) = (x as Map<*, *>).let { ModelPricing((it["centsPer1kInput"] as Number).toLong(), (it["centsPer1kOutput"] as Number).toLong()) }
+                fun mp(x: Any?) = (x as Map<*, *>).let { ModelPricing(rate(it["centsPer1kInput"], "centsPer1kInput"), rate(it["centsPer1kOutput"], "centsPer1kOutput")) }
                 val entries = (b["entries"] as? Map<*, *>).orEmpty().entries.associate { (k, v) -> k as String to mp(v) }
                 return PricingBook(entries, b["fallback"]?.let(::mp) ?: CONSERVATIVE_DEFAULT_PRICING, b["currency"] as String? ?: "USD")
             }

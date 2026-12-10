@@ -14,16 +14,23 @@ const has = (r, code) => codes(r).includes(code);
 
 test('ruleset version is the frozen registry version', () => { assert.equal(RULESET_VERSION, 'fb-loop-validation-rules-1'); assert.equal(validationRules.rules.length, 28); });
 
-// Known upstream conflict, pending owner decision D2 (money representation): valid/01 has budgets.cost.amount 0.05, a
-// bare fractional number that canonicalization.v1 numberPolicy says a validator MUST reject with LOOP-PKG-003. It is
-// pinned here as exactly that one finding so that this test fails, and is revisited, when D2 changes the fixture.
-const D2_PENDING = { '01-minimal-linear-loop.json': [['LOOP-PKG-003', 'ERROR', '/budgets/cost/amount']] };
-test('every valid upstream fixture validates clean (except the D2 conflict, pinned)', () => {
+// Owner decision D2 (approved 2026-12-09) amended fixture valid/01 in this repo's copy from cost.amount 0.05 (a fractional
+// number canonicalization.v1 rejects, LOOP-PKG-003) to cost.amountMinor 5 USD, so every valid fixture now validates clean.
+test('every valid upstream fixture validates clean (valid/01 as amended by D2)', () => {
   for (const f of readdirSync(join(FIX, 'valid'))) {
     const r = validateDefinition(load('valid', f));
-    if (D2_PENDING[f]) { assert.deepEqual(r.findings.map((x) => [x.code, x.severity, x.objectId]), D2_PENDING[f], f); continue; }
     assert.equal(r.valid, true, f + JSON.stringify(r.findings)); assert.deepEqual(r.findings, []);
   }
+  assert.deepEqual(load('valid', '01-minimal-linear-loop.json').budgets.cost, { amountMinor: 5, currency: 'USD' });
+});
+
+test('D2: a legacy fractional cost.amount is still LOOP-PKG-003; amountMinor and an integer legacy amount satisfy LOOP-BUDGET-001', () => {
+  const d = load('valid', '01-minimal-linear-loop.json');
+  const legacy = { ...d, budgets: { ...d.budgets, cost: { amount: 0.05, currency: 'USD' } } };
+  assert.deepEqual(validateDefinition(legacy).findings.map((x) => [x.code, x.objectId]), [['LOOP-PKG-003', '/budgets/cost/amount']]);
+  assert.equal(validateDefinition({ ...d, budgets: { ...d.budgets, cost: { amount: 1, currency: 'USD' } } }).valid, true);
+  const none = validateDefinition({ ...d, budgets: { ...d.budgets, cost: { currency: 'USD' } } });
+  assert.equal(none.valid, false, 'a cost with neither amountMinor nor amount is a schema error');
 });
 
 test('every invalid upstream fixture is rejected', () => {
@@ -139,4 +146,20 @@ test('LOOP-COMPAT-001: node permitted targets disjoint from the definition const
 test('malformed input never throws', () => {
   for (const bad of [null, {}, { nodes: 'x' }, { nodes: [null, 3], edges: [null] }, []]) assert.doesNotThrow(() => validateDefinition(bad));
   assert.equal(validateDefinition({}).valid, false);
+});
+
+// w2fix-b (verify:parity minor 2): validateDefinition never throws on a malformed field; it reports findings instead. Every field of
+// fixture valid/02 (with a target constraint, so LOOP-COMPAT-001 runs) is replaced in turn by values of the wrong type.
+test('validateDefinition never throws on a field of the wrong type (every field of valid/02 x 11 wrong values)', () => {
+  const base = load('valid', '02-branching-subloop-gateway-verifier.json');
+  base.executionTargetConstraints = { permittedTargetTypes: ['LOCAL_ANDROID'] };
+  const vals = [null, 1, 'x', true, [], {}, [1], [null], [{}], ['x'], { a: 1 }];
+  const paths = (o, p = []) => [p, ...(o && typeof o === 'object' ? Object.keys(o).flatMap((k) => paths(o[k], [...p, k])) : [])];
+  let n = 0;
+  for (const p of paths(base).filter((x) => x.length)) for (const v of vals) {
+    const d = JSON.parse(JSON.stringify(base)); let o = d; for (const k of p.slice(0, -1)) o = o[k]; o[p[p.length - 1]] = v;
+    let r; assert.doesNotThrow(() => { r = validateDefinition(d); }, `${p.join('/')} = ${JSON.stringify(v)}`);
+    assert.ok(Array.isArray(r.findings)); n++;
+  }
+  assert.ok(n > 1000);
 });

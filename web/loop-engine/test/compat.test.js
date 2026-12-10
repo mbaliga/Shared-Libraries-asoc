@@ -151,7 +151,7 @@ test('deviceOsProfile must not re-identify one device (Fonebrew adversarial fixt
 test('D4: the ratified LOOP-COMPAT names map to numbered codes that agree with the proposed v1.1 registry fragment', () => {
   const reg = readJson(path.join(here, '../../../contracts/loops/loop-validation-rules.v1.1-compat.proposed.json'));
   assert.equal(reg.status, 'PROPOSED');
-  assert.deepEqual(Object.fromEntries(reg.rules.map((x) => [x.alias, x.code])), { ...COMPAT_CODES });
+  assert.deepEqual(Object.fromEntries(reg.rules.filter((x) => x.namespace === 'LOOP-COMPAT').map((x) => [x.alias, x.code])), { ...COMPAT_CODES }); // the other v1.1 codes: codes-registry.test.js
   const v1 = readJson(path.join(here, '../schemas/registries/loop-validation-rules.v1.json'));
   for (const c of Object.values(COMPAT_CODES)) assert.ok(!v1.rules.some((x) => x.code === c), `${c} must not reuse a v1 code`);
   const r = evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['fb.repo.read'] })]), forge);

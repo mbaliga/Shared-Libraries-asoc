@@ -149,10 +149,20 @@ const min = (a, c) => (a == null ? c : c == null ? a : Math.min(a, c));
  * 0 tokens / cost / toolCalls means "none permitted"; 0 wall-clock means "no wall-clock limit declared".
  * `cost` is the money cap in minor units; `costMajor` the same in major units (display only).
  */
+/** Override keys that must be whole numbers (w2fix-b). */
+export const OVERRIDE_INT_KEYS = Object.freeze(['maxSteps', 'maxWallMs', 'maxTokensTotal', 'maxToolCalls', 'maxCostMinor', 'maxSpendMinor', 'maxRounds']);
 export function effectiveLimits(def, override) {
   const b = def?.budgets || {};
   const declared = budgetCostOf(def);
   const currency = declared?.currency ?? (CURRENCY_RE.test(String(override?.currency ?? '')) ? override.currency : null);
+  // A per-run override (from a host, replay, an experiment or a subloop carve) is a whole number: a fractional or non-number value
+  // throws MoneyError LOOP-BUDGET-OVERRIDE on every surface, never truncated (the JVM did) or kept (JS did), and never ignored (an
+  // ignored cap fails open). w2fix-b, verify:parity minor 3. What a negative value means is unchanged (and the same on both surfaces).
+  // The legacy maxCost (major units) is converted, rounding down.
+  for (const k of OVERRIDE_INT_KEYS) {
+    const v = override?.[k];
+    if (v != null && !Number.isSafeInteger(v)) throw new MoneyError(`budget override ${k} must be a whole number, got ${JSON.stringify(v)}`, 'LOOP-BUDGET-OVERRIDE');
+  }
   let overrideCost = override?.maxCostMinor ?? override?.maxSpendMinor ?? null;
   if (overrideCost == null && typeof override?.maxCost === 'number' && override.maxCost >= 0) {
     overrideCost = currency ? toMinor(override.maxCost, currency, { rounding: 'down' }) : null;

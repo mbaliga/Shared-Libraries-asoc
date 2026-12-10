@@ -325,7 +325,8 @@ object Validate {
         if (!intAtLeast1(b["steps"])) missingDims.add("steps")
         if (b["wallClockSeconds"] !is Number) missingDims.add("wallClockSeconds")
         if (b["tokens"] !is Number) missingDims.add("tokens")
-        if ((b["cost"] as? Map<*, *>)?.get("amount") !is Number) missingDims.add("cost")
+        val cost = b["cost"] as? Map<*, *> // D2: amountMinor, or the legacy amount (number or decimal string)
+        if (cost == null || !(Budget.safeInt(cost["amountMinor"]) != null || cost["amount"] is Number || cost["amount"] is String)) missingDims.add("cost")
         if (b["toolCalls"] !is Number) missingDims.add("toolCalls")
         for (n in nodes) {
             if (n["sideEffectClass"] in EXTERNAL_EFFECTS && missingDims.isNotEmpty()) out.add(finding("LOOP-BUDGET-001", "External-effect node '${str(n["nodeId"])}' declares no budget dimension (missing: ${missingDims.joinToString(", ")}).", "node", str(n["nodeId"])))

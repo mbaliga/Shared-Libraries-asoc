@@ -8,7 +8,8 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  CATEGORIES, STUDIO_KINDS, newDefinition, createStudioModel, importStudioText, exportStudioText, importFindings, searchSteps, mockOutput, SUBLOOP_DEFAULTS,
+  CATEGORIES, STUDIO_KINDS, newDefinition, createStudioModel, importStudioText, exportStudioText, exportStudioFile, importFindings, searchSteps, mockOutput, SUBLOOP_DEFAULTS,
+  costMinorOf, FAILURE_STATES,
 } from './studio.js';
 import { validateDefinition, LoopRunDriver, semanticDigest } from '../loop-engine/index.js';
 import { DESIGNER_OPS, openDraft, toDefinition } from '../loop-engine/designer.js';
@@ -28,7 +29,7 @@ test('the studio has no editing operations of its own (the acceptance grep)', ()
   // no direct writes to a definition's graph: every change is a designer operation
   assert.doesNotMatch(src, /\.(nodes|edges|gateways|terminalNodeIds|startNodeId|budgets|verificationPolicy)\s*(=(?!=)|\.push\(|\.splice\()/);
   assert.match(src, /from '\.\.\/loop-engine\/designer\.js'/);
-  assert.match(src, /importLoops, exportLoops \} from '\.\.\/loop-engine\/library\.js'/);
+  assert.match(src, /importAny, exportAny, EXPORT_FORMATS \} from '\.\.\/loop-engine\/library\.js'/); // w2fix-b: the one door (was importLoops / exportLoops)
   assert.doesNotMatch(src, /JSON\.parse\(await/, 'import must not commit raw JSON');
 });
 
@@ -113,12 +114,12 @@ test('a proposal is one undo entry', () => {
   m.undo(); assert.equal(JSON.stringify(m.def), d0);
 });
 
-test('an asoc.loops bundle import yields loops, not { format, loops } as the definition', () => {
+test('an asoc.loops bundle import yields loops, not { format, loops } as the definition', async () => {
   const a = newDefinition('loop.a'), b = newDefinition('loop.b');
-  const text = exportStudioText([a, b]);
+  const text = await exportStudioText([a, b]);
   assert.equal(JSON.parse(text).format, BUNDLE_FORMAT);
   const m = createStudioModel();
-  const r = m.importText(text);
+  const r = await m.importText(text);
   assert.deepEqual(r.loops.map((l) => l.loopId), ['loop.a', 'loop.b']);
   assert.deepEqual(r.findings, []);
   assert.equal(m.def.loopId, 'loop.a');
@@ -126,30 +127,30 @@ test('an asoc.loops bundle import yields loops, not { format, loops } as the def
   m.undo(); assert.equal(m.def.loopId, 'loop.new', 'the import is one undoable step');
 });
 
-test('raw invalid JSON is rejected with findings and changes nothing', () => {
+test('raw invalid JSON is rejected with findings and changes nothing', async () => {
   const m = createStudioModel(); const d0 = JSON.stringify(m.def);
-  const r = m.importText('{"loopId": "x", nodes: [}');
+  const r = await m.importText('{"loopId": "x", nodes: [}');
   assert.equal(r.loops.length, 0);
   assert.ok(r.findings.length > 0);
   assert.equal(r.findings[0].severity, 'ERROR'); assert.equal(r.findings[0].stage, 'REJECTED_UNSAFE'); assert.equal(r.findings[0].code, 'LOOP-PKG-003');
   assert.equal(JSON.stringify(m.def), d0); assert.equal(m.canUndo(), false);
 });
 
-test('JSON that is not a valid loop is rejected at the policy stage with its rule findings', () => {
-  const r1 = importStudioText('{"loopId":"x"}');
+test('JSON that is not a valid loop is rejected at the policy stage with its rule findings', async () => {
+  const r1 = await importStudioText('{"loopId":"x"}');
   assert.equal(r1.loops.length, 0); assert.equal(r1.findings[0].stage, 'REJECTED_POLICY'); assert.equal(r1.findings[0].code, 'DESIGNER-NOT-A-LOOP');
   const bad = newDefinition('loop.bad'); bad.edges[0].toNodeId = 'nowhere';
-  const r2 = importStudioText(JSON.stringify(bad));
+  const r2 = await importStudioText(JSON.stringify(bad));
   assert.equal(r2.loops.length, 0); assert.ok(r2.findings.every((f) => f.stage === 'REJECTED_POLICY' && /^LOOP-/.test(f.code)), JSON.stringify(r2.findings));
   // one good and one bad loop in a bundle: the good one comes through, the bad one is a finding
-  const r3 = importStudioText(exportStudioText([newDefinition('loop.good'), bad]));
+  const r3 = await importStudioText(await exportStudioText([newDefinition('loop.good'), bad]));
   assert.deepEqual(r3.loops.map((l) => l.loopId), ['loop.good']); assert.ok(r3.findings.some((f) => f.loop === 'loop.bad'));
 });
 
-test('a content-unsafe file is rejected by the scan, all or nothing (no clean loop slips through)', () => {
+test('a content-unsafe file is rejected by the scan, all or nothing (no clean loop slips through)', async () => {
   const secret = newDefinition('loop.secret'); secret.objective = 'use key AKIA' + 'ABCDEFGHIJKLMNOP'; // LOOP-PKG-001
   const m = createStudioModel(); const d0 = JSON.stringify(m.def);
-  const r = m.importText(exportStudioText([newDefinition('loop.fine'), secret]));
+  const r = await m.importText(await exportStudioText([newDefinition('loop.fine'), secret]));
   assert.equal(r.loops.length, 0);
   const codes = r.findings.map((f) => f.code);
   assert.ok(codes.includes('LOOP-PKG-001'), codes.join()); assert.ok(codes.includes('LOOP-PKG-005'), codes.join());
@@ -161,9 +162,9 @@ test('a content-unsafe file is rejected by the scan, all or nothing (no clean lo
 test('export then import gives back the same loop (same semantic digest)', async () => {
   const m = createStudioModel(); const a = ok(m.apply('addStep', 'model')).added;
   ok(m.apply('connect', 'start', a, { cond: 'approved' })); ok(m.apply('connect', a, 'end'));
-  const text = m.exportText();
+  const text = await m.exportText();
   assert.equal(JSON.parse(text).loopId, 'loop.new', 'one loop exports bare');
-  const back = importStudioText(text);
+  const back = await importStudioText(text);
   assert.equal(back.loops.length, 1, JSON.stringify(back.findings));
   assert.deepEqual(await semanticDigest(back.loops[0]), await semanticDigest(m.def));
 });
@@ -175,8 +176,8 @@ test('every valid v2 fixture opens in the studio and writes back with the same s
   for (const f of files) {
     const def = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     const m = createStudioModel({ definition: def });
-    let want; try { want = await semanticDigest(def); } catch (e) { want = null; } // valid/01 has 0.05 until the D2 amendment fixes the fixture
-    if (want) {
+    const want = await semanticDigest(def); // every valid fixture is canonical since the D2 amendment of valid/01
+    {
       assert.deepEqual(await semanticDigest(m.definition()), want, f);
       assert.deepEqual(await semanticDigest(toDefinition(openDraft(def, STUDIO_KINDS))), want, f);
     }
@@ -221,4 +222,51 @@ test('the demo loop is built only from designer operations and runs to a verifie
   const run = await new LoopRunDriver({ executors: mocks(), tierOf: onDevice }).run(d, 'x', { params: { topic: 't' } });
   assert.equal(run.runState, 'SUCCEEDED_VERIFIED');
   assert.ok(Object.keys(DESIGNER_OPS).length > 10);
+});
+
+// w2fix-b (WP-18 regressions): the structure operations reach the studio, and files go through importAny / exportAny.
+test('start and end steps, category, failure state, retarget and rename are designer operations the studio applies', () => {
+  const m = createStudioModel();
+  const a = ok(m.apply('addStep', 'model')).added; ok(m.apply('connect', 'start', a, { cond: 'approved' })); ok(m.apply('connect', a, 'end'));
+  ok(m.apply('renameStep', a, 'writer')); assert.ok(m.def.nodes.some((n) => n.nodeId === 'writer')); assert.ok(m.def.edges.every((e) => e.fromNodeId !== a && e.toNodeId !== a));
+  ok(m.apply('setCategory', 'writer', 'TYPED_TOOL')); assert.equal(m.def.nodes.find((n) => n.nodeId === 'writer').category, 'TYPED_TOOL');
+  ok(m.apply('setOnFailure', 'writer', 'STOPPED_POLICY')); assert.equal(m.def.nodes.find((n) => n.nodeId === 'writer').onFailureTerminalState, 'STOPPED_POLICY');
+  ok(m.apply('setEnd', 'writer', true)); assert.ok(m.def.terminalNodeIds.includes('writer'));
+  ok(m.apply('setEnd', 'writer', false)); assert.ok(!m.def.terminalNodeIds.includes('writer'));
+  const w = m.draft.wires.find((x) => x.from === 'start' && x.to === 'writer').id;
+  const r = m.apply('retarget', w, 'end'); // start already leads to end (the default way out): a second wire start -> end is refused
+  assert.equal(r.ok, false); assert.equal(r.refused.code, 'refused');
+  assert.equal(m.apply('setStart', 'nope').refused.code, 'noSuchStep');
+  assert.equal(validateDefinition(m.def).valid, true, errs(m.def).join('; '));
+  assert.deepEqual(FAILURE_STATES.slice().sort(), ['CANCELLED', 'FAILED_SAFE', 'FAILED_SIDE_EFFECTS_POSSIBLE', 'STOPPED_BUDGET', 'STOPPED_POLICY', 'TARGET_STATE_UNKNOWN']);
+});
+
+test('the inspector wires the structure operations (no read-only start, end, category, failure state or target)', () => {
+  for (const op of ['renameStep', 'setCategory', 'setOnFailure', 'setStart', 'setEnd', 'retarget']) assert.match(src, new RegExp(`act\\('${op}'`), op);
+  assert.doesNotMatch(src, /shown\('(Id|Category|On failure|Target)'/);
+});
+
+test('import and export go through importAny / exportAny: a package and BPMN round-trip, a .floop.json is no longer refused', async () => {
+  assert.match(src, /importAny/); assert.match(src, /exportAny/); assert.doesNotMatch(src, /importLoops|exportLoops/);
+  const m = createStudioModel(); const a = ok(m.apply('addStep', 'model')).added; ok(m.apply('connect', 'start', a, { cond: 'approved' })); ok(m.apply('connect', a, 'end'));
+  const want = await semanticDigest(m.def);
+  for (const format of ['loop-file', 'floop-json', 'bpmn']) {
+    const f = await m.exportFile({ format });
+    assert.ok(f.fileName.endsWith(format === 'loop-file' ? '.loop.json' : format === 'floop-json' ? '.floop.json' : '.bpmn'), f.fileName);
+    const other = createStudioModel(); const r = await other.importText(f.text, { name: f.fileName });
+    assert.equal(r.loops.length, 1, format + ' ' + JSON.stringify(r.findings));
+    assert.deepEqual(await semanticDigest(other.def), want, format);
+  }
+  const bad = await importStudioText('<?xml version="1.0"?><!DOCTYPE x [<!ENTITY e "e">]><x/>', { name: 'evil.bpmn' });
+  assert.equal(bad.loops.length, 0); assert.ok(bad.findings.length > 0 && bad.findings[0].severity === 'ERROR');
+  assert.equal((await exportStudioFile([newDefinition('loop.x'), newDefinition('loop.y')])).fileName, 'loops.loop.json');
+});
+
+test('budgets: the studio writes cost in minor units (D2) and reads a legacy major amount', () => {
+  assert.equal(costMinorOf({ amountMinor: 250, currency: 'USD' }), 250);
+  assert.equal(costMinorOf({ amount: 2, currency: 'USD' }), 200);
+  assert.equal(costMinorOf({ amount: '0.05', currency: 'USD' }), 5);
+  assert.equal(costMinorOf(null), null);
+  const m = createStudioModel(); ok(m.apply('setBudget', 'cost', { amountMinor: 75, currency: 'USD' }));
+  assert.deepEqual(m.def.budgets.cost, { amountMinor: 75, currency: 'USD' });
 });
