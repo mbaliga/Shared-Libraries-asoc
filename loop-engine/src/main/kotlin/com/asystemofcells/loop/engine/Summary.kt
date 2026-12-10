@@ -80,6 +80,8 @@ object Summary {
             if (cost["currency"] != "USD") throw SummaryError("COST_NOT_USD", "the run spent ${Js.toStringValue(cost["amountMinor"])} minor units of ${cost["currency"] ?: "an unknown currency"}; aggregateCostUsd is never converted (owner decision D2)")
             aggregateCostUsd = (cost["amountMinor"] as Number).toDouble() / 100
         }
+        // the same figure in integer minor units (D2 amendment, w2fix-b): the authority; aggregateCostUsd is derived from it
+        val aggregateCost = linkedMapOf<String, Any?>("amountMinor" to (Budget.safeInt(cost?.get("amountMinor")) ?: 0L), "currency" to "USD")
         val tokens = ((usage?.get("tokensIn") as? Number)?.toLong() ?: 0L) + ((usage?.get("tokensOut") as? Number)?.toLong() ?: 0L)
 
         val ts = (res?.usage?.get("tierSplit") ?: usage?.get("tierSplit")) as? Map<*, *>
@@ -108,6 +110,7 @@ object Summary {
             "durationSeconds" to maxOf(0L, durationMs).toDouble() / 1000,
             "retryCount" to Runs.retryCount(out).toLong(),
             "aggregateCostUsd" to aggregateCostUsd,
+            "aggregateCost" to aggregateCost,
             "aggregateTokens" to tokens,
             "localCloudRatio" to ratio,
             "capabilityCategories" to categoryOrder.filter { it in cats },
@@ -153,6 +156,8 @@ object Summary {
     fun bucketRetries(n: Double) = if (n <= 0) "ZERO" else if (n <= 2) "ONE_TO_TWO" else if (n <= 5) "THREE_TO_FIVE" else if (n <= 10) "SIX_TO_TEN" else "OVER_TEN"
     fun bucketNodeCount(n: Double) = if (n <= 0) "ZERO" else if (n <= 5) "ONE_TO_FIVE" else if (n <= 20) "SIX_TO_TWENTY" else if (n <= 50) "TWENTY_ONE_TO_FIFTY" else "OVER_FIFTY"
     fun bucketTokens(n: Double) = if (n <= 0) "ZERO" else if (n < 1000) "UNDER_ONE_THOUSAND" else if (n < 10000) "ONE_THOUSAND_TO_TEN_THOUSAND" else if (n < 100000) "TEN_THOUSAND_TO_ONE_HUNDRED_THOUSAND" else if (n < 1000000) "ONE_HUNDRED_THOUSAND_TO_ONE_MILLION" else "OVER_ONE_MILLION"
+    /** USD cents (summary.js bucketCostMinor). */
+    fun bucketCostMinor(cents: Long): String = bucketCostUsd(maxOf(0L, cents).toDouble() / 100)
     fun bucketCostUsd(usd: Double): String {
         val x = Runs.jsRound(maxOf(0.0, usd) * 10000)
         return if (x == 0L) "ZERO" else if (x < 100) "UNDER_ONE_CENT" else if (x < 1000) "ONE_CENT_TO_TEN_CENTS" else if (x < 10000) "TEN_CENTS_TO_ONE_DOLLAR" else if (x < 100000) "ONE_TO_TEN_DOLLARS" else "OVER_TEN_DOLLARS"
@@ -167,7 +172,7 @@ object Summary {
             "bucketingVersion" to BUCKETING_VERSION,
             "durationBucket" to bucketDuration(d(summary["durationSeconds"])),
             "retryCountBucket" to bucketRetries(d(summary["retryCount"])),
-            "aggregateCostBucket" to bucketCostUsd(d(summary["aggregateCostUsd"])),
+            "aggregateCostBucket" to (Budget.safeInt(m(summary["aggregateCost"], "amountMinor"))?.let(::bucketCostMinor) ?: bucketCostUsd(d(summary["aggregateCostUsd"]))),
             "aggregateTokensBucket" to bucketTokens(d(summary["aggregateTokens"])),
             "nodeStateSummary" to linkedMapOf(
                 "publishedLoop" to ns["publishedLoop"], "totalNodeCountBucket" to bucketNodeCount(d(ns["totalNodeCount"])),

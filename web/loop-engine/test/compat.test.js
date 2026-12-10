@@ -62,7 +62,7 @@ test('no model set up for a required model slot: COMPATIBLE_WITH_BINDINGS, bind 
 // WP-07 (finding parity-14): an engine outside the loop's range was UNSUPPORTED here and BLOCKED on the phone; the plan ratifies BLOCKED
 // (remediation UPDATE_APP, UPDATE_ENGINE in the §11 enum). Only an unreadable range, or a document that is not a loop, is UNSUPPORTED.
 test('engine and schema: a loop that needs a newer engine is BLOCKED (update the app), one that is not a loop is UNSUPPORTED; precedence puts UNSUPPORTED over BLOCKED over DEGRADED', () => {
-  const d = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { minEngineVersion: '2.0.0' }); const r = evaluateCompatibility(d, forge); assert.equal(r.outcome, 'BLOCKED'); assert.equal(r.findings[0].code, 'LOOP-COMPAT-ENGINE'); assert.equal(r.findings[0].remediationType, 'UPDATE_APP');
+  const d = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { minEngineVersion: '99.0.0' }); const r = evaluateCompatibility(d, forge); assert.equal(r.outcome, 'BLOCKED'); assert.equal(r.findings[0].code, 'LOOP-COMPAT-ENGINE'); assert.equal(r.findings[0].remediationType, 'UPDATE_APP');
   assert.equal(evaluateCompatibility({ nodes: 1 }, forge).outcome, 'UNSUPPORTED'); assert.equal(evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { maxEngineVersion: '0.9.0' }), forge).outcome, 'BLOCKED');
   assert.equal(evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer')], { minEngineVersion: '2.0' }), forge).outcome, 'UNSUPPORTED');
   const mixed = L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['fb.repo.read'] }), slotNode('o', 'MODEL_INFERENCE', 'zzz', { config: { optional: true, name: 'o' } })]); assert.equal(evaluateCompatibility(mixed, forge).outcome, 'BLOCKED');
@@ -151,7 +151,7 @@ test('deviceOsProfile must not re-identify one device (Fonebrew adversarial fixt
 test('D4: the ratified LOOP-COMPAT names map to numbered codes that agree with the proposed v1.1 registry fragment', () => {
   const reg = readJson(path.join(here, '../../../contracts/loops/loop-validation-rules.v1.1-compat.proposed.json'));
   assert.equal(reg.status, 'PROPOSED');
-  assert.deepEqual(Object.fromEntries(reg.rules.map((x) => [x.alias, x.code])), { ...COMPAT_CODES });
+  assert.deepEqual(Object.fromEntries(reg.rules.filter((x) => x.namespace === 'LOOP-COMPAT').map((x) => [x.alias, x.code])), { ...COMPAT_CODES }); // the other v1.1 codes: codes-registry.test.js
   const v1 = readJson(path.join(here, '../schemas/registries/loop-validation-rules.v1.json'));
   for (const c of Object.values(COMPAT_CODES)) assert.ok(!v1.rules.some((x) => x.code === c), `${c} must not reuse a v1 code`);
   const r = evaluateCompatibility(L([slotNode('d', 'MODEL_INFERENCE', 'forge-designer', { requestedCapabilities: ['fb.repo.read'] })]), forge);

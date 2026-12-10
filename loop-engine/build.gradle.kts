@@ -15,7 +15,7 @@ plugins {
 val loopEngineGroup = "com.asystemofcells"
 val loopEngineArtifact = "loop-engine"
 // Kept equal to web/loop-engine's package.json version and ENGINE_VERSION (plan §2.3; web/loop-engine/CHANGELOG.md).
-val loopEngineVersion = "1.2.0"
+val loopEngineVersion = "2.0.0"
 
 group = loopEngineGroup
 version = loopEngineVersion
