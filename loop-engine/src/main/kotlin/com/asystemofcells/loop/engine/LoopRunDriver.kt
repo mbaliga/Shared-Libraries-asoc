@@ -188,6 +188,11 @@ class LoopRunDriver(
         var evtN = 0
         var doneEmitted = false
         val runScope = CoroutineScope(scope.coroutineContext + SupervisorJob())
+        // every WAITING_USER decision and how it ended, for the recording (runtime-12)
+        val decisions = ArrayList<Map<String, Any?>>()
+        // replay (runtime-12): the recorded run's own stop (wall clock, cancel, decisions, authorize) is replayed, not
+        // re-derived from the live clock or a live host
+        val replayCtl = opts.replay?.let { Replay.Control(it) { h.cancel("replayed cancellation") } }
 
         fun emitEvent(type: String, data: Map<String, Any?> = emptyMap()) {
             if (doneEmitted) {
@@ -228,13 +233,17 @@ class LoopRunDriver(
                 h.decisionWaiter = answer to LinkedHashMap(request)
                 val rm = signal?.onAbort { answer.complete("stopped") }
                 emitEvent("decision", request)
-                if (opts.onDecision != null) runScope.launch {
-                    val x = try { opts.onDecision.invoke(LinkedHashMap(request)) } catch (_: Throwable) { "fail" }
+                val onDecision: (suspend (Map<String, Any?>) -> String?)? = if (replayCtl != null) { r -> replayCtl.onDecision(r) } else opts.onDecision
+                val asker = if (onDecision != null) runScope.launch {
+                    val x = try { onDecision.invoke(LinkedHashMap(request)) } catch (e: Throwable) { if (e is kotlinx.coroutines.CancellationException) throw e; "fail" }
                     answer.complete(x ?: "fail")
-                }
+                } else null
                 val d = answer.await()
+                asker?.cancel()
                 rm?.invoke()
                 h.decisionWaiter = null
+                val outcome = if (h.cancelRequested || d == "cancelled") "cancelled" else if (d == "stopped") "stopped" else if (d == "retry") "retry" else "fail"
+                decisions.add(linkedMapOf("nodeId" to nodeId, "kind" to request["kind"], "attempt" to request["attempt"], "action" to outcome))
                 if (h.cancelRequested || d == "cancelled") return "cancelled"
                 if (d == "stopped") {
                     if (entered) enter("RUNNING", "No decision at '$nodeId' before the wall-clock budget ran out.", nodeId, mapOf("decisionKind" to request["kind"], "decision" to "NOT_SUPPLIED"))
@@ -302,8 +311,10 @@ class LoopRunDriver(
             }
             fun done(terminalReason: Map<String, Any?>, res: GraphRunner.Result?, floor: String? = null): Outcome {
                 val run = build(terminalReason, res, floor)
-                val recording = try { if (recorder != null && res != null) makeRecording(digest ?: UNKNOWN_DIGEST, opts, objective, res, recorder!!) else null } catch (_: Throwable) { null }
-                emitEvent("done", linkedMapOf("runState" to h.state, "terminalReason" to terminalReason))
+                val recording = try { if (recorder != null && res != null) makeRecording(digest ?: UNKNOWN_DIGEST, opts, objective, res, recorder!!, decisions) else null } catch (_: Throwable) { null }
+                // RunProgress v1 run_finished (WP-16) reads the runner's stop alongside the §9 state
+                emitEvent("done", linkedMapOf("runState" to h.state, "terminalReason" to terminalReason, "stoppedBecause" to (res?.stoppedBecause ?: terminalReason["detail"]),
+                    "reachedEnd" to (res?.reachedEnd == true), "stepCount" to (res?.steps?.size ?: 0), "elapsedMs" to (res?.elapsedMs ?: 0L)))
                 return Outcome(run, res, h.ledger.toList(), recording)
             }
             fun tr(category: String?, detail: String) = linkedMapOf<String, Any?>("category" to category, "detail" to detail)
@@ -326,7 +337,7 @@ class LoopRunDriver(
                 if (!report.valid) problems.addAll(report.findings.filter { it.severity == "ERROR" }.map { "${it.code}: ${it.message}" })
                 val missing = Params.missing(def, objective, params)
                 if (missing.isNotEmpty()) problems.add("Missing params: ${missing.joinToString(", ")}")
-                val execs = if (opts.replay != null) replayExecutors(def, opts.replay) else executors
+                val execs = if (opts.replay != null) Replay.executors(def, opts.replay, replayCtl) else executors
                 val resolver = if (opts.replay != null) null else opts.resolveSubloop
                 for (n in GraphRunner.maps(def["nodes"])) {
                     if (!Js.truthy((n["config"] as? Map<*, *>)?.get("passthrough")) && GraphRunner.resolveExecutorKey(n, execs) == null && !(resolver != null && Subloop.isSubloopNode(n))) problems.add("No executor bound for node '${n["nodeId"]}'")
@@ -368,13 +379,14 @@ class LoopRunDriver(
                 h.userInterventions.add(linkedMapOf("interventionId" to "int_authority", "occurredAtUtc" to iso(now()), "kind" to "AUTHORITY_GRANT_APPROVED"))
                 enter("READY", "Ready to run.")
                 enter("RUNNING", "Execution started.")
+                replayCtl?.started()
 
                 val policy: Gateway.Policy = if (opts.replay != null) Gateway.ReplayPolicy(GraphRunner.maps(opts.replay["gateways"]).map(Gateway.Recorded::fromJson), gatewayPolicy) else gatewayPolicy
                 recorder = Gateway.RecordingPolicy(policy)
-                val runner = GraphRunner(execs, recorder!!, if (opts.replay != null) null else tokenCounter, now, cancelGraceMs ?: 25, opts.pricingBook ?: pricingBook,
-                    if (opts.replay != null) null else (opts.tierOf ?: tierOf))
+                val runner = GraphRunner(execs, recorder!!, if (replayCtl != null) replayCtl.tokenCounter else tokenCounter, now, cancelGraceMs ?: 25, opts.pricingBook ?: pricingBook,
+                    if (replayCtl != null) replayCtl.tierOf else (opts.tierOf ?: tierOf))
                 val toolPlan = opts.toolPlan
-                val authorize: (suspend (Map<*, *>, Map<String, Any?>) -> Boolean)? = if (toolPlan == null) opts.authorize else { node, ctx ->
+                val authorize: (suspend (Map<*, *>, Map<String, Any?>) -> Boolean)? = if (replayCtl != null) replayCtl.authorize else if (toolPlan == null) opts.authorize else { node, ctx ->
                     if (Egress.isToolNode(node)) {
                         val gaps = Egress.callTimeGaps(node, toolPlan.registry, toolPlan.confirmation, params)
                         if (gaps.isNotEmpty()) throw IllegalStateException("${Egress.EGRESS_NOT_CONFIRMED}: ${gaps.joinToString(", ")}")
@@ -382,8 +394,8 @@ class LoopRunDriver(
                     opts.authorize?.invoke(node, ctx) ?: true
                 }
                 result = runner.run(def, objective, GraphRunner.Options(
-                    opts.hardCap, params, opts.budget, opts.onStep, h.ac, control, { t, d -> emitEvent(t, d) }, authorize, opts.visitCap, opts.nodeVisitCap,
-                    runId, null, null, opts.budgetPool, opts.maxParallel, resolver,
+                    opts.hardCap, params, opts.budget, opts.onStep, h.ac, control, { t, d -> emitEvent(t, d); replayCtl?.onEmit(t, d) }, authorize, opts.visitCap, opts.nodeVisitCap,
+                    runId, null, null, opts.budgetPool, opts.maxParallel, resolver, replayWall = replayCtl?.wallSignal,
                 ))
                 val res = result!!
                 val st = res.stop
@@ -440,60 +452,27 @@ class LoopRunDriver(
         return h
     }
 
-    private fun makeRecording(digest: String, opts: StartOptions, objective: String, result: GraphRunner.Result, recorder: Gateway.RecordingPolicy): Map<String, Any?> = linkedMapOf(
-        "format" to "loop-recording/1", "definitionDigest" to digest, "objective" to objective, "params" to opts.params,
-        "steps" to result.steps.map { s ->
-            linkedMapOf("nodeId" to s["nodeId"], "output" to s["output"], "tokensIn" to s["tokensIn"], "tokensOut" to s["tokensOut"], "cost" to s["cost"], "toolCalls" to s["toolCalls"],
-                "estimated" to s["estimated"], "durationMs" to s["durationMs"], "tier" to s["tier"], "costState" to s["costState"], "costMinor" to s["costMinor"], "currency" to s["currency"], "costSource" to s["costSource"]).apply { s["costMicro"]?.let { put("costMicro", it) } }
-        },
-        "gateways" to recorder.recorded.map { it.toJson() }, "stoppedBecause" to result.stoppedBecause, "verifierResults" to result.verifierResults,
-    )
-
-    /** Executors that answer from a recording: per node, the recorded outputs in order. */
-    private fun replayExecutors(def: Map<*, *>, recording: Map<*, *>): Map<String, Executor> {
-        val per = LinkedHashMap<Any?, ArrayDeque<Map<*, *>>>()
-        for (s in GraphRunner.maps(recording["steps"])) per.getOrPut(s["nodeId"]) { ArrayDeque() }.addLast(s)
-        val ex = LinkedHashMap<String, Executor>()
-        for (n in GraphRunner.maps(def["nodes"])) {
-            val id = n["nodeId"] as String
-            ex[id] = Executor { node, _, ctx ->
-                val s = per[node["nodeId"]]?.removeFirstOrNull() ?: throw Gateway.ReplayDivergenceError("replay: no recorded output left for node '${node["nodeId"]}'")
-                ctx.reportUsage(replayUsage(s))
-                s["output"]
-            }
-        }
-        return ex
-    }
-
-    private fun replayUsage(s: Map<*, *>): Map<String, Any?> {
-        val u = LinkedHashMap<String, Any?>()
-        s["tokensIn"]?.let { u["tokensIn"] = it }; s["tokensOut"]?.let { u["tokensOut"] = it }
-        u["estimated"] = s["estimated"]
-        s["tier"]?.let { u["tier"] = it }
-        val cs = s["costState"]
-        if (cs == "priced" && Budget.safeInt(s["costMinor"]) != null && s["currency"] != null) u["cost"] = linkedMapOf("amountMinor" to Budget.safeInt(s["costMinor"]), "currency" to s["currency"]).apply { Budget.safeInt(s["costMicro"])?.let { put("microMinor", it) } }
-        else if (cs == null && s["cost"] != null) u["cost"] = s["cost"]
-        else if (cs == "unknown" || cs == "not-measured") u["measured"] = false
-        return u
+    private fun makeRecording(digest: String, opts: StartOptions, objective: String, result: GraphRunner.Result, recorder: Gateway.RecordingPolicy, decisions: List<Map<String, Any?>>): Map<String, Any?> {
+        val stop = result.stop
+        return linkedMapOf(
+            "format" to "loop-recording/1", "definitionDigest" to digest, "objective" to objective, "params" to opts.params,
+            "steps" to result.steps.map { s ->
+                linkedMapOf("nodeId" to s["nodeId"], "output" to s["output"], "tokensIn" to s["tokensIn"], "tokensOut" to s["tokensOut"], "cost" to s["cost"], "toolCalls" to s["toolCalls"],
+                    "estimated" to s["estimated"], "durationMs" to s["durationMs"], "tier" to s["tier"], "costState" to s["costState"], "costMinor" to s["costMinor"], "currency" to s["currency"], "costSource" to s["costSource"]).apply { s["costMicro"]?.let { put("costMicro", it) } }
+            },
+            "gateways" to recorder.recorded.map { it.toJson() }, "stoppedBecause" to result.stoppedBecause, "verifierResults" to result.verifierResults,
+            // runtime-12: every attempt with how it ended, every WAITING_USER decision, the structured stop and the run options
+            "attempts" to result.attempts.map { a ->
+                linkedMapOf("nodeId" to a.nodeId, "attemptNumber" to a.attemptNumber, "outcome" to a.outcome, "error" to a.error, "endedBy" to a.endedBy, "settled" to a.settled,
+                    "usage" to a.charge?.let { c -> linkedMapOf<String, Any?>("tokensIn" to c.tokensIn, "tokensOut" to c.tokensOut, "toolCalls" to c.toolCalls, "tier" to c.tier, "costState" to c.cost.state, "costMinor" to c.cost.minor)
+                        .apply { if (c.cost.state == "priced") put("costMicro", Budget.costMicroOf(c.cost)); put("currency", result.currency) } })
+            },
+            "decisions" to decisions.map { LinkedHashMap(it) },
+            "stop" to linkedMapOf("kind" to stop["kind"], "reason" to stop["reason"], "dimension" to stop["dimension"], "nodeId" to stop["nodeId"], "state" to stop["state"], "hook" to stop["hook"], "message" to stop["message"]),
+            "options" to linkedMapOf("hardCap" to opts.hardCap, "budget" to opts.budget, "visitCap" to opts.visitCap, "nodeVisitCap" to opts.nodeVisitCap),
+        )
     }
 
     /** Re-runs [def] from a recording (replay.js replayRun); throws [Gateway.ReplayDivergenceError] on divergence. */
-    suspend fun replayRun(scope: CoroutineScope, def: Map<*, *>, recording: Map<*, *>?): Outcome {
-        if (recording == null || recording["format"] != "loop-recording/1") throw Gateway.ReplayDivergenceError("not a loop recording")
-        val d = Digest.semanticDigest(def).digest
-        if (recording["definitionDigest"] != d) throw Gateway.ReplayDivergenceError("definition changed since the recording (${recording["definitionDigest"]} vs $d)")
-        @Suppress("UNCHECKED_CAST")
-        val out = LoopRunDriver().start(scope, def, recording["objective"] as String, StartOptions(params = (recording["params"] as? Map<String, Any?>) ?: emptyMap(), replay = recording)).promise.await()
-        val diffs = ArrayList<String>()
-        val a = GraphRunner.maps(recording["steps"]); val b = out.result?.steps.orEmpty()
-        if (a.size != b.size) diffs.add("step count ${a.size} vs ${b.size}")
-        for (i in 0 until minOf(a.size, b.size)) {
-            if (a[i]["nodeId"] != b[i]["nodeId"]) diffs.add("step $i: node ${a[i]["nodeId"]} vs ${b[i]["nodeId"]}")
-            else if (Js.stringify(a[i]["output"]) != Js.stringify(b[i]["output"])) diffs.add("step $i: output differs")
-        }
-        if (Js.stringify(recording["gateways"]) != Js.stringify(out.recording?.get("gateways"))) diffs.add("gateway decisions differ")
-        if (recording["stoppedBecause"] != out.result?.stoppedBecause) diffs.add("stop reason '${recording["stoppedBecause"]}' vs '${out.result?.stoppedBecause}'")
-        if (diffs.isNotEmpty()) throw Gateway.ReplayDivergenceError("replay diverged: " + diffs.joinToString("; "))
-        return out
-    }
+    suspend fun replayRun(scope: CoroutineScope, def: Map<*, *>, recording: Map<*, *>?): Outcome = Replay.replayRun(scope, def, recording)
 }

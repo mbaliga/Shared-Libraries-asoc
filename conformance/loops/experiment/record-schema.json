@@ -2,7 +2,7 @@
   {
     "id": "experiment/record-minimal-valid",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "input": {
       "op": "validateRecord",
@@ -66,7 +66,7 @@
   {
     "id": "experiment/record-fractional-money-invalid",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "Money is integer minor units (owner decision D2).",
     "input": {
@@ -133,7 +133,7 @@
   {
     "id": "experiment/record-unknown-status-invalid",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "input": {
       "op": "validateRecord",
@@ -199,7 +199,7 @@
   {
     "id": "experiment/record-winner-without-clear-flag-shape",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "comparison needs clear, winner, basis and reason.",
     "input": {

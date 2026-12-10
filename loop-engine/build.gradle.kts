@@ -39,12 +39,18 @@ publishing {
     }
 }
 
-// The contract files the engine reads at run time (the LoopDefinition v2 and LoopRun schemas and the frozen registries)
+// The contract files the engine reads at run time (the LoopDefinition v2, LoopRun, compatibility-report, run-summary,
+// lineage, installation and experiment schemas and the frozen registries)
 // come from the single copy in web/loop-engine/schemas, so the two implementations cannot drift apart. They are packed
 // into the jar under loop-contracts/.
 val loopContracts = tasks.register<Sync>("loopContracts") {
     from(rootProject.file("web/loop-engine/schemas")) {
-        include("loop-definition.v2.schema.json", "loop-run.schema.json", "registries/*.json")
+        include("*.schema.json", "registries/*.json")
+        into("loop-contracts")
+    }
+    // the experiment record contract (owner decision D8) is authored in contracts/loops
+    from(rootProject.file("contracts/loops")) {
+        include("loop-experiment.schema.json")
         into("loop-contracts")
     }
     into(layout.buildDirectory.dir("generated/loop-contracts"))
@@ -67,6 +73,10 @@ tasks.test {
     // DigestTest compares the exclusion list with the registry copies in the repository
     // (contracts/loops/registries once WP-01 moves them, web/loop-engine/schemas/registries today).
     systemProperty("loop.repo.root", rootDir.absolutePath)
+    // DifferentialTest runs web/loop-engine (the JS reference) through node: a JS change re-runs it
+    val jsEngine = rootProject.file("web/loop-engine")
+    if (jsEngine.isDirectory) inputs.files(fileTree(jsEngine) { include("**/*.js", "**/*.mjs", "**/*.json") }).withPathSensitivity(PathSensitivity.RELATIVE)
+    for (k in listOf("LOOP_DIFF_SEEDS", "LOOP_DIFF_N", "LOOP_NODE", "LOOP_DIFF_REQUIRED")) System.getenv(k)?.let { inputs.property(k, it); environment(k, it) }
     // LOOP_CONFORMANCE_VERBOSE=1 prints why each xfail vector still fails
     System.getenv("LOOP_CONFORMANCE_VERBOSE")?.let { environment("LOOP_CONFORMANCE_VERBOSE", it) }
     testLogging {

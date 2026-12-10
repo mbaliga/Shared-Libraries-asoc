@@ -4,6 +4,10 @@ import com.asystemofcells.loop.canon.Canonical
 import com.asystemofcells.loop.canon.CanonicalizationError
 import com.asystemofcells.loop.canon.Digest
 import com.asystemofcells.loop.conformance.kinds.BudgetKinds
+import com.asystemofcells.loop.conformance.kinds.CompatKinds
+import com.asystemofcells.loop.conformance.kinds.ExperimentKinds
+import com.asystemofcells.loop.conformance.kinds.ProgressKinds
+import com.asystemofcells.loop.conformance.kinds.SummaryKinds
 import com.asystemofcells.loop.conformance.kinds.ConditionKinds
 import com.asystemofcells.loop.conformance.kinds.RoundtripKinds
 import com.asystemofcells.loop.conformance.kinds.ScenarioKinds
@@ -35,6 +39,10 @@ object JvmKinds {
         "scenario" to ScenarioKinds::scenario,
         "replay" to ScenarioKinds::replay,
         "roundtrip" to RoundtripKinds::roundtrip,
+        "compat" to CompatKinds::compat,
+        "progress" to ProgressKinds::progress,
+        "summary" to SummaryKinds::summary,
+        "experiment" to ExperimentKinds::experiment,
     )
 
     /** Kinds whose observation is compared by their own rules instead of the generic matcher (null = met). */

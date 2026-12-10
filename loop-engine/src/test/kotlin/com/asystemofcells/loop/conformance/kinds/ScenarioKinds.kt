@@ -102,7 +102,7 @@ object ScenarioKinds {
 
     private fun scriptedErrorDefault(t: Map<*, *>): Throwable {
         val msg = t["message"] as String? ?: "scripted failure"
-        return if (t["name"] == "AbortError") AbortError(msg) else RuntimeException(msg)
+        return if (t["name"] == "AbortError") AbortError(msg) else ExecutorError(msg, name = (t["name"] as? String)?.ifEmpty { null } ?: "Error")
     }
 
     /** scenario-harness.js scripted executors. */

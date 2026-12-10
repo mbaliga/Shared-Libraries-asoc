@@ -2,7 +2,7 @@
   {
     "id": "experiment/analytics-08-three-arms-cap-1-never-exceeded",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "loop review repro repro2.mjs (analytics-08)",
     "findings": [
       "analytics-08"
@@ -1015,7 +1015,7 @@
   {
     "id": "experiment/shared-cap-concurrent-arms-never-exceeded",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "findings": [
       "analytics-08"
@@ -2021,7 +2021,7 @@
   {
     "id": "experiment/shared-token-cap",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "A token cap (no money cap) shared by two arms of on-device models: 10 tokens per step, estimate 10, cap 50. The first arm (seed 3 puts x first) runs until the next step would pass the cap; the other cannot start. Category BUDGET_TOKENS_EXHAUSTED.",
     "input": {
@@ -2682,7 +2682,7 @@
   {
     "id": "experiment/unknown-cost-fails-closed",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "findings": [
       "analytics-06"

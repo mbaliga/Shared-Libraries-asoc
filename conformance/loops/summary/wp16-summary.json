@@ -62,7 +62,7 @@
     "expected": {
       "problems": []
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "valid/01",
     "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/valid/01-succeeded-verified-published-loop.json"
   },
@@ -115,7 +115,7 @@
     "expected": {
       "problems": []
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "valid/02",
     "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/valid/02-failed-safe-unpublished-loop-no-ratio.json"
   },
@@ -167,7 +167,7 @@
         "$contains": "schema"
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "invalid/01: a non-terminal terminalState is not representable",
     "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/invalid/01-nonterminal-terminal-state-rejected.json"
   },
@@ -220,7 +220,7 @@
         "$contains": "schema"
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "invalid/02: a field outside the allowlist (repositoryName) fails additionalProperties:false",
     "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/invalid/02-forbidden-field-present.json"
   },
@@ -291,7 +291,7 @@
         "published-claim-unconfirmed"
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "adversarial/01: schema-valid, but publishedLoop is not confirmed by the listing state the host resolves, so the disclosed node IDs are a defect",
     "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/adversarial/01-falsely-claims-published-loop-discloses-node-ids.adversarial.json"
   },
@@ -367,7 +367,7 @@
         "node-counts-exceed-total"
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "adversarial/02: schema-valid, but the outcome counts sum to 5 against totalNodeCount 2",
     "source": "android-ide-core a7e64b1 fixtures/loops/loop-run-summary/adversarial/02-node-outcome-counts-exceed-total.adversarial.json"
   },
@@ -701,7 +701,7 @@
         "producedAtUtc": "2026-12-09T00:00:00Z"
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A clean on-device run: allowlisted fields only, node IDs withheld for an unpublished loop, the fixed detail sentence instead of the run's own text, schema-valid.",
     "findings": [
       "analytics-11"
@@ -996,7 +996,7 @@
         }
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Node IDs are listed only when the host confirms the release is published (isPublished), in first-dispatch order.",
     "findings": [
       "analytics-11"
@@ -1298,7 +1298,7 @@
         "retryCount": 1
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Each dispatched node counts once, by its last attempt (t1 retried then succeeded, t2 failed); the retry is counted; the error text (a path) never reaches the summary (denylist, §5).",
     "findings": [
       "analytics-11"
@@ -1586,7 +1586,7 @@
         }
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Measured USD spend (two steps of 3 minor units) in major units; cloud attempts are remote.",
     "findings": [
       "analytics-11"
@@ -1860,7 +1860,7 @@
     "expected": {
       "error": "COST_UNKNOWN"
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A cloud run with no price stops on unknown cost (WP-13); its summary has no honest aggregateCostUsd, so none is written (owner decision D2: never an unknown as 0).",
     "findings": [
       "analytics-11"
@@ -2138,7 +2138,7 @@
     "expected": {
       "error": "COST_NOT_USD"
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Spend in EUR is never converted to aggregateCostUsd (owner decision D2: no exchange rate).",
     "findings": [
       "analytics-11"
@@ -2418,7 +2418,7 @@
         }
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "No executor bound: preflight fails, nothing was dispatched, no ratio is computed (§8: never a default 0%), like fixture valid/02.",
     "findings": [
       "analytics-11"
@@ -2499,7 +2499,7 @@
         "nodeIds": []
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Result-share bucketing (LOOP_RESULT_SHARING §4) under bucketingVersion asoc-loop-engine.share-ranges.1: range names from loop-result-share.schema.json, lower bounds inclusive."
   },
   {
@@ -2580,7 +2580,7 @@
         ]
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "summary/bucket-top-and-zero",
@@ -2643,7 +2643,7 @@
         "totalNodeCountBucket": "OVER_FIFTY"
       }
     },
-    "status": "pass"
+    "status": {"js": "pass", "jvm": "pass"}
   },
   {
     "id": "summary/percentile-nearest-rank",
@@ -2662,7 +2662,7 @@
     "expected": {
       "value": 50
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Nearest rank: the ceil(q*n)-th smallest (n=5, q=0.95 -> 5th)."
   },
   {
@@ -2681,7 +2681,7 @@
     "expected": {
       "value": 2
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Nearest rank, no interpolation: ceil(0.5*4) = 2nd smallest."
   },
   {
@@ -3004,7 +3004,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Per loop: pass rate, nearest-rank p50/p95 latency, measured money summed per currency, cost per verified success = the whole spend (failures included) over verified successes (100/2); an unknown cost is counted, never summed, and voids the per-success figure.",
     "findings": [
       "analytics-10"
@@ -3322,7 +3322,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "findings": [
       "analytics-10"
     ]
@@ -3660,7 +3660,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Per node: attempt-level latency (nearest rank), failures, retries, tokens and money.",
     "findings": [
       "analytics-10"
@@ -3975,7 +3975,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "findings": [
       "analytics-10"
     ]
@@ -4286,7 +4286,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "findings": [
       "analytics-10"
     ]
@@ -4587,7 +4587,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Over time: UTC day of the run end.",
     "findings": [
       "analytics-10"
@@ -4705,7 +4705,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Owner decision D2: money in two currencies is never added; the totals stay per currency."
   },
   {
@@ -4810,7 +4810,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Library history and Forge 'loopact' rows become legacy records: the library row covered by an activity row (same loop, ended within 3 s) is one run and the activity row wins; saved and still-running rows are skipped; the goal and reason text are not kept; a legacy cost is a display number of unknown currency, never measured money.",
     "findings": [
       "analytics-10"
@@ -4871,7 +4871,7 @@
         "$contains": "c1,\"'=HYPERLINK(\"\"http://x\"\")\",1.0.0,"
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "CSV export: RFC 4180 quoting, and text a spreadsheet would run as a formula is prefixed with an apostrophe."
   },
   {
@@ -5263,7 +5263,7 @@
         "$absent": true
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A RunRecord: identity (loopId, version, semantic digest), a hash of the stable-JSON parameters instead of the parameters, limits, terminal state, usage with provenance, one row per step and per attempt (the failed attempt's spend included), experiment arm. Never the objective, outputs or parameters.",
     "findings": [
       "analytics-10"

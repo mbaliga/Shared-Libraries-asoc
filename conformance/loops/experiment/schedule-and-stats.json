@@ -2,7 +2,7 @@
   {
     "id": "experiment/seeded-schedule-is-reproducible",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "Arm order per round: arms sorted by id, Fisher-Yates driven by mulberry32(seed + round - 1). Pinned so every surface reproduces it.",
     "input": {
@@ -59,7 +59,7 @@
   {
     "id": "experiment/wilson-4-of-4",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "input": {
       "op": "interval",
@@ -78,7 +78,7 @@
   {
     "id": "experiment/wilson-0-of-0",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "input": {
       "op": "interval",
@@ -97,7 +97,7 @@
   {
     "id": "experiment/wilson-3-of-10",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "input": {
       "op": "interval",
@@ -116,7 +116,7 @@
   {
     "id": "experiment/mean-t-interval",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "mean 2, sd 1, t(2) = 4.303: 2 +- 2.484338.",
     "input": {
@@ -137,7 +137,7 @@
   {
     "id": "experiment/mean-one-observation-unbounded",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "input": {
       "op": "interval",
@@ -155,7 +155,7 @@
   {
     "id": "experiment/percentile-nearest-rank",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "input": {
       "op": "interval",

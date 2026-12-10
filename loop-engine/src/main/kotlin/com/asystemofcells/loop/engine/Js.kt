@@ -146,32 +146,70 @@ object Js {
     }
 
     /** `JSON.stringify(v)` (no indentation); undefined members are skipped, an undefined array item is `null`. */
-    fun stringify(v: Any?): String = StringBuilder().also { write(it, v) }.toString()
+    fun stringify(v: Any?): String = StringBuilder().also { write(it, v, null, "") }.toString()
 
-    private fun write(sb: StringBuilder, v: Any?) {
+    /** `JSON.stringify(v, null, indent)`. */
+    fun stringifyPretty(v: Any?, indent: Int = 2): String = StringBuilder().also { write(it, v, " ".repeat(indent), "") }.toString()
+
+    /** JSON.stringify's string quoting (well-formed: a lone surrogate is written as a \\uXXXX escape). */
+    fun quote(s: String): String {
+        val sb = StringBuilder(s.length + 2)
+        sb.append('"')
+        var i = 0
+        while (i < s.length) {
+            val c = s[i]
+            when {
+                c == '"' -> sb.append("\\\"")
+                c == '\\' -> sb.append("\\\\")
+                c == '\b' -> sb.append("\\b")
+                c == '\u000C' -> sb.append("\\f")
+                c == '\n' -> sb.append("\\n")
+                c == '\r' -> sb.append("\\r")
+                c == '\t' -> sb.append("\\t")
+                c < ' ' -> sb.append("\\u").append(c.code.toString(16).padStart(4, '0'))
+                c.isHighSurrogate() && i + 1 < s.length && s[i + 1].isLowSurrogate() -> { sb.append(c).append(s[i + 1]); i++ }
+                c.isSurrogate() -> sb.append("\\u").append(c.code.toString(16).padStart(4, '0'))
+                else -> sb.append(c)
+            }
+            i++
+        }
+        return sb.append('"').toString()
+    }
+
+    private fun write(sb: StringBuilder, v: Any?, gap: String?, ind: String) {
         when (v) {
             null, Undefined -> sb.append("null")
             is Boolean -> sb.append(v)
-            is String -> sb.append(MiniJson.quote(v))
+            is String -> sb.append(quote(v))
             is Number -> v.toDouble().let { if (it.isNaN() || it.isInfinite()) sb.append("null") else sb.append(numberToString(it)) }
             is Map<*, *> -> {
+                val entries = v.entries.filter { it.value !== Undefined }
+                if (entries.isEmpty()) { sb.append("{}"); return }
+                val inner = if (gap != null) ind + gap else ind
                 sb.append('{')
-                var first = true
-                for ((k, x) in v) {
-                    if (x === Undefined) continue
-                    if (!first) sb.append(',')
-                    first = false
-                    sb.append(MiniJson.quote(k.toString())).append(':')
-                    write(sb, x)
+                entries.forEachIndexed { k, (key, x) ->
+                    if (k > 0) sb.append(',')
+                    if (gap != null) sb.append('\n').append(inner)
+                    sb.append(quote(key.toString())).append(':')
+                    if (gap != null) sb.append(' ')
+                    write(sb, x, gap, inner)
                 }
+                if (gap != null) sb.append('\n').append(ind)
                 sb.append('}')
             }
             is List<*> -> {
+                if (v.isEmpty()) { sb.append("[]"); return }
+                val inner = if (gap != null) ind + gap else ind
                 sb.append('[')
-                v.forEachIndexed { i, x -> if (i > 0) sb.append(','); write(sb, x) }
+                v.forEachIndexed { k, x ->
+                    if (k > 0) sb.append(',')
+                    if (gap != null) sb.append('\n').append(inner)
+                    write(sb, x, gap, inner)
+                }
+                if (gap != null) sb.append('\n').append(ind)
                 sb.append(']')
             }
-            else -> sb.append(MiniJson.quote(v.toString()))
+            else -> sb.append(quote(v.toString()))
         }
     }
 }
