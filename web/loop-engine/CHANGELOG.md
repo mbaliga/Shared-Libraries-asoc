@@ -14,6 +14,33 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` or a removed vector id is a
 major bump (other repositories cite vector ids), added vectors are a minor bump.
 
+## Unreleased (wave-2 fix A: money and runtime)
+
+**Needs a major bump** (the integrator sets the numbers): the orchestrator's D2 rounding ruling changes two existing
+`expected` values (`ledger/explicit-price-is-an-estimate-not-measured`, `ledger/placeholder-price-is-flagged-and-never-measured`:
+`estCostMinor` 15 -> 16) and the result of `moneyMinor`. No export was removed or renamed; vectors were added.
+
+- **Rounding (D2 ruling).** Money accumulates exactly in micro-minor units and is enforced and reported as the ceiling
+  in minor units (run meter, branch shares, experiment pool, ledger total). `moneyMinor` is the ceiling of the exact
+  price (it floored each direction). A priced StepCost carries `micro`; Money may carry `microMinor`. New exports in
+  `budget.js`: `MICRO_PER_MINOR`, `microToMinor`, `costMicroOf`, `toMicroMinor`, `moneyBudgetConflict`; in `pricing.js`:
+  `rateMicroPerToken`, `moneyMicro`. `GraphRunResult.totalCostMicro` and `usage.costMicroMinor` give the exact amount.
+- **Subloops.** A child's usage charged to the parent is its usage meter (every attempt), not its completed steps
+  (review MAJOR 1). A subloop attempt that reported nothing is `not-measured` (review MAJOR 2).
+- **What-if.** `replayWhatIf` replays every recorded attempt, failed and retried ones with their spend (review MAJOR 3).
+- **Experiments.** A `BOUNDED_SUBLOOP` node can bill: it is estimated from the given estimates or refused at
+  pre-flight, never reserved at 0 (review MINOR 1).
+- **Forks.** `usage.overshoot` reports how far a run went past a limit; at a fork it is bounded by one in-flight step
+  per running branch (review MINOR 2).
+- **Money fields.** Conflicting `amount` and `amountMinor`: the stricter cap wins and validation reports
+  `LOOP-BUDGET-003` (WARNING, proposed v1.1; `PROPOSED_RULES` in `validate.js`) (review MINOR 3). A fractional legacy
+  `cost.amount` fails PREFLIGHT with `VALIDATION_FAILURE` (review MINOR 4).
+- **Rounds.** `budgets.rounds` is counted per token (review MINOR 5; the rule is in `docs/loop-engine/DECISIONS.md` D2).
+- **Corpus.** New vectors `budget/w2fix-*` (13), `validate/w2fix-*` (2), `experiment/w2fix-*` (4, JS only). Scripted
+  runs accept `options.pricingBook` and observe `usageOvershoot`, `usageTokens` and `usageRounds` (both surfaces).
+- **Kotlin.** The same changes in `Budget.kt`, `Pricing.kt` (`ModelPricing` rates are `Double`, with the `Long`
+  constructor kept), `UsageMeter.kt`, `GraphRunner.kt`, `Subloop.kt`, `Ledger.kt`, `LoopRunDriver.kt` and `Validate.kt`.
+
 ## 1.2.0
 
 Wave 2 of the loop-engine programme (`docs/loop-engine/PLAN.md`), with the owner decisions D1-D10 approved on

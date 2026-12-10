@@ -45,7 +45,9 @@ test('an on-device step never carries a cost even when the model would otherwise
 test('a cloud step prices through the same PricingBook path a chat turn uses', () => {
   const book = new PricingBook().with('cloud:claude-x', { centsPer1kInput: 300, centsPer1kOutput: 1500 });
   const e = entries(result(), { pricingBook: book, resolveTokenizerId: (id) => (id === 'claude' ? 'cloud:claude-x' : id) });
-  assert.equal(e[1].estCostMinor, 15); // 22*300/1000 (=6) + 6*1500/1000 (=9)
+  // D2 rounding ruling (2026-12-09): the ceiling of the exact price, 22*300/1000 (6.6) + 6*1500/1000 (9) = 15.6 -> 16
+  // (was 15 under the per-direction floor, which under-counted)
+  assert.equal(e[1].estCostMinor, 16);
   assert.equal(e[0].estCostMinor, 0);
 });
 
@@ -54,7 +56,7 @@ const nullModel = () => { const r = result(); r.steps = r.steps.map((s) => ({ ..
 test('a default-model step (null) prices via the run cloud fallback model, not on-device', () => {
   const book = new PricingBook().withFallback({ centsPer1kInput: 300, centsPer1kOutput: 1500 });
   const e = entries(nullModel(), { pricingBook: book, resolveTokenizerId: (id) => id ?? 'cloud:run-fallback' });
-  assert.equal(e[1].estCostMinor, 15); assert.equal(e[0].estCostMinor, 0);
+  assert.equal(e[1].estCostMinor, 16); assert.equal(e[0].estCostMinor, 0); // 15.6 rounded up (D2 rounding ruling; was 15)
 });
 
 test('a default-model step still prices zero when the run fallback is genuinely on-device', () => {
@@ -101,7 +103,8 @@ test('a real run: an engine-silent step stays estimated with zero cost, a counte
   const e = toLedgerEntries(res, nodes, { loopId: 'loop-9', runId: 'run-2', timestampMillis: 5000, pricingBook: book, resolveTokenizerId: (id) => (id === 'claude' ? 'cloud:claude-x' : id) });
   const se = e.find((x) => x.model === 'local-gguf'), ce = e.find((x) => x.model === 'claude');
   assert.deepEqual([se.tier, se.estimated, se.inputTokens, se.outputTokens, se.estCostMinor], ['ON_DEVICE', true, 0, 0, 0]);
-  assert.deepEqual([ce.tier, ce.estimated, ce.inputTokens, ce.outputTokens, ce.estCostMinor], ['CLOUD', false, 22, 6, 15]);
+  // 15.6 minor rounded up (D2 rounding ruling, 2026-12-09; was 15 under the per-direction floor)
+  assert.deepEqual([ce.tier, ce.estimated, ce.inputTokens, ce.outputTokens, ce.estCostMinor], ['CLOUD', false, 22, 6, 16]);
 });
 
 test('RunLedger is append-only: entries are frozen copies and there is no mutating API', () => {

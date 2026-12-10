@@ -8,12 +8,14 @@
                   actions apply, and `runState` is the §9 state the runner's stop maps to, see RUNNER_STOP_STATE)
      definition   LoopDefinition v2
      objective    string (default 'go')
-     options      { params, budget, hardCap, resolveBinding, resolveAuthority, onStepThrows, tiers, toolPlan }
+     options      { params, budget, hardCap, resolveBinding, resolveAuthority, onStepThrows, tiers, toolPlan, pricingBook }
                   resolveBinding/resolveAuthority: 'never' = a promise that never settles, true/false = that answer;
                   onStepThrows: true = an onStep hook that throws (a buggy host observer);
                   tiers: { key: 'cloud' | 'on-device' } = the host's tier binding (options.tierOf), key resolved like an
                   executor key (nodeId, capabilityId, slotId, category); WP-13: an on-device node costs zero;
                   toolPlan: the WP-17b egress preflight, see toolPlanFrom;
+                  pricingBook: { entries: { model: {centsPer1kInput, centsPer1kOutput} }, fallback?, currency? } = the
+                  run's PricingBook (explicit rates that price reported provider usage);
                   with any `abortSignal` action an AbortSignal is passed as options.signal
      driver       { cancelGraceMs }
      subloops     { ref: LoopDefinition | { definition, packageDigest } | 'SELF' }   offered to the engine as
@@ -36,10 +38,12 @@
      WP-13 money: detail (terminal reason detail), totalCostMinor, currency, costUnknown (reason | null), usageCost
      (LoopRun.usage.cost), ledgerMeasuredMinor (sum of measuredCostMinor over toLedgerEntries rows) and ledgerAgrees
      (the runner's total equals the ledger's measured sum: checked for every scripted vector by the kind handlers);
+     usageOvershoot (LoopRun.usage.overshoot / GraphRunResult.usage.overshoot: how far the run went past a limit),
+     usageTokens (the usage meter's tokensIn + tokensOut over every attempt, or null), usageRounds;
      with input.observeLedger, ledger: the rows (model, provider, tier, inputTokens, outputTokens, estCostMinor,
      measuredCostMinor, costSource, status). */
 
-import { LoopRunDriver, GraphRunner, replayRun, toLedgerEntries, toTreeNodes, measuredTotalMinor } from '../../index.js';
+import { LoopRunDriver, GraphRunner, replayRun, toLedgerEntries, toTreeNodes, measuredTotalMinor, PricingBook } from '../../index.js';
 import { match as genericMatch } from './match.js';
 
 /** Ledger rows of a run result plus the invariant "runner total = ledger measured sum" (WP-13 acceptance). */
@@ -109,6 +113,7 @@ export async function runScenario(input) {
   if (o.onStepThrows) opts.onStep = () => { throw new Error('scripted onStep failure'); };
   if (o.tiers) opts.tierOf = tierOfFrom(o.tiers);
   if (o.toolPlan) opts.toolPlan = toolPlanFrom(o.toolPlan);
+  if (o.pricingBook) opts.pricingBook = bookFrom(o.pricingBook);
   for (const k of Object.keys(opts)) if (opts[k] === undefined) delete opts[k];
   if ((input.actions || []).some((x) => x.do === 'abortSignal')) opts.signal = ac.signal;
   if (input.subloops) opts.resolveSubloop = async (ref) => (input.subloops[ref] === 'SELF' ? input.definition : input.subloops[ref] ?? null);
@@ -160,6 +165,7 @@ export async function runScenario(input) {
     callsAfterCancel: counters.callsAfterCancel,
     detail: run?.terminalReason?.detail ?? null, totalCostMinor: result?.totalCostMinor ?? null, currency: result?.currency ?? null,
     costUnknown: result?.costUnknown ?? null, usageCost: run?.usage?.cost ?? null,
+    usageOvershoot: run?.usage?.overshoot ?? null, usageTokens: usageTokens(result?.usage), usageRounds: run?.usage?.rounds ?? null,
   };
   if (result) {
     const lv = ledgerView(result);
@@ -196,6 +202,12 @@ export function toolPlanFrom(spec) {
   return { registry: tools, confirmation: spec.confirmation ?? null };
 }
 
+/** options.pricingBook -> a PricingBook. */
+export function bookFrom(b) { return new PricingBook(b.entries || {}, b.fallback || undefined, { currency: b.currency || 'USD' }); }
+
+/** The usage meter's token total over every attempt (null when nothing was counted). */
+function usageTokens(u) { return u && (u.tokensIn != null || u.tokensOut != null) ? (u.tokensIn ?? 0) + (u.tokensOut ?? 0) : null; }
+
 /** options.tiers -> tierOf(node), keys resolved like executor keys. */
 export function tierOfFrom(tiers) {
   return (node) => {
@@ -215,7 +227,7 @@ async function runRunner(input, executors, counters, o, markCancel) {
   let res = null; let rejected = null;
   try {
     res = await Promise.race([
-      runner.run(input.definition, input.objective ?? 'go', { params: o.params || {}, budget: o.budget || null, hardCap: o.hardCap ?? 24, signal: ac.signal, tierOf: o.tiers ? tierOfFrom(o.tiers) : null }),
+      runner.run(input.definition, input.objective ?? 'go', { params: o.params || {}, budget: o.budget || null, hardCap: o.hardCap ?? 24, signal: ac.signal, tierOf: o.tiers ? tierOfFrom(o.tiers) : null, pricingBook: o.pricingBook ? bookFrom(o.pricingBook) : null }),
       sleep(input.settleMs ?? 2000).then(() => null),
     ]);
   } catch (e) { rejected = String(e && e.message || e); }
@@ -231,6 +243,7 @@ async function runRunner(input, executors, counters, o, markCancel) {
     callsAfterCancel: counters.callsAfterCancel,
     detail: res?.stop?.detail ?? null, totalCostMinor: res?.totalCostMinor ?? null, totalCost: res?.totalCost ?? null, currency: res?.currency ?? null,
     costUnknown: res?.costUnknown ?? null, usageCost: res?.usage?.cost ?? null,
+    usageOvershoot: res?.usage?.overshoot ?? null, usageTokens: usageTokens(res?.usage), usageRounds: res?.usage?.rounds ?? null,
   };
   if (res) {
     const lv = ledgerView(res);

@@ -38,10 +38,13 @@ class UsageMeter(
     data class Exhausted(val dimension: String, val detail: String? = null, val costUnknown: Boolean = false, val pool: Boolean = false, val branch: String? = null)
 
     var tokensIn = 0L; var tokensOut = 0L; var tokensCounted = false
-    var costMinor = 0L; var unknownCost: String? = null; var unknownCostCount = 0
+    /** Known spend, exact, in micro-minor units; [costMinor] is its ceiling (D2 rounding ruling). */
+    var costMicro = 0L; var unknownCost: String? = null; var unknownCostCount = 0
+    val costMinor: Long get() = Budget.microToMinor(costMicro)
     var toolCalls = 0L; var rounds = 1L; var attempts = 0L
     val poolErrors = ArrayList<String>()
     private val tierSplit = linkedMapOf("cloud" to blank(), "on-device" to blank(), "unknown" to blank())
+    private val tierMicro = linkedMapOf("cloud" to 0L, "on-device" to 0L, "unknown" to 0L)
     private fun blank() = linkedMapOf<String, Long>("attempts" to 0, "tokensIn" to 0, "tokensOut" to 0, "costMinor" to 0, "unknownCostAttempts" to 0)
 
     val tokens: Long get() = tokensIn + tokensOut
@@ -52,11 +55,15 @@ class UsageMeter(
         if (c.tokensOut != null) { tokensOut += c.tokensOut; tokensCounted = true }
         toolCalls += c.toolCalls
         val st = c.cost.state
-        if (st == "priced") costMinor += c.cost.minor ?: 0
-        else if (st == "unknown" || st == "not-measured") { unknownCostCount++; if (unknownCost == null) unknownCost = c.cost.reason ?: "cost unknown" }
-        val t = tierSplit[if (c.tier == "cloud" || c.tier == "on-device") c.tier else "unknown"]!!
+        if (st == "priced") {
+            costMicro += Budget.costMicroOf(c.cost)
+            // beyond 2^53 micro-minor units the JS surface can no longer count exactly: fail closed on both surfaces
+            if (costMicro > Budget.MAX_SAFE_INTEGER) { unknownCostCount++; if (unknownCost == null) unknownCost = "spend too large to count exactly" }
+        } else if (st == "unknown" || st == "not-measured") { unknownCostCount++; if (unknownCost == null) unknownCost = c.cost.reason ?: "cost unknown" }
+        val tk = if (c.tier == "cloud" || c.tier == "on-device") c.tier else "unknown"
+        val t = tierSplit[tk]!!
         t["attempts"] = t["attempts"]!! + 1; t["tokensIn"] = t["tokensIn"]!! + (c.tokensIn ?: 0); t["tokensOut"] = t["tokensOut"]!! + (c.tokensOut ?: 0)
-        if (st == "priced") t["costMinor"] = t["costMinor"]!! + (c.cost.minor ?: 0)
+        if (st == "priced") { tierMicro[tk] = tierMicro[tk]!! + Budget.costMicroOf(c.cost); t["costMinor"] = Budget.microToMinor(tierMicro[tk]!!) }
         if (st == "unknown" || st == "not-measured") t["unknownCostAttempts"] = t["unknownCostAttempts"]!! + 1
         if (pool != null) {
             try {
@@ -126,14 +133,24 @@ class UsageMeter(
         return null
     }
 
+    /** How far the run went past a limit (steps, tokens, cost, toolCalls); empty when within every one (budget.js overshoot). */
+    fun overshoot(): List<Map<String, Any?>> {
+        val out = ArrayList<Map<String, Any?>>()
+        for ((dim, lim, used) in listOf(Triple("steps", limits.steps, stepCount()), Triple("tokens", limits.tokens, tokens), Triple("cost", limits.cost, costMinor), Triple("toolCalls", limits.toolCalls, toolCalls))) {
+            if (lim != null && used > lim) out.add(linkedMapOf("dimension" to dim, "limit" to lim, "used" to used, "by" to used - lim))
+        }
+        return out
+    }
+
     fun summary(): Map<String, Any?> {
         val cur = limits.currency
         val known = linkedMapOf<String, Any?>("amountMinor" to costMinor, "currency" to cur)
         return linkedMapOf(
             "tokensIn" to (if (tokensCounted) tokensIn else null), "tokensOut" to (if (tokensCounted) tokensOut else null),
             "cost" to (if (unknownCost == null) known else linkedMapOf("unknown" to true, "reason" to unknownCost, "atLeast" to known)),
+            "costMicroMinor" to costMicro,
             "toolCalls" to toolCalls, "steps" to stepCount(), "attempts" to attempts, "rounds" to rounds,
-            "tierSplit" to tierSplit.mapValues { LinkedHashMap(it.value) },
+            "tierSplit" to tierSplit.mapValues { LinkedHashMap(it.value) }, "overshoot" to overshoot(),
         )
     }
 }

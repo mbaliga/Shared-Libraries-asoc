@@ -119,10 +119,12 @@ object Subloop {
         return state
     }
 
+    /** The child's totals over EVERY attempt (its usage meter: failed and retried attempts included), not only its
+     *  completed steps; money carries the exact micro-minor amount (subloop.js childUsage). */
     fun childUsage(result: GraphRunner.Result): Map<String, Any?> {
         val u = LinkedHashMap<String, Any?>()
-        result.totalTokensIn?.let { u["tokensIn"] = it }
-        result.totalTokensOut?.let { u["tokensOut"] = it }
+        ((result.usage["tokensIn"] as? Number)?.toLong() ?: result.totalTokensIn)?.let { u["tokensIn"] = it }
+        ((result.usage["tokensOut"] as? Number)?.toLong() ?: result.totalTokensOut)?.let { u["tokensOut"] = it }
         u["toolCalls"] = result.toolCalls
         @Suppress("UNCHECKED_CAST")
         val split = result.usage["tierSplit"] as? Map<String, Map<String, Long>>
@@ -132,7 +134,7 @@ object Subloop {
         }
         if (result.costUnknown != null) u["costUnknown"] = "subloop cost unknown: ${result.costUnknown}"
         else if (result.totalCostMinor > 0) {
-            if (result.currency != null) u["cost"] = linkedMapOf("amountMinor" to result.totalCostMinor, "currency" to result.currency)
+            if (result.currency != null) u["cost"] = linkedMapOf("amountMinor" to result.totalCostMinor, "currency" to result.currency, "microMinor" to result.totalCostMicro)
             else u["costUnknown"] = "subloop spent money with no currency"
         }
         return u

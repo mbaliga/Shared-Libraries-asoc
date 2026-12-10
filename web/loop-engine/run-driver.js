@@ -16,6 +16,7 @@ import { validateDefinition, evaluateVerification } from './validate.js';
 import { semanticDigest } from './digest.js';
 import { isSubloopNode } from './subloop.js';
 import * as Params from './params.js';
+import { costMicroOf } from './budget.js';
 import { planRun, preflightEgress, callTimeGaps, isToolNode, EGRESS_NOT_CONFIRMED } from './egress.js';
 
 const iso = (ms) => new Date(ms).toISOString();
@@ -277,13 +278,17 @@ export class LoopRunDriver {
       };
 
       try {
-        digest = await semanticDigest(def);
+        // a definition the canonicalizer refuses (a legacy fractional cost.amount, LOOP-PKG-003) is a validation
+        // failure of that definition, reported at preflight, not an internal error (review MINOR 4)
+        let digestProblem = null;
+        try { digest = await semanticDigest(def); } catch (e) { if (e?.name !== 'CanonicalizationError') throw e; digestProblem = e.message; }
         enter('CREATED', 'Run initiated.');
         enter('PREFLIGHT', 'Preflight: static validation, budget declaration, parameters, executors.');
 
         // --- preflight
         const report = validateDefinition(def);
         const problems = [];
+        if (digestProblem && !report.findings.some((f) => f.severity === 'ERROR' && digestProblem.startsWith(`${f.code}:`))) problems.push(digestProblem);
         if (!report.valid) problems.push(...report.findings.filter((f) => f.severity === 'ERROR').map((f) => `${f.code}: ${f.message}`));
         const missing = Params.missing(def, objective, params);
         if (missing.length) problems.push(`Missing params: ${missing.join(', ')}`);
@@ -424,6 +429,7 @@ function makeRecording(digest, opts, objective, result, recorder, decisions = []
       nodeId: s.nodeId, output: s.output, tokensIn: s.tokensIn, tokensOut: s.tokensOut, cost: s.cost, toolCalls: s.toolCalls, estimated: s.estimated, durationMs: s.durationMs,
       // WP-13: enough to reproduce the step's money outcome on replay (tier, measured Money or unknown)
       tier: s.tier ?? null, costState: s.costState ?? null, costMinor: s.costMinor ?? null, currency: s.currency ?? null, costSource: s.costSource ?? null,
+      ...(Number.isSafeInteger(s.costMicro) ? { costMicro: s.costMicro } : {}),
     })),
     gateways: recorder.recorded, stoppedBecause: result?.stoppedBecause ?? null,
     verifierResults: result?.verifierResults ?? {},
@@ -432,7 +438,7 @@ function makeRecording(digest, opts, objective, result, recorder, decisions = []
     // failed, stopped or cancelled run replays to the same end. Absent in older recordings, which replay as before.
     attempts: (result?.attempts || []).map((a) => ({
       nodeId: a.nodeId, attemptNumber: a.attemptNumber, outcome: a.outcome, error: a.error ?? null, endedBy: a.endedBy ?? null, settled: a.settled !== false,
-      usage: a.charge ? { tokensIn: a.charge.tokensIn, tokensOut: a.charge.tokensOut, toolCalls: a.charge.toolCalls, tier: a.charge.tier ?? null, costState: a.charge.cost?.state ?? null, costMinor: a.charge.cost?.minor ?? null, currency: result?.currency ?? null } : null,
+      usage: a.charge ? { tokensIn: a.charge.tokensIn, tokensOut: a.charge.tokensOut, toolCalls: a.charge.toolCalls, tier: a.charge.tier ?? null, costState: a.charge.cost?.state ?? null, costMinor: a.charge.cost?.minor ?? null, ...(a.charge.cost?.state === 'priced' ? { costMicro: costMicroOf(a.charge.cost) } : {}), currency: result?.currency ?? null } : null,
     })),
     decisions: decisions.map((d) => ({ ...d })),
     stop: { kind: stop.kind ?? null, reason: stop.reason ?? null, dimension: stop.dimension ?? null, nodeId: stop.nodeId ?? null, state: stop.state ?? null, hook: stop.hook ?? null, message: stop.message ?? null },
@@ -465,7 +471,10 @@ function rebuildError(rec) {
  */
 function makeReplayControl(recording, { cancel }) {
   const attempts = Array.isArray(recording.attempts) ? recording.attempts : null;
-  const stop = recording.stop || {};
+  // what-if (replayWhatIf, WP-15): every recorded attempt (failed and retried ones included) replays with its spend, but
+  // the recorded stop does not: the budget being asked about decides where the run ends, on the replay's virtual clock
+  const whatIf = recording.whatIf === true;
+  const stop = whatIf ? {} : recording.stop || {};
   const wallAc = new AbortController();
   const kind = stop.kind === 'budget' && stop.dimension === 'wall' ? 'wall' : stop.kind === 'cancelled' ? 'cancel' : null;
   let fired = false;
@@ -484,7 +493,7 @@ function makeReplayControl(recording, { cancel }) {
   for (const a of attempts || []) if (a.usage) onDevice.set(a.nodeId, (onDevice.get(a.nodeId) ?? true) && a.usage.tier === 'on-device');
   for (const s of recording.steps || []) if (s.tier) onDevice.set(s.nodeId, (onDevice.get(s.nodeId) ?? true) && s.tier === 'on-device');
   return {
-    attempts, wallSignal: attempts ? wallAc.signal : null,
+    attempts, whatIf, wallSignal: attempts && !whatIf ? wallAc.signal : null,
     started() { if (attempts && total === 0) trigger(); },
     next(nodeId) {
       if (!attempts) return null;
@@ -507,7 +516,11 @@ function makeReplayControl(recording, { cancel }) {
     async onDecision(request) {
       const d = decisions.shift();
       if (!d || d.nodeId !== request.nodeId) return 'fail';
-      if (d.action === 'stopped' || d.action === 'cancelled') { trigger(); return new Promise(() => {}); }
+      if (d.action === 'stopped' || d.action === 'cancelled') {
+        // what-if: the recorded run was stopped while this decision was open; nobody answered it, so the run fails here
+        if (whatIf) return 'fail';
+        trigger(); return new Promise(() => {});
+      }
       return d.action;
     },
     tierOf: (node) => (onDevice.get(node.nodeId) ? 'on-device' : null),
@@ -546,6 +559,8 @@ function replayExecutors(def, recording, ctl) {
           return '';
         }
         if (a.usage) ctx.reportUsage(attemptReplayUsage(a.usage));
+        // what-if: an attempt the recorded stop cut off has no recorded end; the run would go on beyond the recording
+        if (a.endedBy && ctl.whatIf) throw diverged(node);
         if (a.endedBy) {
           // cut off by the wall clock or a cancel: wait for that stop (a settled attempt then ends, an unsettled one never does)
           ctl.cutOff();
@@ -570,7 +585,7 @@ function replayExecutors(def, recording, ctl) {
 function attemptReplayUsage(u) {
   const out = { tokensIn: u.tokensIn ?? undefined, tokensOut: u.tokensOut ?? undefined, toolCalls: u.toolCalls ?? undefined };
   if (u.tier) out.tier = u.tier;
-  if (u.costState === 'priced' && Number.isSafeInteger(u.costMinor) && u.currency) out.cost = { amountMinor: u.costMinor, currency: u.currency };
+  if (u.costState === 'priced' && Number.isSafeInteger(u.costMinor) && u.currency) out.cost = { amountMinor: u.costMinor, currency: u.currency, ...(Number.isSafeInteger(u.costMicro) ? { microMinor: u.costMicro } : {}) };
   else if (u.costState === 'unknown' || u.costState === 'not-measured') out.measured = false;
   return out;
 }
@@ -580,7 +595,7 @@ function attemptReplayUsage(u) {
 function replayUsage(s) {
   const u = { tokensIn: s.tokensIn ?? undefined, tokensOut: s.tokensOut ?? undefined, estimated: s.estimated };
   if (s.tier) u.tier = s.tier;
-  if (s.costState === 'priced' && Number.isSafeInteger(s.costMinor) && s.currency) u.cost = { amountMinor: s.costMinor, currency: s.currency };
+  if (s.costState === 'priced' && Number.isSafeInteger(s.costMinor) && s.currency) u.cost = { amountMinor: s.costMinor, currency: s.currency, ...(Number.isSafeInteger(s.costMicro) ? { microMinor: s.costMicro } : {}) };
   else if (s.costState == null && s.cost != null) u.cost = s.cost;
   else if (s.costState === 'unknown' || s.costState === 'not-measured') u.measured = false;
   return u;
@@ -590,14 +605,14 @@ function replayUsage(s) {
 function attemptUsage(c, currency) {
   return {
     tokensIn: c.tokensIn, tokensOut: c.tokensOut, toolCalls: c.toolCalls, tier: c.tier,
-    cost: c.cost.state === 'priced' ? { amountMinor: c.cost.minor, currency } : c.cost.state === 'free' ? { amountMinor: 0, currency } : { unknown: true, reason: c.cost.reason ?? null },
+    cost: c.cost.state === 'priced' ? { amountMinor: c.cost.minor, currency, ...(costMicroOf(c.cost) % 1_000_000 ? { microMinor: costMicroOf(c.cost) } : {}) } : c.cost.state === 'free' ? { amountMinor: 0, currency } : { unknown: true, reason: c.cost.reason ?? null },
   };
 }
 
 /** LoopRun.usage (additional property): run totals, cost as Money or { unknown, reason, atLeast }, and the tier split. */
 function runUsage(res) {
   const u = res.usage;
-  return { tokensIn: u.tokensIn, tokensOut: u.tokensOut, cost: u.cost, toolCalls: u.toolCalls, steps: u.steps, attempts: u.attempts, rounds: u.rounds, tierSplit: u.tierSplit };
+  return { tokensIn: u.tokensIn, tokensOut: u.tokensOut, cost: u.cost, costMicroMinor: u.costMicroMinor ?? null, toolCalls: u.toolCalls, steps: u.steps, attempts: u.attempts, rounds: u.rounds, tierSplit: u.tierSplit, overshoot: u.overshoot ?? [] };
 }
 
 export { effectiveLimits };

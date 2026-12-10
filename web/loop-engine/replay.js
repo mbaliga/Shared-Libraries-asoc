@@ -85,7 +85,8 @@ function usageDrift(i, r, p) {
  * wouldStopAt is the index of the recorded step at which the run stops: phase 'before-step' (that step would never be
  * dispatched) or 'after-step' (it ran and overran the budget). beyondRecording: the budget is looser than whatever
  * ended the recorded run, so the run would go on past what was recorded (what happens next is unknown).
- * Spend counts recorded steps; failed attempts are not in a recording. A changed definition, or a replay that departs
+ * Spend counts every recorded attempt, failed and retried ones included (a recording made before runtime-12 has no
+ * attempts and counts its steps only), so the answer equals what the live run would have charged. A changed definition, or a replay that departs
  * from the recording before the budget stops it, still throws ReplayDivergenceError.
  */
 export async function replayWhatIf(def, recording, { budget = null, hardCap = 24 } = {}) {
@@ -96,9 +97,10 @@ export async function replayWhatIf(def, recording, { budget = null, hardCap = 24
   const rec = recording.steps || [];
   const drv = new LoopRunDriver({ now: () => clock, idGenerator: () => 'run_whatif' });
   const out = await drv.execute(def, recording.objective, {
-    // a what-if replays the recorded steps under the new budget on the virtual clock: the recorded stop (WP-16
-    // attempts, decisions, stop) is not replayed, or it would override the very budget being asked about
-    params: recording.params, budget, hardCap, replay: { ...recording, attempts: undefined, decisions: undefined, stop: undefined },
+    // a what-if replays every recorded attempt (failed and retried ones with their spend, review MAJOR 3) and the
+    // recorded decisions under the new budget on the virtual clock; the recorded stop is not replayed (whatIf), or it
+    // would override the very budget being asked about
+    params: recording.params, budget, hardCap, replay: { ...recording, stop: undefined, whatIf: true },
     onStep: (step) => { const ms = rec[step.index]?.durationMs; clock += Number.isFinite(ms) && ms > 0 ? ms : 0; },
   });
   const res = out.result;
