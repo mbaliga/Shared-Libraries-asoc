@@ -26,7 +26,10 @@ object Library {
         fun toJson(): Map<String, Any?> = linkedMapOf("name" to name, "stage" to stage, "errors" to errors, "code" to code, "findings" to findings, "compat" to compat)
     }
 
-    class Candidate(val def: Map<String, Any?>, val identity: Identity, val compat: Map<String, Any?>?, val status: String)
+    class Candidate(
+        val def: Map<String, Any?>, val identity: Identity, val compat: Map<String, Any?>?, val status: String,
+        val validation: Map<String, Any?> = emptyMap(), val scan: Map<String, Any?>? = null, val sourceDigest: Map<String, Any?>? = null, val warnings: List<String> = emptyList(),
+    )
 
     class ImportResult(
         val loops: List<Map<String, Any?>>,
@@ -80,7 +83,7 @@ object Library {
 
     private fun clone(v: Any?): Any? = MiniJson.parse(Js.stringify(v))
 
-    private class LoopFile(val list: List<Any?>, val warnings: List<PackageScan.Finding>, val fatal: Rejected?)
+    private class LoopFile(val list: List<Any?>, val warnings: List<PackageScan.Finding>, val fatal: Rejected?, val patternsVersion: String? = null, val sourceDigest: Map<String, Any?>? = null)
 
     private fun readLoopFile(input: Any?, limits: PackageScan.Limits): LoopFile {
         fun fail(stage: String, errors: List<String>, findings: List<PackageScan.Finding> = emptyList()) = LoopFile(emptyList(), emptyList(), Rejected("file", stage, errors, findings = findings.map { it.toJson() }))
@@ -105,7 +108,7 @@ object Library {
             j is Map<*, *> && j["loops"] is List<*> -> j["loops"] as List<*>
             else -> listOf(j)
         }
-        return LoopFile(list, scan.findings.filter { it.severity != "ERROR" }, null)
+        return LoopFile(list, scan.findings.filter { it.severity != "ERROR" }, null, scan.patternsVersion, integrityOfText(if (input is String) input else Js.stringify(input)))
     }
 
     /**
@@ -146,7 +149,10 @@ object Library {
             val status = identityStatus(id, installed)
             installed.add(Installed(id.loopId, id.semanticVersion, id.semanticDigest, "imported"))
             loops.add(def)
-            candidates.add(Candidate(def, id, compat, status))
+            candidates.add(Candidate(def, id, compat, status,
+                validation = linkedMapOf("rulesetVersion" to Validate.RULESET_VERSION, "findings" to findings.map { linkedMapOf("code" to it["code"], "severity" to it["severity"], "objectId" to it["objectId"]) }),
+                scan = linkedMapOf("patternsVersion" to file.patternsVersion, "warnings" to file.warnings.map { it.code }), sourceDigest = file.sourceDigest,
+                warnings = file.warnings.map { "${it.code}${if (it.path.isNotEmpty()) " at " + it.path else ""}" }))
         }
         return ImportResult(loops, rejected, already, candidates)
     }

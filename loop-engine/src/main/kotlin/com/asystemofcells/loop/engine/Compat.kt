@@ -306,4 +306,31 @@ object Compat {
         if (r["phoneAuthoritative"] != true) report["preview"] = true
         return report
     }
+
+    /** The loop that would actually run on this app: optional nodes the app cannot run are removed and the wires through
+     *  them closed up (compat.js withoutUnavailable). Throws when a required node is missing. The original is untouched. */
+    @Suppress("UNCHECKED_CAST")
+    fun withoutUnavailable(def: Map<*, *>, report: Map<String, Any?>): MutableMap<String, Any?> {
+        val out = com.asystemofcells.loop.json.MiniJson.parse(Js.stringify(def)) as MutableMap<String, Any?>
+        val perNode = report["perNode"] as Map<*, *>
+        if (perNode.values.contains("missing")) throw IllegalStateException("a required step is not available in this app")
+        for ((id, st) in perNode) {
+            if (st != "degraded") continue
+            var edges = (out["edges"] as List<*>).map { it as MutableMap<String, Any?> }
+            val ins = edges.filter { s(it["toNodeId"]) == id }
+            val outs = edges.filter { s(it["fromNodeId"]) == id && s(it["toNodeId"]) != id }
+            edges = edges.filter { s(it["fromNodeId"]) != id && s(it["toNodeId"]) != id }.toMutableList()
+            val next = outs.firstOrNull()?.get("toNodeId")
+            for (g in list(out["gateways"]).map { it as MutableMap<String, Any?> }) {
+                for (o in list(g["outcomes"]).map { it as MutableMap<String, Any?> }) if (s(o["targetNodeId"]) == id && Js.truthy(next)) o["targetNodeId"] = next
+                (g["defaultOrTerminalFailurePath"] as? MutableMap<String, Any?>)?.let { d -> if (s(d["targetNodeId"]) == id && Js.truthy(next)) d["targetNodeId"] = next }
+            }
+            for (a in ins) for (b in outs.take(1)) edges.add(linkedMapOf("edgeId" to "${s(a["edgeId"])}-${s(b["edgeId"])}", "fromNodeId" to a["fromNodeId"], "toNodeId" to b["toNodeId"], "label" to a["label"], "gatewayId" to (a["gatewayId"]?.takeIf { Js.truthy(it) })))
+            out["edges"] = edges
+            out["nodes"] = list(out["nodes"]).filter { s(m(it, "nodeId")) != id }
+            val used = edges.mapNotNull { it["gatewayId"]?.takeIf { g -> Js.truthy(g) } }.toSet()
+            out["gateways"] = list(out["gateways"]).filter { m(it, "gatewayId") in used }
+        }
+        return out
+    }
 }
