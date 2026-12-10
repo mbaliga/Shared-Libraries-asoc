@@ -5,7 +5,7 @@ import com.asystemofcells.loop.json.MiniJson
 /**
  * A small JSON Schema (draft 2020-12 subset) validator, enough for the loop-definition.v2 and loop-run schemas.
  * Port of web/loop-engine/jsonschema.js: $ref (local), type, enum, const, required, properties, additionalProperties,
- * items, minItems, minLength, minimum, pattern, oneOf, anyOf, allOf, not, if/then/else, format date-time.
+ * items, minItems, maxItems, contains, minLength, minimum, pattern, oneOf, anyOf, allOf, not, if/then/else, format date-time.
  */
 object JsonSchema {
 
@@ -19,6 +19,11 @@ object JsonSchema {
 
     val loopDefinitionSchema: Map<*, *> by lazy { resource("loop-definition.v2.schema.json") as Map<*, *> }
     val loopRunSchema: Map<*, *> by lazy { resource("loop-run.schema.json") as Map<*, *> }
+    val loopCompatibilityReportSchema: Map<*, *> by lazy { resource("loop-compatibility-report.schema.json") as Map<*, *> }
+    val loopRunSummarySchema: Map<*, *> by lazy { resource("loop-run-summary.schema.json") as Map<*, *> }
+    val loopForkLineageSchema: Map<*, *> by lazy { resource("loop-fork-lineage.schema.json") as Map<*, *> }
+    val loopInstallationSchema: Map<*, *> by lazy { resource("loop-installation.schema.json") as Map<*, *> }
+    val experimentSchema: Map<*, *> by lazy { resource("loop-experiment.schema.json") as Map<*, *> }
 
     fun typeOf(v: Any?): String = when (v) {
         null, Js.Undefined -> "null"
@@ -80,7 +85,9 @@ object JsonSchema {
         }
         if (value is List<*>) {
             (schema["minItems"] as? Number)?.let { if (value.size < it.toDouble()) err("fewer than $it items", "minItems") }
+            (schema["maxItems"] as? Number)?.let { if (value.size > it.toDouble()) err("more than $it items", "maxItems") }
             schema["items"]?.let { items -> value.forEachIndexed { i, v -> walk(items, v, "$path/$i", errors, root) } }
+            if (schema.containsKey("contains") && value.none { validate(schema["contains"], it, root).isEmpty() }) err("contains no item of the required shape", "contains")
         }
         if (value is Map<*, *>) {
             for (r in (schema["required"] as? List<*>).orEmpty()) if (!value.containsKey(r)) err("missing required property '$r'", "required")

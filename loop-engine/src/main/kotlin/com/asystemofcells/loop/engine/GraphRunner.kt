@@ -123,6 +123,8 @@ class GraphRunner(
         val resolveSubloop: (suspend (String, Map<String, Any?>) -> Any?)? = null,
         val subloopDepth: Int = 0,
         val subloopDepthLimit: Int = Int.MAX_VALUE,
+        /** Replay only (runtime-12): aborts where the recorded run's wall clock stopped it; the live wall clock is then off. */
+        val replayWall: AbortSignal? = null,
     )
 
     /** One attempt record (LoopRun.nodeAttempts before serialization). */
@@ -130,6 +132,8 @@ class GraphRunner(
         val nodeId: String, val attemptNumber: Int, val startedAtMs: Long, val nodeCategory: Any?,
         var outcome: String? = null, var endedAtMs: Long? = null, val idempotencyKeyUsed: String?, val sideEffectClass: Any?,
         var dispatched: Boolean = true, var settled: Boolean = true, var charge: UsageMeter.Charge? = null,
+        /** 'cancel' | 'wall' when a stop cut the attempt off; the error it raised otherwise ([errorRecord]). */
+        var endedBy: String? = null, var error: Map<String, Any?>? = null,
     )
 
     /** The result of a run (GraphRunResult). [steps] are JSON-shaped maps. */
@@ -249,7 +253,7 @@ class GraphRunner(
         val resolver = o.resolveSubloop ?: resolveSubloop
         var limits = Budget.effectiveLimits(def, o.budget)
         if (limits.currency == null && book?.currency != null) limits = limits.copy(currency = book.currency)
-        val meter = UsageMeter(limits, o.budgetPool, now, runStart) { stepsDone + childSteps }
+        val meter = UsageMeter(if (o.replayWall != null) limits.copy(wallMs = null) else limits, o.budgetPool, now, runStart) { stepsDone + childSteps }
         val attemptCharges = ArrayList<UsageMeter.Charge>()
         val stepCharge = java.util.IdentityHashMap<Map<String, Any?>, UsageMeter.Charge>()
         var deprecationWarned = false
@@ -263,9 +267,11 @@ class GraphRunner(
         val scope = CoroutineScope(currentCoroutineContext()[ContinuationInterceptor]!! + SupervisorJob())
         fun late(hook: String, data: Map<String, Any?>) { try { o.emit("hook:late", linkedMapOf<String, Any?>("hook" to hook) + data) } catch (_: Throwable) { } }
         val wallSignal = AbortSignal()
-        val wallDeadline = limits.wallMs?.let { System.currentTimeMillis() + maxOf(0L, it - elapsed()) }
+        val replayWall = o.replayWall
+        val wallDeadline = if (replayWall == null) limits.wallMs?.let { System.currentTimeMillis() + maxOf(0L, it - elapsed()) } else null
         val wallJob: Job? = wallDeadline?.let { d -> scope.launch { delay(maxOf(0L, d - System.currentTimeMillis())); wallSignal.abort("wall") } }
-        fun wallExpired() = limits.wallMs != null && ((wallSignal.aborted && System.currentTimeMillis() >= wallDeadline!!) || elapsed() >= limits.wallMs!!)
+        if (replayWall != null) { if (replayWall.aborted) wallSignal.abort("wall") else replayWall.onAbort { wallSignal.abort("wall") } }
+        fun wallExpired() = if (replayWall != null) replayWall.aborted else limits.wallMs != null && ((wallSignal.aborted && System.currentTimeMillis() >= wallDeadline!!) || elapsed() >= limits.wallMs!!)
         fun safeEmit(type: String, data: Map<String, Any?>) {
             if (closed) { late("emit", mapOf("eventType" to type)); return }
             try { o.emit(type, data) } catch (e: Throwable) {
@@ -274,6 +280,8 @@ class GraphRunner(
             }
         }
         fun finish(st: Map<String, Any?>): Result {
+            // RunProgress v1 (WP-16): the runner's last event, whatever ended the run
+            safeEmit("run:finished", linkedMapOf("stoppedBecause" to st["reason"], "reachedEnd" to (st["kind"] == "end"), "stopKind" to st["kind"], "stepCount" to steps.size, "elapsedMs" to elapsed()))
             closed = true; wallJob?.cancel()
             val ins = steps.mapNotNull { (it["tokensIn"] as? Number)?.toLong() }
             val outs = steps.mapNotNull { (it["tokensOut"] as? Number)?.toLong() }
@@ -285,6 +293,7 @@ class GraphRunner(
             )
         }
 
+        safeEmit("run:started", linkedMapOf("objective" to objective, "nodeCount" to maps(def["nodes"]).size, "hardCap" to o.hardCap))
         val missing = Params.missing(def, objective, o.params)
         if (missing.isNotEmpty()) return finish(stop("params", "missing params: ${missing.joinToString(", ")}"))
         val resolvedObjective = Params.substitute(objective, o.params)
@@ -358,7 +367,7 @@ class GraphRunner(
             parent?.transcript ?: "Objective:\n$resolvedObjective\n", parent?.lastOutput ?: "", parent?.lastRole, ::runCancelled,
         ).also { if (parent != null) it.rounds = parent.rounds }
 
-        lateinit var walk: suspend (Token, Map<*, *>) -> Map<String, Any?>
+        lateinit var walk: suspend (Token, Map<*, *>, Any?) -> Map<String, Any?>
 
         suspend fun subloopExec(node: Map<*, *>, tok: Token, key: String?, input: Map<String, Any?>, actx: ExecContext): Any? {
             val childDepth = o.subloopDepth + 1
@@ -439,7 +448,10 @@ class GraphRunner(
                         if (forkSignal.aborted || tok.cancelled()) { results[i] = stop("cancelled", "cancelled", "notStarted" to true); continue }
                         val target = byId[b.pick!!.edge["toNodeId"]]
                         val r: Map<String, Any?> = if (target == null) stop("dead-end", "edge '${b.pick!!.edge["edgeId"]}' points at unknown node", "nodeId" to node["nodeId"])
-                        else try { walk(b, target) } catch (e: Throwable) {
+                        else try {
+                            safeEmit("edge", linkedMapOf("edgeId" to b.pick!!.edge["edgeId"], "fromNodeId" to node["nodeId"], "toNodeId" to target["nodeId"], "branch" to b.key))
+                            walk(b, target, b.pick!!.edge["edgeId"])
+                        } catch (e: Throwable) {
                             if (e is kotlinx.coroutines.CancellationException) throw e
                             stop("failure", "branch '${b.key}' failed: ${e.message}", "nodeId" to node["nodeId"], "state" to "FAILED_SAFE", "message" to e.message)
                         }
@@ -478,8 +490,9 @@ class GraphRunner(
             return mapOf("joinInput" to branches.map { linkedMapOf("branchId" to it.key, "label" to it.pick!!.outcome?.get("label"), "toNodeId" to it.pick!!.edge["toNodeId"], "output" to it.lastOutput, "role" to it.lastRole) })
         }
 
-        walk = walkFn@{ tok, start ->
+        walk = walkFn@{ tok, start, via ->
             var current: Map<*, *>? = start
+            var viaEdgeId: Any? = via
             while (current != null) {
                 ctl.checkpoint(tok)
                 if (tok.cancelled()) return@walkFn stop("cancelled", "cancelled")
@@ -489,7 +502,8 @@ class GraphRunner(
                 hops++
                 if (hops % YIELD_EVERY_HOPS == 0) { yieldTick(); if (tok.cancelled()) return@walkFn stop("cancelled", "cancelled") }
                 if (hops > maxVisits) return@walkFn stop("cap", "hit visit cap ($maxVisits node visits)", "dimension" to "visits", "nodeId" to nodeId)
-                if (nodeId !in terminals && limits.wallMs != null && elapsed() >= limits.wallMs!!) return@walkFn stop("budget", "budget:wall", "dimension" to "wall")
+                safeEmit("node:entered", linkedMapOf<String, Any?>("nodeId" to nodeId, "category" to node["category"], "viaEdgeId" to viaEdgeId, "start" to (nodeId == def["startNodeId"]), "terminal" to (nodeId in terminals)).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) })
+                if (nodeId !in terminals && (if (replayWall != null) replayWall.aborted else limits.wallMs != null && elapsed() >= limits.wallMs!!)) return@walkFn stop("budget", "budget:wall", "dimension" to "wall")
                 val config = node["config"] as? Map<*, *>
                 if (Js.truthy(config?.get("passthrough"))) {
                     visits[nodeId] = (visits[nodeId] ?: 0) + 1
@@ -520,7 +534,7 @@ class GraphRunner(
                         }
                         if (!ok) return@walkFn stop("policy", "policy: node '$nodeId' not authorised", "nodeId" to nodeId)
                     }
-                    safeEmit("node:started", linkedMapOf<String, Any?>("nodeId" to nodeId, "category" to node["category"], "stepIndex" to (if (tok.isRoot) steps.size else null), "round" to visits[nodeId], "role" to role).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) })
+                    safeEmit("node:started", linkedMapOf<String, Any?>("nodeId" to nodeId, "category" to node["category"], "stepIndex" to (if (tok.isRoot) steps.size else null), "round" to visits[nodeId], "role" to role, "model" to config?.get("model")).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) })
                     val waiting = node["category"] in WAITING
                     if (waiting) {
                         ctl.acquire(tok)
@@ -555,7 +569,7 @@ class GraphRunner(
                         val state = failureState(def, node, e, run.notDispatched)
                         val kind = if (state == "STOPPED_POLICY") "policy" else "failure"
                         val dimension = if (state == "STOPPED_BUDGET" && e is BudgetExhaustedError && e.dimension in Budget.BUDGET_DIMENSIONS) e.dimension else null
-                        safeEmit("node:failed", linkedMapOf<String, Any?>("nodeId" to nodeId, "message" to e.message, "state" to state).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) })
+                        safeEmit("node:failed", linkedMapOf<String, Any?>("nodeId" to nodeId, "stepIndex" to input["stepIndex"], "message" to e.message, "state" to state).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) })
                         return@walkFn stop(kind, "node failed: $nodeId: ${e.message}", "nodeId" to nodeId, "state" to state, "message" to (e.message ?: ""), "dimension" to dimension,
                             "dispatched" to !run.notDispatched, "settled" to run.settled, "subloopError" to (if (e is SubloopError) e.code else null))
                     }
@@ -646,6 +660,7 @@ class GraphRunner(
                     val ji = f["joinInput"] as List<Map<String, Any?>>
                     safeEmit("join", linkedMapOf<String, Any?>("nodeId" to join, "gatewayId" to gateway["gatewayId"], "branches" to ji.map { it["branchId"] }).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) })
                     tok.joinInput = ji
+                    viaEdgeId = null
                     current = byId[join]
                     continue
                 }
@@ -666,12 +681,14 @@ class GraphRunner(
                     if (limits.rounds != null && tok.rounds + 1 > limits.rounds!!) return@walkFn stop("budget", Budget.stopReasonFor("rounds"), "dimension" to "rounds", "nodeId" to nodeId, "edgeId" to picked.edge["edgeId"], "branch" to tok.key.ifEmpty { null })
                     tok.rounds++; meter.rounds = maxOf(meter.rounds, tok.rounds)
                 }
+                safeEmit("edge", linkedMapOf<String, Any?>("edgeId" to picked.edge["edgeId"], "fromNodeId" to nodeId, "toNodeId" to picked.edge["toNodeId"]).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) })
+                viaEdgeId = picked.edge["edgeId"]
                 current = byId[picked.edge["toNodeId"]] ?: return@walkFn stop("dead-end", "edge '${picked.edge["edgeId"]}' points at unknown node", "nodeId" to nodeId)
             }
             stop("dead-end", "no outgoing edge")
         }
 
-        return finish(walk(makeToken(null), startNode))
+        return finish(walk(makeToken(null), startNode, null))
     }
 
     /** Runs one node with timeout, retries and cancellation (graph-runner.js #attempt). */
@@ -714,7 +731,8 @@ class GraphRunner(
             var settled = false
             val race = CompletableDeferred<Race>()
             val ctx = ExecContext(attemptSignal, o.params, input["objective"] as String, node, visit, role, idemKey, n + 1, o.subloopDepth, tok.key.ifEmpty { null },
-                usageFn, remainingFn, outputs, emit, report(buf, rec), { info -> buf.subloop = info })
+                usageFn, remainingFn, outputs, emit, report(buf, rec), { info -> buf.subloop = info },
+                delta = { text -> if (!text.isNullOrEmpty()) emit("step:delta", linkedMapOf<String, Any?>("nodeId" to nodeId, "stepIndex" to input["stepIndex"], "text" to text).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) }) })
             val job = scope.launch {
                 try {
                     val v = exec.execute(node, input, ctx)
@@ -726,7 +744,10 @@ class GraphRunner(
             val timer = if (timeoutS != null && timeoutS > 0) scope.launch { delay((timeoutS * 1000).toLong()); race.complete(Race.Err(TimeoutError("node '$nodeId' timed out after ${Js.numberToString(timeoutS)}s"), true)) } else null
             val rmAbort = signal?.onAbort { race.complete(Race.Aborted) }
             val rmWall = wallSignal.onAbort { race.complete(Race.Wall) }
-            val r = race.await()
+            var r = race.await()
+            // replay (runtime-12): a recorded failure is re-raised as it ended live (timeout, unsettled)
+            var replayUnsettled = false
+            if (r is Race.Err && r.e is ReplayedAttemptError) { val x = r.e as ReplayedAttemptError; replayUnsettled = !x.settled; r = Race.Err(x.original, x.timeout) }
             timer?.cancel(); rmAbort?.invoke(); rmWall()
             suspend fun waitFor(ms: Long, s: AbortSignal?) {
                 if (settled) return
@@ -739,7 +760,7 @@ class GraphRunner(
             if (r is Race.Aborted || (r is Race.Err && isAbortError(r.e) && tok.cancelled())) {
                 if (!settled) waitFor(cancelGraceMs, null)
                 unlink?.invoke()
-                rec.outcome = "FAILED"; rec.endedAtMs = now(); rec.settled = settled
+                rec.outcome = "FAILED"; rec.endedAtMs = now(); rec.settled = settled; rec.endedBy = "cancel"
                 doCharge()
                 return AttemptRun(cancelled = true, settled = settled)
             }
@@ -747,7 +768,7 @@ class GraphRunner(
                 attemptSignal.abort("wall-clock budget exhausted")
                 if (!settled) waitFor(cancelGraceMs, null)
                 unlink?.invoke()
-                rec.outcome = "FAILED"; rec.endedAtMs = now(); rec.settled = settled
+                rec.outcome = "FAILED"; rec.endedAtMs = now(); rec.settled = settled; rec.endedBy = "wall"
                 doCharge()
                 return AttemptRun(wall = true, timedOut = false, settled = settled, message = "wall-clock budget ran out while '$nodeId' was in flight")
             }
@@ -762,7 +783,9 @@ class GraphRunner(
             if (r.timeout) attemptSignal.abort(r.e)
             waitFor(graceMs, stopSignal)
             unlink?.invoke()
+            if (replayUnsettled) settled = false
             rec.endedAtMs = now()
+            rec.error = errorRecord(r.e)
             rec.settled = settled
             val nd = (lastError as? LoopError)?.notDispatched == true
             rec.dispatched = !nd

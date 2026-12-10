@@ -54,9 +54,53 @@ open class LoopError(message: String, failureClass: String? = null, val code: St
     /** Settable, as JS executors set `e.failureClass` on any error. */
     var failureClass: String? = failureClass
     open val notDispatched: Boolean get() = false
+    /** The JavaScript error name this error carries in recordings (errorRecord). */
+    open val jsName: String get() = this::class.simpleName ?: "Error"
 }
-/** A generic executor failure with an optional failure class. */
-class ExecutorError(m: String, failureClass: String? = null) : LoopError(m, failureClass)
+/** A generic executor failure with an optional failure class (JS name 'Error' unless given). */
+class ExecutorError(m: String, failureClass: String? = null, code: String? = null, val name: String = "Error") : LoopError(m, failureClass, code) {
+    override val jsName: String get() = name
+}
+/** Replay only (runtime-12): a replayed attempt that failed; [original] is the error the recorded attempt ended with. */
+class ReplayedAttemptError(val original: Throwable, val timeout: Boolean = false, val settled: Boolean = true) : RuntimeException(original.message ?: "replayed failure")
+
+/** What a failed attempt ended with, as recorded for replay (graph-runner.js errorRecord). */
+fun errorRecord(e: Throwable?): Map<String, Any?>? {
+    if (e == null) return null
+    val out = linkedMapOf<String, Any?>("name" to jsErrorName(e), "message" to (e.message ?: e.toString()))
+    if (e is LoopError) {
+        e.failureClass?.let { out["failureClass"] = it }
+        e.code?.let { out["code"] = it }
+    }
+    if (e is BudgetExhaustedError && e.dimension != null) out["dimension"] = e.dimension
+    return out
+}
+
+/** The JavaScript `name` of an error. */
+fun jsErrorName(e: Throwable): String = when (e) {
+    is LoopError -> e.jsName
+    is Gateway.ReplayDivergenceError -> "ReplayDivergenceError"
+    else -> "Error"
+}
+
+/** The recorded error of a failed attempt as an instance of the class the runner reads (run-driver.js rebuildError). */
+fun rebuildError(rec: Map<*, *>?): Throwable {
+    val name = (rec?.get("name") as? String) ?: "Error"
+    val msg = (rec?.get("message") as? String) ?: "replayed failure"
+    val fc = rec?.get("failureClass") as? String
+    val code = rec?.get("code") as? String
+    val e: LoopError = when (name) {
+        "BudgetExhaustedError" -> BudgetExhaustedError(msg, rec?.get("dimension") as? String)
+        "PolicyBoundaryError" -> PolicyBoundaryError(msg)
+        "SideEffectsPossibleError" -> SideEffectsPossibleError(msg)
+        "TargetStateUnknownError" -> TargetStateUnknownError(msg)
+        "TimeoutError" -> TimeoutError(msg)
+        "NotDispatchedError" -> NotDispatchedError(msg)
+        else -> ExecutorError(msg, null, code, name)
+    }
+    if (fc != null) e.failureClass = fc
+    return e
+}
 class PolicyBoundaryError(m: String) : LoopError(m)
 class SideEffectsPossibleError(m: String) : LoopError(m)
 class TargetStateUnknownError(m: String) : LoopError(m)
@@ -91,6 +135,8 @@ class ExecContext(
     /** Reports usage of this attempt: {tokensIn, tokensOut, tier, provider, model, measured, cost, toolCalls, hosts}. */
     val reportUsage: (Map<String, Any?>) -> Unit,
     internal val note: ((Map<String, Any?>) -> Unit)? = null,
+    /** Streamed output (RunProgress step_delta, WP-16): a chunk of this step's text as it is produced. */
+    val delta: (String?) -> Unit = {},
 ) {
     val usage: Map<String, Any?> get() = usageFn()
     val remaining: Map<String, Any?> get() = remainingFn()
