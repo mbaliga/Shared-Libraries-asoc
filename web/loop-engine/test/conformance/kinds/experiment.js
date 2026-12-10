@@ -108,7 +108,9 @@ async function whatIfLiveOp(input) {
     const live = await liveRun(c, budget);
     const liveAnswer = json(whatIfAnswer(recording, live.out));
     let wi = null; let err = null;
-    try { wi = await simulateWhatIf(c.definition, recording, { budget }); } catch (e) { err = e; }
+    // the scripted executors run on when aborted (wave-2 fix 5): the what-if is asked under that assumption, the one it
+    // is exact for ('runOn'); its default ('upperBound') charges a stopped call everything it reported (fail-safe)
+    try { wi = await simulateWhatIf(c.definition, recording, { budget, stoppedCalls: c.variant && c.variant !== 'runon' ? 'upperBound' : 'runOn' }); } catch (e) { err = e; }
     const refused = !!err && err instanceof WhatIfUnanswerableError;
     const beyond = !!wi?.answer.beyondRecording;
     const agree = !err && !beyond && JSON.stringify(json(wi.answer)) === JSON.stringify(liveAnswer) && JSON.stringify(json(fingerprint(wi.out))) === JSON.stringify(json(fingerprint(live.out)));
@@ -126,7 +128,8 @@ async function whatIfOp(input) {
     params: o.params, budget: o.budget, hardCap: o.hardCap, ...(o.tiers ? { tierOf: tierOfFrom(o.tiers) } : {}),
   });
   const runObs = { runState: out.run.runState, steps: out.result?.steps.length ?? 0, totalCostMinor: out.result?.totalCostMinor ?? null };
-  try { return { run: runObs, whatIf: await replayWhatIf(input.definition, out.recording, input.whatIf || {}) }; }
+  // (scripted executors run on when aborted: the 'runOn' assumption, wave-2 fix 5)
+  try { return { run: runObs, whatIf: await replayWhatIf(input.definition, out.recording, { stoppedCalls: 'runOn', ...(input.whatIf || {}) }) }; }
   catch (e) { return { run: runObs, whatIf: { error: e?.name || 'Error', message: e?.message } }; }
 }
 

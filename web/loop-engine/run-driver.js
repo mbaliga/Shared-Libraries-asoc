@@ -20,6 +20,7 @@ import * as Params from './params.js';
 import { costMicroOf } from './budget.js';
 import { planRun, preflightEgress, callTimeGaps, isToolNode, EGRESS_NOT_CONFIRMED } from './egress.js';
 import { makeTimelineReplay, isTimelineRecording, RECORDING_VERSION } from './timeline-replay.js';
+import { TurnGate } from './clock.js';
 
 const iso = (ms) => new Date(ms).toISOString();
 let counter = 0;
@@ -136,7 +137,9 @@ export class LoopRunDriver {
     let decisionWaiter = null; // { resolve, request } while a WAITING_USER decision is pending
     let doneEmitted = false;
     const decisions = []; // every WAITING_USER decision and how it ended, for the recording (runtime-12)
-    let cancelAtMs = null; let cancelMark = null; // when a cancel was requested and how far the run had got (a replay re-applies it there)
+    let cancelAtMs = null; let cancelMark = null; let cancelSeq = null; // when a cancel was requested and how far the run had got (a replay re-applies it there)
+    // the run's engine turns and event sequence (clock.js TurnGate), shared with the runner
+    const gate = new TurnGate({ clock: this.clock, now: this.clock ? this.clock.now : now });
     let runnerCounts = null;
     // replay (runtime-12): the recorded run's own stop (wall clock, cancel, decisions, authorize) is replayed, not
     // re-derived from the live clock or a live host. A recording with the attempt timeline (version 2) is re-executed on
@@ -144,7 +147,7 @@ export class LoopRunDriver {
     // (a driver without a clock given a recording replays it the earlier way: per node, the recorded stop replayed in place)
     const timelineReplay = !!(opts.replay && isTimelineRecording(opts.replay) && this.clock);
     const replayCtl = !opts.replay ? null : timelineReplay
-      ? makeTimelineReplay(opts.replay, { clock: this.clock, mode: opts.replayMode === 'whatIf' ? 'whatIf' : 'recorded', cancel: (r) => handle.cancel(r), rebuildError })
+      ? makeTimelineReplay(opts.replay, { clock: this.clock, mode: opts.replayMode === 'whatIf' ? 'whatIf' : 'recorded', cancel: (r) => handle.cancel(r), rebuildError, gate, stoppedCalls: opts.stoppedCalls })
       : makeReplayControl(opts.replay, { cancel: () => handle.cancel('replayed cancellation') });
     if (replayCtl && opts.onReplayControl) opts.onReplayControl(replayCtl);
 
@@ -205,7 +208,7 @@ export class LoopRunDriver {
         decisionWaiter = null;
         replayCtl?.decided?.();
         const outcome = cancelRequested || d === 'cancelled' ? 'cancelled' : d === 'stopped' ? 'stopped' : d === 'retry' ? 'retry' : 'fail';
-        decisions.push({ nodeId: request.nodeId, kind: request.kind, attempt: request.attempt ?? null, action: outcome, atMs: now() });
+        decisions.push({ nodeId: request.nodeId, kind: request.kind, attempt: request.attempt ?? null, action: outcome, atMs: now(), seq: gate.seq() });
         if (cancelRequested || d === 'cancelled') return 'cancelled';
         if (d === 'stopped') {
           if (entered) enter('RUNNING', `No decision at '${request.nodeId}' before the wall-clock budget ran out.`, request.nodeId, { decisionKind: request.kind, decision: 'NOT_SUPPLIED' });
@@ -235,7 +238,7 @@ export class LoopRunDriver {
       cancel(reason = 'cancelled by user') {
         if (isTerminal(state) || cancelRequested) return;
         cancelRequested = true;
-        cancelAtMs = now(); cancelMark = runnerCounts ? runnerCounts() : null;
+        cancelAtMs = now(); cancelSeq = gate.seq(); cancelMark = runnerCounts ? runnerCounts() : null;
         intervene('CANCELLATION_REQUESTED', { details: reason });
         ac.abort(); resumeWaiter?.(); decisionWaiter?.resolve('cancelled');
       },
@@ -284,8 +287,8 @@ export class LoopRunDriver {
         let recording = null;
         try {
           recording = recorder && res ? makeRecording(digest?.digest ?? UNKNOWN_DIGEST, opts, objective, res, recorder, decisions, {
-            def, cancelAtMs, cancelMark, cancelGraceMs: this.cancelGraceMs ?? null, tierOf: runTierOf, pricingBook: runBook,
-            hooks: { authorize: !!runAuthorize, tokenCounter: !!runTokenCounter },
+            def, clockKind: this.clock ? 'virtual' : 'real', cancelAtMs, cancelSeq, cancelMark, cancelGraceMs: this.cancelGraceMs ?? null, tierOf: runTierOf, pricingBook: runBook,
+            hooks: { authorize: !!runAuthorize, tokenCounter: !!runTokenCounter, onStep: !!opts.onStep },
           }) : null;
         } catch { recording = null; }
         const out = { run, result: res, ledger, recording, handle };
@@ -378,10 +381,10 @@ export class LoopRunDriver {
         if (timelineReplay) replayCtl.started();
         result = await runner.run(def, objective, {
           hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: runAuthorize,
-          onStep: opts.onStep || null, emit: (t, d) => { emitEvent(t, d); if (replayCtl?.onEmit) replayCtl.onEmit(t, d); }, visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null,
+          onStep: timelineReplay ? replayCtl.onStep : opts.onStep || null, emit: (t, d) => { emitEvent(t, d); if (replayCtl?.onEmit) replayCtl.onEmit(t, d); }, visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null,
           idempotencyKeyBase: runId, budgetPool: opts.budgetPool || null, replayWall: !replayCtl ? null : timelineReplay ? replayCtl.replayWall : replayCtl.wallSignal,
           maxParallel: opts.maxParallel ?? null, resolveSubloop: resolver, // WP-14
-          timeline: timelineReplay ? replayCtl.timeline : null, observe: ({ counts }) => { runnerCounts = counts; },
+          timeline: timelineReplay ? replayCtl.timeline : null, observe: ({ counts }) => { runnerCounts = counts; }, gate,
         });
         const stop = result.stop;
         const detail = result.stoppedBecause;
@@ -462,6 +465,8 @@ function makeRecording(digest, opts, objective, result, recorder, decisions = []
   const book = extra.pricingBook;
   return {
     format: 'loop-recording/1', version: RECORDING_VERSION, definitionDigest: digest, objective, params: opts.params || {},
+    // the clock the run ran on: 'virtual' (a VirtualClock) or 'real' (time also passes inside an engine turn)
+    clock: extra.clockKind ?? null,
     steps: (result?.steps || []).map((s) => ({
       nodeId: s.nodeId, branch: s.branch ?? null, output: s.output, tokensIn: s.tokensIn, tokensOut: s.tokensOut, cost: s.cost, toolCalls: s.toolCalls, estimated: s.estimated, durationMs: s.durationMs,
       // WP-13: enough to reproduce the step's money outcome on replay (tier, measured Money or unknown)
@@ -479,7 +484,10 @@ function makeRecording(digest, opts, objective, result, recorder, decisions = []
     attempts: (result?.attempts || []).map((a) => ({
       nodeId: a.nodeId, attemptNumber: a.attemptNumber, outcome: a.outcome, error: a.error ?? null, endedBy: a.endedBy ?? null, settled: a.settled !== false,
       branch: a.branch ?? null, startedAtMs: rel(a.startedAtMs), endedAtMs: rel(a.endedAtMs), raisedAtMs: rel(a.raisedAtMs), abortedAtMs: rel(a.abortedAtMs), settledAtMs: rel(a.settledAtMs),
-      reports: (a.reports || []).map((r) => ({ atMs: rel(r.atMs), usage: r.usage, ...(r.afterAbort ? { afterAbort: true } : {}), ...(r.late ? { late: true } : {}) })),
+      // version 3: the run's event sequence numbers (when it started, when its signal aborted, when its executor settled)
+      startSeq: a.startSeq ?? null, abortSignalAtMs: rel(a.abortSignalAtMs), abortSeq: a.abortSeq ?? null, settleSeq: a.settleSeq ?? null,
+      reports: (a.reports || []).map((r) => ({ atMs: rel(r.atMs), seq: r.seq ?? null, usage: r.usage, ...(r.afterAbort ? { afterAbort: true } : {}), ...(r.late ? { late: true } : {}) })),
+      ...(a.onStepAsync ? { onStepAsync: true } : {}),
       ...(a.counted ? { counted: a.counted } : {}), ...(a.remaining ? { remaining: a.remaining } : {}),
       ...(a.childSteps != null ? { childSteps: a.childSteps, childStop: a.childStop ?? null } : {}), ...(a.subloop ? { subloop: a.subloop } : {}),
       usage: a.charge ? { tokensIn: a.charge.tokensIn, tokensOut: a.charge.tokensOut, toolCalls: a.charge.toolCalls, tier: a.charge.tier ?? null, costState: a.charge.cost?.state ?? null, costMinor: a.charge.cost?.minor ?? null, ...(a.charge.cost?.state === 'priced' ? { costMicro: costMicroOf(a.charge.cost) } : {}), currency: result?.currency ?? null, ...(a.charge.usageInvalid ? { usageInvalid: a.charge.usageInvalid } : {}), ...(a.charge.toolCallsInvalid ? { toolCallsInvalid: a.charge.toolCallsInvalid } : {}) } : null,
@@ -488,9 +496,11 @@ function makeRecording(digest, opts, objective, result, recorder, decisions = []
     stop: { kind: stop.kind ?? null, reason: stop.reason ?? null, dimension: stop.dimension ?? null, nodeId: stop.nodeId ?? null, state: stop.state ?? null, hook: stop.hook ?? null, message: stop.message ?? null },
     options: { hardCap: opts.hardCap ?? null, budget: opts.budget ?? null, visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null, maxParallel: opts.maxParallel ?? null, cancelGraceMs: extra.cancelGraceMs ?? null },
     // version 2: check points, a cancel, the host's tier per node, prices and which host hooks ran
-    checks: (result?.checks || []).map((c) => ({ ...c, atMs: rel(c.atMs) })), runEndMs: typeof result?.elapsedMs === 'number' ? result.elapsedMs : null,
-    wallFiredAtMs: rel(result?.wallFiredAtMs),
-    cancelAtMs: rel(extra.cancelAtMs), ...(extra.cancelMark ? { cancelMark: extra.cancelMark } : {}), tiers,
+    checks: (result?.checks || []).map((c) => ({ ...c, atMs: rel(c.atMs) })), budgetStops: (result?.budgetStops || []).map((c) => ({ ...c, atMs: rel(c.atMs) })), runEndMs: typeof result?.elapsedMs === 'number' ? result.elapsedMs : null,
+    wallFiredAtMs: rel(result?.wallFiredAtMs), wallFiredSeq: result?.wallFiredSeq ?? null, wallLimitMs: result?.wallLimitMs ?? null,
+    cancelAtMs: rel(extra.cancelAtMs), cancelSeq: extra.cancelSeq ?? null, ...(extra.cancelMark ? { cancelMark: extra.cancelMark } : {}), tiers,
+    // version 3: every engine turn of the run in order ({ id, atMs, seq }, clock.js TurnGate)
+    turns: (result?.turns || []).map((t) => ({ id: t.id, atMs: rel(t.atMs), seq: t.seq, ...(t.timer ? { timer: true } : {}) })),
     pricing: book ? { byModel: { ...book.byModel }, fallback: book.fallback ? { ...book.fallback } : null, currency: book.currency ?? null } : null,
     hooks: extra.hooks || {},
   };

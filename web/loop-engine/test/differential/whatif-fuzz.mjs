@@ -14,7 +14,22 @@
         answers beyondRecording must not contradict the live run up to the point it names; one that refuses
         (WhatIfUnanswerableError) is counted, not compared.
 
-   Usage: node test/differential/whatif-fuzz.mjs [--seed N] [--n CASES] [--json] [--only i,j]
+   Variants (wave-2 fix 5), --variant runon | honour | sync | real | all (default runon):
+     runon   the executors above: a stopped call runs on (it keeps reporting and ends when it would have);
+     honour  abort-honouring executors: when their signal aborts they report partial usage at once (or nothing) and
+             reject, all in that instant; some also report after they settled (late reports);
+     sync    as honour, and about half of the attempts settle synchronously, inside the executor call (no timer);
+     real    the REAL clock (no VirtualClock): zero-delay executors that settle synchronously, after a microtask or
+             after setImmediate turns (never a timer, so the live runs are deterministic), honouring aborts with partial
+             usage or not, with late reports; no timeouts or backoff waits, and no wall-clock budgets (a real clock
+             makes them depend on the machine). Times are not compared in this variant (a real clock moves inside a turn),
+             everything else is.
+   In every variant replayRun must reproduce the live run exactly. An answered what-if must equal the live run, except
+   when it stopped an attempt at a time the recording did not (simulateWhatIf's runOnCuts): it then assumes the call ran
+   on, which for an abort-honouring executor over-states the spend, so it is checked to be fail-safe (it stops whenever
+   the live run stops, and never reports less spend), and counted (runOn).
+
+   Usage: node test/differential/whatif-fuzz.mjs [--seed N] [--n CASES] [--variant V] [--json] [--only i,j]
      --json writes { seed, n, cases: [{ id, input, js }] } for the JVM counterpart (WhatIfFuzzTest.kt), where `input`
      is the case (definition, children, script, pricing, tiers, options, budgets) and `js` what this surface observed.
    Without --json it prints counts and every disagreement, and exits 1 on any. */
@@ -26,8 +41,62 @@ export function mulberry32(seed) {
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
-/** A random case from a seed: { definition, children, script, pricing, tiers, options }. */
-export function genCase(seed) {
+export const VARIANTS = ['runon', 'honour', 'sync', 'real', 'realtime'];
+const isReal = (v) => v === 'real' || v === 'realtime';
+
+/** A random case from a seed: { definition, children, script, pricing, tiers, options } (and `variant` for one other
+ *  than runon, whose cases are exactly the wave-2 fix 4 ones). */
+export function genCase(seed, variant = 'runon') {
+  const c = genBase(seed);
+  if (variant !== 'runon') applyVariant(c, seed, variant);
+  return c;
+}
+
+/** Turns a runon case into one of the other variants (its own random stream, so the base case stays the same). */
+function applyVariant(c, seed, variant) {
+  const rnd = mulberry32(seed ^ 0x5bd1e995);
+  const int = (lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
+  const chance = (p) => rnd() < p;
+  c.variant = variant;
+  const usage = () => ({ tokensIn: int(0, 120), tokensOut: int(0, 120), tier: 'cloud', cost: { amountMinor: int(1, 30), currency: 'USD' } });
+  for (const steps of Object.values(c.script)) {
+    for (const a of steps) {
+      if (isReal(variant)) {
+        a.shape = ['sync', 'micro', 'immediate'][int(0, 2)];
+        delete a.hang;
+      } else if (variant === 'sync' && chance(0.5)) {
+        a.sync = true; a.dur = 0;
+        for (const r of a.reports) r.at = 0;
+      }
+      if (chance(isReal(variant) ? 0.6 : 0.8)) { a.abort = 'honour'; if (chance(0.7)) a.partial = Math.round(rnd() * 100) / 100; }
+      if (chance(0.12)) a.late = [{ at: (a.dur || 0) + int(1, 300), usage: usage() }];
+    }
+  }
+  if (isReal(variant)) {
+    // nothing waits on the clock: no timeouts, no backoff delays
+    const strip = (def) => { for (const n of def.nodes || []) { if (n.timeoutPolicy) n.timeoutPolicy = { timeoutSeconds: null, onTimeout: 'FAIL_SAFE' }; if (n.retryPolicy) n.retryPolicy = { ...n.retryPolicy, baseDelaySeconds: 0 }; } };
+    strip(c.definition);
+    for (const d of Object.values(c.children)) strip(d);
+  }
+}
+
+/** What an abort-honouring call reports when stopped: a fraction `f` (the script's `partial`) of what it had still to
+ *  report (a stopped call never spends more than the whole call would have), from its valid reports; null when there is
+ *  nothing countable left. */
+export function partialOf(reports, f) {
+  const num = (x) => Number.isSafeInteger(x) && x >= 0;
+  const ok = reports.map((r) => r.usage).filter((u) => (u.tokensIn == null || num(u.tokensIn)) && (u.tokensOut == null || num(u.tokensOut)) && (u.toolCalls == null || num(u.toolCalls)));
+  if (!ok.length) return null;
+  const sum = (k) => ok.reduce((t, u) => t + (u[k] ?? 0), 0);
+  const p = { tier: ok[0].tier ?? 'cloud' };
+  for (const k of ['tokensIn', 'tokensOut', 'toolCalls']) if (ok.some((u) => u[k] != null)) p[k] = Math.floor(sum(k) * f);
+  const costs = ok.filter((u) => u.cost && num(u.cost.amountMinor));
+  if (costs.length) p.cost = { amountMinor: Math.floor(costs.reduce((t, u) => t + u.cost.amountMinor, 0) * f), currency: 'USD' };
+  if (ok[0].model) p.model = ok[0].model;
+  return p;
+}
+
+function genBase(seed) {
   const rnd = mulberry32(seed);
   const int = (lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
   const pick = (xs) => xs[Math.floor(rnd() * xs.length)];
@@ -151,27 +220,99 @@ export function genCase(seed) {
 export function scriptedExecutors(c, clock) {
   const calls = {};
   const ex = {};
+  const errOf = (a) => { const e = new Error(a.throw.message); if (a.throw.failureClass) e.failureClass = a.throw.failureClass; return e; };
+  const abortErr = () => { const e = new Error('aborted'); e.name = 'AbortError'; return e; };
   for (const [id, steps] of Object.entries(c.script)) {
     ex[id] = (_node, _input, ctx) => {
       const n = calls[id] = (calls[id] || 0) + 1;
       const a = steps[Math.min(n - 1, steps.length - 1)];
       const t0 = clock.now();
+      const tag = `exec:${id}:${n}`;
+      const lateReports = () => { for (const r of a.late || []) clock.timerAt(t0 + r.at, () => ctx.reportUsage(r.usage), { prio: PRIO_EXEC, tag }); };
+      // fix 5 variants: an attempt that settles synchronously, inside this call
+      if (a.sync) {
+        for (const r of a.reports) ctx.reportUsage(r.usage);
+        lateReports();
+        if (a.throw) throw errOf(a);
+        return a.return;
+      }
       return new Promise((resolve, reject) => {
-        const tag = `exec:${id}:${n}`;
-        for (const r of a.reports) clock.timerAt(t0 + r.at, () => ctx.reportUsage(r.usage), { prio: PRIO_EXEC, tag });
+        const cancels = []; let cut = false;
+        const at = (t, fn) => cancels.push(clock.timerAt(t0 + t, fn, { prio: PRIO_EXEC, tag }));
+        const left = new Set(a.reports);
+        for (const r of a.reports) at(r.at, () => { if (!cut) { left.delete(r); ctx.reportUsage(r.usage); } });
+        // fix 5 variants: an abort-honouring executor reports what it spent (or nothing) and rejects at once
+        if (a.abort === 'honour') {
+          const stop = () => { if (cut) return; cut = true; for (const x of cancels) x(); const p = a.partial != null ? partialOf([...left], a.partial) : null; if (p) ctx.reportUsage(p); reject(abortErr()); };
+          if (ctx.signal.aborted) { stop(); return; }
+          ctx.signal.addEventListener('abort', stop, { once: true });
+        }
         if (a.hang) return;
-        clock.timerAt(t0 + a.dur, () => {
-          if (a.throw) { const e = new Error(a.throw.message); if (a.throw.failureClass) e.failureClass = a.throw.failureClass; reject(e); }
+        at(a.dur, () => {
+          if (cut) return;
+          cut = a.abort === 'honour';
+          lateReports();
+          if (a.throw) reject(errOf(a));
           else resolve(a.return);
-        }, { prio: PRIO_EXEC, tag });
+        });
       });
     };
   }
   return ex;
 }
 
-/** A live run of the case on a fresh VirtualClock under `budget`. */
+/** The real-clock executors of the `real` variant: zero delay, never a timer. shape sync settles inside the call;
+ *  micro after microtask turns; immediate after setImmediate turns (a report in each). An abort-honouring attempt
+ *  reports its partial usage (if any) and rejects when its signal aborts; late reports come a setImmediate later. */
+export function realExecutors(c) {
+  const calls = {};
+  const ex = {};
+  const errOf = (a) => { const e = new Error(a.throw.message); if (a.throw.failureClass) e.failureClass = a.throw.failureClass; return e; };
+  const abortErr = () => { const e = new Error('aborted'); e.name = 'AbortError'; return e; };
+  const later = (fn) => setImmediate(fn);
+  for (const [id, steps] of Object.entries(c.script)) {
+    ex[id] = (_node, _input, ctx) => {
+      const n = calls[id] = (calls[id] || 0) + 1;
+      const a = steps[Math.min(n - 1, steps.length - 1)];
+      const lateReports = () => { if (a.late) later(() => { for (const r of a.late) ctx.reportUsage(r.usage); }); };
+      if (a.shape === 'sync') {
+        for (const r of a.reports) ctx.reportUsage(r.usage);
+        lateReports();
+        if (a.throw) throw errOf(a);
+        return a.return;
+      }
+      return new Promise((resolve, reject) => {
+        let cut = false; let i = 0;
+        if (a.abort === 'honour') {
+          const stop = () => { if (cut) return; cut = true; const p = a.partial != null ? partialOf(a.reports.slice(i), a.partial) : null; if (p) ctx.reportUsage(p); reject(abortErr()); };
+          if (ctx.signal.aborted) { stop(); return; }
+          ctx.signal.addEventListener('abort', stop, { once: true });
+        }
+        const step = () => {
+          if (cut) return;
+          if (i < a.reports.length) { ctx.reportUsage(a.reports[i++].usage); next(); return; }
+          if (a.abort === 'honour') cut = true;
+          lateReports();
+          if (a.throw) reject(errOf(a)); else resolve(a.return);
+        };
+        const next = a.shape === 'micro' ? () => { Promise.resolve().then(step); } : () => later(step);
+        next();
+      });
+    };
+  }
+  return ex;
+}
+
+/** A live run of the case on a fresh VirtualClock under `budget` (the real clock for the `real` variant). */
 export async function liveRun(c, budget) {
+  if (c.variant === 'real' || c.variant === 'realtime') {
+    const book = new PricingBook(c.pricing.byModel, c.pricing.fallback, { currency: c.pricing.currency });
+    // `real`: the run's time source is held at one reading, so what is compared is the order of events on the real
+    // event loop; `realtime` reads Date.now (see the variant notes above)
+    const drv = new LoopRunDriver({ executors: realExecutors(c), idGenerator: () => 'run_live', pricingBook: book, tierOf: (n) => c.tiers[n.nodeId] ?? null, cancelGraceMs: c.options.cancelGraceMs, ...(c.variant === 'real' ? { now: () => 1_000_000 } : {}) });
+    const out = await drv.execute(c.definition, 'go', { budget, hardCap: c.options.hardCap, maxParallel: c.options.maxParallel ?? undefined, resolveSubloop: async (ref) => c.children[ref] ?? null });
+    return { out, ties: 0 };
+  }
   const clock = new VirtualClock();
   const book = new PricingBook(c.pricing.byModel, c.pricing.fallback, { currency: c.pricing.currency });
   const drv = new LoopRunDriver({ executors: scriptedExecutors(c, clock), clock, idGenerator: () => 'run_live', pricingBook: book, tierOf: (n) => c.tiers[n.nodeId] ?? null, cancelGraceMs: c.options.cancelGraceMs });
@@ -184,9 +325,17 @@ export async function liveRun(c, budget) {
 
 const pickKeys = (o, ks) => Object.fromEntries(ks.map((k) => [k, o?.[k] ?? null]));
 /** What a run did, as compared between a live run and its replay or what-if. */
-export function fingerprint(out) {
+export function fingerprint(out, { times = true } = {}) {
   const r = out.result;
   if (!r) return { runState: out.run.runState, terminalReason: out.run.terminalReason, result: null };
+  if (!times) {
+    // the real-clock variant: everything but the times
+    const fp = fingerprint(out);
+    fp.steps = fp.steps.map((s) => s.filter((_, i) => i !== 9));
+    fp.attempts = fp.attempts.map((x) => x.filter((_, i) => i !== 4 && i !== 5));
+    delete fp.elapsedMs;
+    return fp;
+  }
   const base = r.runStartMs ?? 0;
   return {
     runState: out.run.runState, terminalReason: out.run.terminalReason, sideEffectState: out.run.sideEffectState,
@@ -200,7 +349,12 @@ export function fingerprint(out) {
 }
 
 /** Budgets to ask about, from what the loose run spent: every dimension at 0, 1, fractions of the spend, spend-1, spend. */
-export function budgetsFor(seed, live) {
+export function budgetsFor(seed, live, variant = 'runon') {
+  const all = budgetsFor0(seed, live);
+  // a real clock makes a wall-clock budget depend on the machine
+  return isReal(variant) ? all.filter((b) => b.maxWallMs == null) : all;
+}
+function budgetsFor0(seed, live) {
   const rnd = mulberry32(seed ^ 0x9e3779b9);
   const r = live.result;
   const u = r?.usage || {};
@@ -221,7 +375,11 @@ export function budgetsFor(seed, live) {
   return out;
 }
 /** For half of the seeds, a cap in one dimension at a fraction of what the unbounded run spent (null otherwise). */
-export function looseBudgetFor(seed, live) {
+export function looseBudgetFor(seed, live, variant = 'runon') {
+  const b = looseBudgetFor0(seed, live);
+  return isReal(variant) && b?.maxWallMs != null ? null : b;
+}
+function looseBudgetFor0(seed, live) {
   const rnd = mulberry32(seed ^ 0x51ed27);
   if (rnd() < 0.5) return null;
   const r = live.result; const u = r?.usage || {};
@@ -235,54 +393,93 @@ function pick2(rnd, xs) { const a = xs[Math.floor(rnd() * xs.length)]; let b = x
 const json = (x) => JSON.parse(JSON.stringify(x));
 
 /** Runs one case; returns { id, input, observed, problems, counts } (observed: what this surface saw, for the JVM). */
-export async function runCase(seed) {
-  const c = genCase(seed);
+export async function runCase(seed, variant = 'runon') {
+  const c = genCase(seed, variant);
+  const times = !isReal(variant);
+  const fpOf = (out) => fingerprint(out, { times });
+  const answerOf = (a) => { const x = json(a); if (!times) delete x.spendAtStop.elapsedMs; return x; };
   const problems = [];
-  const counts = { budgets: 0, compared: 0, refused: 0, beyond: 0, ties: 0 };
+  const counts = { budgets: 0, compared: 0, refused: 0, beyond: 0, ties: 0, runOn: 0, codes: {} };
   // half of the cases record the run under a cap of their own, so looser budgets run past the recording (beyondRecording)
   const unbounded = await liveRun(c, null);
-  const looseBudget = looseBudgetFor(seed, unbounded.out);
+  const looseBudget = looseBudgetFor(seed, unbounded.out, variant);
   const loose = looseBudget ? await liveRun(c, looseBudget) : unbounded;
   counts.ties += loose.ties;
   const recording = json(loose.out.recording);
   if (!recording) { problems.push('the loose run made no recording'); return { id: seed, problems, counts }; }
-  const observed = { loose: json(fingerprint(loose.out)), replay: null, whatIfs: [] };
+  const observed = { loose: json(fpOf(loose.out)), replay: null, whatIfs: [], ...(isReal(variant) ? { recording } : {}) };
   try {
     const rr = await replayRun(c.definition, recording);
-    observed.replay = json(fingerprint(rr));
+    observed.replay = json(fpOf(rr));
     if (JSON.stringify(observed.replay) !== JSON.stringify(observed.loose)) problems.push(`replayRun differs from the live run: ${firstDiff(observed.loose, observed.replay)}`);
   } catch (e) { observed.replay = { error: e?.name, message: e?.message }; problems.push(`replayRun threw ${e?.name}: ${e?.message}`); }
-  const budgets = budgetsFor(seed, loose.out);
+  const budgets = budgetsFor(seed, loose.out, variant);
   if (looseBudget) budgets.push({}, ...Object.entries(looseBudget).map(([k, v]) => ({ [k]: v * 2 + 1 })));
   for (const budget of budgets) {
     counts.budgets++;
     const live = await liveRun(c, budget);
     counts.ties += live.ties;
-    const liveAnswer = json(whatIfAnswer(recording, live.out));
-    const liveFp = json(fingerprint(live.out));
+    const liveAnswer = answerOf(whatIfAnswer(recording, live.out));
+    const liveFp = json(fpOf(live.out));
     let wi = null; let err = null;
-    try { wi = await simulateWhatIf(c.definition, recording, { budget }); } catch (e) { err = e; }
+    // runon executors run on when stopped: the what-if's 'runOn' assumption is the truth for them (and must be exact);
+    // the other variants use the default ('upperBound', fail-safe)
+    try { wi = await simulateWhatIf(c.definition, recording, { budget, stoppedCalls: variant === 'runon' ? 'runOn' : 'upperBound' }); } catch (e) { err = e; }
     const obs = { budget, live: liveAnswer, liveFp };
     if (err) {
       obs.whatIf = { error: err.name, code: err.code ?? null, message: err.message };
-      if (err instanceof WhatIfUnanswerableError) counts.refused++;
+      if (err instanceof WhatIfUnanswerableError) { counts.refused++; counts.codes[err.code] = (counts.codes[err.code] || 0) + 1; }
       else problems.push(`budget ${JSON.stringify(budget)}: what-if threw ${err.name}: ${err.message}`);
     } else if (wi.answer.beyondRecording) {
       counts.beyond++;
       obs.whatIf = json(wi.answer);
       // no contradiction up to the point it names: the live run was still running there
       const lr = live.out.result;
-      if (!lr || lr.elapsedMs < wi.answer.beyondAt.atMs) problems.push(`budget ${JSON.stringify(budget)}: what-if says the run is still going at ${wi.answer.beyondAt.atMs} ms, the live run ended at ${lr?.elapsedMs} ms (${live.out.run.runState})`);
+      if (!times) {
+        // a real clock: the live run must not have stopped on a budget before the point the what-if names
+        const k = lr?.stop?.kind;
+        if (lr && (k === 'budget' || k === 'cap') && lr.steps.length < (wi.answer.spendAtStop.steps ?? 0)) problems.push(`budget ${JSON.stringify(budget)}: what-if says the run is still going after ${wi.answer.spendAtStop.steps} steps, the live run stopped (${lr.stoppedBecause}) after ${lr.steps.length}`);
+      } else if (!lr || lr.elapsedMs < wi.answer.beyondAt.atMs) problems.push(`budget ${JSON.stringify(budget)}: what-if says the run is still going at ${wi.answer.beyondAt.atMs} ms, the live run ended at ${lr?.elapsedMs} ms (${live.out.run.runState})`);
     } else {
       counts.compared++;
-      obs.whatIf = json(wi.answer);
-      obs.whatIfFp = json(fingerprint(wi.out));
-      if (JSON.stringify(obs.whatIf) !== JSON.stringify(liveAnswer)) problems.push(`budget ${JSON.stringify(budget)}: answer differs from the live run: ${firstDiff(liveAnswer, obs.whatIf)}`);
+      obs.whatIf = answerOf(wi.answer);
+      obs.whatIfFp = json(fpOf(wi.out));
+      const drift = variant === 'realtime' && wi.offTimeline && (JSON.stringify(obs.whatIf) !== JSON.stringify(liveAnswer) || JSON.stringify(obs.whatIfFp) !== JSON.stringify(liveFp));
+      if (drift) {
+        // realtime: off the recorded timeline, where recorded times include time that passed inside the live run's
+        // turns, the order of the what-if's own turns against later recorded events is not known: fail-safe, counted
+        counts.drift = (counts.drift || 0) + 1;
+        const fo = failOpen(liveAnswer, obs.whatIf, wi.out?.result?.usage);
+        if (fo) problems.push(`budget ${JSON.stringify(budget)}: a realtime what-if off the recorded timeline is not fail-safe: ${fo}`);
+      } else if ((wi.runOnCuts && variant !== 'runon') || wi.orderAssumed) {
+        // the what-if charged a stopped call everything its recorded call reported (an upper bound), or charged a late
+        // report of a real-clock recording whose place against its own turns the recording cannot tell: fail-safe,
+        // not equal
+        counts.runOn++;
+        obs.runOnCuts = wi.runOnCuts; obs.orderAssumed = wi.orderAssumed;
+        const fo = failOpen(liveAnswer, obs.whatIf, wi.out?.result?.usage);
+        if (fo) problems.push(`budget ${JSON.stringify(budget)}: a what-if that assumed a stopped call ran on is not fail-safe: ${fo}`);
+      } else if (JSON.stringify(obs.whatIf) !== JSON.stringify(liveAnswer)) problems.push(`budget ${JSON.stringify(budget)}: answer differs from the live run: ${firstDiff(liveAnswer, obs.whatIf)}`);
       else if (JSON.stringify(obs.whatIfFp) !== JSON.stringify(liveFp)) problems.push(`budget ${JSON.stringify(budget)}: the what-if run differs from the live run: ${firstDiff(liveFp, obs.whatIfFp)}`);
     }
     observed.whatIfs.push(obs);
   }
   return { id: seed, input: { ...c, budgets, looseBudget }, observed, problems, counts };
+}
+
+/** Why a what-if answer is not fail-safe against the live one (null when it is): it misses a stop, or reports less
+ *  money, fewer tokens or tool calls, or a known cost where the live cost is unknown. */
+export function failOpen(live, wi, wiUsage = null) {
+  const ls = live.spendAtStop; const ws = wi.spendAtStop;
+  // (counts the what-if's run holds as unknown are only lower bounds too)
+  const tokensKnown = !wiUsage?.tokensUnknown; const toolsKnown = !wiUsage?.toolCallsUnknown;
+  if (live.wouldStop && !wi.wouldStop) return `the live run stops (${live.reason}), the what-if does not`;
+  // (an unknown cost's known part is only a lower bound, so it is compared only when the what-if says the cost is known)
+  if (ws.costKnown !== false && ws.costMinor < ls.costMinor) return `cost ${ws.costMinor} < live ${ls.costMinor}`;
+  if (ls.costKnown === false && ws.costKnown === true) return 'a known cost where the live cost is unknown';
+  if (tokensKnown && (ws.tokensIn ?? 0) + (ws.tokensOut ?? 0) < (ls.tokensIn ?? 0) + (ls.tokensOut ?? 0)) return `tokens ${(ws.tokensIn ?? 0) + (ws.tokensOut ?? 0)} < live ${(ls.tokensIn ?? 0) + (ls.tokensOut ?? 0)}`;
+  if (toolsKnown && ws.toolCalls < ls.toolCalls) return `tool calls ${ws.toolCalls} < live ${ls.toolCalls}`;
+  return null;
 }
 
 export function firstDiff(a, b, path = '') {
@@ -299,19 +496,24 @@ async function main() {
   const n = Number(args.n ?? 50);
   const only = args.only ? String(args.only).split(',').map(Number) : null;
   const ids = only || Array.from({ length: n }, (_, i) => seed * 100000 + i);
-  const total = { cases: 0, budgets: 0, compared: 0, refused: 0, beyond: 0, ties: 0, problems: 0 };
+  const variants = !args.variant || args.variant === 'true' ? ['runon'] : args.variant === 'all' ? VARIANTS : String(args.variant).split(',');
+  const totals = {};
   const cases = [];
-  for (const id of ids) {
-    const r = await runCase(id);
-    total.cases++;
-    for (const k of Object.keys(r.counts)) total[k] += r.counts[k];
-    total.problems += r.problems.length;
-    if (args.json) cases.push({ id, input: r.input, js: r.observed, problems: r.problems });
-    else for (const p of r.problems) console.log(`case ${id}: ${p}`);
+  for (const variant of variants) {
+    const total = totals[variant] = { cases: 0, budgets: 0, compared: 0, refused: 0, beyond: 0, runOn: 0, drift: 0, ties: 0, problems: 0, codes: {} };
+    for (const id of ids) {
+      const r = await runCase(id, variant);
+      total.cases++;
+      for (const k of Object.keys(r.counts)) if (k === 'codes') { for (const [x, v] of Object.entries(r.counts.codes)) total.codes[x] = (total.codes[x] || 0) + v; } else total[k] += r.counts[k];
+      total.problems += r.problems.length;
+      if (args.json) cases.push({ id, variant, input: r.input, js: r.observed, problems: r.problems });
+      else for (const p of r.problems) console.log(`case ${id} [${variant}]: ${p}`);
+    }
   }
+  const total = variants.length === 1 ? totals[variants[0]] : totals;
   if (args.json) process.stdout.write(JSON.stringify({ seed, n: ids.length, total, cases }));
   else console.log(JSON.stringify(total));
-  if (!args.json && total.problems) process.exitCode = 1;
+  if (!args.json && Object.values(totals).some((t) => t.problems)) process.exitCode = 1;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();

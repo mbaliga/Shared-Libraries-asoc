@@ -21,12 +21,15 @@ import { LoopRunDriver } from './run-driver.js';
 import { ReplayDivergenceError } from './gateway.js';
 import { semanticDigest } from './digest.js';
 import { VirtualClock, HALTED } from './clock.js';
-import { isTimelineRecording, WhatIfUnanswerableError, keyOf, RECORDING_VERSION } from './timeline-replay.js';
+import { isTimelineRecording, isNewerRecording, WhatIfUnanswerableError, keyOf, RECORDING_VERSION } from './timeline-replay.js';
 
 export { ReplayDivergenceError, WhatIfUnanswerableError, isTimelineRecording, RECORDING_VERSION };
 
+const tooNew = (r) => new ReplayDivergenceError(`recording version ${r.version} is newer than this engine reads (${RECORDING_VERSION}): replay it with that engine`);
+
 export async function replayRun(def, recording, { driver = null, ...opts } = {}) {
   if (!recording || recording.format !== 'loop-recording/1') throw new ReplayDivergenceError('not a loop recording');
+  if (isNewerRecording(recording)) throw tooNew(recording);
   const d = (await semanticDigest(def)).digest;
   if (recording.definitionDigest !== d) throw new ReplayDivergenceError(`definition changed since the recording (${recording.definitionDigest} vs ${d})`);
   const recorded = {};
@@ -116,16 +119,18 @@ function usageDrift(i, r, p) {
  * attempt cut at another time than recorded that reported usage after its cut. A changed definition, a step the
  * recording never made or a decision out of order throws ReplayDivergenceError.
  */
-export async function replayWhatIf(def, recording, { budget = null, hardCap = null } = {}) {
-  return (await simulateWhatIf(def, recording, { budget, hardCap })).answer;
+export async function replayWhatIf(def, recording, { budget = null, hardCap = null, stoppedCalls = 'upperBound' } = {}) {
+  return (await simulateWhatIf(def, recording, { budget, hardCap, stoppedCalls })).answer;
 }
 
 /** replayWhatIf with the replayed run kept: { answer, out } (out is the what-if's execute() result; null beyond the recording). */
-export async function simulateWhatIf(def, recording, { budget = null, hardCap = null } = {}) {
+export async function simulateWhatIf(def, recording, { budget = null, hardCap = null, stoppedCalls = 'upperBound' } = {}) {
+  if (stoppedCalls !== 'upperBound' && stoppedCalls !== 'runOn') throw new TypeError(`stoppedCalls must be 'upperBound' or 'runOn', not ${JSON.stringify(stoppedCalls)}`);
   if (!recording || recording.format !== 'loop-recording/1') throw new ReplayDivergenceError('not a loop recording');
+  if (isNewerRecording(recording)) throw tooNew(recording);
   const d = (await semanticDigest(def)).digest;
   if (recording.definitionDigest !== d) throw new ReplayDivergenceError(`definition changed since the recording (${recording.definitionDigest} vs ${d})`);
-  if (!isTimelineRecording(recording)) throw new WhatIfUnanswerableError('recording too old for what-if: it was made before loop-recording version 2 and has no attempt timeline, so the budget checks cannot be re-run at their check points; replay it with replayRun, or record the run again', 'RECORDING_TOO_OLD');
+  if (!isTimelineRecording(recording)) throw new WhatIfUnanswerableError(`recording too old for what-if: it was made before loop-recording version ${RECORDING_VERSION} and has no ordered event timeline, so the budget checks cannot be re-run at their check points; replay it with replayRun, or record the run again`, 'RECORDING_TOO_OLD');
   const ro = recording.options || {};
   const clock = new VirtualClock();
   const drv = new LoopRunDriver({ clock, idGenerator: () => 'run_whatif', cancelGraceMs: ro.cancelGraceMs ?? undefined });
@@ -134,7 +139,7 @@ export async function simulateWhatIf(def, recording, { budget = null, hardCap = 
   try {
     got = await clock.run(() => drv.execute(def, recording.objective, {
       params: recording.params, budget, hardCap: hardCap ?? ro.hardCap ?? 24, visitCap: ro.visitCap ?? null, nodeVisitCap: ro.nodeVisitCap ?? null, maxParallel: ro.maxParallel ?? null,
-      replay: recording, replayMode: 'whatIf', onReplayControl: (c) => { ctl = c; },
+      replay: recording, replayMode: 'whatIf', stoppedCalls, onReplayControl: (c) => { ctl = c; },
     }));
   } catch (e) { throw new ReplayDivergenceError(`what-if replay diverged: ${e?.message ?? e}`); }
   const st = ctl.state;
@@ -151,7 +156,7 @@ export async function simulateWhatIf(def, recording, { budget = null, hardCap = 
       beyondRecording: true, beyondAt: { atMs: st.beyond.atMs, nodeId: st.beyond.nodeId ?? null, branch: st.beyond.branch ?? null, needs: st.beyond.what ?? null },
       sameAsRecorded: false, recorded: { stoppedBecause: recording.stoppedBecause ?? null },
     };
-    return { answer, out: null };
+    return { answer, out: null, runOnCuts: st.runOnCuts, orderAssumed: st.orderAssumed, offTimeline: st.diverged };
   }
   const out = got;
   if (!out.result) throw new ReplayDivergenceError(`what-if replay did not run: ${out.run.terminalReason?.detail ?? out.run.runState}`);
@@ -171,7 +176,7 @@ export async function simulateWhatIf(def, recording, { budget = null, hardCap = 
   const seenPer = new Map();
   for (const g of gotG) { const k = g.branch || ''; const i = seenPer.get(k) ?? 0; seenPer.set(k, i + 1); if (wantPer.get(k)?.[i] !== JSON.stringify(g)) { diffs.push('gateway decisions differ'); break; } }
   if (diffs.length) throw new ReplayDivergenceError('what-if replay diverged: ' + diffs.join('; '));
-  return { answer: whatIfAnswer(recording, out), out };
+  return { answer: whatIfAnswer(recording, out), out, runOnCuts: st.runOnCuts, orderAssumed: st.orderAssumed, offTimeline: st.diverged };
 }
 
 /** The k-th step of a node in a branch is the k-th recorded step of that node in that branch: the recorded index of each step. */

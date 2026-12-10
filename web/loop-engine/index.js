@@ -52,3 +52,4 @@ export { planRun as planToolRun, uncovered as uncoveredEgress, accepting as acce
 export { SCHEMA_CODES, STAGE_PRESENTER_CODES, DESIGNER_CODES, LIBRARY_CODES, RUNTIME_CODES, V1_1_CODES, registryCodeOf } from './codes.js'; // w2fix-b: owner decision D4, the proposed v1.1 registry codes
 export { simulateWhatIf, whatIfAnswer, WhatIfUnanswerableError, isTimelineRecording, RECORDING_VERSION } from './replay.js'; // wave-2 fix 4: timeline replay
 export { VirtualClock, HALTED as CLOCK_HALTED, PRIO_EXEC, PRIO_ENGINE } from './clock.js'; // wave-2 fix 4
+export { TurnGate } from './clock.js'; // wave-2 fix 5: engine turns and the run's event sequence
