@@ -835,7 +835,7 @@ class GraphRunner(
             retriesUsed++
             val backoff = rp?.get("backoff")
             val delayMs = if (backoff == "EXPONENTIAL") baseDelay * (1L shl (retriesUsed - 1)) else if (backoff == "FIXED") baseDelay else 0L
-            emit("node:retry", linkedMapOf("nodeId" to nodeId, "attempt" to n + 1, "delayMs" to delayMs, "message" to r.e.message, "idempotencyKey" to idemKey))
+            emit("node:retry", linkedMapOf("nodeId" to nodeId, "stepIndex" to input["stepIndex"], "attempt" to n + 1, "delayMs" to delayMs, "message" to r.e.message, "idempotencyKey" to idemKey))
             sleepFor(delayMs, stopSignal)
             if (tok.cancelled()) return AttemptRun(cancelled = true, settled = true)
             if (wallExpired()) return AttemptRun(wall = true, timedOut = false, settled = true, message = r.e.message)

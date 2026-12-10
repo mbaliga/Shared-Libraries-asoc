@@ -31,7 +31,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "RunProgressTest \"unknown, malformed and future events decode to null instead of throwing\": blank, non-JSON, unknown event and v>1 lines decode to null; an unknown field is ignored.",
     "source": "android-ide-core a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/RunProgressTest.kt"
   },
@@ -201,7 +201,7 @@
         null
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "Lines in the shape Kotlin RunProgressCodec.encode writes (putOpt leaves null optional fields out). Decoding applies Kotlin defaults: agentId step-<stepIndex>, parentAgentId run, a missing token count null (never 0), estimated false, a missing v read as 1. An unknown BPMN kind and a mistyped required field decode to null, as Kotlin does.",
     "source": "android-ide-core a7e64b1 core-engine/src/main/java/dev/fonebrew/domain/loop/RunProgressCodec.kt, RunProgressTest.kt"
   },
@@ -422,7 +422,7 @@
     "expected": {
       "identical": true
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "decode(encode(e)) equals e for every Kotlin and JS-only RunProgress v1 event, including null optional fields and the JS additions (category, state, runState)."
   },
   {
@@ -685,7 +685,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "The emit-name mapping: driver 'state' and 'node:passed' carry no RunProgress event; in driver mode the runner's 'run:finished' gives way to the driver's 'done', which adds the run state; nothing follows run_finished; a v2 category maps to a BPMN element Kotlin reads (TYPED_TOOL -> serviceTask); structured output travels as JSON text; durations are whole ms."
   },
   {
@@ -1101,7 +1101,7 @@
         }
       ]
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "RunProgressTest 'events arrive in order and end with RunFinished' and 'a streaming generator produces deltas that rebuild the output', on a v2 run: ctx.delta(text) emits step_delta between step_started and step_completed; every node is entered, every edge taken; run_finished is last and carries the run state."
   },
   {
@@ -1397,7 +1397,7 @@
         }
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "RunProgressTest 'a failing generator emits StepFailed and RunFinished': the failed step's stepIndex and agent, then run_finished."
   },
   {
@@ -1700,7 +1700,7 @@
         }
       }
     },
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "notes": "A JS-only event: a retried attempt stays on the step's agent."
   }
 ]
