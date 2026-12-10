@@ -36,7 +36,11 @@ object Validate {
 
     private val rulesRegistry: Map<*, *> by lazy { JsonSchema.resource("registries/loop-validation-rules.v1.json") as Map<*, *> }
     val RULESET_VERSION: String by lazy { rulesRegistry["rulesetVersion"] as String }
-    private val RULES: Map<String, Map<*, *>> by lazy { (rulesRegistry["rules"] as List<*>).map { it as Map<*, *> }.associateBy { it["code"] as String } }
+    /** Codes proposed for the v1.1 rule registry (owner decision D4; validate.js PROPOSED_RULES). */
+    val PROPOSED_RULES: Map<String, Map<String, Any?>> = mapOf(
+        "LOOP-BUDGET-003" to mapOf("code" to "LOOP-BUDGET-003", "severity" to "WARNING", "remediation" to "Keep one money field: budgets.cost.amountMinor (D2). The engine enforces the smaller of the two caps."),
+    )
+    private val RULES: Map<String, Map<*, *>> by lazy { PROPOSED_RULES + (rulesRegistry["rules"] as List<*>).map { it as Map<*, *> }.associateBy { it["code"] as String } }
     private val EXTERNAL_EFFECTS = setOf("PERSISTENT_LOCAL", "EXTERNAL_VISIBLE", "DESTRUCTIVE")
     private val SEV_ORDER = mapOf("ERROR" to 0, "WARNING" to 1, "INFO" to 2)
 
@@ -330,6 +334,11 @@ object Validate {
         for (n in nodes) {
             if (n["sideEffectClass"] in EXTERNAL_EFFECTS && missingDims.isNotEmpty()) out.add(finding("LOOP-BUDGET-001", "External-effect node '${str(n["nodeId"])}' declares no budget dimension (missing: ${missingDims.joinToString(", ")}).", "node", str(n["nodeId"])))
             if (n["category"] == "BOUNDED_SUBLOOP" && !intAtLeast1(n["maxRecursionDepth"])) out.add(finding("LOOP-BUDGET-002", "Recursive subloop at '${str(n["nodeId"])}' has no statically visible depth limit.", "node", str(n["nodeId"])))
+        }
+
+        // LOOP-BUDGET-003 (proposed v1.1, D2): amountMinor and the legacy amount disagree; the stricter cap is enforced
+        Budget.moneyBudgetConflict(def)?.let { c ->
+            out.add(finding("LOOP-BUDGET-003", "budgets.cost declares amountMinor ${c.amountMinor} and amount ${Js.toStringValue((b["cost"] as Map<*, *>)["amount"])} (${c.amountAsMinor} minor units of ${c.currency}); they disagree, so the stricter cap of ${c.effective} is enforced.", "definition", "budgets"))
         }
 
         // LOOP-VERIFY-001 / 002

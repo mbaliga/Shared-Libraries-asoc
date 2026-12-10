@@ -23,6 +23,7 @@ export class RunLedger {
 
 // ---- pricing: pricing.js is the one pricing path (WP-13); re-exported here for existing importers
 import { PricingBook, ON_DEVICE_PRICING, CONSERVATIVE_DEFAULT_PRICING, moneyMinor } from './pricing.js';
+import { MICRO_PER_MINOR, microToMinor, costMicroOf } from './budget.js';
 export { PricingBook, ON_DEVICE_PRICING, CONSERVATIVE_DEFAULT_PRICING, moneyMinor };
 
 const TIER_OF_STEP = { cloud: 'CLOUD', 'on-device': 'ON_DEVICE' };
@@ -54,7 +55,7 @@ export function toLedgerEntries(result, treeNodes, { loopId = null, runId, proje
       return {
         ...base(rowId), model: `tool:${step.toolId ?? step.nodeId}${hosts.length ? `@${hosts.join(',')}` : ''}`,
         provider: hosts.length ? 'network' : 'tool', tier: 'ON_DEVICE', inputTokens: 0, outputTokens: 0,
-        estCostMinor: measured, measuredCostMinor: measured, costSource: step.costState === 'priced' ? 'measured' : 'free',
+        estCostMinor: measured, measuredCostMinor: measured, ...(step.costState === 'priced' ? { measuredCostMicro: stepMicro(step) } : {}), costSource: step.costState === 'priced' ? 'measured' : 'free',
         latencyMs: Math.max(0, step.durationMs ?? 0), estimated: false, status: 'COMPLETE', attempt: step.attempt ?? 1,
       };
     }
@@ -71,7 +72,7 @@ export function toLedgerEntries(result, treeNodes, { loopId = null, runId, proje
     return {
       ...base(rowId), model: step.model ?? step.role, provider: step.provider ?? (tier === 'ON_DEVICE' ? 'on-device' : tier === 'CLOUD' ? 'cloud' : 'unknown'), tier,
       inputTokens: Math.max(0, step.tokensIn ?? 0), outputTokens: Math.max(0, step.tokensOut ?? 0),
-      estCostMinor: Math.max(0, est), measuredCostMinor: Math.max(0, measured), costSource,
+      estCostMinor: Math.max(0, est), measuredCostMinor: Math.max(0, measured), ...(step.costState === 'priced' ? { measuredCostMicro: stepMicro(step) } : {}), costSource,
       latencyMs: Math.max(0, step.durationMs ?? 0), estimated: step.estimated, status: 'COMPLETE', attempt: step.attempt ?? 1,
     };
   });
@@ -83,7 +84,7 @@ export function toLedgerEntries(result, treeNodes, { loopId = null, runId, proje
       ...base(`${runId}:attempt:${c.nodeId}:${c.attemptNumber ?? 0}${c.late ? ':late' : ''}`), model: c.model ?? c.nodeId,
       provider: c.provider ?? (tier === 'ON_DEVICE' ? 'on-device' : tier === 'CLOUD' ? 'cloud' : 'unknown'), tier,
       inputTokens: Math.max(0, c.tokensIn ?? 0), outputTokens: Math.max(0, c.tokensOut ?? 0),
-      estCostMinor: priced ? c.cost.minor : 0, measuredCostMinor: priced ? c.cost.minor : 0,
+      estCostMinor: priced ? c.cost.minor : 0, measuredCostMinor: priced ? c.cost.minor : 0, ...(priced ? { measuredCostMicro: costMicroOf(c.cost) } : {}),
       costSource: priced ? 'measured' : c.cost?.state === 'free' ? 'free' : 'unknown',
       latencyMs: 0, estimated: null, status: c.outcome === 'RETRIED' ? 'RETRIED' : c.outcome === 'TIMED_OUT' ? 'TIMED_OUT' : 'FAILED', attempt: c.attemptNumber ?? null,
     });
@@ -91,8 +92,15 @@ export function toLedgerEntries(result, treeNodes, { loopId = null, runId, proje
   return rows;
 }
 
-/** Sum of measured money over ledger rows (placeholders and estimates excluded): equals the runner's totalCostMinor. */
-export function measuredTotalMinor(entries) { return entries.reduce((a, e) => a + (e.measuredCostMinor || 0), 0); }
+/** The exact micro-minor amount of a priced step (its costMicro, else its costMinor). */
+function stepMicro(step) { return costMicroOf({ state: 'priced', minor: step.costMinor, micro: step.costMicro }); }
+
+/** Measured money over ledger rows (placeholders and estimates excluded): the CEILING of the exact micro-minor sum
+ *  (rows without measuredCostMicro count their measuredCostMinor), so it equals the runner's totalCostMinor (D2
+ *  rounding ruling: a per-row ceiling summed would over-count, a per-row floor under-count). */
+export function measuredTotalMinor(entries) {
+  return microToMinor(entries.reduce((a, e) => a + (Number.isSafeInteger(e.measuredCostMicro) && microToMinor(e.measuredCostMicro) === (e.measuredCostMinor || 0) ? e.measuredCostMicro : (e.measuredCostMinor || 0) * MICRO_PER_MINOR), 0));
+}
 
 export const TAG = Object.freeze({ RUN: 'loopRunId', LOOP: 'loopId', ROLE: 'nodeRole', STEP: 'stepIndex', NODE: 'nodeId', STOPPED: 'stoppedBecause' });
 /** Read aliases (owner decision D3: emit nodeId, read nodeId and Kotlin's bpmnNodeId). */

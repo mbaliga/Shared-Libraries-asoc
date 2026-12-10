@@ -15,6 +15,7 @@ import com.asystemofcells.loop.engine.LoopError
 import com.asystemofcells.loop.engine.LoopRunDriver
 import com.asystemofcells.loop.engine.NotDispatchedError
 import com.asystemofcells.loop.engine.PolicyBoundaryError
+import com.asystemofcells.loop.engine.Pricing
 import com.asystemofcells.loop.engine.SideEffectsPossibleError
 import com.asystemofcells.loop.engine.States
 import com.asystemofcells.loop.engine.TargetStateUnknownError
@@ -130,6 +131,13 @@ object ScenarioKinds {
         }
     }
 
+    /** The usage meter's token total over every attempt (null when nothing was counted; scenario-harness.js usageTokens). */
+    private fun usageTokens(u: Map<String, Any?>?): Long? {
+        if (u == null) return null
+        val i = (u["tokensIn"] as? Number)?.toLong(); val o = (u["tokensOut"] as? Number)?.toLong()
+        return if (i == null && o == null) null else (i ?: 0) + (o ?: 0)
+    }
+
     private val RUNNER_STOP_STATE = mapOf("budget" to "STOPPED_BUDGET", "cap" to "STOPPED_BUDGET", "cancelled" to "CANCELLED", "policy" to "STOPPED_POLICY", "dead-end" to "FAILED_SAFE", "params" to "FAILED_SAFE", "invalid" to "FAILED_SAFE", "end" to "REACHED_END")
 
     private fun subloopResolver(input: Map<*, *>): (suspend (String, Map<String, Any?>) -> Any?)? {
@@ -166,6 +174,7 @@ object ScenarioKinds {
             onStep = if (o["onStepThrows"] == true) { _ -> throw RuntimeException("scripted onStep failure") } else null,
             signal = if (hasAbortAction) ext else null, tierOf = (o["tiers"] as? Map<*, *>)?.let(::tierOfFrom),
             resolveSubloop = resolver, toolPlan = (o["toolPlan"] as? Map<*, *>)?.let(::toolPlanFrom),
+            pricingBook = Pricing.PricingBook.fromJson(o["pricingBook"] as? Map<*, *>),
         ))
         fun act(what: Any?) {
             when (what) {
@@ -197,6 +206,7 @@ object ScenarioKinds {
             "elapsedMs" to elapsed, "invocations" to c.invocations, "completed" to c.completed, "maxConcurrent" to c.maxConcurrent, "callsAfterCancel" to c.callsAfterCancel,
             "detail" to m(run?.get("terminalReason"))["detail"], "totalCostMinor" to result?.totalCostMinor, "currency" to result?.currency,
             "costUnknown" to result?.costUnknown, "usageCost" to m(run?.get("usage"))["cost"],
+            "usageOvershoot" to m(run?.get("usage"))["overshoot"], "usageTokens" to usageTokens(result?.usage), "usageRounds" to m(run?.get("usage"))["rounds"],
         )
         if (result != null) {
             val lv = ledgerView(result)
@@ -226,6 +236,7 @@ object ScenarioKinds {
                 runner.run(m(input["definition"]), input["objective"] as String? ?: "go", GraphRunner.Options(
                     hardCap = long(o["hardCap"])?.toInt() ?: 24, params = sm(o["params"]), budget = o["budget"] as Map<*, *>?, signal = sig,
                     tierOf = (o["tiers"] as? Map<*, *>)?.let(::tierOfFrom), resolveSubloop = resolver,
+                    pricingBook = Pricing.PricingBook.fromJson(o["pricingBook"] as? Map<*, *>),
                 ))
             }
         } catch (e: Exception) { rejected = e.message; null }
@@ -239,6 +250,7 @@ object ScenarioKinds {
             "elapsedMs" to elapsed, "invocations" to c.invocations, "completed" to c.completed, "maxConcurrent" to c.maxConcurrent, "callsAfterCancel" to c.callsAfterCancel,
             "detail" to st?.get("detail"), "totalCostMinor" to res?.totalCostMinor, "totalCost" to res?.totalCost, "currency" to res?.currency,
             "costUnknown" to res?.costUnknown, "usageCost" to res?.usage?.get("cost"),
+            "usageOvershoot" to res?.usage?.get("overshoot"), "usageTokens" to usageTokens(res?.usage), "usageRounds" to res?.usage?.get("rounds"),
         )
         if (res != null) {
             val lv = ledgerView(res)

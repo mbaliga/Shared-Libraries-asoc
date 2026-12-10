@@ -285,7 +285,7 @@ class LoopRunDriver(
                             "outcome" to a.outcome, "nodeCategory" to a.nodeCategory).apply {
                             if (a.idempotencyKeyUsed != null) put("idempotencyKeyUsed", a.idempotencyKeyUsed)
                             a.charge?.let { c -> put("usage", linkedMapOf("tokensIn" to c.tokensIn, "tokensOut" to c.tokensOut, "toolCalls" to c.toolCalls, "tier" to c.tier,
-                                "cost" to when (c.cost.state) { "priced" -> linkedMapOf("amountMinor" to c.cost.minor, "currency" to res?.currency); "free" -> linkedMapOf("amountMinor" to 0L, "currency" to res?.currency); else -> linkedMapOf("unknown" to true, "reason" to c.cost.reason) })) }
+                                "cost" to when (c.cost.state) { "priced" -> linkedMapOf("amountMinor" to c.cost.minor, "currency" to res?.currency).apply { if (Budget.costMicroOf(c.cost) % Budget.MICRO_PER_MINOR != 0L) put("microMinor", Budget.costMicroOf(c.cost)) }; "free" -> linkedMapOf("amountMinor" to 0L, "currency" to res?.currency); else -> linkedMapOf("unknown" to true, "reason" to c.cost.reason) })) }
                         }
                     },
                     "userInterventions" to h.userInterventions.toList(),
@@ -296,7 +296,7 @@ class LoopRunDriver(
                     } else null),
                     "terminalReason" to terminalReason, "authorityGrants" to emptyList<Any?>(),
                     "sideEffectState" to deriveSideEffectState(h.state, res, floor), "updatedAtUtc" to iso(now()),
-                    "usage" to res?.usage?.let { u -> linkedMapOf("tokensIn" to u["tokensIn"], "tokensOut" to u["tokensOut"], "cost" to u["cost"], "toolCalls" to u["toolCalls"], "steps" to u["steps"], "attempts" to u["attempts"], "rounds" to u["rounds"], "tierSplit" to u["tierSplit"]) },
+                    "usage" to res?.usage?.let { u -> linkedMapOf("tokensIn" to u["tokensIn"], "tokensOut" to u["tokensOut"], "cost" to u["cost"], "costMicroMinor" to u["costMicroMinor"], "toolCalls" to u["toolCalls"], "steps" to u["steps"], "attempts" to u["attempts"], "rounds" to u["rounds"], "tierSplit" to u["tierSplit"], "overshoot" to (u["overshoot"] ?: emptyList<Any?>())) },
                 )
                 return run
             }
@@ -314,11 +314,15 @@ class LoopRunDriver(
             }
 
             try {
-                digest = Digest.semanticDigest(def).digest
+                // a definition the canonicalizer refuses (a legacy fractional cost.amount, LOOP-PKG-003) is a validation
+                // failure reported at preflight, not an internal error (run-driver.js; review MINOR 4)
+                var digestProblem: String? = null
+                try { digest = Digest.semanticDigest(def).digest } catch (e: com.asystemofcells.loop.canon.CanonicalizationError) { digestProblem = e.message }
                 enter("CREATED", "Run initiated.")
                 enter("PREFLIGHT", "Preflight: static validation, budget declaration, parameters, executors.")
                 val report = Validate.validateDefinition(def)
                 val problems = ArrayList<String>()
+                if (digestProblem != null && report.findings.none { it.severity == "ERROR" && digestProblem.startsWith("${it.code}:") }) problems.add(digestProblem)
                 if (!report.valid) problems.addAll(report.findings.filter { it.severity == "ERROR" }.map { "${it.code}: ${it.message}" })
                 val missing = Params.missing(def, objective, params)
                 if (missing.isNotEmpty()) problems.add("Missing params: ${missing.joinToString(", ")}")
@@ -440,7 +444,7 @@ class LoopRunDriver(
         "format" to "loop-recording/1", "definitionDigest" to digest, "objective" to objective, "params" to opts.params,
         "steps" to result.steps.map { s ->
             linkedMapOf("nodeId" to s["nodeId"], "output" to s["output"], "tokensIn" to s["tokensIn"], "tokensOut" to s["tokensOut"], "cost" to s["cost"], "toolCalls" to s["toolCalls"],
-                "estimated" to s["estimated"], "durationMs" to s["durationMs"], "tier" to s["tier"], "costState" to s["costState"], "costMinor" to s["costMinor"], "currency" to s["currency"], "costSource" to s["costSource"])
+                "estimated" to s["estimated"], "durationMs" to s["durationMs"], "tier" to s["tier"], "costState" to s["costState"], "costMinor" to s["costMinor"], "currency" to s["currency"], "costSource" to s["costSource"]).apply { s["costMicro"]?.let { put("costMicro", it) } }
         },
         "gateways" to recorder.recorded.map { it.toJson() }, "stoppedBecause" to result.stoppedBecause, "verifierResults" to result.verifierResults,
     )
@@ -467,7 +471,7 @@ class LoopRunDriver(
         u["estimated"] = s["estimated"]
         s["tier"]?.let { u["tier"] = it }
         val cs = s["costState"]
-        if (cs == "priced" && Budget.safeInt(s["costMinor"]) != null && s["currency"] != null) u["cost"] = linkedMapOf("amountMinor" to Budget.safeInt(s["costMinor"]), "currency" to s["currency"])
+        if (cs == "priced" && Budget.safeInt(s["costMinor"]) != null && s["currency"] != null) u["cost"] = linkedMapOf("amountMinor" to Budget.safeInt(s["costMinor"]), "currency" to s["currency"]).apply { Budget.safeInt(s["costMicro"])?.let { put("microMinor", it) } }
         else if (cs == null && s["cost"] != null) u["cost"] = s["cost"]
         else if (cs == "unknown" || cs == "not-measured") u["measured"] = false
         return u

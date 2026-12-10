@@ -4,14 +4,15 @@
      ctx.reportUsage({ tokensIn, tokensOut, tier: 'cloud' | 'on-device', provider, model, measured, cost?, toolCalls })
    `measured` (default true when token counts are given) says the counts come from the provider, not an estimate.
    resolveCost() gives each attempt a StepCost:
-     { state: 'priced', minor, source: 'measured' | 'explicit-price' }   money known
+     { state: 'priced', minor, micro, source: 'measured' | 'explicit-price' }   money known: `micro` is the exact
+                                                                         amount in micro-minor units, `minor` its ceiling
      { state: 'free',   reason }                                         on-device model, or a non-model node
      { state: 'unknown', reason }                                        a cloud model whose price cannot be known
      { state: 'not-measured', reason }                                   nobody measured money for this model step
    The PricingBook's fallback rate is a labelled placeholder, never a quote: the budget never uses it, and the ledger
    flags it (costSource 'placeholder') and never sums it as measured. */
 
-import { toMinor, isMoney, currencyExponent, normalizeTier } from './budget.js';
+import { isMoney, currencyExponent, normalizeTier, microToMinor, costMicroOf, toMicroMinor } from './budget.js';
 
 export const ON_DEVICE_PRICING = Object.freeze({ centsPer1kInput: 0, centsPer1kOutput: 0 });
 export const CONSERVATIVE_DEFAULT_PRICING = Object.freeze({ centsPer1kInput: 1, centsPer1kOutput: 3 });
@@ -36,9 +37,29 @@ export class PricingBook {
   withCurrency(currency) { currencyExponent(currency); return new PricingBook(this.byModel, this.fallback, { currency }); }
 }
 
-/** Integer minor units, each direction floored separately (22*300/1000 -> 6, 6*1500/1000 -> 9: 15). */
+/**
+ * A rate in minor units per 1000 tokens as integer micro-minor units per token (rate x 1000), read through the rate's
+ * shortest decimal text: exact for a rate with at most three decimals, rounded UP for a finer one (a price is never
+ * under-counted). Throws on a negative or non-finite rate.
+ */
+export function rateMicroPerToken(rate) {
+  if (typeof rate !== 'number' || !Number.isFinite(rate) || rate < 0) throw new RangeError(`a price must be a finite non-negative number of minor units per 1000 tokens, got ${rate}`);
+  // toMicroMinor with a 0-exponent currency gives the value x 10^6; a per-1000-token rate needs x 10^3
+  const x6 = toMicroMinor(rate, 'XAF');
+  return Math.ceil(x6 / 1000);
+}
+
+/** The exact price of a token count in micro-minor units (D2 rounding ruling: no per-direction or per-attempt floor). */
+export function moneyMicro(tokensIn, tokensOut, pricing) {
+  const m = (tokensIn || 0) * rateMicroPerToken(pricing.centsPer1kInput) + (tokensOut || 0) * rateMicroPerToken(pricing.centsPer1kOutput);
+  if (!Number.isSafeInteger(m)) throw new RangeError('price too large to count exactly');
+  return m;
+}
+
+/** Integer minor units: the CEILING of the exact price (22*300/1000 = 6.6 plus 6*1500/1000 = 9 is 15.6 -> 16). The
+ *  former per-direction floor under-counted (review r2) and was dropped by the D2 rounding ruling. */
 export function moneyMinor(tokensIn, tokensOut, pricing) {
-  return Math.floor((tokensIn * pricing.centsPer1kInput) / 1000) + Math.floor((tokensOut * pricing.centsPer1kOutput) / 1000);
+  return microToMinor(moneyMicro(tokensIn, tokensOut, pricing));
 }
 
 /** The book key for a usage report: `pricingKey`, else `model` as given, else `${provider}:${model}`. */
@@ -57,7 +78,9 @@ export function priceStep({ isCloud, tokensIn = null, tokensOut = null, tokenize
   if (tokensIn == null && tokensOut == null) return { state: 'unknown', reason: 'the provider reported no usage' };
   if (total <= 0) return { state: 'unknown', reason: 'the provider reported no usage' };
   if (tokenizerId == null || !book || !book.isExplicit(tokenizerId)) return { state: 'unknown', reason: 'no price is set for this model' };
-  return { state: 'priced', minor: moneyMinor(tokensIn ?? 0, tokensOut ?? 0, book.priceFor(tokenizerId)), source: 'explicit-price' };
+  let micro;
+  try { micro = moneyMicro(tokensIn ?? 0, tokensOut ?? 0, book.priceFor(tokenizerId)); } catch (e) { return { state: 'unknown', reason: `unreadable price: ${e.message}` }; }
+  return { state: 'priced', minor: microToMinor(micro), micro, source: 'explicit-price' };
 }
 
 /**
@@ -65,6 +88,8 @@ export function priceStep({ isCloud, tokensIn = null, tokensOut = null, tokenize
  * reported), the node category, the host's tier declaration (`tierOf(node)`), the run's PricingBook and the budget
  * currency. Returns { cost, tier, deprecated? }.
  *  - `costUnknown` (a reason string; a subloop step whose child cost is unknown) is unknown;
+ *  - a BOUNDED_SUBLOOP attempt that reported nothing is not-measured (its child may have spent; review MAJOR 2: a
+ *    subloop cut off by the wall clock reports nothing and must not read as a known zero);
  *  - an explicit cost (Money, or a legacy number of major units in the budget currency: deprecated) is measured;
  *    a Money in another currency is unknown (no exchange rate);
  *  - an on-device tier is free;
@@ -73,23 +98,24 @@ export function priceStep({ isCloud, tokensIn = null, tokensOut = null, tokenize
  *  - a model step is priced from measured provider usage and an explicit book entry; otherwise unknown, or
  *    not-measured when nothing at all was reported.
  */
-export function resolveCost({ u = null, category = null, declaredTier = null, book = null, currency = null }) {
+export function resolveCost({ u = null, category = null, declaredTier = null, book = null, currency = null, dispatched = true }) {
   const tier = normalizeTier(u?.tier) ?? normalizeTier(declaredTier);
   // WP-14: a subloop step whose child run could not measure its money reports why; it is unknown, never free
   if (u && typeof u.costUnknown === 'string' && u.costUnknown) return { tier, cost: { state: 'unknown', reason: u.costUnknown } };
   if (u && u.cost != null) {
     if (isMoney(u.cost)) {
       if (currency && u.cost.currency !== currency) return { tier, cost: { state: 'unknown', reason: `cost reported in ${u.cost.currency}, budget is in ${currency}; there is no exchange rate` } };
-      return { tier, cost: { state: 'priced', minor: u.cost.amountMinor, source: 'measured' } };
+      return { tier, cost: { state: 'priced', minor: u.cost.amountMinor, micro: costMicroOf(u.cost), source: 'measured' } };
     }
     if (typeof u.cost === 'number') {
       if (!currency) return { tier, deprecated: true, cost: { state: 'unknown', reason: 'a bare cost number has no currency' } };
-      try { return { tier, deprecated: true, cost: { state: 'priced', minor: toMinor(u.cost, currency, { rounding: 'up' }), source: 'measured' } }; }
+      try { const micro = toMicroMinor(u.cost, currency); return { tier, deprecated: true, cost: { state: 'priced', minor: microToMinor(micro), micro, source: 'measured' } }; }
       catch (e) { return { tier, deprecated: true, cost: { state: 'unknown', reason: `unreadable cost: ${e.message}` } }; }
     }
     return { tier, cost: { state: 'unknown', reason: 'unreadable cost (expected { amountMinor, currency })' } };
   }
   if (tier === 'on-device') return { tier, cost: { state: 'free', reason: 'on-device' } };
+  if (!u && category === 'BOUNDED_SUBLOOP' && dispatched !== false) return { tier, cost: { state: 'not-measured', reason: 'the subloop reported no usage (its child run may have spent)' } };
   if (category !== 'MODEL_INFERENCE' && tier !== 'cloud') return { tier, cost: { state: 'free', reason: `${category || 'node'} reports no spend` } };
   if (!u) return { tier, cost: { state: 'not-measured', reason: 'money was not measured for this step' } };
   if (u.measured === false || (u.measured == null && u.estimated === true)) return { tier, cost: { state: 'unknown', reason: 'usage is an estimate, not provider-reported' } };

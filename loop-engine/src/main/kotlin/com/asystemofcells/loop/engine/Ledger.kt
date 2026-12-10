@@ -38,7 +38,8 @@ object Ledger {
                 rows.add(base(rowId).apply {
                     put("model", "tool:${Js.toStringValue(step["toolId"] ?: step["nodeId"])}${if (hosts.isNotEmpty()) "@" + hosts.joinToString(",") else ""}")
                     put("provider", if (hosts.isNotEmpty()) "network" else "tool"); put("tier", "ON_DEVICE"); put("inputTokens", 0L); put("outputTokens", 0L)
-                    put("estCostMinor", measured); put("measuredCostMinor", measured); put("costSource", if (step["costState"] == "priced") "measured" else "free")
+                    put("estCostMinor", measured); put("measuredCostMinor", measured); if (step["costState"] == "priced") put("measuredCostMicro", stepMicro(step))
+                    put("costSource", if (step["costState"] == "priced") "measured" else "free")
                     put("latencyMs", nn(long(step["durationMs"]))); put("estimated", false); put("status", "COMPLETE"); put("attempt", long(step["attempt"]) ?: 1L)
                 })
                 return@forEachIndexed
@@ -58,7 +59,8 @@ object Ledger {
                 put("model", step["model"] ?: step["role"])
                 put("provider", step["provider"] ?: when (tier) { "ON_DEVICE" -> "on-device"; "CLOUD" -> "cloud"; else -> "unknown" })
                 put("tier", tier); put("inputTokens", nn(long(step["tokensIn"]))); put("outputTokens", nn(long(step["tokensOut"])))
-                put("estCostMinor", maxOf(0L, est)); put("measuredCostMinor", maxOf(0L, measured)); put("costSource", costSource)
+                put("estCostMinor", maxOf(0L, est)); put("measuredCostMinor", maxOf(0L, measured)); if (step["costState"] == "priced") put("measuredCostMicro", stepMicro(step))
+                put("costSource", costSource)
                 put("latencyMs", nn(long(step["durationMs"]))); put("estimated", step["estimated"]); put("status", "COMPLETE"); put("attempt", long(step["attempt"]) ?: 1L)
             })
         }
@@ -74,6 +76,7 @@ object Ledger {
                 put("provider", c["provider"] ?: when (tier) { "ON_DEVICE" -> "on-device"; "CLOUD" -> "cloud"; else -> "unknown" })
                 put("tier", tier); put("inputTokens", nn(long(c["tokensIn"]))); put("outputTokens", nn(long(c["tokensOut"])))
                 put("estCostMinor", minor); put("measuredCostMinor", minor)
+                if (priced) put("measuredCostMicro", Budget.costMicroOf(Pricing.StepCost("priced", minor = minor, micro = long(cost!!["micro"]))))
                 put("costSource", if (priced) "measured" else if (cost?.get("state") == "free") "free" else "unknown")
                 put("latencyMs", 0L); put("estimated", null)
                 put("status", when (c["outcome"]) { "RETRIED" -> "RETRIED"; "TIMED_OUT" -> "TIMED_OUT"; else -> "FAILED" })
@@ -83,8 +86,16 @@ object Ledger {
         return rows
     }
 
-    /** Sum of measured money over ledger rows: equals the runner's totalCostMinor. */
-    fun measuredTotalMinor(rows: List<Map<String, Any?>>): Long = rows.sumOf { (it["measuredCostMinor"] as? Number)?.toLong() ?: 0L }
+    /** The exact micro-minor amount of a priced step (its costMicro, else its costMinor). */
+    private fun stepMicro(step: Map<*, *>): Long = Budget.costMicroOf(Pricing.StepCost("priced", minor = long(step["costMinor"]) ?: 0, micro = long(step["costMicro"])))
+
+    /** Measured money over ledger rows: the CEILING of the exact micro-minor sum (rows without measuredCostMicro count
+     *  their measuredCostMinor), so it equals the runner's totalCostMinor (ledger.js measuredTotalMinor). */
+    fun measuredTotalMinor(rows: List<Map<String, Any?>>): Long = Budget.microToMinor(rows.sumOf {
+        val minor = (it["measuredCostMinor"] as? Number)?.toLong() ?: 0L
+        val micro = (it["measuredCostMicro"] as? Number)?.toLong()
+        if (micro != null && Budget.microToMinor(micro) == minor) micro else minor * Budget.MICRO_PER_MINOR
+    })
 
     const val TAG_RUN = "loopRunId"
     const val TAG_LOOP = "loopId"

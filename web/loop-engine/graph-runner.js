@@ -15,7 +15,7 @@ import { makeScope, textOf } from './conditions.js';
 import { conditionGatewayPolicy, chooseAllWith, isForkGateway, gatewayTypeOf, branchKey, RecordingGatewayPolicy, ReplayGatewayPolicy } from './gateway.js';
 import { SubloopError, SubloopFailedError, isSubloopNode, subloopRefOf, depthLimitFor, resolveChild, checkChild, childBudget, childInput, childOutput, childTerminalState, mapChildState, childUsage } from './subloop.js';
 import { MAX_GRACE_SECONDS } from './validate.js';
-import { effectiveLimits, UsageMeter, BUDGET_DIMENSIONS as BUDGET_DIMS, toMajor, stopReasonFor } from './budget.js';
+import { effectiveLimits, UsageMeter, BUDGET_DIMENSIONS as BUDGET_DIMS, toMajor, stopReasonFor, costMicroOf, microToMinor, MICRO_PER_MINOR } from './budget.js';
 import { resolveCost } from './pricing.js';
 
 /** An executor throws these to steer the terminal state of the run (§9). */
@@ -144,7 +144,11 @@ export function mergeUsage(acc, u) {
     const a = out.cost, b = u.cost;
     if (a == null) out.cost = typeof b === 'object' ? { ...b } : b;
     else if (typeof a === 'number' && typeof b === 'number') out.cost = a + b;
-    else if (a && b && typeof a === 'object' && typeof b === 'object' && a.currency === b.currency && Number.isSafeInteger(a.amountMinor) && Number.isSafeInteger(b.amountMinor)) out.cost = { amountMinor: a.amountMinor + b.amountMinor, currency: a.currency };
+    else if (a && b && typeof a === 'object' && typeof b === 'object' && a.currency === b.currency && Number.isSafeInteger(a.amountMinor) && Number.isSafeInteger(b.amountMinor)) {
+      // exact micro-minor amounts add up exactly; the minor amount is their ceiling (D2 rounding ruling)
+      const micro = costMicroOf(a) + costMicroOf(b);
+      out.cost = { amountMinor: microToMinor(micro), currency: a.currency, ...(micro % MICRO_PER_MINOR ? { microMinor: micro } : {}) };
+    }
     else out.cost = { unreadable: true };
   }
   return out;
@@ -163,10 +167,11 @@ const NOTE = Symbol('loop-engine.attemptNote');
 /** A branch's share of the budget at a fork (WP-14): steps, tokens, money (minor units) and tool calls, checked before
  *  every dispatch in the branch (and its sub-branches) alongside the run's own limits. null = no limit. */
 class Share {
-  constructor(lim) { this.lim = lim; this.used = { steps: 0, tokens: 0, costMinor: 0, toolCalls: 0 }; }
+  constructor(lim) { this.lim = lim; this.used = { steps: 0, tokens: 0, costMinor: 0, toolCalls: 0 }; this.costMicro = 0; }
   charge(c) {
     this.used.tokens += (c.tokensIn || 0) + (c.tokensOut || 0);
-    if (c.cost?.state === 'priced') this.used.costMinor += c.cost.minor;
+    // exact micro-minor accumulation, the ceiling enforced (D2 rounding ruling)
+    if (c.cost?.state === 'priced') { this.costMicro += costMicroOf(c.cost); this.used.costMinor = microToMinor(this.costMicro); }
     this.used.toolCalls += c.toolCalls || 0;
   }
   remaining() {
@@ -265,7 +270,10 @@ export class GraphRunner {
    * Budgets (§18, WP-13): limits are checked before each dispatch, after each step receipt (the terminal step included)
    * and between retries; the wall clock is a deadline raced against the in-flight attempt, which is aborted. Every
    * attempt's usage is charged whatever its outcome. With a money cap, an unknown or unmeasured cost stops the run
-   * (STOPPED_BUDGET, dimension cost, detail "cost unknown ..."). budgets.rounds bounds back-edge traversals. Extras:
+   * (STOPPED_BUDGET, dimension cost, detail "cost unknown ..."). budgets.rounds bounds back-edge traversals,
+   * counted per token: a branch inherits the count of the token that forked it, its own back edges count only for it,
+   * and after a join the token goes on with the highest count of its branches (usage.rounds is the highest count any
+   * token reached). Extras:
    * pricingBook and tierOf (override the constructor's), budgetPool ({ reserve(estimate), charge(usage), remaining() },
    * a shared budget above this run, consulted on every check).
    *
@@ -309,7 +317,6 @@ export class GraphRunner {
     const attemptCharges = [];
     const stepCharge = new WeakMap();
     let deprecationWarned = false;
-    let backEdges = 0;
     const maxVisits = Number.isFinite(visitCap) ? visitCap : hardCap * 4;
     const maxNodeVisits = Number.isFinite(nodeVisitCap) ? nodeVisitCap : hardCap * 2;
     const runMaxParallel = positiveInt(maxParallel) ?? positiveInt(this.maxParallel) ?? DEFAULT_MAX_PARALLEL;
@@ -347,7 +354,7 @@ export class GraphRunner {
         totalTokensOut: outs.length ? outs.reduce((a, b) => a + b, 0) : null,
         // totalCost: known spend in major units (legacy field, display only); totalCostMinor + currency are authoritative
         totalCost: limits.currency ? toMajor(meter.costMinor, limits.currency) : meter.costMinor,
-        totalCostMinor: meter.costMinor, currency: limits.currency ?? null, costUnknown: meter.unknownCost,
+        totalCostMinor: meter.costMinor, totalCostMicro: meter.costMicro, currency: limits.currency ?? null, costUnknown: meter.unknownCost,
         usage: meter.summary(), attemptCharges: attemptCharges.slice(),
         toolCalls: meter.toolCalls, elapsedMs: elapsed(),
         get finalOutput() { return steps.length ? steps[steps.length - 1].output : ''; },
@@ -385,6 +392,7 @@ export class GraphRunner {
         r.steps = minN(r.steps, sr.steps); r.tokens = minN(r.tokens, sr.tokens); r.costMinor = minN(r.costMinor, sr.costMinor); r.toolCalls = minN(r.toolCalls, sr.toolCalls);
       }
       if (tok.shares.length) r.cost = r.costMinor != null && limits.currency ? { amountMinor: r.costMinor, currency: limits.currency } : null;
+      r.rounds = limits.rounds == null ? null : Math.max(0, limits.rounds - tok.rounds);
       return r;
     };
     /** Before a dispatch (and before a retry): room in the run's limits, the pool, and the token's branch shares. */
@@ -399,12 +407,12 @@ export class GraphRunner {
     const chargeAttempt = (node, buf, rec, extraTokens = null, late = false, tok = null) => {
       const u = buf.u ? { ...buf.u } : (extraTokens ? {} : null);
       if (extraTokens) { u.tokensIn = extraTokens.tokensIn; u.tokensOut = extraTokens.tokensOut; if (u.measured == null && extraTokens.estimated != null) u.measured = !extraTokens.estimated; }
-      const r = resolveCost({ u, category: node.category, declaredTier: declaredTier(node), book, currency: limits.currency });
+      const dispatched = rec ? rec.dispatched !== false : true;
+      const r = resolveCost({ u, category: node.category, declaredTier: declaredTier(node), book, currency: limits.currency, dispatched });
       if (r.deprecated && !deprecationWarned) {
         deprecationWarned = true;
         safeEmit('usage:deprecated', { nodeId: node.nodeId, message: 'reportUsage({cost: number}) is read as major units of the budget currency; report { cost: { amountMinor, currency } } (owner decision D2)' });
       }
-      const dispatched = rec ? rec.dispatched !== false : true;
       const charge = {
         nodeId: node.nodeId, attemptNumber: rec?.attemptNumber ?? null, category: node.category,
         tokensIn: u?.tokensIn ?? null, tokensOut: u?.tokensOut ?? null,
@@ -430,6 +438,9 @@ export class GraphRunner {
         transcript: parent ? parent.transcript : 'Objective:\n' + resolvedObjective + '\n',
         lastOutput: parent ? parent.lastOutput : '', lastRole: parent ? parent.lastRole : null,
         joinInput: null,
+        // budgets.rounds is counted per token (path of control): a branch starts with the round count of the token that
+        // forked it and counts its own back edges; after a join the token goes on with the highest count of its branches
+        rounds: parent ? parent.rounds : 1,
       };
       tok.cancelled = parent ? () => runCancelled() || !!(tok.signal && tok.signal.aborted) : runCancelled;
       tok.ctl = {
@@ -547,6 +558,7 @@ export class GraphRunner {
       if (cancelledStops.length) return { stop: unsafe || cancelledStops.find((r) => r.inFlight) || cancelledStops[0] };
       tok.lastOutput = branches.map((b) => b.lastOutput);
       tok.lastRole = null;
+      tok.rounds = Math.max(tok.rounds, ...branches.map((b) => b.rounds));
       return { joinInput: branches.map((b) => ({ branchId: b.key, label: b.pick.outcome?.label ?? null, toNodeId: b.pick.edge.toNodeId, output: b.lastOutput, role: b.lastRole })) };
     };
 
@@ -687,6 +699,7 @@ export class GraphRunner {
             // cost: legacy major-unit number of measured spend (null when none); costMinor/currency/costState are authoritative
             cost: c.state === 'priced' && c.minor > 0 ? (limits.currency ? toMajor(c.minor, limits.currency) : c.minor) : null,
             costMinor: c.state === 'priced' ? c.minor : c.state === 'free' ? 0 : null, currency: limits.currency ?? null,
+            ...(c.state === 'priced' ? { costMicro: costMicroOf(c) } : {}),
             costState: c.state, costSource: c.source ?? null, costReason: c.reason ?? null,
             tier: charge.tier, provider: charge.provider,
             toolCalls: su.toolCalls ?? (node.category === 'TYPED_TOOL' ? 1 : null),
@@ -772,8 +785,8 @@ export class GraphRunner {
         // budgets.rounds (owner decision D2 amendment, consumers-15): a traversal back to an already visited node starts a
         // new round; the round that would exceed the bound never starts
         if (backEdgeIds.has(picked.edge.edgeId)) {
-          if (limits.rounds != null && meter.rounds + 1 > limits.rounds) return { kind: 'budget', reason: stopReasonFor('rounds'), dimension: 'rounds', nodeId: node.nodeId, edgeId: picked.edge.edgeId };
-          backEdges++; meter.rounds = 1 + backEdges;
+          if (limits.rounds != null && tok.rounds + 1 > limits.rounds) return { kind: 'budget', reason: stopReasonFor('rounds'), dimension: 'rounds', nodeId: node.nodeId, edgeId: picked.edge.edgeId, ...(tok.key ? { branch: tok.key } : {}) };
+          tok.rounds++; meter.rounds = Math.max(meter.rounds, tok.rounds);
         }
         safeEmit('edge', { edgeId: picked.edge.edgeId, fromNodeId: node.nodeId, toNodeId: picked.edge.toNodeId, ...(tok.key ? { branch: tok.key } : {}) });
         viaEdgeId = picked.edge.edgeId;

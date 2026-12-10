@@ -35,12 +35,18 @@ import { check as checkCondition, isSupportedLanguage, CONDITION_LANGUAGES } fro
 import { SUPPORTED_GATEWAY_TYPES, gatewayTypeOf, isForkGateway } from './gateway.js';
 import { placeholdersIn } from './params.js';
 import { canonicalizationIssues } from './digest.js';
+import { moneyBudgetConflict } from './budget.js';
 
 /** Upper bound on timeoutPolicy.graceSeconds (the runner clamps to the same value; graph-runner.js MAX_GRACE_SECONDS). */
 export const MAX_GRACE_SECONDS = 60;
 
 export const RULESET_VERSION = validationRules.rulesetVersion;
-const RULES = Object.fromEntries(validationRules.rules.map((r) => [r.code, r]));
+/** Codes proposed for the v1.1 rule registry (owner decision D4 ratifies new codes there; not in the frozen v1 file). */
+export const PROPOSED_RULES = Object.freeze({
+  // D2 rounding ruling (2026-12-09): both money fields given and disagreeing; the stricter (smaller) cap is enforced
+  'LOOP-BUDGET-003': Object.freeze({ code: 'LOOP-BUDGET-003', severity: 'WARNING', remediation: 'Keep one money field: budgets.cost.amountMinor (D2). The engine enforces the smaller of the two caps.' }),
+});
+const RULES = { ...PROPOSED_RULES, ...Object.fromEntries(validationRules.rules.map((r) => [r.code, r])) };
 const EXTERNAL_EFFECTS = new Set(['PERSISTENT_LOCAL', 'EXTERNAL_VISIBLE', 'DESTRUCTIVE']);
 const SEV_ORDER = { ERROR: 0, WARNING: 1, INFO: 2 };
 
@@ -372,6 +378,10 @@ function semantic(def, options, out) {
     if (EXTERNAL_EFFECTS.has(n.sideEffectClass) && missingDims.length) out.push(finding('LOOP-BUDGET-001', `External-effect node '${n.nodeId}' declares no budget dimension (missing: ${missingDims.join(', ')}).`, { objectType: 'node', objectId: n.nodeId }));
     if (n.category === 'BOUNDED_SUBLOOP' && !(Number.isInteger(n.maxRecursionDepth) && n.maxRecursionDepth >= 1)) out.push(finding('LOOP-BUDGET-002', `Recursive subloop at '${n.nodeId}' has no statically visible depth limit.`, { objectType: 'node', objectId: n.nodeId }));
   }
+
+  // ---- LOOP-BUDGET-003 (proposed v1.1, D2): amountMinor and the legacy amount disagree; the stricter cap is enforced
+  const conflict = moneyBudgetConflict(def);
+  if (conflict) out.push(finding('LOOP-BUDGET-003', `budgets.cost declares amountMinor ${conflict.amountMinor} and amount ${def.budgets.cost.amount} (${conflict.amountAsMinor} minor units of ${conflict.currency}); they disagree, so the stricter cap of ${conflict.effective} is enforced.`, { objectType: 'definition', objectId: 'budgets' }));
 
   // ---- LOOP-VERIFY-001 / 002
   for (const n of nodes) {
