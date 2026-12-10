@@ -23,8 +23,25 @@ object WhatIfLive {
     private fun l(x: Any?): List<*> = x as? List<*> ?: emptyList<Any?>()
     private fun json(x: Any?): Any? = MiniJson.parse(Js.stringify(x))
 
+    /** What an abort-honouring call reports when stopped: a fraction [f] of what it had still to report
+     *  (whatif-fuzz.mjs partialOf, number for number). */
+    @Suppress("UNCHECKED_CAST")
+    fun partialOf(reports: List<Map<*, *>>, f: Double): Map<String, Any?>? {
+        fun ok(x: Any?): Boolean { val v = (x as? Number)?.toDouble() ?: return false; return v >= 0 && v == Math.floor(v) && v <= 9007199254740991.0 }
+        val good = reports.map { m(it["usage"]) }.filter { u -> (u["tokensIn"] == null || ok(u["tokensIn"])) && (u["tokensOut"] == null || ok(u["tokensOut"])) && (u["toolCalls"] == null || ok(u["toolCalls"])) }
+        if (good.isEmpty()) return null
+        val p = linkedMapOf<String, Any?>("tier" to (good[0]["tier"] ?: "cloud"))
+        for (k in listOf("tokensIn", "tokensOut", "toolCalls")) if (good.any { it[k] != null }) p[k] = Math.floor(good.sumOf { (it[k] as? Number)?.toDouble() ?: 0.0 } * f).toLong()
+        val costs = good.filter { u -> ok(m(u["cost"])["amountMinor"]) && u["cost"] != null }
+        if (costs.isNotEmpty()) p["cost"] = linkedMapOf("amountMinor" to Math.floor(costs.sumOf { (m(it["cost"])["amountMinor"] as Number).toDouble() } * f).toLong(), "currency" to "USD")
+        if (good[0]["model"] != null && good[0]["model"] != false && good[0]["model"] != "") p["model"] = good[0]["model"]
+        return p
+    }
+
     /** The k-th call of a node plays script[node][k] (the last repeats): reports at their times, the end after `dur`;
-     *  like a provider call it does not stop when aborted. */
+     *  like a provider call it does not stop when aborted. Fix-5 variants (whatif-fuzz.mjs): `sync` settles inside the
+     *  call; `abort: honour` reports a fraction `partial` of what it had still to report and rejects when aborted; `late`
+     *  reports come after the end. */
     @Suppress("UNCHECKED_CAST")
     fun scriptedExecutors(script: Map<*, *>, clock: VirtualClock): Map<String, Executor> {
         val calls = HashMap<String, Int>()
@@ -36,14 +53,39 @@ object WhatIfLive {
                 val n = (calls[id] ?: 0) + 1; calls[id] = n
                 val a = m(steps[minOf(n - 1, steps.size - 1)])
                 val t0 = clock.now()
-                val d = CompletableDeferred<Any?>()
                 val tag = "exec:$id:$n"
-                for (r0 in l(a["reports"])) { val r = m(r0); clock.timerAt(t0 + (r["at"] as Number).toLong(), VirtualClock.PRIO_EXEC, tag) { ctx.reportUsage(r["usage"] as Map<String, Any?>) } }
-                if (a["hang"] != true) clock.timerAt(t0 + (a["dur"] as Number).toLong(), VirtualClock.PRIO_EXEC, tag) {
-                    val t = a["throw"] as? Map<*, *>
-                    if (t != null) d.completeExceptionally(ExecutorError(t["message"] as String).apply { (t["failureClass"] as? String)?.let { failureClass = it } })
-                    else d.complete(a["return"])
+                val lateReports = { for (r0 in l(a["late"])) { val r = m(r0); clock.timerAt(t0 + (r["at"] as Number).toLong(), VirtualClock.PRIO_EXEC, tag) { ctx.reportUsage(r["usage"] as Map<String, Any?>) } } }
+                val err = { t: Map<*, *> -> ExecutorError(t["message"] as String).apply { (t["failureClass"] as? String)?.let { failureClass = it } } }
+                if (a["sync"] == true) {
+                    for (r0 in l(a["reports"])) ctx.reportUsage(m(r0)["usage"] as Map<String, Any?>)
+                    lateReports()
+                    (a["throw"] as? Map<*, *>)?.let { throw err(it) }
+                    return@Executor a["return"]
                 }
+                val d = CompletableDeferred<Any?>()
+                val cancels = ArrayList<() -> Unit>()
+                var cut = false
+                val left = LinkedHashSet<Map<*, *>>(l(a["reports"]).map { m(it) })
+                for (r in left.toList()) cancels.add(clock.timerAt(t0 + (r["at"] as Number).toLong(), VirtualClock.PRIO_EXEC, tag) { if (!cut) { left.remove(r); ctx.reportUsage(r["usage"] as Map<String, Any?>) } })
+                if (a["abort"] == "honour") {
+                    val stop = {
+                        if (!cut) {
+                            cut = true; cancels.forEach { it() }
+                            val p = (a["partial"] as? Number)?.let { partialOf(left.toList(), it.toDouble()) }
+                            if (p != null) ctx.reportUsage(p)
+                            d.completeExceptionally(com.asystemofcells.loop.engine.AbortError("aborted"))
+                        }
+                    }
+                    ctx.signal.onAbort { stop() }
+                }
+                if (a["hang"] != true && !cut) cancels.add(clock.timerAt(t0 + (a["dur"] as Number).toLong(), VirtualClock.PRIO_EXEC, tag) {
+                    if (!cut) {
+                        cut = a["abort"] == "honour"
+                        lateReports()
+                        val t = a["throw"] as? Map<*, *>
+                        if (t != null) d.completeExceptionally(err(t)) else d.complete(a["return"])
+                    }
+                })
                 d.await()
             }
         }
@@ -51,6 +93,8 @@ object WhatIfLive {
     }
 
     class Case(input: Map<*, *>) {
+        /** whatif-fuzz.mjs variant: null/runon, honour, sync (virtual clock); real and realtime are JS real-clock cases. */
+        val variant = input["variant"] as? String
         val definition = m(input["definition"])
         val children = m(input["children"])
         val script = m(input["script"])
@@ -91,16 +135,36 @@ object WhatIfLive {
         ))
     }
 
-    class WhatIfResult(val answer: Any?, val fingerprint: Any?, val error: Throwable?)
+    class WhatIfResult(val answer: Any?, val fingerprint: Any?, val error: Throwable?, val assumed: Replay.Assumed? = null, val out: LoopRunDriver.Outcome? = null)
+
+    /** runon executors run on when stopped: the 'runOn' assumption is the truth for them; other variants use the default. */
+    fun stoppedCallsOf(c: Case) = if (c.variant == null || c.variant == "runon") "runOn" else "upperBound"
 
     fun whatIf(c: Case, recording: Map<*, *>, budget: Map<*, *>?): WhatIfResult = try {
-        val (a, out) = Replay.simulateWhatIf(c.definition, recording, budget)
-        WhatIfResult(json(a), out?.let(::fingerprint), null)
+        val (a, out) = Replay.simulateWhatIf(c.definition, recording, budget, stoppedCalls = stoppedCallsOf(c))
+        WhatIfResult(json(a), out?.let(::fingerprint), null, Replay.lastAssumed.get(), out)
     } catch (e: Gateway.ReplayDivergenceError) { WhatIfResult(null, null, e) }
 
     fun replayFingerprint(c: Case, recording: Map<*, *>): Any? = try {
         runBlocking { fingerprint(Replay.replayRun(this, c.definition, recording)) }
     } catch (e: Exception) { mapOf("error" to (if (e is TimelineReplay.WhatIfUnanswerableError) "WhatIfUnanswerableError" else if (e is Gateway.ReplayDivergenceError) "ReplayDivergenceError" else "Error"), "message" to e.message) }
+
+    /** The `experiment` op whatIfRecorded (experiment.js whatIfRecordedOp, wave-2 fix 5): a recording made elsewhere (on
+     *  the real clock) replayed and asked about; the simulation is deterministic, so both surfaces give the same. */
+    fun opRecorded(input: Map<*, *>): Any? {
+        val definition = m(input["definition"])
+        val recording = json(input["recording"]) as Map<*, *>
+        val replay: Any? = try { runBlocking { fingerprint(Replay.replayRun(this, definition, recording)) } } catch (e: Exception) {
+            linkedMapOf("error" to (if (e is TimelineReplay.WhatIfUnanswerableError) "WhatIfUnanswerableError" else if (e is Gateway.ReplayDivergenceError) "ReplayDivergenceError" else "Error"))
+        }
+        val answers = l(input["budgets"]).map { b0 ->
+            val budget = b0 as Map<*, *>
+            val whatIf: Any? = try { json(Replay.simulateWhatIf(definition, recording, budget, stoppedCalls = (input["stoppedCalls"] as? String) ?: "upperBound").first) }
+            catch (e: Gateway.ReplayDivergenceError) { linkedMapOf("error" to (if (e is TimelineReplay.WhatIfUnanswerableError) "WhatIfUnanswerableError" else "ReplayDivergenceError"), "code" to (e as? TimelineReplay.WhatIfUnanswerableError)?.code) }
+            linkedMapOf("budget" to budget, "whatIf" to whatIf)
+        }
+        return linkedMapOf("replay" to replay, "answers" to answers)
+    }
 
     /** The `experiment` op whatIfLive (experiment.js whatIfLiveOp). */
     fun op(input: Map<*, *>): Any? {

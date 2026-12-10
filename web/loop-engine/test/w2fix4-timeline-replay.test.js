@@ -22,7 +22,7 @@ test(`what-if fuzzer: ${N} cases, every answered what-if equals the live run and
   assert.ok(total.compared > total.budgets / 2, `most what-ifs are answered (${JSON.stringify(total)})`);
 });
 
-test('a recording carries the attempt timeline (version 2); an older one is refused for what-if, not answered', async () => {
+test('a recording carries the attempt timeline (version 2 and later); an older one is refused for what-if, not answered', async () => {
   const def = seqDef(2);
   const out = await new LoopRunDriver({ executors: { MODEL_INFERENCE: async (_n, _i, ctx) => { ctx.reportUsage({ tier: 'on-device', toolCalls: 2 }); return 'x'; } } }).execute(def, 'go');
   const rec = out.recording;

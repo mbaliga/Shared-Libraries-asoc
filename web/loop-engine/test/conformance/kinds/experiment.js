@@ -25,6 +25,12 @@
 //                  -> { replayExact, answers: [{ budget, agree, refused, beyond, whatIf (the answer, or { error, code }),
 //                       live (the live run's answer) }] }: agree = the what-if answer and its re-executed run equal the
 //                       live ones; with observeAnswers false only { budget, agree, refused, beyond } are reported
+//                  (wave-2 fix 5) script entries may also carry `sync`, `abort: 'honour'` with `partial` and `late` (whatif-fuzz.mjs);
+//                  `variant` other than runon asks the what-if under its default 'upperBound' model, else under 'runOn'
+//   whatIfRecorded (wave-2 fix 5) { definition, recording, budgets, stoppedCalls? }: a recording made elsewhere (a run on the
+//                  real clock, events sharing milliseconds) replayed and asked about on both surfaces
+//                  -> { replay (the replayed run's fingerprint, or { error }), answers: [{ budget, whatIf (the answer, or
+//                       { error, code }) }] }: the simulation of a recording is deterministic, so both surfaces give the same
 import {
   runExperiment, experimentSchedule, wilsonInterval, meanInterval, experimentPercentile as percentile, compareArms, validateExperimentRecord,
   replayWhatIf, LoopRunDriver, PricingBook, loopRunSchema, validateJsonSchema,
@@ -121,6 +127,23 @@ async function whatIfLiveOp(input) {
   return { replayExact, answers };
 }
 
+async function whatIfRecordedOp(input) {
+  const { fingerprint } = await import('../../differential/whatif-fuzz.mjs');
+  const { replayRun, simulateWhatIf, WhatIfUnanswerableError } = await import('../../../index.js');
+  const json = (x) => JSON.parse(JSON.stringify(x));
+  const recording = json(input.recording);
+  let replay;
+  try { replay = json(fingerprint(await replayRun(input.definition, recording))); } catch (e) { replay = { error: e?.name ?? 'Error' }; }
+  const answers = [];
+  for (const budget of input.budgets || []) {
+    let whatIf;
+    try { whatIf = json((await simulateWhatIf(input.definition, recording, { budget, stoppedCalls: input.stoppedCalls ?? 'upperBound' })).answer); }
+    catch (e) { whatIf = { error: e instanceof WhatIfUnanswerableError ? 'WhatIfUnanswerableError' : e?.name ?? 'Error', code: e?.code ?? null }; }
+    answers.push({ budget, whatIf });
+  }
+  return { replay, answers };
+}
+
 async function whatIfOp(input) {
   const o = input.options || {};
   const driver = new LoopRunDriver({ executors: scripted(input.executors) });
@@ -146,6 +169,7 @@ export async function run(input) {
     }
     case 'whatIf': return whatIfOp(input);
     case 'whatIfLive': return whatIfLiveOp(input);
+    case 'whatIfRecorded': return whatIfRecordedOp(input);
     case 'validateRecord': {
       const errors = validateExperimentRecord(input.record);
       return { valid: errors.length === 0, errors: errors.map((e) => e.path) };

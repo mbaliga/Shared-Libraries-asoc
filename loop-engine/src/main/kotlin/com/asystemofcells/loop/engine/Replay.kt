@@ -195,6 +195,7 @@ object Replay {
     @Suppress("UNCHECKED_CAST")
     suspend fun replayRun(scope: CoroutineScope, def: Map<*, *>, recording: Map<*, *>?, driver: LoopRunDriver = LoopRunDriver()): LoopRunDriver.Outcome {
         if (recording == null || recording["format"] != "loop-recording/1") throw Gateway.ReplayDivergenceError("not a loop recording")
+        if (TimelineReplay.isNewerRecording(recording)) throw tooNew(recording)
         val d = Digest.semanticDigest(def).digest
         if (recording["definitionDigest"] != d) throw Gateway.ReplayDivergenceError("definition changed since the recording (${recording["definitionDigest"]} vs $d)")
         val ro = recording["options"] as? Map<*, *> ?: emptyMap<String, Any?>()
@@ -228,16 +229,27 @@ object Replay {
 
     /** What-if replay (replay.js replayWhatIf, WP-15; wave-2 fix 4): the recorded timeline re-executed on a virtual clock
      *  under [budget], answered as the live run would have. See replay.js for the answer and its refusals. */
-    suspend fun replayWhatIf(scope: CoroutineScope, def: Map<*, *>, recording: Map<*, *>?, budget: Map<*, *>? = null, hardCap: Int? = null): Map<String, Any?> =
-        simulateWhatIf(def, recording, budget, hardCap).first
+    suspend fun replayWhatIf(scope: CoroutineScope, def: Map<*, *>, recording: Map<*, *>?, budget: Map<*, *>? = null, hardCap: Int? = null, stoppedCalls: String = "upperBound"): Map<String, Any?> =
+        simulateWhatIf(def, recording, budget, hardCap, stoppedCalls).first
+
+    private fun tooNew(r: Map<*, *>) = Gateway.ReplayDivergenceError("recording version ${Js.toStringValue(r["version"])} is newer than this engine reads (${TimelineReplay.RECORDING_VERSION}): replay it with that engine")
+
+    /** What a what-if assumed (replay.js simulateWhatIf): stopped calls charged as an upper bound or run on (runOnCuts), an
+     *  order of turns the recording could not tell (orderAssumed), and whether it left the recorded timeline. */
+    class Assumed(val runOnCuts: Int, val orderAssumed: Int, val offTimeline: Boolean)
+    /** The last simulateWhatIf's assumptions on this thread (simulateWhatIf keeps its Pair result for its callers). */
+    val lastAssumed = ThreadLocal<Assumed?>()
 
     /** replayWhatIf with the replayed run kept (null beyond the recording). */
     @Suppress("UNCHECKED_CAST")
-    fun simulateWhatIf(def: Map<*, *>, recording: Map<*, *>?, budget: Map<*, *>? = null, hardCap: Int? = null): Pair<Map<String, Any?>, LoopRunDriver.Outcome?> {
+    fun simulateWhatIf(def: Map<*, *>, recording: Map<*, *>?, budget: Map<*, *>? = null, hardCap: Int? = null, stoppedCalls: String = "upperBound"): Pair<Map<String, Any?>, LoopRunDriver.Outcome?> {
+        if (stoppedCalls != "upperBound" && stoppedCalls != "runOn") throw IllegalArgumentException("stoppedCalls must be 'upperBound' or 'runOn', not '$stoppedCalls'")
+        lastAssumed.set(null)
         if (recording == null || recording["format"] != "loop-recording/1") throw Gateway.ReplayDivergenceError("not a loop recording")
+        if (TimelineReplay.isNewerRecording(recording)) throw tooNew(recording)
         val d = Digest.semanticDigest(def).digest
         if (recording["definitionDigest"] != d) throw Gateway.ReplayDivergenceError("definition changed since the recording (${recording["definitionDigest"]} vs $d)")
-        if (!TimelineReplay.isTimelineRecording(recording)) throw TimelineReplay.WhatIfUnanswerableError("recording too old for what-if: it was made before loop-recording version 2 and has no attempt timeline, so the budget checks cannot be re-run at their check points; replay it with replayRun, or record the run again", "RECORDING_TOO_OLD")
+        if (!TimelineReplay.isTimelineRecording(recording)) throw TimelineReplay.WhatIfUnanswerableError("recording too old for what-if: it was made before loop-recording version ${TimelineReplay.RECORDING_VERSION} and has no ordered event timeline, so the budget checks cannot be re-run at their check points; replay it with replayRun, or record the run again", "RECORDING_TOO_OLD")
         val ro = recording["options"] as? Map<*, *> ?: emptyMap<String, Any?>()
         val clock = VirtualClock()
         val drv = LoopRunDriver(idGenerator = { "run_whatif" }, cancelGraceMs = (ro["cancelGraceMs"] as? Number)?.toLong(), clock = clock)
@@ -247,12 +259,13 @@ object Replay {
                 drv.start(this, def, recording["objective"] as String, LoopRunDriver.StartOptions(
                     params = (recording["params"] as? Map<String, Any?>) ?: emptyMap(), budget = budget, hardCap = hardCap ?: (ro["hardCap"] as? Number)?.toInt() ?: 24,
                     visitCap = (ro["visitCap"] as? Number)?.toLong(), nodeVisitCap = (ro["nodeVisitCap"] as? Number)?.toLong(), maxParallel = (ro["maxParallel"] as? Number)?.toInt(),
-                    replay = recording, replayMode = "whatIf", onReplayControl = { ctl = it },
+                    replay = recording, replayMode = "whatIf", onReplayControl = { ctl = it }, stoppedCalls = stoppedCalls,
                 )).promise.await()
             }
         } catch (e: Exception) { throw Gateway.ReplayDivergenceError("what-if replay diverged: ${e.message}") }
         val st = ctl!!.state
         if (got !== VirtualClock.Halted) ctl!!.settle()
+        lastAssumed.set(Assumed(st.runOnCuts, st.orderAssumed, st.diverged))
         st.unanswerable?.let { throw TimelineReplay.WhatIfUnanswerableError(it.second, it.first) }
         st.divergence?.let { throw Gateway.ReplayDivergenceError("what-if replay diverged: $it") }
         val rec = GraphRunnerMaps.of(recording["steps"])

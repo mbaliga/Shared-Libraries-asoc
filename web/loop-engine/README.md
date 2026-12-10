@@ -315,7 +315,7 @@ analytics-13): `compareRuns` also reports each step's tokens, tool calls and mon
 `not-measured` count as one class, since a replay re-reports an unmeasured step as unmeasured); durations are not
 compared.
 
-**Timeline replay (wave-2 fix 4).** A recording made by this engine has `version: 2` and carries the run's timeline on
+**Timeline replay (wave-2 fixes 4 and 5).** A recording made by this engine has `version: 3` and carries the run's timeline on
 its own clock, relative to the run's start: every attempt, successful or failed, with its node, branch, start, when its
 executor returned or threw, when the runner aborted it (a timeout, the wall clock, a cancel, a sibling branch's stop)
 and when it settled, and every usage report it made with its time (tokens, tool calls, money, tier, and a rejected
@@ -327,8 +327,26 @@ engine itself on a `VirtualClock` (`clock.js`): executors play each recorded att
 and its end at its recorded end, so branch completion order, failed attempts' time, tool calls (a `TYPED_TOOL` node's
 own count included), timeouts and cuts are reproduced, and the run reaches the same terminal state, stop reason and
 dimension. In replay a timeout, a wall-clock cut, a cancel and a stop during a decision happen where the recording
-says. An older recording (no timeline) replays the earlier way: per node, the recorded stop replayed in place.
-Not replayed: a stop by a shared budget pool (`budgetPool`), which is not in the recording.
+says. An older recording (no timeline, or `version: 2`) replays the earlier way: per node, the recorded stop replayed
+in place; a recording of a newer version than this engine reads is refused (`ReplayDivergenceError`). Not replayed: a
+stop by a shared budget pool (`budgetPool`), which is not in the recording.
+
+**Engine turns and the order of events (wave-2 fix 5).** The engine runs one continuation per turn (`TurnGate`,
+`clock.js`): whatever resumes it after a wait (an executor settling, a usage report charged after its attempt was
+charged, a timeout, the wall clock, an abort, a decision, an asynchronous `authorize` / `tokenCounter` / `onStep`) is
+observed through the run's gate, which runs it at once when no engine work runs in the current turn and otherwise in a
+later turn, first come first served (`setImmediate` on the real clock, `VirtualClock.immediate` on a virtual one). So
+the order in which the engine handles things no longer depends on how many microtask hops an executor's promise takes,
+and an attempt that was stopped is given the rest of the turn before its grace window starts: what its executor does at
+once when aborted (reporting what it spent, settling) counts. Every turn and every executor event is numbered on one
+per-run sequence: the recording (`version: 3`, `clock: 'real' | 'virtual'`) has the sequence number of every attempt's
+start, abort and settle, of every usage report, check point, decision, budget stop, cancel and wall-deadline firing,
+and `turns` (every engine turn with its id, time and sequence number). A replay places each of them at its recorded
+time with its sequence number as the key (`VirtualClock.timerAt(..., { key })`), so events that share a millisecond
+replay in recorded order, on a real clock too: usage reported in the instant an attempt is aborted is charged before
+the attempt settles, exactly as live (verify:replay MAJOR 1, verify:parity MAJOR 1). Time that passed inside a turn of
+a real-clock run is reproduced where it was recorded (`advanceTo`), and a host that cancelled from inside an event
+listener is replayed at that point of the sequence.
 
 `replayWhatIf(def, recording, { budget })` answers "would this budget have stopped the run, and where?" by running the
 same simulation under `budget` (a per-run override: `maxCostMinor`, `maxTokensTotal`, `maxToolCalls`, `maxSteps`,
@@ -348,18 +366,39 @@ answer depends on what the recording cannot tell: `RECORDING_TOO_OLD` ("recordin
 without the timeline), `SUBLOOP_CARVE` (a `BOUNDED_SUBLOOP` child would run on a different budget carve than it did:
 over a subloop step the answer is exact only when the child's carve is unchanged, or larger for a child that did not
 stop on its budget), `CUT_UNKNOWN` (an attempt cut at another time than recorded, when the recording did not see it
-for as long as the engine's grace window needs, or a subloop child cut at another point). An attempt the what-if stops
-at another time than the recorded run did is assumed to run on as recorded (a stopped provider call is still billed),
-and the engine's grace window decides what is charged and whether it settled, so money is never under-counted. A
-changed definition, a step the recording never made or a decision out of order throws `ReplayDivergenceError`.
-Known limit: a real-clock recording has millisecond times, so events it places in the same millisecond (executors that
-return without waiting at all) replay in a fixed order (executor events before engine timers, then registration
-order), which can differ from the live run's order inside that millisecond; on a virtual clock, and for events a
-millisecond or more apart, replay and the what-if are exact.
+for as long as the engine's grace window needs, or a subloop child cut at another point). A changed definition, a step
+the recording never made or a decision out of order throws `ReplayDivergenceError`.
+
+The what-if follows the recorded timeline (recorded turns at their recorded places) until its run does something the
+recorded run did not (a budget stop of its own, a check point it passes where the recording stopped, the wall deadline
+at another time, a cut the recording does not have); from there each turn follows the live rule, as in a live run on a
+virtual clock, and executor events stay at their recorded times. **A call the what-if stops where the recording did not
+stop it** cannot be known (an abort-honouring executor reports part of its usage and stops; one that ignores the abort
+runs on). By default (`stoppedCalls: 'upperBound'`) it is charged everything the recorded call reported, at once (a
+stopped call is taken never to spend more than the whole call would have), and its cost is then reported as unknown
+(`costKnown: false`; on a real-clock recording its token and tool-call counts too), so money is never under-counted;
+the answer is then fail-safe, not equal to the live run. `stoppedCalls: 'runOn'` assumes the host's calls run on when
+aborted (the earlier model: its reports at their recorded times, the engine's grace window deciding what counts), which
+is exact for such executors. `simulateWhatIf` also returns `runOnCuts` (calls charged under either model),
+`orderAssumed` (on a real-clock recording, places of the what-if's own turns against later executor events that the
+recording cannot tell; a late report then counts) and `offTimeline`. Known limits: on a real clock, time passes inside
+the live run's turns; once a what-if has left the recorded timeline its own turns take no time, so where they come
+against recorded events a millisecond or two later can differ from a live run under that budget (the fuzzer's
+`realtime` variant counts these as drift and requires them to be fail-safe); replay itself, and a what-if that stays on
+the recorded timeline, are exact on both clocks. An executor event and the wall deadline in the same millisecond: the
+executor event comes first (as on a virtual clock), whatever the host's timers did.
 `test/differential/whatif-fuzz.mjs` is the proof: random definitions (sequences, forks of 2-4 branches, retries,
 timeouts, subloops, tool nodes, a refine loop) with scripted executors on a virtual clock, recorded live under a loose
 budget, then for every dimension and many tighter budgets `replayWhatIf` is compared with a live run under that budget
-(`test/w2fix4-timeline-replay.test.js` runs 40 cases; the JVM runs the same cases, `WhatIfFuzzTest.kt`).
+(`test/w2fix4-timeline-replay.test.js` runs 40 cases; the JVM runs the same cases, `WhatIfFuzzTest.kt`). Since fix 5 it
+has variants (`--variant runon | honour | sync | real | realtime | all`): `honour` executors report part of their usage
+and reject in the instant they are aborted, and some report after they settled; `sync` attempts settle inside the
+executor call; `real` runs on the real event loop with zero-delay executors (settling inside the call, after microtasks
+or after `setImmediate` turns) and the run's time source held at one reading, so that every event shares a millisecond;
+`realtime` is `real` with `Date.now`. Every recording must replay exactly; every answered what-if must equal the live
+run under that budget, or be fail-safe where the what-if assumed (above). `test/w2fix5-ordered-replay.test.js` runs 12
+cases per variant; `experiment/w2fix5-*` vectors pin the verifiers' repros on both surfaces, including recordings made
+on the real clock (op `whatIfRecorded`).
 
 ## Experiments (WP-15, owner decision D8)
 

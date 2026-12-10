@@ -143,6 +143,9 @@ class ExecContext(
     internal val addChildSteps: ((Long) -> Unit)? = null,
     /** Timeline replay: the recorded timeout of this attempt happens now. */
     internal val timeoutNow: (() -> Unit)? = null,
+    /** What-if only (wave-2 fix 5): the attempt was stopped where the recorded run did not stop it, so what it spent is
+     *  an upper bound: its charge is followed by an unknown cost (and, with counts, unknown token and tool-call counts). */
+    internal val cutUnknown: ((String, Boolean) -> Unit)? = null,
 ) {
     val usage: Map<String, Any?> get() = usageFn()
     val remaining: Map<String, Any?> get() = remainingFn()

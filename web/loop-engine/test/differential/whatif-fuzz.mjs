@@ -432,7 +432,7 @@ export async function runCase(seed, variant = 'runon') {
       else problems.push(`budget ${JSON.stringify(budget)}: what-if threw ${err.name}: ${err.message}`);
     } else if (wi.answer.beyondRecording) {
       counts.beyond++;
-      obs.whatIf = json(wi.answer);
+      obs.whatIf = answerOf(wi.answer);
       // no contradiction up to the point it names: the live run was still running there
       const lr = live.out.result;
       if (!times) {

@@ -94,7 +94,8 @@ object ExperimentKinds {
         val runObs = linkedMapOf("runState" to out.run["runState"], "steps" to (out.result?.steps?.size ?: 0), "totalCostMinor" to out.result?.totalCostMinor)
         val w = m(input["whatIf"])
         return try {
-            linkedMapOf("run" to runObs, "whatIf" to Replay.replayWhatIf(scope, input["definition"] as Map<*, *>, out.recording, w["budget"] as? Map<*, *>, (w["hardCap"] as? Number)?.toInt()))
+            // (scripted executors run on when aborted: the 'runOn' assumption, wave-2 fix 5)
+            linkedMapOf("run" to runObs, "whatIf" to Replay.replayWhatIf(scope, input["definition"] as Map<*, *>, out.recording, w["budget"] as? Map<*, *>, (w["hardCap"] as? Number)?.toInt(), (w["stoppedCalls"] as? String) ?: "runOn"))
         } catch (e: Exception) {
             linkedMapOf("run" to runObs, "whatIf" to linkedMapOf("error" to (if (e is com.asystemofcells.loop.engine.TimelineReplay.WhatIfUnanswerableError) "WhatIfUnanswerableError" else if (e is com.asystemofcells.loop.engine.Gateway.ReplayDivergenceError) "ReplayDivergenceError" else "Error"), "message" to e.message))
         }
@@ -114,6 +115,7 @@ object ExperimentKinds {
                 linkedMapOf("ranking" to ranking, "winner" to c["winner"], "clear" to c["clear"], "basis" to c["basis"], "reason" to c["reason"])
             }
             "whatIfLive" -> WhatIfLive.op(m)
+            "whatIfRecorded" -> WhatIfLive.opRecorded(m)
             "validateRecord" -> { val errors = Experiment.validateRecord(m["record"]); linkedMapOf("valid" to errors.isEmpty(), "errors" to errors.map { it.path }) }
             "whatIf", null, "run" -> runBlocking {
                 val scope = CoroutineScope(coroutineContext + SupervisorJob())

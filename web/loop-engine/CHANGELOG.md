@@ -33,6 +33,67 @@ and fix B's check now refuses only a negative, non-finite or non-number rate. Fi
 the priced result; their notes say so). Both were added in this same release, so
 no released vector's `expected` changed for this.
 
+### Wave-2 fix 5: events in recorded order (replay and what-if), JVM structured concurrency
+
+Folded into the unreleased 2.0.0 (corpus 3.0.0). The verifiers of fix 4 found that usage reported in the instant an
+attempt is aborted (abort, `reportUsage`, reject, all in one millisecond) was replayed after the attempt had settled:
+`replayRun` of a successful run threw, money was under-counted as known, and the what-if missed or invented stops
+(verify:replay MAJOR 1, verify:parity MAJOR 1); and a live JVM run could leave `runBlocking` spinning at 100% CPU
+(verify:parity MAJOR 2, verify:replay minor 1).
+
+- **Engine turns (`TurnGate`, `clock.js` / `LoopClock.kt`).** The engine runs one continuation per turn: whatever resumes
+  it after a wait (an executor settling, a late usage report, a timeout, the wall clock, an abort, a decision, an
+  asynchronous `authorize`, `tokenCounter` or `onStep`) is observed through the run's gate, at once when no engine work
+  runs in the turn and otherwise in a later one, first come first served. The order in which the engine handles events
+  no longer depends on executors' promise shapes. A stopped attempt is given the rest of its turn before its grace
+  window starts, so what its executor does at once when aborted counts. `VirtualClock` gains `immediate()` (deferred
+  turns, before the next timer), keyed timers (`timerAt(..., { key })`: at the same time and priority, in key order) and
+  `advanceTo()`.
+- **Recording version 3.** Every event of a run is numbered on one per-run sequence: each attempt's `startSeq`,
+  `abortSignalAtMs` / `abortSeq` (when its own signal aborted, before the executor's listeners ran) and `settleSeq`;
+  each usage report's `seq`; each check point's `seq`; `budgetStops` (every budget or cap stop decision); each decision's
+  `seq`; `cancelSeq`; `wallFiredSeq` and `wallLimitMs`; and `turns` (every engine turn: id, time, sequence number, and
+  whether it was a timer firing). `clock` says whether the run was on a virtual or the real clock; `hooks.onStep` and
+  `onStepAsync` / `counted.async` / the `auth` check's `async` say which host hooks answered asynchronously. A version-2
+  recording replays the earlier way and is too old for a what-if (RECORDING_TOO_OLD); a newer version is refused
+  (verify:replay minor 2).
+- **Replay places every recorded event where it was.** Turns, usage reports, executor ends, timeouts, decisions, a
+  cancel and the wall deadline are placed at their recorded time with their sequence number as the key, so events that
+  share a millisecond replay in recorded order, on the real clock too; time that passed inside a turn is reproduced; a
+  host that cancelled from an event listener is replayed at that point. `replayRun` of the verifiers' real-clock repro
+  (y5-real) is exact, and the what-if under the same budget equals the live run.
+- **The what-if.** It follows the recorded timeline until its run does something the recorded run did not (a stop of
+  its own, passing a check point where the recording stopped, the wall deadline at another time, a cut the recording
+  does not have), then the live rule. A call it stops where the recording did not is charged by default as an upper
+  bound: everything the recorded call reported, its cost then unknown (`stoppedCalls: 'upperBound'`; on a real-clock
+  recording its counts too), so money is never under-counted (the earlier run-on model under-counted an abort-honouring
+  executor that reports usage when stopped); `stoppedCalls: 'runOn'` keeps the earlier model, exact for executors that
+  run on. `simulateWhatIf` also returns `runOnCuts`, `orderAssumed` and `offTimeline`. A wall deadline at another limit
+  fires before the timers the recorded run armed later for that millisecond (verify:replay case 2100037). A recorded
+  timeout or grace window is placed at its recorded turn only when that turn was the timer firing.
+- **JVM: nothing of a finished run stays on the caller's dispatcher.** The driver's and the runner's coroutines are
+  children of the caller's job (cancelling the caller's scope cancels the run), and what is left of them when the run
+  ends (abandoned attempts, timers, waits) is cancelled. The verifier's case (a 3-way fork, p2 retrying, an invalid usage
+  report stopping the run while p0 and p1 are in flight) no longer leaves `runBlocking` spinning in
+  `EventLoopImplBase.shutdown`; nor does cancelling the caller's scope after a real-clock fork run with retries.
+  `W2Fix5Test` runs both with a hard timeout, and the Gradle test task has a timeout (40 minutes,
+  `LOOP_TEST_TIMEOUT_MIN`), so a hang fails the build instead of blocking it. On the JVM an attempt abandoned by a
+  finished run is cancelled (on JS it can still report, as `hook:late`).
+- **Known limits.** On a real clock, once a what-if has left the recorded timeline its own turns take no time, so where
+  they come against recorded events a millisecond or two later can differ from a live run (fail-safe, counted by the
+  fuzzer's `realtime` variant); replay, and a what-if on the recorded timeline, are exact. An executor event and the wall
+  deadline in the same millisecond: the executor event comes first. A call stopped where the recording did not stop it
+  is an assumption (upper bound by default), and the fuzzer checks those answers are fail-safe, not equal.
+- **Proof.** `whatif-fuzz.mjs` has variants: `honour` (abort-honouring executors reporting partial usage, late reports),
+  `sync` (attempts that settle inside the executor call), `real` (zero-delay executors on the real event loop, every
+  event in one millisecond) and `realtime` (with `Date.now`), as well as `runon`; `WhatIfFuzzTest.kt` runs runon, honour
+  and sync on the JVM's own clock and, for real, replays the JS real-clock recordings on the JVM and requires its what-if
+  answers to equal JS's. 20 `experiment/w2fix5-*` vectors (new op `whatIfRecorded`, and `whatIfLive` scripts with
+  `sync`, `abort: 'honour'` / `partial` and `late`) pin the verifiers' repros and the fuzzer's bug classes on both
+  surfaces; 17 of them fail at c8bc9ef (the other 3 pin classes found while this fix was built). The `whatIf` and
+  `whatIfLive` ops ask under `stoppedCalls: 'runOn'`, the truth for their scripted executors, so no existing expected
+  value changed.
+
 ### Wave-2 fix 4: replay and the what-if as a timeline simulation
 
 Folded into the unreleased 2.0.0 (corpus 3.0.0). The verifiers of fix 3 (verify:replay, verify:parity) found one class
@@ -68,10 +129,9 @@ recorded timeline by the live engine itself.
   charged on JS only); JS no longer yields at an idle checkpoint or a synchronous authorize. A wait (grace window,
   backoff, decision) that the wall clock ended reports the wall clock even when a sibling branch's stop at that same
   instant has also cancelled the token, on both surfaces (which of the two a token saw first was turn order).
-- **Known limit.** Events a real-clock recording places in the same millisecond replay in a fixed order (executor
-  events before engine timers, then in registration order), which can differ from the live run's order within that
-  millisecond (executors that return without waiting at all). On a virtual clock, and for events a millisecond or more
-  apart, replay and the what-if are exact. A subloop child on a different budget carve is refused, not simulated.
+- **Known limit (superseded by fix 5).** Events a real-clock recording placed in the same millisecond replayed in a
+  fixed order (executor events before engine timers, then in registration order). A subloop child on a different budget
+  carve is refused, not simulated.
 - **Proof.** `test/differential/whatif-fuzz.mjs` generates random definitions (sequences, forks of 2-4 branches with a
   maxParallel bound, retries, timeouts, subloops, tool nodes, a refine loop) with scripted executors on a virtual clock,
   records a live run under a loose budget, checks that it replays exactly, and for every dimension and many tighter

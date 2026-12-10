@@ -30,7 +30,7 @@ class W2Fix4Test {
         val out = LoopRunDriver(executors = ex).start(this, def, "go", LoopRunDriver.StartOptions()).promise.await()
         @Suppress("UNCHECKED_CAST")
         val rec = MiniJson.parse(Js.stringify(out.recording)) as MutableMap<String, Any?>
-        assertEquals(2L, (rec["version"] as Number).toLong())
+        assertEquals(3L, (rec["version"] as Number).toLong()) // wave-2 fix 5: the event sequence (version 3)
         assertTrue(TimelineReplay.isTimelineRecording(rec))
         val steps = (rec["steps"] as List<*>).size
         // the tool calls of successful steps replay (verify:replay MAJOR 1)

@@ -1,3 +1,5 @@
+import java.time.Duration
+
 // :loop-engine — the JVM implementation of the shared loop engine (com.asystemofcells:loop-engine).
 //
 // Plain `kotlin("jvm")`, like :search-core, so it builds and tests on a normal JVM with no Android SDK.
@@ -79,6 +81,10 @@ tasks.test {
     for (k in listOf("LOOP_DIFF_SEEDS", "LOOP_DIFF_N", "LOOP_NODE", "LOOP_DIFF_REQUIRED", "LOOP_WHATIF_SEEDS", "LOOP_WHATIF_N", "LOOP_WHATIF_VERBOSE")) System.getenv(k)?.let { inputs.property(k, it); environment(k, it) }
     // LOOP_CONFORMANCE_VERBOSE=1 prints why each xfail vector still fails
     System.getenv("LOOP_CONFORMANCE_VERBOSE")?.let { environment("LOOP_CONFORMANCE_VERBOSE", it) }
+    for (k in listOf("LOOP_WHATIF_VARIANTS")) System.getenv(k)?.let { inputs.property(k, it); environment(k, it) }
+    // wave-2 fix 5: a hang fails the build instead of blocking it (the suite takes a few minutes; LOOP_TEST_TIMEOUT_MIN
+    // raises the bound for larger fuzz runs)
+    timeout.set(Duration.ofMinutes((System.getenv("LOOP_TEST_TIMEOUT_MIN") ?: "40").toLong()))
     testLogging {
         events("failed")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL

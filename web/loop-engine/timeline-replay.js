@@ -183,7 +183,8 @@ export function makeTimelineReplay(recording, { clock, mode, cancel, rebuildErro
     }
     if (whatIf && state.diverged) return null;
     const t = turnsBy.get(id)?.[0];
-    if (!t || !fits(t, at)) return null;
+    // (only a turn that was this timer firing: one that a stop or a settling executor ended early was not)
+    if (!t || !t.timer || !fits(t, at)) return null;
     return { at: t.atMs, key: t.seq };
   };
   // the first engine-timer turn (timeout, backoff, grace window) the recording has at each millisecond

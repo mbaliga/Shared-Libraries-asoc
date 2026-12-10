@@ -4,6 +4,7 @@ import com.asystemofcells.loop.canon.Digest
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
@@ -141,6 +142,9 @@ class LoopRunDriver(
         /** A timeline recording replays as 'recorded' (replayRun) or 'whatIf' (replayWhatIf) on this driver's VirtualClock. */
         val replayMode: String? = null,
         val onReplayControl: ((TimelineReplay.Controller) -> Unit)? = null,
+        /** A what-if's model of a call it stops where the recorded run did not: 'upperBound' (the default: charged everything
+         *  the recorded call reported, its cost then unknown) or 'runOn' (it goes on as recorded). */
+        val stoppedCalls: String = "upperBound",
     )
 
     /** What a finished run produced. */
@@ -162,6 +166,8 @@ class LoopRunDriver(
         // when a cancel was requested and how far the run had got (a timeline replay re-applies it there)
         internal var cancelAtMs: Long? = null
         internal var cancelMark: Pair<Int, Int>? = null
+        internal var cancelSeq: Long? = null
+        internal var gate: TurnGate? = null
         internal var runnerCounts: (() -> Pair<Int, Int>)? = null
         lateinit var promise: Deferred<Outcome>
             internal set
@@ -179,7 +185,7 @@ class LoopRunDriver(
         fun cancel(reason: String = "cancelled by user") {
             if (States.isTerminal(state) || cancelRequested) return
             cancelRequested = true
-            cancelAtMs = clockNow(); cancelMark = runnerCounts?.invoke()
+            cancelAtMs = clockNow(); cancelSeq = gate?.seq(); cancelMark = runnerCounts?.invoke()
             intervene("CANCELLATION_REQUESTED", mapOf("details" to reason))
             ac.abort(reason); resumeWaiter?.complete(Unit); decisionWaiter?.first?.complete("cancelled")
         }
@@ -199,7 +205,13 @@ class LoopRunDriver(
         val h = Handle(runId)
         var evtN = 0
         var doneEmitted = false
-        val runScope = CoroutineScope(scope.coroutineContext + SupervisorJob())
+        // the run's coroutines are children of the caller's job (cancelling the caller's scope cancels the run), and what is
+        // left of them once the run has finished is cancelled (wave-2 fix 5: nothing of it stays on the caller's dispatcher)
+        val runJob = SupervisorJob(scope.coroutineContext[Job])
+        val runScope = CoroutineScope(scope.coroutineContext + runJob)
+        // the run's engine turns and event sequence (TurnGate), shared with the runner
+        val gate = TurnGate({ clockNow() }, if (clock is VirtualClock) ({ fn -> clock.immediate(fn) }) else ({ fn -> runScope.launch { fn() } }))
+        h.gate = gate
         // every WAITING_USER decision and how it ended, for the recording (runtime-12)
         val decisions = ArrayList<Map<String, Any?>>()
         // replay (runtime-12): the recorded run's own stop (wall clock, cancel, decisions, authorize) is replayed, not
@@ -207,7 +219,7 @@ class LoopRunDriver(
         // a recording with the attempt timeline (version 2) is re-executed on this driver's VirtualClock (TimelineReplay.kt);
         // without one it replays the earlier way: per node, the recorded stop replayed in place
         val timelineCtl = if (opts.replay != null && TimelineReplay.isTimelineRecording(opts.replay) && clock is VirtualClock)
-            TimelineReplay.Controller(opts.replay, clock, if (opts.replayMode == "whatIf") "whatIf" else "recorded") { r -> h.cancel(r) } else null
+            TimelineReplay.Controller(opts.replay, clock, if (opts.replayMode == "whatIf") "whatIf" else "recorded", gate, opts.stoppedCalls) { r -> h.cancel(r) } else null
         timelineCtl?.let { opts.onReplayControl?.invoke(it) }
         val replayCtl = if (timelineCtl != null) null else opts.replay?.let { Replay.Control(it) { h.cancel("replayed cancellation") } }
 
@@ -261,7 +273,7 @@ class LoopRunDriver(
                 h.decisionWaiter = null
                 timelineCtl?.decided()
                 val outcome = if (h.cancelRequested || d == "cancelled") "cancelled" else if (d == "stopped") "stopped" else if (d == "retry") "retry" else "fail"
-                decisions.add(linkedMapOf("nodeId" to nodeId, "kind" to request["kind"], "attempt" to request["attempt"], "action" to outcome, "atMs" to clockNow()))
+                decisions.add(linkedMapOf("nodeId" to nodeId, "kind" to request["kind"], "attempt" to request["attempt"], "action" to outcome, "atMs" to clockNow(), "seq" to gate.seq()))
                 if (h.cancelRequested || d == "cancelled") return "cancelled"
                 if (d == "stopped") {
                     if (entered) enter("RUNNING", "No decision at '$nodeId' before the wall-clock budget ran out.", nodeId, mapOf("decisionKind" to request["kind"], "decision" to "NOT_SUPPLIED"))
@@ -333,7 +345,7 @@ class LoopRunDriver(
                 val run = build(terminalReason, res, floor)
                 val recording = try {
                     if (recorder != null && res != null) makeRecording(digest ?: UNKNOWN_DIGEST, opts, objective, res, recorder!!, decisions,
-                        RecordingExtra(def, h.cancelAtMs, h.cancelMark, cancelGraceMs, runTierOf, runBook, runAuthorize, runTokenCounter)) else null
+                        RecordingExtra(def, h.cancelAtMs, h.cancelMark, cancelGraceMs, runTierOf, runBook, runAuthorize, runTokenCounter, h.cancelSeq, opts.onStep != null, if (clock != null) "virtual" else "real")) else null
                 } catch (_: Throwable) { null }
                 // RunProgress v1 run_finished (WP-16) reads the runner's stop alongside the §9 state
                 emitEvent("done", linkedMapOf("runState" to h.state, "terminalReason" to terminalReason, "stoppedBecause" to (res?.stoppedBecause ?: terminalReason["detail"]),
@@ -423,9 +435,9 @@ class LoopRunDriver(
                 runAuthorize = authorize != null
                 timelineCtl?.started()
                 result = runner.run(def, objective, GraphRunner.Options(
-                    opts.hardCap, params, opts.budget, opts.onStep, h.ac, control, { t, d -> emitEvent(t, d); replayCtl?.onEmit(t, d) }, authorize, opts.visitCap, opts.nodeVisitCap,
+                    opts.hardCap, params, opts.budget, if (timelineCtl != null) timelineCtl.onStep else opts.onStep, h.ac, control, { t, d -> emitEvent(t, d); replayCtl?.onEmit(t, d) }, authorize, opts.visitCap, opts.nodeVisitCap,
                     runId, null, null, opts.budgetPool, opts.maxParallel, resolver, replayWall = timelineCtl?.replayWall ?: replayCtl?.wallSignal,
-                    timeline = timelineCtl?.timeline, observe = { c -> h.runnerCounts = c },
+                    timeline = timelineCtl?.timeline, observe = { c -> h.runnerCounts = c }, gate = gate,
                 ))
                 val res = result!!
                 val st = res.stop
@@ -479,12 +491,14 @@ class LoopRunDriver(
                 done(tr(if (h.state == "CANCELLED") "CANCELLATION_REQUESTED" else "NODE_FAILURE_NO_SIDE_EFFECTS", "internal error: $message"), result)
             }
         }
+        h.promise.invokeOnCompletion { runJob.cancel() }
         return h
     }
 
     private class RecordingExtra(
         val def: Map<*, *>, val cancelAtMs: Long?, val cancelMark: Pair<Int, Int>?, val cancelGraceMs: Long?, val tierOf: ((Map<*, *>) -> String?)?,
-        val book: Pricing.PricingBook?, val authorize: Boolean, val tokenCounter: Boolean,
+        val book: Pricing.PricingBook?, val authorize: Boolean, val tokenCounter: Boolean, val cancelSeq: Long? = null, val onStep: Boolean = false,
+        val clockKind: String? = null,
     )
 
     private fun makeRecording(digest: String, opts: StartOptions, objective: String, result: GraphRunner.Result, recorder: Gateway.RecordingPolicy, decisions: List<Map<String, Any?>>, x: RecordingExtra): Map<String, Any?> {
@@ -495,7 +509,9 @@ class LoopRunDriver(
         val tiers = LinkedHashMap<String, Any?>()
         for (n in GraphRunner.maps(x.def["nodes"])) tiers[Js.toStringValue(n["nodeId"])] = try { x.tierOf?.invoke(n) } catch (_: Throwable) { null }
         return linkedMapOf(
-            "format" to "loop-recording/1", "version" to TimelineReplay.RECORDING_VERSION, "definitionDigest" to digest, "objective" to objective, "params" to opts.params,
+            "format" to "loop-recording/1", "version" to TimelineReplay.RECORDING_VERSION,
+            // the clock the run ran on: 'virtual' (a VirtualClock) or 'real' (time also passes inside an engine turn)
+            "clock" to x.clockKind, "definitionDigest" to digest, "objective" to objective, "params" to opts.params,
             "steps" to result.steps.map { s ->
                 linkedMapOf("nodeId" to s["nodeId"], "branch" to s["branch"], "output" to s["output"], "tokensIn" to s["tokensIn"], "tokensOut" to s["tokensOut"], "cost" to s["cost"], "toolCalls" to s["toolCalls"],
                     "estimated" to s["estimated"], "durationMs" to s["durationMs"], "tier" to s["tier"], "costState" to s["costState"], "costMinor" to s["costMinor"], "currency" to s["currency"], "costSource" to s["costSource"]).apply {
@@ -509,12 +525,15 @@ class LoopRunDriver(
             "attempts" to result.attempts.map { a ->
                 linkedMapOf("nodeId" to a.nodeId, "attemptNumber" to a.attemptNumber, "outcome" to a.outcome, "error" to a.error, "endedBy" to a.endedBy, "settled" to a.settled,
                     "branch" to a.branch, "startedAtMs" to rel(a.startedAtMs), "endedAtMs" to rel(a.endedAtMs), "raisedAtMs" to rel(a.raisedAtMs), "abortedAtMs" to rel(a.abortedAtMs), "settledAtMs" to rel(a.settledAtMs),
+                    // version 3: the run's event sequence numbers (when it started, when its signal aborted, when its executor settled)
+                    "startSeq" to a.startSeq, "abortSignalAtMs" to rel(a.abortSignalAtMs), "abortSeq" to a.abortSeq, "settleSeq" to a.settleSeq,
                     "reports" to a.reports.map { r -> LinkedHashMap(r).apply { put("atMs", rel(r["atMs"])) } },
                     "usage" to a.charge?.let { c -> linkedMapOf<String, Any?>("tokensIn" to c.tokensIn, "tokensOut" to c.tokensOut, "toolCalls" to c.toolCalls, "tier" to c.tier, "costState" to c.cost.state, "costMinor" to c.cost.minor)
                         .apply {
                         if (c.cost.state == "priced") put("costMicro", Budget.costMicroOf(c.cost)); put("currency", result.currency)
                         c.usageInvalid?.let { put("usageInvalid", it) }; c.toolCallsInvalid?.let { put("toolCallsInvalid", it) }
                     } }).apply {
+                    if (a.onStepAsync) put("onStepAsync", true)
                     a.counted?.let { put("counted", it) }; a.remaining?.let { put("remaining", it) }
                     a.childSteps?.let { put("childSteps", it); put("childStop", a.childStop) }; a.subloop?.let { put("subloop", it) }
                 }
@@ -523,13 +542,17 @@ class LoopRunDriver(
             "stop" to linkedMapOf("kind" to stop["kind"], "reason" to stop["reason"], "dimension" to stop["dimension"], "nodeId" to stop["nodeId"], "state" to stop["state"], "hook" to stop["hook"], "message" to stop["message"]),
             "options" to linkedMapOf("hardCap" to opts.hardCap, "budget" to opts.budget, "visitCap" to opts.visitCap, "nodeVisitCap" to opts.nodeVisitCap, "maxParallel" to opts.maxParallel, "cancelGraceMs" to x.cancelGraceMs),
             // version 2: check points, a cancel, the host's tier per node, prices and which host hooks ran
-            "checks" to result.checks.map { c -> LinkedHashMap(c).apply { put("atMs", rel(c["atMs"])) } }, "runEndMs" to result.elapsedMs, "wallFiredAtMs" to rel(result.wallFiredAtMs),
-            "cancelAtMs" to rel(x.cancelAtMs),
+            "checks" to result.checks.map { c -> LinkedHashMap(c).apply { put("atMs", rel(c["atMs"])) } },
+            "budgetStops" to result.budgetStops.map { c -> LinkedHashMap(c).apply { put("atMs", rel(c["atMs"])) } }, "runEndMs" to result.elapsedMs,
+            "wallFiredAtMs" to rel(result.wallFiredAtMs), "wallFiredSeq" to result.wallFiredSeq, "wallLimitMs" to result.wallLimitMs,
+            "cancelAtMs" to rel(x.cancelAtMs), "cancelSeq" to x.cancelSeq,
         ).apply {
             x.cancelMark?.let { put("cancelMark", linkedMapOf("checks" to it.first, "attempts" to it.second)) }
             put("tiers", tiers)
             put("pricing", x.book?.let { b -> linkedMapOf("byModel" to b.byModel.mapValues { (_, p) -> linkedMapOf("centsPer1kInput" to p.centsPer1kInput, "centsPer1kOutput" to p.centsPer1kOutput) }, "fallback" to linkedMapOf("centsPer1kInput" to b.fallback.centsPer1kInput, "centsPer1kOutput" to b.fallback.centsPer1kOutput), "currency" to b.currency) })
-            put("hooks", linkedMapOf("authorize" to x.authorize, "tokenCounter" to x.tokenCounter))
+            put("hooks", linkedMapOf("authorize" to x.authorize, "tokenCounter" to x.tokenCounter, "onStep" to x.onStep))
+            // version 3: every engine turn of the run in order ({ id, atMs, seq, timer? }, TurnGate)
+            put("turns", result.turns.orEmpty().map { t -> linkedMapOf<String, Any?>("id" to t["id"], "atMs" to rel(t["atMs"]), "seq" to t["seq"]).apply { if (t["timer"] == true) put("timer", true) } })
         }
     }
 

@@ -18,7 +18,7 @@ copies, `install()` re-checks each candidate), so the 4 `roundtrip/w2fix-library
 | `com.asystemofcells.loop.contracts` | Copies of Fonebrew's `contracts/kotlin` loop contracts (android-ide-core `a7e64b1`). This module holds the full `LoopDefinitionContracts.kt` and `LoopRuntimeContracts.kt`. `CommonRefs.kt` and `LoopRuntimeRefs.kt` hold only the declarations those two files use from the other contract files. The package is new; the declarations are verbatim. Fonebrew keeps its copy until it switches to typealiases. |
 | `com.asystemofcells.loop.json` | `MiniJson`: a JSON reader and writer. Number literals are kept as written, so the text-level rules can be checked. |
 | `com.asystemofcells.loop.canon` | `Canonical`: fb-loop-canon-1 (`canonicalize`, `issues`, `parseCanonicalJson`, `canonicalizeJson`). `Digest`: `semanticDigest` (fb-semantic-digest-1), `stripExcluded`, `sha256Hex` and `packageContentDigest` (floop-container-format.v1). Ports of `web/loop-engine/digest.js`. |
-| `com.asystemofcells.loop.engine` | The WP-17 port, file for file: `Conditions` (fb-cond-1, D1), `Gateway` (policies, fork decisions, recording, replay), `Params`, `Budget` and `UsageMeter` (D2 money and limits), `Pricing`, `Validate` and `JsonSchema`, `PackageScan`, `Ledger` (projection and D3 tags), `Egress` (the TYPED_TOOL preflight, WP-17b), `GraphRunner`, `LoopRunDriver` and `States` (the §9 lifecycle), `Subloop`, `BpmnGraphMapper` (legacy read path), `Replay` and `TimelineReplay` (record/replay of every run outcome, runtime-12; since wave-2 fix 4 a version-2 recording is re-executed on a `VirtualClock` (`LoopClock`), and the what-if is that simulation under the asked budget), `Xml` and `Bpmn` (BPMN 2.0 XML read and write, no DTD), `Package` (`.floop.json` and legacy Fonebrew packages), `Library` (`importLoops`, `importAny`) and `LoopLibrary` / `Lineage` (createLibrary: fork-to-edit, the D6 lifecycle, installation records), `Compat` (compatibility per axis and the report), `Progress` (RunProgress v1 codec and mapper), `Runs` (run records, aggregations, CSV), `Summary` (LoopRunSummary and bucketing), `Experiment` (arms under one shared cap, D8). `Js` holds the JavaScript value semantics the reference relies on. |
+| `com.asystemofcells.loop.engine` | The WP-17 port, file for file: `Conditions` (fb-cond-1, D1), `Gateway` (policies, fork decisions, recording, replay), `Params`, `Budget` and `UsageMeter` (D2 money and limits), `Pricing`, `Validate` and `JsonSchema`, `PackageScan`, `Ledger` (projection and D3 tags), `Egress` (the TYPED_TOOL preflight, WP-17b), `GraphRunner`, `LoopRunDriver` and `States` (the §9 lifecycle), `Subloop`, `BpmnGraphMapper` (legacy read path), `Replay` and `TimelineReplay` (record/replay of every run outcome, runtime-12; since wave-2 fix 4 a timeline recording is re-executed on a `VirtualClock` (`LoopClock`), and the what-if is that simulation under the asked budget; since fix 5 recordings are version 3, with every event's sequence number, `TurnGate`), `Xml` and `Bpmn` (BPMN 2.0 XML read and write, no DTD), `Package` (`.floop.json` and legacy Fonebrew packages), `Library` (`importLoops`, `importAny`) and `LoopLibrary` / `Lineage` (createLibrary: fork-to-edit, the D6 lifecycle, installation records), `Compat` (compatibility per axis and the report), `Progress` (RunProgress v1 codec and mapper), `Runs` (run records, aggregations, CSV), `Summary` (LoopRunSummary and bucketing), `Experiment` (arms under one shared cap, D8). `Js` holds the JavaScript value semantics the reference relies on. |
 
 ## Tests
 
@@ -59,7 +59,18 @@ with forks, retries, timeouts, subloops and tool nodes, scripted executors on a 
 recording, and many tighter budgets in all five dimensions. On the JVM every recording must replay exactly, every
 answered `replayWhatIf` must equal the live JVM run under that budget, and every observation must equal the JS one.
 More cases: `LOOP_WHATIF_SEEDS=11,12,13 LOOP_WHATIF_N=200` (`LOOP_WHATIF_VERBOSE=1` prints differences skipped for a
-same-instant timer tie, of which there are none in the default seeds).
+same-instant timer tie, of which there are none in the default seeds). Since wave-2 fix 5 it runs the fuzzer's variants
+(`LOOP_WHATIF_VARIANTS`, default `runon,honour,sync,real`): honour and sync on the JVM's own virtual clock (an answer
+that charged a stopped call as an upper bound must be fail-safe against the live run), and real by replaying the JS
+real-clock recordings on the JVM, whose what-if answers must equal the JS ones.
+
+Wave-2 fix 5 (`TurnGate` in `LoopClock.kt`, recording version 3): engine turns and a per-run event sequence, ported
+from `clock.js`, so a recording replays its events in recorded order wherever they share a millisecond, on both
+surfaces. The driver's and the runner's coroutines are children of the caller's job, and what is left of them when the
+run ends is cancelled: a finished run leaves nothing on the caller's dispatcher (a live run could leave `runBlocking`
+spinning in `EventLoopImplBase.shutdown`), and cancelling the caller's scope cancels the run. On the JVM an attempt the
+run abandoned is cancelled when the run ends. `W2Fix5Test` runs the verifier's hang case with a hard timeout, and the
+Gradle test task has a timeout (40 minutes, `LOOP_TEST_TIMEOUT_MIN`), so a hang fails the build rather than blocking it.
 
 The engine reads its contract files from the jar: every `*.schema.json` and the registries are packed from
 `web/loop-engine/schemas` at build time (one copy), with `contracts/loops/loop-experiment.schema.json` (D8), and `scan-patterns.json` is
