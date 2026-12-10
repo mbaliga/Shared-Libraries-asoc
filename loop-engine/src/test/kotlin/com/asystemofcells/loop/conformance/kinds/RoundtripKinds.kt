@@ -24,10 +24,11 @@ object RoundtripKinds {
 
     @Suppress("UNCHECKED_CAST")
     private fun routeOf(def: Map<*, *>, nodeId: Any?, output: Any?): Any? {
-        val node = GraphRunner.maps(def["nodes"]).first { it["nodeId"] == nodeId }
+        // a route from a node the definition does not have is "no route" (JS: def.nodes.find gives undefined)
+        val node = GraphRunner.maps(def["nodes"]).firstOrNull { it["nodeId"] == nodeId } ?: emptyMap<String, Any?>()
         val outgoing = GraphRunner.maps(def["edges"]).filter { it["fromNodeId"] == nodeId } as List<Map<String, Any?>>
         val gwId = outgoing.firstOrNull { it["gatewayId"] != null && it["gatewayId"] != "" }?.get("gatewayId")
-        val gateway = if (gwId != null) GraphRunner.maps(def["gateways"]).first { it["gatewayId"] == gwId } else null
+        val gateway = if (gwId != null) GraphRunner.maps(def["gateways"]).firstOrNull { it["gatewayId"] == gwId } else null
         val picked = Gateway.ConditionPolicy.choose(Gateway.Context(node, gateway, output, outgoing, Conditions.makeScope(output), def["conditionLanguage"] as String?))
         return picked?.edge?.get("toNodeId")
     }

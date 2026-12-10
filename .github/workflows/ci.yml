@@ -55,7 +55,16 @@ jobs:
       # The loop engine's JVM side. Its tests include the shared conformance corpus
       # (conformance/loops/), which web/loop-engine runs too: both surfaces must give the same
       # canonical bytes and digests. Pure JVM, so it fails fast like :search-core.
+      # DifferentialTest runs the JS reference (web/loop-engine) through node on randomized inputs and
+      # compares every observation with the JVM's; LOOP_DIFF_REQUIRED makes a missing node a failure, not a skip.
+      - name: Set up Node.js (loop engine differential test)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       - name: Loop engine tests (:loop-engine:test)
+        env:
+          LOOP_DIFF_REQUIRED: '1'
         run: ./gradlew --no-daemon :loop-engine:test
 
       - name: Crash-recovery tests (:crash-recovery:test)

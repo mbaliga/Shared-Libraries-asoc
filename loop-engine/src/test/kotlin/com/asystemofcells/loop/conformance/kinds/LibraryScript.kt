@@ -28,7 +28,7 @@ object LibraryScript {
                     val r = lib.importText(if (s.containsKey("text")) s["text"] else Js.stringify(s["file"]))
                     out.add(linkedMapOf("loops" to r.loops.map(::tag), "rejected" to r.rejected.map { linkedMapOf("stage" to it.stage, "code" to it.code) }, "alreadyInstalled" to r.alreadyInstalled.map(::tag)))
                 }
-                "edit" -> out.add(err { mapOf("saved" to tag(lib.save(LinkedHashMap<Any?, Any?>(lib.get(id(s["loopId"]))).apply { putAll(s["set"] as Map<*, *>) }))) })
+                "edit" -> out.add(err { mapOf("saved" to tag(lib.save(LinkedHashMap<Any?, Any?>().apply { lib.get(id(s["loopId"]))?.let { putAll(it) }; putAll(s["set"] as Map<*, *>) }))) })
                 "fork" -> {
                     val d = lib.fork(id(s["loopId"]), reason = s["reason"])
                     (s["as"] as? String)?.let { alias[it] = d["loopId"] }

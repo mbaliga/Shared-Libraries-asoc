@@ -11,12 +11,14 @@
 //                       loop-run.schema.json), realStates (each record run state equals its LoopRun's runState) }
 //   schedule       { armIds, trials, seed }                         -> { schedule: [[armId, trial]] }
 //   interval       { wilson: [k, n] } | { mean: [x, ...] }          -> the interval
+//                  | { percentile: [[x, ...], p] }                   -> { value }: experiment.js percentile, p in 0..100
+//                    (index.js `percentile` is runs.js's, q in 0..1; the experiment one is `experimentPercentile`)
 //   compare        { arms: [{ armId, passed, n, scores?, costs?, unknownCost? }] } -> { ranking, winner, clear, basis }
 //   whatIf         a scripted run (corpus README "Scripted runs") plus { whatIf: { budget, hardCap? } }
 //                  -> { run: {runState, steps, totalCostMinor}, whatIf: replayWhatIf(...) } or { whatIf: { error } }
 //   validateRecord { record }                                       -> { valid, errors: [path] }
 import {
-  runExperiment, experimentSchedule, wilsonInterval, meanInterval, percentile, compareArms, validateExperimentRecord,
+  runExperiment, experimentSchedule, wilsonInterval, meanInterval, experimentPercentile as percentile, compareArms, validateExperimentRecord,
   replayWhatIf, LoopRunDriver, PricingBook, loopRunSchema, validateJsonSchema,
 } from '../../../index.js';
 import { tierOfFrom } from '../scenario-harness.js';

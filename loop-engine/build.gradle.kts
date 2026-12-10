@@ -73,6 +73,10 @@ tasks.test {
     // DigestTest compares the exclusion list with the registry copies in the repository
     // (contracts/loops/registries once WP-01 moves them, web/loop-engine/schemas/registries today).
     systemProperty("loop.repo.root", rootDir.absolutePath)
+    // DifferentialTest runs web/loop-engine (the JS reference) through node: a JS change re-runs it
+    val jsEngine = rootProject.file("web/loop-engine")
+    if (jsEngine.isDirectory) inputs.files(fileTree(jsEngine) { include("**/*.js", "**/*.mjs", "**/*.json") }).withPathSensitivity(PathSensitivity.RELATIVE)
+    for (k in listOf("LOOP_DIFF_SEEDS", "LOOP_DIFF_N", "LOOP_NODE", "LOOP_DIFF_REQUIRED")) System.getenv(k)?.let { inputs.property(k, it); environment(k, it) }
     // LOOP_CONFORMANCE_VERBOSE=1 prints why each xfail vector still fails
     System.getenv("LOOP_CONFORMANCE_VERBOSE")?.let { environment("LOOP_CONFORMANCE_VERBOSE", it) }
     testLogging {

@@ -14,6 +14,24 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` or a removed vector id is a
 major bump (other repositories cite vector ids), added vectors are a minor bump.
 
+## Unreleased (wave-2 fix C: Kotlin port completion, WP-17)
+
+**Minor** (vectors added, status flips, no `expected` changed, no export removed).
+
+- **Kotlin `:loop-engine`.** Ports of `xml.js`, `bpmn.js`, `package.js`, `library.js` (`importLoops`, `importAny`,
+  `createLibrary`), `lineage.js`, `compat.js`, `progress.js`, `runs.js`, `summary.js`, `experiment.js` and the
+  runtime-12 replay (`replay.js` and the replay half of `run-driver.js`: attempt records, decisions, the structured stop,
+  the replay wall, what-if). The runner gains the WP-16 events (`run:started`, `run:finished`, `node:entered`, `edge`,
+  `step:delta`; `stepIndex` on `node:failed` and `node:retry`). 162 vectors flip from `jvm: xfail:WP-17` to `pass` (82 codec, compat and replay, 35 progress and summary, 39 experiment, 6 library); the
+  JVM passes 590 of 628 (all but `editScript`, WP-20, and the 5 vectors that fail on every surface).
+- **JS harness fix.** The `experiment` kind's `interval` op called `index.js` `percentile` (runs.js, q in 0..1) since
+  the wave-2 rename, so `p = 50` gave the maximum. It now calls `experimentPercentile` (p in 0..100), as the op is
+  documented. New vector `experiment/w2fixc-percentile-is-p-in-0-to-100` (fails on the old harness).
+- **Differential test.** `test/differential/gen.mjs` (seeded inputs plus the JS observation) and the JVM
+  `DifferentialTest`, which must agree on every case; CI runs it with Node 20.
+- **Statuses.** `roundtrip/wp12-package-fonebrew-valid-01` and `packageScan/fonebrew-inventory-path-traversal` name
+  their open owner (D2, WP-05) on the JVM too, instead of the default `xfail:WP-17`.
+
 ## Unreleased (wave-2 fix A: money and runtime)
 
 **Needs a major bump** (the integrator sets the numbers): the orchestrator's D2 rounding ruling changes two existing

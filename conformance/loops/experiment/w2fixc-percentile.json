@@ -1,0 +1,11 @@
+[
+  {
+    "id": "experiment/w2fixc-percentile-is-p-in-0-to-100",
+    "kind": "experiment",
+    "status": {"js": "pass", "jvm": "pass"},
+    "source": "WP-17 differential test (seed 1, experiment:pure#3)",
+    "input": {"op": "interval", "percentile": [[3, 3, 35, 31, 10, 36, 29], 50]},
+    "expected": {"value": 29},
+    "notes": "The interval op's percentile is experiment.js's nearest rank with p in 0..100: the 50th percentile of 7 values is the 4th smallest. The JS harness imported index.js `percentile` (runs.js, q in 0..1) after the wave-2 rename, so p = 50 gave the maximum (36); the JVM gave 29. The existing p = 95 vector could not tell the two apart."
+  }
+]
