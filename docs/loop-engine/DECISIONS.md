@@ -13,9 +13,9 @@ Status as of `claude/loop-engine-wave2` (wave 2 integration, engine 1.2.0, corpu
 | Id | Decision | Status |
 |---|---|---|
 | D1 | Condition language fb-cond-1 | Implemented in JS (WP-03) and Kotlin (WP-17) |
-| D2 | Money as integer minor units | Runtime implemented (WP-13, WP-17). The contract amendment (schema, fixture valid/01, designer) is open |
+| D2 | Money as integer minor units | Implemented (WP-13, WP-17; contract half in w2fix-b). Fonebrew ratification of the amendment is open |
 | D3 | Run-log tag key: emit `nodeId`, read both | Implemented (WP-13, WP-17) |
-| D4 | Codes in a v1.1 registry | Compat codes proposed (WP-07). The other codes are open |
+| D4 | Codes in a v1.1 registry | Proposed v1.1 registry complete (WP-07, w2fix-b). Fonebrew ratification is open |
 | D5 | Licence | Implemented in this repository (wave 2 integration). Fonebrew and Forge follow-ups are open |
 | D6 | Library: read-only built-ins, fork to edit, lifecycle | Implemented in JS (WP-11). Forge and Fonebrew adoption are open |
 | D7 | Token fork/join and bounded subloops | Implemented in JS (WP-14) and Kotlin (WP-17). Needs a Fonebrew amendment |
@@ -99,7 +99,7 @@ The language is versioned per definition: `def.conditionLanguage`, default `fb-c
   its child's exact amount, so the parent takes the ceiling once.
 - This changed the expected `estCostMinor` of `ledger/explicit-price-is-an-estimate-not-measured` and
   `ledger/placeholder-price-is-flagged-and-never-measured` from 15 to 16 (noted in both vectors). Under the versioning
-  rules that is a major bump of the engine and the corpus; the integrator sets the release numbers.
+  rules that is a major bump of the engine and the corpus: released as engine 2.0.0, corpus 3.0.0 (wave-2 fix integration).
 - JS and Kotlin agree on every new vector (`budget/w2fix-*`, `validate/w2fix-*`).
 
 **Further D2 rules (wave-2 fix).**
@@ -111,7 +111,14 @@ The language is versioned per definition: `def.conditionLanguage`, default `fb-c
   edges count only for it, and after a join the token goes on with the highest count of its branches. `usage.rounds` is
   the highest count any token reached; `ctx.remaining.rounds` is the token's own allowance.
 
-**Open.** The contract half of D2 is not done in this branch:
+**Done in w2fix-b (the contract half; merged with w2fix-a and w2fix-c in engine 2.0.0).** The shared schema copy accepts `amountMinor` + `currency` (legacy `amount`
+still read), fixture `valid/01` is amended to `amountMinor` 5 USD, LOOP-BUDGET-001 counts `amountMinor` (JS and
+Kotlin), `setBudget` accepts Money, `summarize` adds `aggregateCost` in minor units (summary schema copy amended), the
+four D2 xfails pass, and [`AMENDMENTS-PROPOSED.md`](AMENDMENTS-PROPOSED.md) A1 holds the text for Fonebrew
+(including `budgets.rounds` and the stop-reason vocabulary). Still open: Fonebrew ratification, and a run whose cost is
+unknown or not in USD still has no summary (`aggregateCostUsd` stays required upstream).
+
+**Was open before w2fix-b** (kept for the record):
 - The vendored `loop-definition.v2.schema.json` still requires `cost.amount`. A definition with only `amountMinor` fails
   the schema layer, although the runtime reads `amountMinor` when it is present.
 - Fixture `valid/01` is not amended.
@@ -152,7 +159,12 @@ The language is versioned per definition: `def.conditionLanguage`, default `fb-c
 tied by a test. The numbering is this programme's proposal: if Fonebrew ratifies other numbers, both must change
 together.
 
-**Open.**
+**Done in w2fix-b.** `SCHEMA` (LOOP-SCHEMA-003), StagePresenter's five codes (LOOP-GRAPH-005..007, LOOP-PARAMS-001,
+LOOP-STRUCT-001), `DESIGNER-*` (LOOP-DESIGNER-001..009) and `LIBRARY-*` (LOOP-LIBRARY-001..004) are in the proposed v1.1
+registry as aliases of numbered codes; `web/loop-engine/codes.js` holds the tables and `test/codes-registry.test.js` ties
+them to the registry and to what the sources emit. See [`AMENDMENTS-PROPOSED.md`](AMENDMENTS-PROPOSED.md) A2.
+
+**Was open before w2fix-b:**
 - The provisional `SCHEMA` code for schema-layer failures is not yet a registry code.
 - StagePresenter's non-registry codes are not yet in the registry.
 - The other invented codes are candidates for the same v1.1 registry and are not yet in it: the designer's `DESIGNER-*`
@@ -243,7 +255,8 @@ Vectors: `roundtrip/library-*`.
 
 **Open.**
 - D7 conflicts with Fonebrew's ratified rule LOOP-VALIDATE-NO-CONCURRENCY (LOOP_PHONE_AUTHORING_SPEC: one active
-  token). It needs an amendment in Fonebrew's AMENDMENTS.md.
+  token). It needs an amendment in Fonebrew's AMENDMENTS.md; the proposed text is
+  [`AMENDMENTS-PROPOSED.md`](AMENDMENTS-PROPOSED.md) A3.
 - `gatewayType`, `joinNodeId`, `maxParallel` and a node's `subloop` object are additional properties that the vendored
   v2 schema does not list. They are proposed with D7.
 - Limits:
@@ -305,3 +318,21 @@ so later work can find them.
 - **`replayWhatIf`.** It replays the recorded steps without WP-16's recorded stop. Otherwise the recorded stop would
   override the budget being asked about.
 - **Corpus versioning.** Removing a vector id is a major corpus bump, because other repositories cite vector ids.
+
+## w2fix-b rulings
+
+- **Built-in loop ids (D6).** An import can never take over a built-in's loopId (LOOP-ID-002, any version), and a
+  built-in id never resolves to a stored row; a row stored before this rule is listed (`shadowsBuiltin`) and `remove()`
+  deletes it.
+- **Case folding (D1).** The `-ci` forms use Unicode simple case folding per UTF-16 unit on every surface; U+0130 and
+  U+0131 have only Turkic or full foldings, so each matches only itself (the JVM used to fold U+0130 to `i`, and both
+  surfaces folded U+0131 to `i`).
+- **Whole numbers.** Per-run budget overrides (`maxSteps`, `maxWallMs`, `maxTokensTotal`, `maxToolCalls`,
+  `maxCostMinor`, `maxSpendMinor`, `maxRounds`) are whole numbers on both surfaces; anything else throws `MoneyError`
+  (`LOOP-BUDGET-OVERRIDE`). A pricing rate must be a finite number at least 0 (`LOOP-PRICING-RATE`); a fractional rate
+  is allowed. **Integration ruling:** w2fix-b first refused fractional rates too, which contradicts the D2 rounding
+  ruling above (w2fix-a: a rate is exact to three decimals, rounded up beyond). The rounding ruling wins; w2fix-b's two
+  fractional-rate vectors were changed at merge to the priced result before any release
+  (`budget/w2fix-fractional-rate-priced-exactly`, `budget/w2fix-fractional-rate-in-resolveCost`). A run driver given such an override ends `FAILED_SAFE`
+  (internal error) rather than run with a cap it cannot honour; mapping it to `VALIDATION_FAILURE` is left with the
+  verify:money minor 4 (fractional legacy cap) for the same follow-up.

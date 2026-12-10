@@ -14,27 +14,28 @@ the Kotlin module exists, to the `:loop-engine` Gradle version. The conformance 
 The corpus `VERSION` follows the same rules for the corpus alone: a changed `expected` or a removed vector id is a
 major bump (other repositories cite vector ids), added vectors are a minor bump.
 
-## Unreleased (wave-2 fix C: Kotlin port completion, WP-17)
+## 2.0.0 (corpus 3.0.0)
 
-**Minor** (vectors added, status flips, no `expected` changed, no export removed).
+The wave-2 fix branches `claude/loop-w2fix-a`, `claude/loop-w2fix-b` and `claude/loop-w2fix-c`, merged into
+`claude/loop-engine-wave2`. **Major** for the engine and for the corpus: fix A's D2 rounding ruling changes two existing
+`expected` values (`ledger/explicit-price-is-an-estimate-not-measured`, `ledger/placeholder-price-is-flagged-and-never-measured`,
+`estCostMinor` 15 -> 16) and the result of `moneyMinor`, and fix B's D2 fixture amendment changes the input and the
+expected `/definition` of three vectors that copy fixture `valid/01` (`cost.amount` 0.05 -> `cost.amountMinor` 5 USD).
+`ENGINE_VERSION`, `package.json` and the `:loop-engine` Gradle version move from 1.2.0 to 2.0.0; the corpus `VERSION`
+from 2.0.0 to 3.0.0.
 
-- **Kotlin `:loop-engine`.** Ports of `xml.js`, `bpmn.js`, `package.js`, `library.js` (`importLoops`, `importAny`,
-  `createLibrary`), `lineage.js`, `compat.js`, `progress.js`, `runs.js`, `summary.js`, `experiment.js` and the
-  runtime-12 replay (`replay.js` and the replay half of `run-driver.js`: attempt records, decisions, the structured stop,
-  the replay wall, what-if). The runner gains the WP-16 events (`run:started`, `run:finished`, `node:entered`, `edge`,
-  `step:delta`; `stepIndex` on `node:failed` and `node:retry`). 162 vectors flip from `jvm: xfail:WP-17` to `pass` (82 codec, compat and replay, 35 progress and summary, 39 experiment, 6 library); the
-  JVM passes 590 of 628 (all but `editScript`, WP-20, and the 5 vectors that fail on every surface).
-- **JS harness fix.** The `experiment` kind's `interval` op called `index.js` `percentile` (runs.js, q in 0..1) since
-  the wave-2 rename, so `p = 50` gave the maximum. It now calls `experimentPercentile` (p in 0..100), as the op is
-  documented. New vector `experiment/w2fixc-percentile-is-p-in-0-to-100` (fails on the old harness).
-- **Differential test.** `test/differential/gen.mjs` (seeded inputs plus the JS observation) and the JVM
-  `DifferentialTest`, which must agree on every case; CI runs it with Node 20.
-- **Statuses.** `roundtrip/wp12-package-fonebrew-valid-01` and `packageScan/fonebrew-inventory-path-traversal` name
-  their open owner (D2, WP-05) on the JVM too, instead of the default `xfail:WP-17`.
+**Integration ruling (pricing rates).** Fix A (rounding ruling) prices a fractional rate exactly, rounded up past three
+decimals; fix B refused any rate that is not a whole number (`LOOP-PRICING-RATE`). The two cannot both hold. The
+orchestrator's D2 rounding ruling wins: a fractional rate is priced (`budget/w2fix-rounding-fractional-rate-is-exact-and-rounded-up`),
+and fix B's check now refuses only a negative, non-finite or non-number rate. Fix B's two unreleased vectors
+`budget/w2fix-fractional-rate-refused` (renamed `budget/w2fix-fractional-rate-priced-exactly`) and
+`budget/w2fix-fractional-rate-in-resolveCost` were brought into line with the ruling at merge (their `expected` is now
+the priced result; their notes say so). Both were added in this same release, so
+no released vector's `expected` changed for this.
 
-## Unreleased (wave-2 fix A: money and runtime)
+### Wave-2 fix A: money and runtime
 
-**Needs a major bump** (the integrator sets the numbers): the orchestrator's D2 rounding ruling changes two existing
+The major part of this release: the orchestrator's D2 rounding ruling changes two existing
 `expected` values (`ledger/explicit-price-is-an-estimate-not-measured`, `ledger/placeholder-price-is-flagged-and-never-measured`:
 `estCostMinor` 15 -> 16) and the result of `moneyMinor`. No export was removed or renamed; vectors were added.
 
@@ -58,6 +59,64 @@ major bump (other repositories cite vector ids), added vectors are a minor bump.
   runs accept `options.pricingBook` and observe `usageOvershoot`, `usageTokens` and `usageRounds` (both surfaces).
 - **Kotlin.** The same changes in `Budget.kt`, `Pricing.kt` (`ModelPricing` rates are `Double`, with the `Long`
   constructor kept), `UsageMeter.kt`, `GraphRunner.kt`, `Subloop.kt`, `Ledger.kt`, `LoopRunDriver.kt` and `Validate.kt`.
+
+### Wave-2 fix B: library, contracts, studio, parity minors
+
+Fixes for the wave-2 verifiers' findings (library, contracts, studio, parity minors). **Version note for the integrator:**
+three existing vectors had their copy of fixture `valid/01` (input, and `noop-fixture-01`'s expected `/definition`)
+amended from `cost.amount 0.05` to `cost.amountMinor 5 USD`, which owner decision D2 explicitly orders; by the rules
+above that is a **major corpus bump** (3.0.0). The contract amendment is additive (the v2 schema now also accepts
+`amountMinor`; the summary schema gains an optional `aggregateCost`), and two behaviours tighten (the `-ci` folding of
+U+0130/U+0131, integer-only overrides and pricing rates), so the engine bump is the integrator's call (minor at least).
+Neither `VERSION` nor `version.js` is bumped on this branch, to avoid conflicts between the parallel fix branches.
+
+- **Library (verify:io MAJOR):** an import can never take over a built-in loopId: another version of a built-in, or the
+  same version with other content, is refused with LOOP-ID-002; a built-in id never resolves to a stored row; `remove()`
+  deletes stored rows that share a built-in id (migration for rows imported before), the built-in itself still cannot be
+  removed. Vectors `roundtrip/w2fix-library-*`.
+- **Library minors:** `get()`/`list()` return deep copies and built-ins are frozen copies; `install()` re-copies, re-scans,
+  re-validates and recomputes the identity of each candidate; `previewImport`'s `loops` are copies of the candidates;
+  `importAny` passes its options (channel, sourceName, limits, validate) to a library and records the digest of the
+  file the person picked. New `exportAny(defs, format)` (`loop-file`, `floop-json`, `bpmn`) and `EXPORT_FORMATS`;
+  `importAny` reports text that is neither JSON nor XML as the loop-file scan does (`REJECTED_UNSAFE`, LOOP-PKG-003).
+- **D2 contract half:** the shared copy of `loop-definition.v2.schema.json` accepts `amountMinor` + `currency` (legacy
+  `amount` still read); fixture `valid/01` amended to `amountMinor` 5 USD; LOOP-BUDGET-001 counts `amountMinor` (JS and
+  Kotlin); `setBudget('cost', { amountMinor, currency })`; `summarize` adds `aggregateCost` in minor units (summary schema
+  copy amended); `bucketCostMinor`. Four vectors flipped from `xfail:owner decision D2` to pass.
+  `docs/loop-engine/AMENDMENTS-PROPOSED.md` holds the text for Fonebrew ratification (D2, D4, D7, D8, D5).
+- **D4:** `codes.js` (`SCHEMA_CODES`, `STAGE_PRESENTER_CODES`, `DESIGNER_CODES`, `LIBRARY_CODES`, `V1_1_CODES`,
+  `registryCodeOf`); the proposed v1.1 registry lists them as aliases of numbered codes; designer findings and
+  `LibraryError` carry `registryCode`; `test/codes-registry.test.js` ties constants, registry and emitted codes.
+- **Designer and studio (WP-18 regressions):** new ops `setStart`, `setEnd`, `setCategory`, `setOnFailure`, `retarget`,
+  `renameStep` (in `DESIGNER_OPS`); the studio inspector uses them and imports/exports through `importAny`/`exportAny`
+  (`importStudioText`, `exportStudioText` and the model's `importText`/`exportText` are now async; new `exportStudioFile`,
+  `costMinorOf`, `FAILURE_STATES`).
+- **Parity minors:** `-ci` conditions use Unicode simple case folding on JS and JVM (U+0130/U+0131 match only themselves);
+  `validateDefinition` never throws on a field of the wrong type (JS reads arrays as Validate.kt does; sweeps on both
+  surfaces); per-run budget overrides must be whole numbers on both surfaces (`MoneyError` `LOOP-BUDGET-OVERRIDE`;
+  the JVM used to truncate, JS kept the fraction); a pricing rate must be a finite number at least 0 (`MoneyError`
+  `LOOP-PRICING-RATE`), and a fractional rate is priced exactly under fix A's rounding ruling (see Integration below); the subloop carve and the
+  experiment deadline round wall time down to whole ms; the JVM condition harness keeps `output: null`; the JVM status
+  of `packageScan/fonebrew-inventory-path-traversal` names its WP-05 owner.
+
+### Wave-2 fix C: Kotlin port completion (WP-17)
+
+On its own a minor change (vectors added, status flips, no `expected` changed, no export removed).
+
+- **Kotlin `:loop-engine`.** Ports of `xml.js`, `bpmn.js`, `package.js`, `library.js` (`importLoops`, `importAny`,
+  `createLibrary`), `lineage.js`, `compat.js`, `progress.js`, `runs.js`, `summary.js`, `experiment.js` and the
+  runtime-12 replay (`replay.js` and the replay half of `run-driver.js`: attempt records, decisions, the structured stop,
+  the replay wall, what-if). The runner gains the WP-16 events (`run:started`, `run:finished`, `node:entered`, `edge`,
+  `step:delta`; `stepIndex` on `node:failed` and `node:retry`). 162 vectors flip from `jvm: xfail:WP-17` to `pass` (82 codec, compat and replay, 35 progress and summary, 39 experiment, 6 library); the
+  JVM passes 590 of 628 (all but `editScript`, WP-20, and the 5 vectors that fail on every surface).
+- **JS harness fix.** The `experiment` kind's `interval` op called `index.js` `percentile` (runs.js, q in 0..1) since
+  the wave-2 rename, so `p = 50` gave the maximum. It now calls `experimentPercentile` (p in 0..100), as the op is
+  documented. New vector `experiment/w2fixc-percentile-is-p-in-0-to-100` (fails on the old harness).
+- **Differential test.** `test/differential/gen.mjs` (seeded inputs plus the JS observation) and the JVM
+  `DifferentialTest`, which must agree on every case; CI runs it with Node 20.
+- **Statuses.** `packageScan/fonebrew-inventory-path-traversal` names its open owner (WP-05) on the JVM too, instead of
+  the default `xfail:WP-17`. `roundtrip/wp12-package-fonebrew-valid-01` passes on JS and the JVM once fix B's D2
+  fixture amendment is merged.
 
 ## 1.2.0
 

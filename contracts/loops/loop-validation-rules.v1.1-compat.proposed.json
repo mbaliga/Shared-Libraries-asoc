@@ -2,9 +2,9 @@
   "registryId": "loop-validation-rules.v1.1-compat",
   "status": "PROPOSED",
   "proposedFor": "loop-validation-rules.v1 -> v1.1 (additive minor bump, LOOP_COMPATIBILITY_CONTRACT §3: 'a new LOOP-COMPAT-* code is an additive minor-version bump')",
-  "ratification": "Owner decision D4 (approved 2026-12-09) ratifies compat.js's LOOP-COMPAT-SCHEMA/ENGINE/NODE/CAPABILITY/BINDING names into a v1.1 registry in this repository; this fragment is the proposed v1.1 entry set for Fonebrew ratification through docs/ratified/loops/AMENDMENTS.md. The report schema's AxisFinding.code pattern (^LOOP-[A-Z]+-[0-9]{3}$) needs numbered codes, so each ratified name is the alias of one numbered code. LOOP-COMPAT-001 and LOOP-COMPAT-002 keep their v1 meaning.",
+  "ratification": "Owner decision D4 (approved 2026-12-09) ratifies compat.js's LOOP-COMPAT-SCHEMA/ENGINE/NODE/CAPABILITY/BINDING names into a v1.1 registry in this repository; this fragment is the proposed v1.1 entry set for Fonebrew ratification through docs/ratified/loops/AMENDMENTS.md. The report schema's AxisFinding.code pattern (^LOOP-[A-Z]+-[0-9]{3}$) needs numbered codes, so each ratified name is the alias of one numbered code. LOOP-COMPAT-001 and LOOP-COMPAT-002 keep their v1 meaning. w2fix-b adds, under the same D4 approval: the provisional schema-layer code SCHEMA (LOOP-SCHEMA-003), Fonebrew StagePresenter's five non-registry codes (LOOP-GRAPH-005..007, LOOP-PARAMS-001, LOOP-STRUCT-001), the designer's DESIGNER-* codes (LOOP-DESIGNER-001..009) and the library's LIBRARY-* codes (LOOP-LIBRARY-001..004). Each emitted name is the alias of its numbered code; emitters keep emitting the name.",
   "license": "Apache-2.0 (owner decision D5)",
-  "source": "web/loop-engine/compat.js COMPAT_CODES (a test checks they agree)",
+  "source": "web/loop-engine/compat.js COMPAT_CODES and web/loop-engine/codes.js (SCHEMA_CODES, STAGE_PRESENTER_CODES, DESIGNER_CODES, LIBRARY_CODES); test/compat.test.js and test/codes-registry.test.js check they agree",
   "rules": [
     {
       "code": "LOOP-COMPAT-003",
@@ -71,6 +71,196 @@
       "messageTemplate": "The loop allows distribution flavors {allowed}; this app is the {flavor} build.",
       "outcomeAndRemediation": "BLOCKED, SELECT_REMOTE_TARGET (LOOP_COMPATIBILITY_CONTRACT §9).",
       "sourceObligation": "LOOP_COMPATIBILITY_CONTRACT §2 axis PLATFORM_DISTRIBUTION, §3, §11"
+    },
+    {
+      "code": "LOOP-SCHEMA-003",
+      "alias": "SCHEMA",
+      "namespace": "LOOP-SCHEMA",
+      "severity": "ERROR|WARNING",
+      "objectType": "definition|node",
+      "messageTemplate": "{path}: the definition does not match loop-definition.v2.schema.json, or a schema-level extra check failed (e.g. graceSeconds out of range; PURE with an external side effect is a WARNING).",
+      "outcomeAndRemediation": "Fix the field at {path}. The provisional corpus code SCHEMA is the alias.",
+      "sourceObligation": "web/loop-engine/validate.js and loop-engine Validate.kt layer 1 (owner decision D4)"
+    },
+    {
+      "code": "LOOP-GRAPH-005",
+      "alias": "LOOP-GRAPH-NO-START",
+      "namespace": "LOOP-GRAPH",
+      "severity": "ERROR",
+      "objectType": "definition",
+      "messageTemplate": "No start event: the runner refuses to run.",
+      "outcomeAndRemediation": "Add a start step (StagePresenter reports it as BLOCKER).",
+      "sourceObligation": "Fonebrew ui/loops/StagePresenter.kt validationSummary (a7e64b1)"
+    },
+    {
+      "code": "LOOP-GRAPH-006",
+      "alias": "LOOP-GRAPH-NO-END",
+      "namespace": "LOOP-GRAPH",
+      "severity": "WARNING",
+      "objectType": "definition",
+      "messageTemplate": "No end event: a run can only stop by cancel, the step cap or a budget.",
+      "outcomeAndRemediation": "Add an end step.",
+      "sourceObligation": "Fonebrew ui/loops/StagePresenter.kt validationSummary (a7e64b1)"
+    },
+    {
+      "code": "LOOP-GRAPH-007",
+      "alias": "LOOP-GRAPH-UNREACHABLE",
+      "namespace": "LOOP-GRAPH",
+      "severity": "WARNING",
+      "objectType": "node",
+      "messageTemplate": "{count} node(s) unreachable from Start: {titles}.",
+      "outcomeAndRemediation": "Wire the nodes in, or remove them. (In a v2 definition, LOOP-GRAPH-001 is the ERROR for the same shape.)",
+      "sourceObligation": "Fonebrew ui/loops/StagePresenter.kt validationSummary (a7e64b1)"
+    },
+    {
+      "code": "LOOP-PARAMS-001",
+      "alias": "LOOP-PARAMS-UNFILLED",
+      "namespace": "LOOP-PARAMS",
+      "severity": "INFO",
+      "objectType": "definition",
+      "messageTemplate": "${{...}} placeholders referenced, filled in at run time: {names}.",
+      "outcomeAndRemediation": "Informational: the run asks for the parameters.",
+      "sourceObligation": "Fonebrew ui/loops/StagePresenter.kt validationSummary (a7e64b1)"
+    },
+    {
+      "code": "LOOP-STRUCT-001",
+      "alias": "LOOP-STRUCT-NON-STRUCTURABLE",
+      "namespace": "LOOP-STRUCT",
+      "severity": "WARNING",
+      "objectType": "gateway",
+      "messageTemplate": "Gateway {title} is not structurable: shown as an unstructured region, not flattened.",
+      "outcomeAndRemediation": "Informational for the stage view; restructure the gateway to see it as stages.",
+      "sourceObligation": "Fonebrew ui/loops/StagePresenter.kt validationSummary (a7e64b1)"
+    },
+    {
+      "code": "LOOP-DESIGNER-001",
+      "alias": "DESIGNER-NOT-A-LOOP",
+      "namespace": "LOOP-DESIGNER",
+      "severity": "ERROR",
+      "objectType": "definition",
+      "messageTemplate": "This is not a loop definition.",
+      "outcomeAndRemediation": "Open a LoopDefinition v2.",
+      "sourceObligation": "web/loop-engine/designer.js validateLoop (owner decision D4)"
+    },
+    {
+      "code": "LOOP-DESIGNER-002",
+      "alias": "DESIGNER-KIND-UNKNOWN",
+      "namespace": "LOOP-DESIGNER",
+      "severity": "ERROR",
+      "objectType": "node",
+      "messageTemplate": "Step {nodeId} is not a step this app can run (slot {slotId}).",
+      "outcomeAndRemediation": "Bind the step to a step kind this app has, or run the loop in an app that has it.",
+      "sourceObligation": "web/loop-engine/designer.js validateLoop (owner decision D4)"
+    },
+    {
+      "code": "LOOP-DESIGNER-003",
+      "alias": "DESIGNER-KIND-SINGLE",
+      "namespace": "LOOP-DESIGNER",
+      "severity": "ERROR",
+      "objectType": "kind",
+      "messageTemplate": "There can be only one {kind} step.",
+      "outcomeAndRemediation": "Remove the extra steps of that kind.",
+      "sourceObligation": "web/loop-engine/designer.js validateLoop (owner decision D4)"
+    },
+    {
+      "code": "LOOP-DESIGNER-004",
+      "alias": "DESIGNER-KIND-REQUIRED",
+      "namespace": "LOOP-DESIGNER",
+      "severity": "ERROR",
+      "objectType": "kind",
+      "messageTemplate": "A loop needs a {kind} step.",
+      "outcomeAndRemediation": "Add the step.",
+      "sourceObligation": "web/loop-engine/designer.js validateLoop (owner decision D4)"
+    },
+    {
+      "code": "LOOP-DESIGNER-005",
+      "alias": "DESIGNER-KIND-NEEDS",
+      "namespace": "LOOP-DESIGNER",
+      "severity": "ERROR",
+      "objectType": "kind",
+      "messageTemplate": "{kind} needs a {other} step in the loop.",
+      "outcomeAndRemediation": "Add the step it needs.",
+      "sourceObligation": "web/loop-engine/designer.js validateLoop (owner decision D4)"
+    },
+    {
+      "code": "LOOP-DESIGNER-006",
+      "alias": "DESIGNER-KIND-PROMPT",
+      "namespace": "LOOP-DESIGNER",
+      "severity": "ERROR",
+      "objectType": "node",
+      "messageTemplate": "{name} needs a prompt.",
+      "outcomeAndRemediation": "Write the step prompt.",
+      "sourceObligation": "web/loop-engine/designer.js validateLoop (owner decision D4)"
+    },
+    {
+      "code": "LOOP-DESIGNER-007",
+      "alias": "DESIGNER-KIND-NODE-ID",
+      "namespace": "LOOP-DESIGNER",
+      "severity": "ERROR",
+      "objectType": "node",
+      "messageTemplate": "The {kind} step must have the id {nodeId}.",
+      "outcomeAndRemediation": "Rename the step (designer renameStep).",
+      "sourceObligation": "web/loop-engine/designer.js validateLoop (owner decision D4)"
+    },
+    {
+      "code": "LOOP-DESIGNER-008",
+      "alias": "DESIGNER-MAX-STEPS",
+      "namespace": "LOOP-DESIGNER",
+      "severity": "ERROR",
+      "objectType": "definition",
+      "messageTemplate": "A loop can have at most {maxSteps} steps.",
+      "outcomeAndRemediation": "Remove steps, or split the loop into a bounded subloop.",
+      "sourceObligation": "web/loop-engine/designer.js validateLoop (owner decision D4)"
+    },
+    {
+      "code": "LOOP-DESIGNER-009",
+      "alias": "DESIGNER-BUDGET-STEPS",
+      "namespace": "LOOP-DESIGNER",
+      "severity": "WARNING",
+      "objectType": "definition",
+      "messageTemplate": "budgets.steps is {steps}: a run that visits each of the {n} steps a few times may need about {want}.",
+      "outcomeAndRemediation": "Raise budgets.steps if runs stop early; the designer never raises it itself.",
+      "sourceObligation": "web/loop-engine/designer.js validateLoop (owner decision D4)"
+    },
+    {
+      "code": "LOOP-LIBRARY-001",
+      "alias": "LIBRARY-NOT-EDITABLE",
+      "namespace": "LOOP-LIBRARY",
+      "severity": "ERROR",
+      "objectType": "definition",
+      "messageTemplate": "Only an Unused loop can be edited or triggered; this one is {state}.",
+      "outcomeAndRemediation": "Fork it (owner decision D6 lifecycle UNUSED / RUNNING / RETIRED).",
+      "sourceObligation": "web/loop-engine/library.js LibraryError (owner decision D4)"
+    },
+    {
+      "code": "LOOP-LIBRARY-002",
+      "alias": "LIBRARY-INVALID",
+      "namespace": "LOOP-LIBRARY",
+      "severity": "ERROR",
+      "objectType": "definition",
+      "messageTemplate": "The loop does not pass validation with this app's step kinds: {error}.",
+      "outcomeAndRemediation": "Fix the finding, then save again.",
+      "sourceObligation": "web/loop-engine/library.js LibraryError (owner decision D4)"
+    },
+    {
+      "code": "LOOP-LIBRARY-003",
+      "alias": "LIBRARY-NO-SUCH-LOOP",
+      "namespace": "LOOP-LIBRARY",
+      "severity": "ERROR",
+      "objectType": "definition",
+      "messageTemplate": "No such loop.",
+      "outcomeAndRemediation": "Check the loopId and version.",
+      "sourceObligation": "web/loop-engine/library.js LibraryError (owner decision D4)"
+    },
+    {
+      "code": "LOOP-LIBRARY-004",
+      "alias": "LIBRARY-NO-PROFILE",
+      "namespace": "LOOP-LIBRARY",
+      "severity": "ERROR",
+      "objectType": "definition",
+      "messageTemplate": "A compatibility question was asked without a profile.",
+      "outcomeAndRemediation": "Pass a profile, or give the library a profile or step kinds.",
+      "sourceObligation": "web/loop-engine/library.js LibraryError (owner decision D4)"
     }
   ]
 }

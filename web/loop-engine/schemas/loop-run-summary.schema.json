@@ -62,6 +62,17 @@
       "minimum": 0,
       "description": "Raw aggregate monetary cost. Bucketed only at the loop-result-share step."
     },
+    "aggregateCost": {
+      "type": "object",
+      "required": ["amountMinor", "currency"],
+      "properties": {
+        "amountMinor": { "type": "integer", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      },
+      "additionalProperties": false,
+      "$comment": "AMENDED here per owner decision D2 (approved 2026-12-09), PROPOSED for Fonebrew ratification in docs/loop-engine/AMENDMENTS-PROPOSED.md: the aggregate cost as integer minor units of an ISO 4217 currency (never converted). aggregateCostUsd stays, derived from it for USD (amountMinor / 100). Not in upstream at a7e64b1.",
+      "description": "Raw aggregate monetary cost in minor units. Bucketed only at the loop-result-share step."
+    },
     "aggregateTokens": {
       "type": "integer",
       "minimum": 0,

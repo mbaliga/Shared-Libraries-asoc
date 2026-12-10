@@ -2,11 +2,11 @@
   "id": "editScript/set-budget-cost-minor-units",
   "kind": "editScript",
   "status": {
-    "js": "xfail:owner decision D2",
-    "jvm": "xfail:owner decision D2",
-    "forge": "xfail:owner decision D2"
+    "js": "pass",
+    "jvm": "xfail:WP-20",
+    "forge": "xfail:WP-19"
   },
-  "notes": "Money as { amountMinor, currency } (the recommended amendment). Waits for owner decision D2: the designer refuses it today.",
+  "notes": "Money as { amountMinor, currency } (the recommended amendment). Waits for owner decision D2: the designer refuses it today. D2 approved 2026-12-09: setBudget accepts amountMinor (w2fix-b); status flipped, nothing else changed.",
   "input": {
     "kinds": [
       {

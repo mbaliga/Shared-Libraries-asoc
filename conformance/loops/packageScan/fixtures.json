@@ -125,7 +125,8 @@
         ]
       }
     },
-    "status": {"js": "xfail:WP-05 (open: the scanner also reports a LOOP-PKG-008 WARNING for the ../../etc/passwd path string)", "jvm": "xfail:WP-05 (open: the scanner also reports a LOOP-PKG-008 WARNING for the ../../etc/passwd path string)"}
+    "status": {"js": "xfail:WP-05 (open: the scanner also reports a LOOP-PKG-008 WARNING for the ../../etc/passwd path string)", "jvm": "xfail:WP-05 (open: the scanner also reports a LOOP-PKG-008 WARNING for the ../../etc/passwd path string)"},
+    "notes": "w2fix-b: the jvm status names the same WP-05 ruling (the JVM implements packageScan and fails for the same reason; it used to fall back to the default xfail:WP-17)."
   },
   {
     "id": "packageScan/secret-in-system-prompt",

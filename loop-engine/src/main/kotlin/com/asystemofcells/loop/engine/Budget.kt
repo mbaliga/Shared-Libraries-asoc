@@ -207,7 +207,16 @@ object Budget {
     private fun num(x: Any?): Long? = if (x is Number) x.toDouble().toLong() else null
 
     /** Limits from the definition's budgets tightened by an optional per-run override (budget.js effectiveLimits). */
+    /** Override keys that must be whole numbers (budget.js OVERRIDE_INT_KEYS). */
+    val OVERRIDE_INT_KEYS: List<String> = listOf("maxSteps", "maxWallMs", "maxTokensTotal", "maxToolCalls", "maxCostMinor", "maxSpendMinor", "maxRounds")
+
     fun effectiveLimits(def: Map<*, *>?, override: Map<*, *>?): Limits {
+        // A per-run override is a whole number: a fractional or non-number value throws MoneyError LOOP-BUDGET-OVERRIDE on every
+        // surface (it used to be truncated here and kept as given in JS); w2fix-b, verify:parity minor 3.
+        if (override != null) for (k in OVERRIDE_INT_KEYS) {
+            val v = override[k] ?: continue
+            if (safeInt(v) == null) throw MoneyError("budget override $k must be a whole number, got ${Js.stringify(v)}", "LOOP-BUDGET-OVERRIDE")
+        }
         val b = def?.get("budgets") as? Map<*, *> ?: emptyMap<String, Any?>()
         val declared = budgetCostOf(def)
         val currency = declared?.currency ?: (override?.get("currency")?.takeIf { isCurrency(it) } as String?)

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setStart, setEnd, setCategory, setOnFailure, retarget, renameStep } from '../designer.js';
 import { createKinds, typedSlotNode, openDraft, toDefinition, addStep, removeStep, moveStep, setStep, connect, disconnect, setWire, setGateway, setBudget, setMeta, setNodeField, addParam, removeParam, addSubloop, applyProposal, semanticDiff, connectionDraft, connectionStep, validateLoop, DesignerRefusal, DESIGNER_OPS, applyOp, createHistory } from '../designer.js';
 import { validateDefinition } from '../validate.js';
 import { semanticDigest } from '../digest.js';
@@ -40,7 +41,7 @@ test('open and write back is the identity, byte for byte, for every repo fixture
   for (const def of defs) {
     for (const k of [kinds, undefined]) {
       const back = toDefinition(openDraft(def, k)); assert.equal(JSON.stringify(back), JSON.stringify(def));
-      // A definition fb-loop-canon-1 cannot represent (valid/01's cost 0.05, owner decision D2) must fail the same way
+      // A definition fb-loop-canon-1 cannot represent (e.g. a fractional legacy cost; valid/01 is amended by D2) must fail the same way
       // before and after the round trip (WP-02 made a fractional number a LOOP-PKG-003 error).
       if (Array.isArray(def.nodes) && def.nodes.every((n) => n && n.nodeId)) assert.equal(await digestOrError(back), await digestOrError(def));
     }
@@ -116,7 +117,7 @@ test('the connection grammar: cancel from any intermediate state is a pure disca
 });
 
 test('every operation is exported by name for proposals and edit scripts', () => {
-  for (const n of ['addStep', 'removeStep', 'moveStep', 'setStep', 'connect', 'disconnect', 'setWire', 'tidy', 'setMeta', 'setBudget', 'setNodeField', 'addParam', 'removeParam', 'setParam', 'setGateway', 'addSubloop', 'setVerification']) assert.equal(typeof DESIGNER_OPS[n], 'function', n);
+  for (const n of ['addStep', 'removeStep', 'moveStep', 'setStep', 'connect', 'disconnect', 'setWire', 'tidy', 'setMeta', 'setBudget', 'setNodeField', 'addParam', 'removeParam', 'setParam', 'setGateway', 'addSubloop', 'setVerification', 'setStart', 'setEnd', 'setCategory', 'setOnFailure', 'retarget', 'renameStep']) assert.equal(typeof DESIGNER_OPS[n], 'function', n);
 });
 
 // ── property: 200 random edit scripts. After every operation that is not refused, the only errors the definition may have are the ones a
@@ -155,4 +156,28 @@ test('property: 200 random edit scripts over host kinds give a valid draft (up t
     if (!wiring.length) fullyValid++; else assert.ok(wiring.every((f) => ['LOOP-GRAPH-001', 'LOOP-GRAPH-004'].includes(f.code)));
   }
   assert.ok(accepted > 1000 && refused > 200 && fullyValid >= 20, `accepted ${accepted}, refused ${refused}, fully valid ${fullyValid}`);
+});
+
+// w2fix-b: the structure operations (WP-18 regressions) and minor-unit money (owner decision D2).
+test('setStart moves the start to a step that leads into the old one; setEnd and renameStep keep the loop valid', () => {
+  let d = openDraft(loop(), kinds);
+  d = addStep(d, 'polish'); d = connect(d, 'polish', 'start');
+  d = setStart(d, 'polish'); assert.equal(d.def.startNodeId, 'polish'); assert.equal(validateDefinition(d.def).valid, true);
+  d = renameStep(d, 'polish', 'opener'); assert.equal(d.def.startNodeId, 'opener'); assert.equal(d.renamed, 'opener');
+  d = renameStep(d, 'check', 'gate');
+  assert.deepEqual(d.def.verificationPolicy.verifiers[0].appliesToNodeIds, ['gate']);
+  assert.ok(d.def.gateways[0].outcomes.length && d.def.edges.some((e) => e.fromNodeId === 'gate' && e.gatewayId));
+  d = setEnd(d, 'build'); assert.deepEqual(d.def.terminalNodeIds, ['end', 'build']);
+  d = setCategory(d, 'build', 'TYPED_TOOL'); assert.equal(d.def.nodes.find((n) => n.nodeId === 'build').category, 'TYPED_TOOL');
+  d = setOnFailure(d, 'build', 'STOPPED_POLICY'); assert.equal(d.def.nodes.find((n) => n.nodeId === 'build').onFailureTerminalState, 'STOPPED_POLICY');
+  assert.equal(validateDefinition(d.def).valid, true);
+  assert.throws(() => retarget(d, { from: 'gate', to: 'make' }, 'nowhere'), (e) => e instanceof DesignerRefusal && e.code === 'noSuchStep');
+});
+
+test('setBudget takes Money in minor units (D2) and never leaves two cost figures', () => {
+  let d = openDraft(loop(), kinds);
+  d = setBudget(d, 'cost', { amountMinor: 250, currency: 'USD' });
+  assert.deepEqual(d.def.budgets.cost, { amountMinor: 250, currency: 'USD' });
+  d = setBudget(d, 'cost', 3); assert.deepEqual(d.def.budgets.cost, { currency: 'USD', amount: 3 }, 'a legacy amount drops amountMinor');
+  for (const bad of [{ amountMinor: 2.5, currency: 'USD' }, { amountMinor: -1, currency: 'USD' }, { amountMinor: 5, currency: 'usd' }]) assert.throws(() => setBudget(d, 'cost', bad), (e) => e instanceof DesignerRefusal && e.code === 'invalid', JSON.stringify(bad));
 });

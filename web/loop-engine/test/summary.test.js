@@ -25,6 +25,7 @@ test('a summary holds none of the run content, and validates', async () => {
   for (const bad of ['secret', 'alice', 'notes.txt', 'sk-']) assert.ok(!text.includes(bad), bad);
   assert.deepEqual(s.capabilityCategories, ['workspace']);
   assert.equal(s.aggregateCostUsd, 0.01);
+  assert.deepEqual(s.aggregateCost, { amountMinor: 1, currency: 'USD' }, 'D2 amendment: the aggregate cost in integer minor units');
   assert.equal(s.terminalState, 'FAILED_SAFE');
 });
 

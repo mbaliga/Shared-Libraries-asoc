@@ -61,9 +61,17 @@ function trimK(s) { let j = s.length; while (j > 0 && isWs(s[j - 1])) j--; retur
 const isBlankK = (s) => trimK(s).length === 0;
 const up1 = (c) => { const u = c.toUpperCase(); return u.length === 1 ? u : c; };
 const low1 = (c) => { const l = c.toLowerCase(); return l.length === 1 ? l : c; };
+// The -ci forms compare per UTF-16 unit by Unicode SIMPLE case folding (CaseFolding.txt statuses C and S), identically on every
+// surface (w2fix-b, verify:parity minor 1). Two units match when they are equal, when their simple uppercase forms are equal, or when
+// the simple lowercase of those are (Kotlin Char.equals(ignoreCase = true)); JS's String case maps are full mappings, so a unit whose
+// full mapping is not one unit keeps itself (the simple mapping either is itself or, for U+1F80..U+1FF3, gives the same match).
+// U+0130 (I with dot above) and U+0131 (dotless i) have only Turkic (T) or full (F) foldings, so simple folding leaves them alone:
+// each matches only itself (before, JS said contains-ci(\u0130) on "i" was false and the JVM said true).
+const UNFOLDED = new Set(['\u0130', '\u0131']);
 function charEq(a, b, ci) {
   if (a === b) return true;
   if (!ci) return false;
+  if (UNFOLDED.has(a) || UNFOLDED.has(b)) return false;
   const ua = up1(a), ub = up1(b);
   return ua === ub || low1(ua) === low1(ub);
 }

@@ -151,7 +151,7 @@ function gatewayConditionRules(def, gateways, out, succ = null, edges = []) {
 function forkJoinRules(def, g, out, succ, edges) {
   const oid = { objectType: 'gateway', objectId: g.gatewayId };
   const nodeIds = new Set((def.nodes || []).map((n) => n?.nodeId));
-  const terminals = new Set(def.terminalNodeIds || []);
+  const terminals = new Set(listOf(def.terminalNodeIds));
   const type = gatewayTypeOf(g);
   const src = edges.find((e) => e.gatewayId === g.gatewayId)?.fromNodeId ?? null;
   const join = g.joinNodeId;
@@ -161,7 +161,7 @@ function forkJoinRules(def, g, out, succ, edges) {
     return;
   }
   if (join === src) { out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' joins at its own forking node '${join}'.`, oid)); return; }
-  const branches = [...(g.outcomes || []), ...(type === 'INCLUSIVE' && g.defaultOrTerminalFailurePath ? [g.defaultOrTerminalFailurePath] : [])].filter((o) => o && nodeIds.has(o.targetNodeId));
+  const branches = [...mapsOf(g.outcomes), ...(type === 'INCLUSIVE' && g.defaultOrTerminalFailurePath ? [g.defaultOrTerminalFailurePath] : [])].filter((o) => o && nodeIds.has(o.targetNodeId));
   const owner = new Map();
   for (const o of branches) {
     const region = new Set(); let reachesJoin = false; const stack = [o.targetNodeId];
@@ -219,6 +219,11 @@ function plausibleSchema(s, path, out) {
   if (s.items !== undefined) plausibleSchema(s.items, `${path}/items`, out);
 }
 
+// A field of the wrong type is a schema finding, never a throw: the rules read arrays the way Validate.kt reads them (`as? List`,
+// `maps(...)`): not an array -> empty; an array of objects keeps only the objects (w2fix-b, verify:parity minor 2).
+const listOf = (x) => (Array.isArray(x) ? x : []);
+const mapsOf = (x) => listOf(x).filter((o) => o && typeof o === 'object' && !Array.isArray(o));
+
 /**
  * @param {object} def  a LoopDefinition v2
  * @param {object} [options]
@@ -244,9 +249,9 @@ export function validateDefinition(def, options = {}) {
 }
 
 function semantic(def, options, out) {
-  const nodes = def.nodes.filter((n) => n && typeof n === 'object');
-  const edges = (def.edges || []).filter((e) => e && typeof e === 'object');
-  const gateways = (def.gateways || []).filter((g) => g && typeof g === 'object');
+  const nodes = mapsOf(def.nodes);
+  const edges = mapsOf(def.edges);
+  const gateways = mapsOf(def.gateways);
   const nodeIds = new Set(nodes.map((n) => n.nodeId));
   const byId = new Map(nodes.map((n) => [n.nodeId, n]));
 
@@ -261,12 +266,12 @@ function semantic(def, options, out) {
     }
   };
   dup(nodes, 'nodeId', 'node'); dup(edges, 'edgeId', 'edge'); dup(gateways, 'gatewayId', 'gateway');
-  dup(def.bindingSlots || [], 'slotId', 'slot'); dup(def.verificationPolicy?.verifiers || [], 'verifierId', 'verifier');
+  dup(mapsOf(def.bindingSlots), 'slotId', 'slot'); dup(mapsOf(def.verificationPolicy?.verifiers), 'verifierId', 'verifier');
 
   // ---- LOOP-GRAPH-001 (start, terminals, dangling refs)
   let startOk = true;
   if (!nodeIds.has(def.startNodeId)) { startOk = false; out.push(finding('LOOP-GRAPH-001', `Missing explicit start node: startNodeId '${def.startNodeId}' is not a node.`, { objectType: 'definition', objectId: String(def.startNodeId) })); }
-  const terminals = (def.terminalNodeIds || []).filter((t) => typeof t === 'string');
+  const terminals = listOf(def.terminalNodeIds).filter((t) => typeof t === 'string');
   for (const t of terminals) if (!nodeIds.has(t)) out.push(finding('LOOP-GRAPH-001', `Terminal node '${t}' is not a node.`, { objectType: 'definition', objectId: t }));
   for (const e of edges) {
     if (!nodeIds.has(e.fromNodeId)) out.push(finding('LOOP-GRAPH-001', `Edge '${e.edgeId}' starts at unknown node '${e.fromNodeId}'.`, { objectType: 'edge', objectId: e.edgeId }));
@@ -276,7 +281,7 @@ function semantic(def, options, out) {
   // gateway outcome targets also count as control flow
   for (const g of gateways) {
     const src = edges.find((e) => e.gatewayId === g.gatewayId)?.fromNodeId;
-    if (src != null) for (const o of [...(g.outcomes || []), g.defaultOrTerminalFailurePath].filter(Boolean)) {
+    if (src != null) for (const o of [...mapsOf(g.outcomes), g.defaultOrTerminalFailurePath].filter((x) => x && typeof x === 'object' && !Array.isArray(x))) {
       if (!succ.has(src)) succ.set(src, new Set()); succ.get(src).add(o.targetNodeId);
     }
   }
@@ -308,7 +313,7 @@ function semantic(def, options, out) {
     if (!gEdges.length) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' is not attached to any edge.`, oid));
     if (sources.size > 1) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' is attached to edges from more than one node.`, oid));
     if (g.exhaustive === false && !g.defaultOrTerminalFailurePath) out.push(finding('LOOP-GRAPH-003', `Gateway '${g.gatewayId}' is not exhaustive and declares no default or terminal-failure path.`, oid));
-    const outs = g.outcomes || [];
+    const outs = mapsOf(g.outcomes);
     const all = [...outs, g.defaultOrTerminalFailurePath].filter(Boolean);
     const labels = new Set();
     for (const o of all) {
@@ -372,7 +377,7 @@ function semantic(def, options, out) {
   if (!(Number.isInteger(b.steps) && b.steps >= 1)) missingDims.push('steps');
   if (typeof b.wallClockSeconds !== 'number') missingDims.push('wallClockSeconds');
   if (typeof b.tokens !== 'number') missingDims.push('tokens');
-  if (!b.cost || typeof b.cost.amount !== 'number') missingDims.push('cost');
+  if (!b.cost || !(Number.isSafeInteger(b.cost.amountMinor) || typeof b.cost.amount === 'number' || typeof b.cost.amount === 'string')) missingDims.push('cost'); // D2: amountMinor, or the legacy amount
   if (typeof b.toolCalls !== 'number') missingDims.push('toolCalls');
   for (const n of nodes) {
     if (EXTERNAL_EFFECTS.has(n.sideEffectClass) && missingDims.length) out.push(finding('LOOP-BUDGET-001', `External-effect node '${n.nodeId}' declares no budget dimension (missing: ${missingDims.join(', ')}).`, { objectType: 'node', objectId: n.nodeId }));
@@ -393,7 +398,7 @@ function semantic(def, options, out) {
   const vp = def.verificationPolicy;
   if (vp) {
     const verifierNodes = nodes.filter((n) => n.category === 'VERIFIER');
-    const requiredRefs = (vp.verifiers || []).filter((v) => v.requiredForSuccess);
+    const requiredRefs = mapsOf(vp.verifiers).filter((v) => v.requiredForSuccess);
     if (vp.requireVerificationForSuccess && !requiredRefs.length && !verifierNodes.some((n) => n.verificationRequirements?.requiredForSuccess)) {
       out.push(finding('LOOP-VERIFY-002', 'Verified success is required but no verifier is marked requiredForSuccess.', { objectType: 'definition', objectId: 'verificationPolicy' }));
     }
@@ -403,9 +408,10 @@ function semantic(def, options, out) {
   }
 
   // ---- LOOP-COMPAT-001
-  const permitted = new Set(def.executionTargetConstraints?.permittedTargetTypes || []);
+  const list = (x) => (Array.isArray(x) ? x : []); // a malformed field is a schema finding, never a throw (as Validate.kt's `as? List`)
+  const permitted = new Set(list(def.executionTargetConstraints?.permittedTargetTypes));
   if (permitted.size) for (const n of nodes) {
-    const nt = n.permittedExecutionTargets || [];
+    const nt = list(n.permittedExecutionTargets);
     if (nt.length && !nt.some((t) => permitted.has(t))) out.push(finding('LOOP-COMPAT-001', `Target constraint at node '${n.nodeId}' cannot be satisfied by any declared execution target class.`, { objectType: 'node', objectId: n.nodeId }));
   }
   void byId;
@@ -423,8 +429,8 @@ function numberPolicy(def, out) {
 /** A VERIFIER node N can satisfy verifier reference V when N.nodeId == V.verifierId, N.nodeId ∈ V.appliesToNodeIds,
  *  or V.verifierId ∈ N.verificationRequirements.verifierIds. */
 export function verifierMatches(v, node) {
-  return node.nodeId === v.verifierId || (v.appliesToNodeIds || []).includes(node.nodeId) ||
-    (node.verificationRequirements?.verifierIds || []).includes(v.verifierId);
+  return node.nodeId === v.verifierId || listOf(v.appliesToNodeIds).includes(node.nodeId) ||
+    listOf(node.verificationRequirements?.verifierIds).includes(v.verifierId);
 }
 
 /** Convenience used by tests and UIs: findings grouped by node/edge/gateway id for inspector badges. */
@@ -438,7 +444,7 @@ export function findingsByObject(report) {
 export function evaluateVerification(def, verifierResults) {
   const nodes = new Map((def.nodes || []).map((n) => [n.nodeId, n]));
   const required = [];
-  for (const v of def.verificationPolicy?.verifiers || []) if (v.requiredForSuccess) {
+  for (const v of mapsOf(def.verificationPolicy?.verifiers)) if (v.requiredForSuccess) {
     const matching = [...nodes.values()].filter((n) => n.category === 'VERIFIER' && verifierMatches(v, n));
     required.push({ id: v.verifierId, nodeIds: matching.map((n) => n.nodeId) });
   }

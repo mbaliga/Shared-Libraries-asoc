@@ -73,7 +73,7 @@
     { "edgeId": "e2", "fromNodeId": "n2", "toNodeId": "n3", "label": "write", "gatewayId": null }
   ],
   "gateways": [],
-  "budgets": { "steps": 10, "wallClockSeconds": 300, "tokens": 4000, "cost": { "amount": 0.05, "currency": "USD" }, "toolCalls": 3 },
+  "budgets": { "steps": 10, "wallClockSeconds": 300, "tokens": 4000, "cost": { "amountMinor": 5, "currency": "USD" }, "toolCalls": 3 },
   "bindingSlots": [
     { "slotId": "summarizer-model", "kind": "MODEL", "required": true, "description": "Local model used to summarize file content.", "constraints": { "requiredModelCapabilityTags": ["text-generation", "on-device-residency"] } }
   ],

@@ -14,6 +14,7 @@
    duplicate id, a lost required verifier) is refused with a DesignerRefusal and the draft is unchanged. What a draft may be while it is
    still being drawn (a step not wired yet, so no end is reachable) is reported by `validateLoop`, not refused. `validateLoop` returns
    structured findings ({ code, severity, message, objectId }) and keeps the string lists as views. */
+import { DESIGNER_CODES } from './codes.js';
 import { validateDefinition, verifierMatches } from './validate.js';
 import { check as checkCondition, CONDITION_LANGUAGE } from './conditions.js';
 import { semanticDigestRegistry } from './schemas.js';
@@ -445,11 +446,85 @@ export function setVerification(d, patch = {}) {
   });
 }
 
+// ───────────────────────── structure (w2fix-b, WP-18 regressions): start and end steps, category, failure state, retarget, rename
+/** Make `id` the start step. The old start step stays a step. */
+export function setStart(d, id) {
+  nodeOf(d.def, id);
+  return edit(d, (def) => { def.startNodeId = id; });
+}
+/** Mark (`isEnd` true, the default) or unmark a step as an end step. The last end step cannot be unmarked. */
+export function setEnd(d, id, isEnd = true) {
+  nodeOf(d.def, id);
+  const ends = d.def.terminalNodeIds || [];
+  if (!isEnd && ends.includes(id) && ends.length === 1) refuse('the only end step stays an end step: mark another one first', 'refused');
+  return edit(d, (def) => {
+    const t = def.terminalNodeIds = [...(def.terminalNodeIds || [])];
+    if (isEnd && !t.includes(id)) t.push(id);
+    if (!isEnd) def.terminalNodeIds = t.filter((x) => x !== id);
+  });
+}
+/** Change a step's node category (one of the schema's NodeCategory values); a change the rules reject is refused. */
+export function setCategory(d, id, category) {
+  nodeOf(d.def, id);
+  if (typeof category !== 'string' || !category) refuse('a category is one of the NodeCategory names', 'invalid');
+  return edit(d, (def) => { nodeOf(def, id).category = category; });
+}
+/** Which failure terminal state a step's failure leads to (FailureTerminalState); its escalation entry, if any, follows. */
+export function setOnFailure(d, id, state) {
+  nodeOf(d.def, id);
+  return edit(d, (def) => {
+    const n = nodeOf(def, id); n.onFailureTerminalState = state;
+    const list = def.terminalStateMapping && def.terminalStateMapping.nodeFailureEscalations;
+    if (Array.isArray(list)) for (const x of list) if (x.nodeId === id) x.onFailure = state;
+  });
+}
+/** Point a wire at another step. A gateway outcome (or the default way out) on that wire follows it, keeping its test and label. */
+export function retarget(d, wireRef, to) {
+  const w = wireOf(d, wireRef); if (!w) refuse('no such wire', 'noSuchWire');
+  nodeOf(d.def, to);
+  if (w.to === to) return d;
+  if (w.from === to) refuse('a step cannot lead to itself', 'refused');
+  if (d.wires.some((x) => x.from === w.from && x.to === to)) refuse(`"${w.from}" already leads to "${to}"`, 'refused');
+  return edit(d, (def) => {
+    const e = edgeOfWire(def, w), g = e.gatewayId ? gatewayById(def, e.gatewayId) : null;
+    if (g) { const o = outcomeFor(g, e.toNodeId) || (isDefaultFor(g, e.toNodeId) ? g.defaultOrTerminalFailurePath : null); if (o) o.targetNodeId = to; }
+    e.toNodeId = to;
+  });
+}
+/**
+ * Rename a step's id. Every reference follows: edges, gateway outcomes and defaults, a fork's joinNodeId, the start and end steps,
+ * verifier references and the escalation index. The new id must be free. (The display name is setStep's `name`.)
+ */
+export function renameStep(d, id, newId) {
+  nodeOf(d.def, id);
+  const nid = String(newId == null ? '' : newId).trim();
+  if (!nid) refuse('a step id cannot be empty', 'invalid');
+  if (nid === id) return d;
+  if (d.def.nodes.some((n) => n.nodeId === nid)) refuse(`there is already a step "${nid}"`, 'duplicateId');
+  return edit(d, (def) => {
+    const r = (x) => (x === id ? nid : x);
+    nodeOf(def, id).nodeId = nid;
+    for (const e of def.edges) { e.fromNodeId = r(e.fromNodeId); e.toNodeId = r(e.toNodeId); }
+    for (const g of def.gateways || []) {
+      for (const o of g.outcomes || []) o.targetNodeId = r(o.targetNodeId);
+      if (g.defaultOrTerminalFailurePath) g.defaultOrTerminalFailurePath.targetNodeId = r(g.defaultOrTerminalFailurePath.targetNodeId);
+      if (g.joinNodeId != null) g.joinNodeId = r(g.joinNodeId);
+    }
+    def.startNodeId = r(def.startNodeId);
+    def.terminalNodeIds = (def.terminalNodeIds || []).map(r);
+    for (const v of (def.verificationPolicy && def.verificationPolicy.verifiers) || []) if (Array.isArray(v.appliesToNodeIds)) v.appliesToNodeIds = v.appliesToNodeIds.map(r);
+    for (const x of (def.terminalStateMapping && def.terminalStateMapping.nodeFailureEscalations) || []) x.nodeId = r(x.nodeId);
+    return { renamed: nid };
+  });
+}
+
 /** The budget dimensions `setBudget` edits: the five the schema requires, plus the optional nullable ones. */
 export const BUDGET_DIMENSIONS = Object.freeze(['steps', 'wallClockSeconds', 'tokens', 'cost', 'toolCalls', 'memoryBytes', 'storageBytes', 'networkBytesTotal', 'deviceOperations']);
 /**
- * Set one budget dimension. `cost` takes { amount, currency } (or a number, keeping the currency). The money representation in minor
- * units waits for owner decision D2 and is refused for now. A value the schema does not allow is refused.
+ * Set one budget dimension. `cost` takes Money { amountMinor (integer minor units), currency } (owner decision D2), the legacy
+ * { amount, currency }, or a bare number (legacy major units, keeping the currency). The written cost carries one amount field: setting
+ * amountMinor drops a legacy amount and vice versa, so a definition never holds two figures that disagree. A value the schema does not
+ * allow is refused.
  */
 export function setBudget(d, dim, value) {
   if (!BUDGET_DIMENSIONS.includes(dim)) refuse(`"${dim}" is not a budget dimension the designer edits (${BUDGET_DIMENSIONS.join(', ')})`, 'unknownField');
@@ -458,13 +533,17 @@ export function setBudget(d, dim, value) {
   if (['tokens', 'toolCalls'].includes(dim) && !int(value, 0)) refuse(`budgets.${dim} is a whole number of at least 0`, 'invalid');
   if (dim === 'wallClockSeconds' && !(typeof value === 'number' && Number.isFinite(value) && value >= 0)) refuse('budgets.wallClockSeconds is a number of at least 0', 'invalid');
   if (['memoryBytes', 'storageBytes', 'networkBytesTotal', 'deviceOperations'].includes(dim) && !(value === null || int(value, 0))) refuse(`budgets.${dim} is a whole number of at least 0, or null`, 'invalid');
-  if (dim === 'cost' && value && typeof value === 'object' && 'amountMinor' in value) refuse('money in minor units waits for owner decision D2', 'unsupported');
   return edit(d, (def) => {
     def.budgets = { ...(def.budgets || {}) };
     if (dim === 'cost') {
       const cur = def.budgets.cost || {};
-      const next = typeof value === 'number' ? { ...cur, amount: value } : value && typeof value === 'object' ? { ...cur, ...value } : null;
-      if (!next || typeof next.amount !== 'number' || next.amount < 0 || !/^[A-Z]{3}$/.test(String(next.currency || ''))) refuse('budgets.cost is { amount >= 0, currency: an ISO 4217 code }', 'invalid');
+      const minor = value && typeof value === 'object' && 'amountMinor' in value;
+      let next = typeof value === 'number' ? { ...cur, amount: value } : value && typeof value === 'object' ? { ...cur, ...value } : null;
+      if (next && minor) { const { amount: _a, amountMinor, currency, ...rest } = next; next = { amountMinor, currency, ...rest }; } // Money's own key order
+      else if (next && (typeof value === 'number' || 'amount' in value)) delete next.amountMinor;
+      const cc = next && /^[A-Z]{3}$/.test(String(next.currency || ''));
+      if (!next || !cc) refuse('budgets.cost is { amountMinor: a whole number >= 0, currency: an ISO 4217 code } (or the legacy { amount >= 0, currency })', 'invalid');
+      if ('amountMinor' in next ? !int(next.amountMinor, 0) : !(typeof next.amount === 'number' && next.amount >= 0)) refuse('budgets.cost is { amountMinor: a whole number >= 0, currency: an ISO 4217 code } (or the legacy { amount >= 0, currency })', 'invalid');
       def.budgets.cost = next;
     } else def.budgets[dim] = value;
   });
@@ -505,7 +584,7 @@ export function setParam(d, name, patch = {}) {
 
 // ───────────────────────── proposals (FB-RAT-PHN-006) and the semantic diff
 /** Every typed operation by name, for proposals, edit scripts and the conformance corpus. */
-export const DESIGNER_OPS = Object.freeze({ addStep, removeStep, moveStep, setStep, connect, disconnect, setWire, tidy, setMeta, setBudget, setNodeField, addParam, removeParam, setParam, setGateway, addSubloop, setVerification });
+export const DESIGNER_OPS = Object.freeze({ addStep, removeStep, moveStep, setStep, connect, disconnect, setWire, tidy, setMeta, setBudget, setNodeField, addParam, removeParam, setParam, setGateway, addSubloop, setVerification, setStart, setEnd, setCategory, setOnFailure, retarget, renameStep });
 /** Apply one { op, args } to a draft. A refusal throws a DesignerRefusal (a `needsCondition` connect is turned into one). */
 export function applyOp(d, { op, args = [] }) {
   const fn = DESIGNER_OPS[op]; if (!fn) refuse(`"${op}" is not a designer operation`, 'unknownOp');
@@ -619,11 +698,12 @@ export function createHistory(initial, limit = 100) {
 /**
  * The engine's validator plus the rules the kinds declare. Returns { ok, findings, errors, warnings }: `findings` are structured
  * ({ code, severity, message, objectId, objectType }); `errors` and `warnings` are the old string views. The host-kind rules are this
- * designer's own and carry codes starting with DESIGNER- (not registry codes; how they map into the registry is owner decision D4).
+ * designer's own and carry codes starting with DESIGNER-, with their numbered `registryCode` from the proposed v1.1 registry (owner
+ * decision D4, codes.js DESIGNER_CODES).
  */
 export function validateLoop(def, kinds, options = {}) {
   const findings = [];
-  const add = (code, severity, message, objectId = null, objectType = null) => findings.push({ code, severity, message, objectId, objectType, registry: false });
+  const add = (code, severity, message, objectId = null, objectType = null) => findings.push({ code, registryCode: DESIGNER_CODES[code], severity, message, objectId, objectType, registry: false });
   if (!def || typeof def !== 'object' || !Array.isArray(def.nodes)) { add('DESIGNER-NOT-A-LOOP', 'ERROR', 'this is not a loop definition'); return result(findings); }
   const rep = validateDefinition(def, options);
   for (const f of rep.findings) findings.push({ code: f.code, severity: f.severity, message: f.message, objectId: f.objectId ?? null, objectType: f.objectType ?? null, ...(f.path ? { path: f.path } : {}), ...(f.remediation ? { remediation: f.remediation } : {}) });

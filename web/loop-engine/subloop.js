@@ -131,13 +131,13 @@ export function childBudget(node, child, remaining, parentCurrency) {
   if (remaining.costMinor != null && childCurrency && parentCurrency && childCurrency !== parentCurrency) {
     return { refused: `the child's money budget is in ${childCurrency}, the parent's in ${parentCurrency}; there is no exchange rate` };
   }
-  const wallShare = Number.isFinite(share.wallClockSeconds) && share.wallClockSeconds > 0 ? share.wallClockSeconds * 1000 : null;
+  const wallShare = Number.isFinite(share.wallClockSeconds) && share.wallClockSeconds > 0 ? Math.floor(share.wallClockSeconds * 1000) : null;
   const o = {
     maxSteps: minN(Number.isInteger(share.steps) ? share.steps : null, remaining.steps),
     maxTokensTotal: minN(Number.isInteger(share.tokens) ? share.tokens : null, remaining.tokens),
     maxCostMinor: minN(Number.isSafeInteger(share.costMinor) ? share.costMinor : null, remaining.costMinor),
     maxToolCalls: minN(Number.isInteger(share.toolCalls) ? share.toolCalls : null, remaining.toolCalls),
-    maxWallMs: minN(wallShare, remaining.wallMs),
+    maxWallMs: minN(wallShare, remaining.wallMs == null ? null : Math.max(0, Math.floor(remaining.wallMs))), // whole ms: overrides are integers (rounded down, never loosened)
     currency: parentCurrency ?? undefined,
   };
   for (const k of Object.keys(o)) if (o[k] == null) delete o[k];

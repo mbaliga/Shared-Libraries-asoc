@@ -2,8 +2,9 @@
    One module. It has no editing operations of its own: every edit is a typed operation of the designer core
    (../loop-engine/designer.js: addStep, removeStep, connect, disconnect, setWire, setGateway, setNodeField, setMeta, setBudget, ...),
    with the designer's undo history, refusals and `needsCondition` rule, so a loop edited here means what it means in Forge and every
-   other app on the designer. Import and export go through the library's loop-file pipeline (../loop-engine/library.js importLoops and
-   exportLoops): parse with a size cap, the content-safety scan, rule validation, then the loops; a bundle yields its loops.
+   other app on the designer, including the structure operations (setStart, setEnd, setCategory, setOnFailure, retarget, renameStep).
+   Import and export go through the library's one door (../loop-engine/library.js importAny and exportAny, both async): `.floop.json`
+   packages, BPMN 2.0 XML and loop files, with the size cap, the content-safety scan and rule validation; a bundle yields its loops.
 
      import { mountStudio } from './studio.js';
      const studio = mountStudio(document.getElementById('app'), { definition, executors, onChange(def) {} });
@@ -15,9 +16,9 @@
    engine against MOCK executors (scripted outputs, a human prompt for human-decision nodes). Hosts may pass their own
    `executors` — that is the host's decision, not the studio's. */
 
-import { LoopRunDriver, replayRun, checkCondition, RUN_STATES, TERMINAL, effectiveLimits } from '../loop-engine/index.js';
+import { LoopRunDriver, replayRun, checkCondition, RUN_STATES, TERMINAL, effectiveLimits, toMinor } from '../loop-engine/index.js';
 import { openDraft, toDefinition, createKinds, typedSlotNode, createHistory, DESIGNER_OPS, applyProposal, validateLoop } from '../loop-engine/designer.js';
-import { importLoops, exportLoops } from '../loop-engine/library.js';
+import { importAny, exportAny, EXPORT_FORMATS } from '../loop-engine/library.js';
 
 /* ================================================================== the studio's step kinds and model (no DOM) */
 
@@ -74,14 +75,29 @@ export function importFindings(rejected = []) {
   return out;
 }
 
-/** Read a loop file (a bare definition, an `asoc.loops` bundle or an array) through the library's import stages 1-5. Nothing is
- *  installed: the studio edits a copy. Returns importLoops' { loops, rejected, alreadyInstalled, candidates } plus `findings`. */
-export function importStudioText(text, opts = {}) {
-  const r = importLoops(text, { profile: opts.profile ?? null, limits: opts.limits ?? null, licenses: opts.licenses ?? null });
-  return { ...r, findings: importFindings(r.rejected) };
+/** Read any loop file through the library's one door, `importAny` (async): a `.floop.json` package, BPMN 2.0 XML (`.bpmn`), a legacy
+ *  Fonebrew BpmnGraph, or a loop file (a bare definition, an `asoc.loops` bundle or an array), then the import stages 1-5. Nothing is
+ *  installed: the studio edits a copy. opts: { name (the file name, which helps routing), profile, limits, licenses }. Returns
+ *  importAny's { loops, rejected, alreadyInstalled, format, notes, package } plus `findings` (the studio's rejection findings) and
+ *  `packageFindings` (importAny's package and scan findings). */
+export async function importStudioText(text, opts = {}) {
+  const r = await importAny(text, opts.name || '', { profile: opts.profile ?? null, limits: opts.limits ?? null, licenses: opts.licenses ?? null });
+  return { ...r, packageFindings: r.findings || [], findings: importFindings(r.rejected) };
 }
-/** The loop file for one definition (bare) or several (an `asoc.loops` bundle), as the library writes it. */
-export function exportStudioText(defs, opts = {}) { return exportLoops(Array.isArray(defs) ? defs : [defs], opts); }
+/** One loop (or several, as an `asoc.loops` bundle) out through the library's `exportAny` (async): { format, fileName, mediaType, text }.
+ *  opts.format: 'loop-file' (default), 'floop-json' or 'bpmn' (EXPORT_FORMATS); the other options go to exportAny. */
+export async function exportStudioFile(defs, opts = {}) { const { format = 'loop-file', ...rest } = opts; return exportAny(Array.isArray(defs) ? defs : [defs], format, rest); }
+/** The text of exportStudioFile (async). */
+export async function exportStudioText(defs, opts = {}) { return (await exportStudioFile(defs, opts)).text; }
+
+/** FailureTerminalState (loop-definition.v2): what a step's failure may end the run as. */
+export const FAILURE_STATES = Object.freeze(['FAILED_SAFE', 'FAILED_SIDE_EFFECTS_POSSIBLE', 'TARGET_STATE_UNKNOWN', 'STOPPED_POLICY', 'STOPPED_BUDGET', 'CANCELLED']);
+/** A cost cap in minor units (owner decision D2): amountMinor, else a legacy integer `amount` in major units converted; null otherwise. */
+export function costMinorOf(cost) {
+  if (!cost || typeof cost !== 'object') return null;
+  if (Number.isSafeInteger(cost.amountMinor)) return cost.amountMinor;
+  try { return toMinor(cost.amount, cost.currency); } catch (_) { return null; }
+}
 
 /** Node ids whose id, name, category or explanation contains `query` (case-insensitive). */
 export function searchSteps(def, query) {
@@ -120,8 +136,10 @@ export function createStudioModel({ definition, kinds = STUDIO_KINDS, limit = 10
     /** Engine rules plus the designer's own (structured findings, `.errors`/`.warnings` string views). Foreign slots are not flagged:
      *  the studio runs any category on its mock executors. */
     validate: () => validateLoop(history.current.def, null),
-    /** Import a loop file; the first loop that passes opens (undoable). Returns importStudioText's result. */
-    importText(text, opts) { const r = importStudioText(text, opts); if (r.loops.length) m.open(r.loops[0]); return r; },
+    /** Import any loop file (async, importAny); the first loop that passes opens (undoable). Returns importStudioText's result. */
+    async importText(text, opts) { const r = await importStudioText(text, opts); if (r.loops.length) m.open(r.loops[0]); return r; },
+    /** The loop out through exportAny (async): opts.format 'loop-file' (default) | 'floop-json' | 'bpmn'. */
+    exportFile: (opts) => exportStudioFile([history.current.def], opts),
     exportText: (opts) => exportStudioText([history.current.def], opts),
     search: (q) => searchSteps(history.current.def, q),
     wireOfEdge: (edgeId) => (history.current.wires.find((w) => w.edgeId === edgeId) || {}).id || null,
@@ -210,8 +228,10 @@ const TIPS = {
   passthrough: 'A structural node: no executor, not a step, not counted in budgets. Start and end markers are usually this.',
   replay: 'Replays the last recorded run with no executors: same steps, same gateway choices, same end state.',
   connect: 'Drag from the dot on a node to another node. A second way out needs a test; the first stays the default.',
-  readonly: 'The designer has no operation for this field, so the studio shows it and does not change it. Ids are never rewritten.',
-  import: 'A loop file (one loop or an asoc.loops bundle) goes through the library\'s import stages: size cap, safety scan, validation. Nothing is installed.',
+  readonly: 'The designer has no operation for this field, so the studio shows it and does not change it. The loop id is never rewritten.',
+  rename: 'Renames the step id (renameStep): every wire, gateway outcome, verifier and escalation that names it follows.',
+  import: 'Any loop file goes through the library\'s one door (importAny): a .floop.json package, BPMN 2.0 XML, a legacy Fonebrew graph or a loop file (one loop or an asoc.loops bundle); then size cap, safety scan, validation. Nothing is installed.',
+  export: 'Writes the loop through the library (exportAny) as a loop file (.loop.json), a package (.floop.json, safety-scanned) or BPMN 2.0 XML.',
   search: 'Find steps by id, name, category or explanation. Enter selects the first match.',
 };
 
@@ -225,7 +245,7 @@ export function mountStudio(root, options = {}) {
     sel: null, // { kind: 'node' | 'edge', id }
     report: null, view: { x: 0, y: 0, k: 1 }, tab: 'findings', trace: [], handle: null, active: new Set(), usage: null,
     last: null, sound: options.sound ?? false, objective: options.objective ?? 'Improve the draft.', params: options.params ?? '{}', prompt: null,
-    pending: null, notice: null, bundle: null, query: '', dragPos: null,
+    pending: null, notice: null, bundle: null, query: '', dragPos: null, exportFormat: 'loop-file',
   };
   const ns = 'http://www.w3.org/2000/svg';
   const h = (tag, attrs = {}, ...kids) => { const el = doc.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v); } for (const kid of kids.flat()) el.append(kid?.nodeType ? kid : doc.createTextNode(kid ?? '')); return el; };
@@ -366,13 +386,14 @@ export function mountStudio(root, options = {}) {
 
   // ---- toolbar, palette (with search)
   const btn = (label, fn, extra = {}) => h('button', { onclick: fn, ...extra }, label);
+  const fmtSelect = () => { const el = h('select', { 'aria-label': 'Export format' }, EXPORT_FORMATS.map((f) => h('option', { value: f }, f === 'loop-file' ? '.loop.json' : f === 'floop-json' ? '.floop.json' : '.bpmn'))); el.value = S.exportFormat; el.addEventListener('change', () => { S.exportFormat = el.value; }); return el; };
   function drawBar() {
     bar.replaceChildren(
       btn('Undo', doUndo, { disabled: !M.canUndo() }), btn('Redo', doRedo, { disabled: !M.canRedo() }),
       btn('Delete', deleteSelected, { disabled: !S.sel }), btn('Layout', () => act('tidy')),
       h('span', {}, btn('Validate', () => { validate(); S.tab = 'findings'; render(); }), tip('validate')),
       h('span', {}, btn(S.handle ? 'Stop' : 'Run', () => (S.handle ? S.handle.cancel() : run()), { class: S.handle ? 'on' : '' }), tip('run')),
-      btn('Export', exportFile), h('span', {}, btn('Import', importFile), tip('import')), btn(S.sound ? 'Sound on' : 'Sound off', () => { S.sound = !S.sound; blip(); render(); }),
+      h('span', {}, btn('Export', () => exportFile(S.exportFormat)), fmtSelect(), tip('export')), h('span', {}, btn('Import', importFile), tip('import')), btn(S.sound ? 'Sound on' : 'Sound off', () => { S.sound = !S.sound; blip(); render(); }),
       btn(root.classList.contains('light') ? 'Dark' : 'Light', () => { root.classList.toggle('light'); render(); }),
     );
   }
@@ -416,19 +437,20 @@ export function mountStudio(root, options = {}) {
         const cfg = (k, v) => act('setNodeField', n.nodeId, 'config', { [k]: v === '' || v === undefined ? null : v });
         const nf = (f, v) => act('setNodeField', n.nodeId, f, v);
         kids.push(h('div', { class: 'lb' }, 'Node'),
-          shown('Id', n.nodeId),
+          field('Id', n.nodeId, (v) => { const r = act('renameStep', n.nodeId, v); if (r.ok && r.changed) { S.sel = { kind: 'node', id: String(v).trim() }; render(); } }, { tipKey: 'rename' }),
           field('Name', n.config?.name ?? '', (v) => cfg('name', v)),
-          shown('Category', n.category),
+          select('Category', n.category, CATEGORIES.map((c) => c[0]), (v) => act('setCategory', n.nodeId, v)),
           field('Explanation', n.explanation, (v) => nf('explanation', v), { ta: true }),
           check('Passthrough (structural)', n.config?.passthrough, (v) => cfg('passthrough', v || null), 'passthrough'),
-          h('div', { class: 'gx' }, d.startNodeId === n.nodeId ? 'Start step' : d.terminalNodeIds.includes(n.nodeId) ? 'End step' : ''));
+          h('div', { class: 'row' }, d.startNodeId === n.nodeId ? h('div', { class: 'gx' }, 'Start step') : btn('Make start', () => act('setStart', n.nodeId)),
+            check('End step', d.terminalNodeIds.includes(n.nodeId), (v) => act('setEnd', n.nodeId, v))));
         if (!isPass(n)) kids.push(
           field('Role', n.config?.role ?? '', (v) => cfg('role', v)), field('Model', n.config?.model ?? '', (v) => cfg('model', v)),
           field('System prompt', n.config?.systemPrompt ?? '', (v) => cfg('systemPrompt', v), { ta: true }),
           field('Mock output', n.config?.mock ?? '', (v) => cfg('mock', v), { tipKey: 'mock' }),
           h('div', { class: 'row' }, field('Retries', n.retryPolicy?.maxRetries ?? 0, (v) => nf('retryPolicy', { maxRetries: v ?? 0 }), { type: 'number' }), field('Timeout s', n.timeoutPolicy?.timeoutSeconds ?? '', (v) => nf('timeoutPolicy', { timeoutSeconds: v }), { type: 'number' })),
           select('Side effects', n.sideEffectClass, ['NONE', 'REVERSIBLE_LOCAL', 'PERSISTENT_LOCAL', 'EXTERNAL_VISIBLE', 'DESTRUCTIVE'], (v) => nf('sideEffectClass', v)),
-          shown('On failure', n.onFailureTerminalState));
+          select('On failure', n.onFailureTerminalState, FAILURE_STATES, (v) => act('setOnFailure', n.nodeId, v)));
         if (n.category === 'BOUNDED_SUBLOOP') kids.push(field('Max recursion depth', n.maxRecursionDepth ?? '', (v) => nf('maxRecursionDepth', v), { type: 'number' }));
         const exits = exitsOf(d, n.nodeId);
         if (exits.length) kids.push(h('label', { class: 'lb' }, 'Exits'), ...exits.map((e) => h('div', { class: 'fd', onclick: () => { S.sel = { kind: 'edge', id: e.edgeId }; render(); } }, h('span', { class: 'c' }, e.gatewayId || 'plain'), `${e.label || ''} > ${e.toNodeId}`)));
@@ -438,7 +460,9 @@ export function mountStudio(root, options = {}) {
       const e = d.edges.find((x) => x.edgeId === S.sel.id); const w = M.wireOfEdge(S.sel.id);
       if (e && w) {
         kids.push(h('div', { class: 'lb' }, 'Edge ', e.edgeId), h('div', { class: 'gx' }, `${e.fromNodeId} > ${e.toNodeId}`),
-          field('Label', e.label ?? '', (v) => act('setWire', w, { label: v })), btn('Delete edge', deleteSelected));
+          field('Label', e.label ?? '', (v) => act('setWire', w, { label: v })),
+          select('Target', e.toNodeId, d.nodes.map((x) => x.nodeId), (v) => { const r = act('retarget', w, v); if (r.ok && r.changed) { const ne = D().edges.find((x) => x.fromNodeId === e.fromNodeId && x.toNodeId === v); if (ne) S.sel = { kind: 'edge', id: ne.edgeId }; render(); } }),
+          btn('Delete edge', deleteSelected));
         if (e.gatewayId) kids.push(...gatewayEditor(e.gatewayId));
       }
     } else {
@@ -449,7 +473,7 @@ export function mountStudio(root, options = {}) {
         field('Name', d.name ?? '', (v) => act('setMeta', { name: v })), field('Objective', d.objective, (v) => act('setMeta', { objective: v }), { ta: true }),
         h('label', { class: 'lb' }, 'Budgets', tip('budgets')),
         h('div', { class: 'row' }, field('Steps', b.steps, (v) => bset('steps', v), { type: 'number' }), field('Wall s', b.wallClockSeconds, (v) => bset('wallClockSeconds', v), { type: 'number' })),
-        h('div', { class: 'row' }, field('Tokens', b.tokens, (v) => bset('tokens', v), { type: 'number' }), field(`Cost ${b.cost?.currency || ''}`.trim(), b.cost?.amount ?? b.cost?.amountMinor, (v) => bset('cost', b.cost && 'amountMinor' in b.cost && !('amount' in b.cost) ? { amountMinor: v } : v), { type: 'number' })),
+        h('div', { class: 'row' }, field('Tokens', b.tokens, (v) => bset('tokens', v), { type: 'number' }), field(`Cost ${b.cost?.currency || ''} minor units`.replace('  ', ' '), costMinorOf(b.cost), (v) => bset('cost', { amountMinor: v, currency: b.cost?.currency || 'USD' }), { type: 'number' })),
         field('Tool calls', b.toolCalls, (v) => bset('toolCalls', v), { type: 'number' }),
         check('Require verification for success', d.verificationPolicy?.requireVerificationForSuccess, (v) => act('setVerification', { requireVerificationForSuccess: v })),
         check('Allow unverified success', d.terminalStateMapping?.unverifiedSuccessAllowed, (v) => act('setVerification', { unverifiedSuccessAllowed: v })));
@@ -466,7 +490,7 @@ export function mountStudio(root, options = {}) {
       return h('div', { class: 'prompt', style: 'display:block;box-shadow:none;background:rgba(127,140,148,.1)' },
         h('div', { class: 'row' }, field('Label', w.outcomeLabel ?? '', (v) => act('setWire', w.id, { outcomeLabel: v })), isDefault ? h('div', {}) : field('Priority', w.priority ?? '', (v) => act('setWire', w.id, { priority: v }), { type: 'number' })),
         isDefault ? '' : field('Test', w.cond, (v) => act('setWire', w.id, { cond: v })),
-        c.ok ? '' : h('div', { class: 'bad gx' }, c.error), shown('Target', w.to),
+        c.ok ? '' : h('div', { class: 'bad gx' }, c.error), select('Target', w.to, D().nodes.map((x) => x.nodeId), (v) => act('retarget', w.id, v)),
         h('div', { class: 'row' }, isDefault ? '' : btn('Make default', () => act('setGateway', gid, { defaultWire: w.id })), btn('Remove', () => act('disconnect', w.id))));
     };
     for (const id of view.outcomes) { const w = wireById.get(id); if (w) out.push(row(w, false)); }
@@ -533,15 +557,19 @@ export function mountStudio(root, options = {}) {
     try { const out = await replayRun(S.last.def || D(), S.last.recording); S.last = { ...out, def: S.last.def }; say(`replay reproduced ${out.result.steps.length} steps; ${out.run.runState}`, 'st'); } catch (e) { say(`replay failed: ${e.message}`, 'gw'); }
     render();
   }
-  function exportFile() { const blob = new win.Blob([M.exportText()], { type: 'application/json' }); const a = h('a', { href: win.URL.createObjectURL(blob), download: `${D().loopId}.loop.json` }); a.click(); }
-  /** Import text through the library pipeline: the first loop opens (undoable), a bundle offers its other loops, rejections are findings. */
-  function importText(text) {
-    const r = M.importText(text);
+  /** Export through exportAny in the chosen format; a refusal (e.g. the package export scan) is shown, never swallowed. */
+  async function exportFile(format = 'loop-file') {
+    let f; try { f = await M.exportFile({ format }); } catch (e) { S.notice = `Export refused: ${e.code ? e.code + ': ' : ''}${e.message}`; blip(220); render(); return null; }
+    const blob = new win.Blob([f.text], { type: f.mediaType }); const a = h('a', { href: win.URL.createObjectURL(blob), download: f.fileName }); a.click(); return f;
+  }
+  /** Import any loop file through importAny: the first loop opens (undoable), a bundle offers its other loops, rejections are findings. */
+  async function importText(text, name = '') {
+    const r = await M.importText(text, { name });
     S.report = { source: 'import', findings: r.findings }; S.tab = 'findings'; S.bundle = r.loops.length > 1 ? r.loops : null;
     if (r.loops.length) { S.sel = null; changed('import'); fit(); }
     blip(r.loops.length ? 760 : 220); render(); return r;
   }
-  function importFile() { const i = h('input', { type: 'file', accept: '.json,application/json' }); i.addEventListener('change', async () => { try { importText(await i.files[0].text()); } catch (e) { S.notice = 'Import failed: ' + e.message; render(); } }); i.click(); }
+  function importFile() { const i = h('input', { type: 'file', accept: '.json,.bpmn,.xml,application/json,application/xml,text/xml' }); i.addEventListener('change', async () => { try { await importText(await i.files[0].text(), i.files[0].name); } catch (e) { S.notice = 'Import failed: ' + e.message; render(); } }); i.click(); }
 
   function renderPanels() { drawBar(); drawPalette(); drawInspector(); drawDock(); }
   function render() { drawGraph(); renderPanels(); }
@@ -549,7 +577,7 @@ export function mountStudio(root, options = {}) {
   fit(); render();
 
   return {
-    getDefinition: () => clone(D()), setDefinition(d) { S.sel = null; M.open(d); changed('set'); fit(); render(); }, validate, run, replay, importText, fit: () => { fit(); render(); },
+    getDefinition: () => clone(D()), setDefinition(d) { S.sel = null; M.open(d); changed('set'); fit(); render(); }, validate, run, replay, importText, exportFile, fit: () => { fit(); render(); },
     select: (kind, id) => { S.sel = { kind, id }; render(); }, undo: doUndo, redo: doRedo, model: M,
     getState: () => ({ sel: S.sel, report: S.report, trace: S.trace, last: S.last, pending: S.pending, notice: S.notice, bundle: S.bundle }),
     destroy() { win.removeEventListener('keydown', onKey); S.handle?.cancel(); root.replaceChildren(); root.classList.remove('ls', 'light'); },

@@ -17,7 +17,8 @@
      computed false.
    - Money (owner decision D2: no exchange rate, ever): aggregateCostUsd is the run's measured spend in USD major
      units. A run whose spend is in another currency, or unknown, has no honest USD figure: summarize throws
-     SummaryError COST_NOT_USD / COST_UNKNOWN instead of writing 0 (the schema needs a D2 amendment to carry Money).
+     SummaryError COST_NOT_USD / COST_UNKNOWN instead of writing 0. aggregateCost carries the same spend as integer minor
+     units { amountMinor, currency: 'USD' } (the D2 amendment to the summary schema copy, docs/loop-engine/AMENDMENTS-PROPOSED.md).
    - Bucketing (§4) happens only at the result-share stage; bucketSummary() gives those fields under BUCKETING_VERSION
      with the loop-result-share.schema.json range names, lower bounds inclusive. */
 
@@ -96,6 +97,8 @@ export async function summarizeRun(out, def, opts = {}) {
     if (cost.currency !== 'USD') throw new SummaryError('COST_NOT_USD', `the run spent ${cost.amountMinor} minor units of ${cost.currency ?? 'an unknown currency'}; aggregateCostUsd is never converted (owner decision D2)`);
     aggregateCostUsd = cost.amountMinor / 100;
   }
+  // the same figure in integer minor units (D2 amendment): the authority; aggregateCostUsd is derived from it
+  const aggregateCost = { amountMinor: cost && Number.isSafeInteger(cost.amountMinor) ? cost.amountMinor : 0, currency: 'USD' };
   const tokens = (run.usage?.tokensIn || 0) + (run.usage?.tokensOut || 0);
 
   // local/cloud ratio over charged attempts of known tier
@@ -126,6 +129,7 @@ export async function summarizeRun(out, def, opts = {}) {
     durationSeconds: Math.max(0, durationMs) / 1000,
     retryCount: retryCount(out),
     aggregateCostUsd,
+    aggregateCost,
     aggregateTokens: tokens,
     localCloudRatio,
     capabilityCategories: CATEGORY_ORDER.filter((c) => cats.has(c)),
@@ -173,7 +177,8 @@ export const bucketDuration = (seconds) => range(Math.max(0, seconds), DURATION.
 export const bucketRetries = (n) => (n <= 0 ? 'ZERO' : n <= 2 ? 'ONE_TO_TWO' : n <= 5 ? 'THREE_TO_FIVE' : n <= 10 ? 'SIX_TO_TEN' : 'OVER_TEN');
 export const bucketNodeCount = (n) => (n <= 0 ? 'ZERO' : n <= 5 ? 'ONE_TO_FIVE' : n <= 20 ? 'SIX_TO_TWENTY' : n <= 50 ? 'TWENTY_ONE_TO_FIFTY' : 'OVER_FIFTY');
 export const bucketTokens = (n) => (n <= 0 ? 'ZERO' : n < 1000 ? 'UNDER_ONE_THOUSAND' : n < 10000 ? 'ONE_THOUSAND_TO_TEN_THOUSAND' : n < 100000 ? 'TEN_THOUSAND_TO_ONE_HUNDRED_THOUSAND' : n < 1000000 ? 'ONE_HUNDRED_THOUSAND_TO_ONE_MILLION' : 'OVER_ONE_MILLION');
-/** USD major units; compared in hundredths of a cent so binary fractions do not move a boundary. */
+/** USD major units; compared in hundredths of a cent so binary fractions do not move a boundary. bucketCostMinor takes USD cents. */
+export const bucketCostMinor = (cents) => bucketCostUsd(Math.max(0, cents) / 100);
 export const bucketCostUsd = (usd) => {
   const m = Math.round(Math.max(0, usd) * 10000); // 1 = $0.0001
   return m === 0 ? 'ZERO' : m < 100 ? 'UNDER_ONE_CENT' : m < 1000 ? 'ONE_CENT_TO_TEN_CENTS' : m < 10000 ? 'TEN_CENTS_TO_ONE_DOLLAR' : m < 100000 ? 'ONE_TO_TEN_DOLLARS' : 'OVER_TEN_DOLLARS';
@@ -186,7 +191,7 @@ export function bucketSummary(summary) {
     bucketingVersion: BUCKETING_VERSION,
     durationBucket: bucketDuration(summary.durationSeconds),
     retryCountBucket: bucketRetries(summary.retryCount),
-    aggregateCostBucket: bucketCostUsd(summary.aggregateCostUsd),
+    aggregateCostBucket: summary.aggregateCost && Number.isSafeInteger(summary.aggregateCost.amountMinor) ? bucketCostMinor(summary.aggregateCost.amountMinor) : bucketCostUsd(summary.aggregateCostUsd),
     aggregateTokensBucket: bucketTokens(summary.aggregateTokens),
     nodeStateSummary: {
       publishedLoop: ns.publishedLoop, totalNodeCountBucket: bucketNodeCount(ns.totalNodeCount),

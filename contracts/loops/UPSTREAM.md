@@ -41,9 +41,20 @@ decision D5 (approved 2026-12-09, `docs/loop-engine/DECISIONS.md`) makes the Fon
 Apache-2.0. The copies here therefore drop the marker: every copied schema's `$comment` and every copied registry's
 `licenseStatus` say "Apache-2.0 (owner decision D5, 2026-12-09; upstream still says LICENSE-PENDING)", and the Kotlin
 contract copies in `loop-engine/src/main/kotlin/com/asystemofcells/loop/contracts/` carry the same note in their headers.
-That marker is the only edit to a copied file. Fonebrew's `docs/non_ratified/LICENSE_PENDING.md` still has to be updated
+That marker is the only edit to a copied file, apart from the D2 amendments listed at the end of this file. Fonebrew's `docs/non_ratified/LICENSE_PENDING.md` still has to be updated
 upstream. Forge's six built-in loops are PolyForm-NC in Alloy and are not copied here (see `conformance/loops/README.md`).
 
 Proposed here, not upstream yet: `contracts/loops/loop-validation-rules.v1.1-compat.proposed.json` (WP-07, owner
 decision D4): the numbered LOOP-COMPAT-003..008 codes behind compat.js's ratified LOOP-COMPAT-* names, for Fonebrew
 ratification as an additive v1.1 of loop-validation-rules.
+
+## Amended here per owner decision D2 (w2fix-b), PROPOSED upstream
+
+Three copies now differ from upstream beyond the D5 licence marker, each marked in its own `$comment` or noted here, with
+the text for Fonebrew in `docs/loop-engine/AMENDMENTS-PROPOSED.md` (A1):
+- `loop-definition.v2.schema.json` `$defs/BudgetCost`: `required` is `currency` plus `amountMinor` or `amount` (`anyOf`);
+  `amountMinor` (integer >= 0) is added; `amount` also takes a decimal string (legacy).
+- `loop-run-summary.schema.json`: optional `aggregateCost` `{ amountMinor, currency }`.
+- `fixtures/loop-definition.v2/valid/01-minimal-linear-loop.json`: `budgets.cost` is `{ "amountMinor": 5, "currency": "USD" }`
+  (was `{ "amount": 0.05, ... }`, which canonicalization.v1 rejects).
+On a re-copy from upstream, keep these edits until Fonebrew ratifies them (then drop this section).
