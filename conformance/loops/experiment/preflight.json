@@ -2,7 +2,7 @@
   {
     "id": "experiment/preflight-refuses-without-estimates",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "findings": [
       "analytics-04"
@@ -584,7 +584,7 @@
   {
     "id": "experiment/preflight-refuses-when-cap-cannot-cover-one-trial-per-arm",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "findings": [
       "analytics-04"
@@ -1165,7 +1165,7 @@
   {
     "id": "experiment/preflight-any-run-starts-what-fits",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "The same experiment with preflight.require any-run starts: one arm runs to completion (60), the other cannot be covered (40 left) and ends CANCELLED with BUDGET_COST_EXHAUSTED.",
     "input": {
@@ -1754,7 +1754,7 @@
   {
     "id": "experiment/preflight-estimates-from-explicit-prices",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "findings": [
       "analytics-04"
@@ -2348,7 +2348,7 @@
   {
     "id": "experiment/preflight-refuses-currency-mismatch",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "findings": [
       "analytics-05"
@@ -2813,7 +2813,7 @@
   {
     "id": "experiment/preflight-refuses-without-cap-or-second-arm",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "An experiment needs a hard cap and at least two arms.",
     "input": {
@@ -3052,7 +3052,7 @@
   {
     "id": "experiment/preflight-refuses-digest-mismatch",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "An arm given as loopRef plus a pinned digest that is not the resolved loop's semantic digest is refused.",
     "input": {

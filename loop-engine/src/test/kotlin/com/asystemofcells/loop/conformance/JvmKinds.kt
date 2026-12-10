@@ -5,6 +5,7 @@ import com.asystemofcells.loop.canon.CanonicalizationError
 import com.asystemofcells.loop.canon.Digest
 import com.asystemofcells.loop.conformance.kinds.BudgetKinds
 import com.asystemofcells.loop.conformance.kinds.CompatKinds
+import com.asystemofcells.loop.conformance.kinds.ExperimentKinds
 import com.asystemofcells.loop.conformance.kinds.ProgressKinds
 import com.asystemofcells.loop.conformance.kinds.SummaryKinds
 import com.asystemofcells.loop.conformance.kinds.ConditionKinds
@@ -41,6 +42,7 @@ object JvmKinds {
         "compat" to CompatKinds::compat,
         "progress" to ProgressKinds::progress,
         "summary" to SummaryKinds::summary,
+        "experiment" to ExperimentKinds::experiment,
     )
 
     /** Kinds whose observation is compared by their own rules instead of the generic matcher (null = met). */

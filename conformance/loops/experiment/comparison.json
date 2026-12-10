@@ -2,7 +2,7 @@
   {
     "id": "experiment/clear-winner-on-pass-rate",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "findings": [
       "analytics-01"
@@ -508,7 +508,7 @@
   {
     "id": "experiment/no-clear-winner-when-intervals-overlap",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "findings": [
       "analytics-01"
@@ -993,7 +993,7 @@
   {
     "id": "experiment/cost-decides-when-pass-rate-and-score-tie",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "findings": [
       "analytics-01"
@@ -1474,7 +1474,7 @@
   {
     "id": "experiment/score-decides-when-pass-rates-tie",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "metrics.score reads output.score. Both arms pass; hi scores 0.9 then 0.8 (the last scripted entry repeats: mean 0.825), lo 0.5 then 0.4 (mean 0.425); with 4 trials the 95% t intervals do not overlap.",
     "input": {
@@ -1986,7 +1986,7 @@
   {
     "id": "experiment/early-winner-stops-the-rest",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "stopRule early-winner with minTrials 4: after round 4 good clearly beats bad, so the remaining 6 trials of each arm never start; both arms end STOPPED_EARLY and the experiment STOPPED_EARLY.",
     "input": {
@@ -2470,7 +2470,7 @@
   {
     "id": "experiment/compare-cost-breaks-tie",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "Pure comparison: equal pass rates (3/3) and equal scores; the cheaper arm ranks first and wins on cost.",
     "input": {
@@ -2521,7 +2521,7 @@
   {
     "id": "experiment/compare-unknown-cost-cannot-decide",
     "kind": "experiment",
-    "status": "pass",
+    "status": {"js": "pass", "jvm": "pass"},
     "source": "WP-15 (owner decision D8)",
     "notes": "Pass rate and score tie, but one arm has a run with an unknown cost: cost cannot decide (never priced as zero), so there is no clear winner; the arm with a known cost ranks first.",
     "input": {
