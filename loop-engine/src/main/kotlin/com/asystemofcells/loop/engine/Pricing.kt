@@ -7,16 +7,21 @@ package com.asystemofcells.loop.engine
  */
 object Pricing {
 
-    data class ModelPricing(val centsPer1kInput: Long, val centsPer1kOutput: Long)
+    /** Rates in minor units per 1000 tokens. A rate with at most three decimals is exact; a finer one is rounded up. */
+    data class ModelPricing(val centsPer1kInput: Double, val centsPer1kOutput: Double) {
+        constructor(centsPer1kInput: Long, centsPer1kOutput: Long) : this(centsPer1kInput.toDouble(), centsPer1kOutput.toDouble())
+    }
 
     val ON_DEVICE_PRICING = ModelPricing(0, 0)
     val CONSERVATIVE_DEFAULT_PRICING = ModelPricing(1, 3)
 
     /** state: priced | free | unknown | not-measured. */
-    data class StepCost(val state: String, val minor: Long? = null, val source: String? = null, val reason: String? = null) {
+    /** [micro]: the exact amount in micro-minor units when priced ([minor] is its ceiling; D2 rounding ruling). */
+    data class StepCost(val state: String, val minor: Long? = null, val source: String? = null, val reason: String? = null, val micro: Long? = null) {
         fun toJson(): Map<String, Any?> = LinkedHashMap<String, Any?>().apply {
             put("state", state)
             if (minor != null) put("minor", minor)
+            if (micro != null) put("micro", micro)
             if (source != null) put("source", source)
             if (reason != null) put("reason", reason)
         }
@@ -33,16 +38,30 @@ object Pricing {
             /** From the corpus shape {entries: {model: {centsPer1kInput, centsPer1kOutput}}, fallback?, currency?}. */
             fun fromJson(b: Map<*, *>?): PricingBook? {
                 if (b == null) return null
-                fun mp(x: Any?) = (x as Map<*, *>).let { ModelPricing((it["centsPer1kInput"] as Number).toLong(), (it["centsPer1kOutput"] as Number).toLong()) }
+                fun mp(x: Any?) = (x as Map<*, *>).let { ModelPricing((it["centsPer1kInput"] as Number).toDouble(), (it["centsPer1kOutput"] as Number).toDouble()) }
                 val entries = (b["entries"] as? Map<*, *>).orEmpty().entries.associate { (k, v) -> k as String to mp(v) }
                 return PricingBook(entries, b["fallback"]?.let(::mp) ?: CONSERVATIVE_DEFAULT_PRICING, b["currency"] as String? ?: "USD")
             }
         }
     }
 
-    /** Integer minor units, each direction floored separately. */
-    fun moneyMinor(tokensIn: Long, tokensOut: Long, p: ModelPricing): Long =
-        Math.floorDiv(tokensIn * p.centsPer1kInput, 1000L) + Math.floorDiv(tokensOut * p.centsPer1kOutput, 1000L)
+    /** A per-1000-token rate as integer micro-minor units per token (rate x 1000), read through its shortest decimal
+     *  text: exact with at most three decimals, rounded UP beyond (pricing.js rateMicroPerToken). */
+    fun rateMicroPerToken(rate: Double): Long {
+        if (rate.isNaN() || rate.isInfinite() || rate < 0) throw IllegalArgumentException("a price must be a finite non-negative number of minor units per 1000 tokens, got ${Js.numberToString(rate)}")
+        val x6 = Budget.toMicroMinor(rate, "XAF") // a 0-exponent currency: the value x 10^6
+        return Math.floorDiv(x6 + 999, 1000L)
+    }
+
+    /** The exact price of a token count in micro-minor units (no per-direction or per-attempt floor). */
+    fun moneyMicro(tokensIn: Long, tokensOut: Long, p: ModelPricing): Long {
+        val m = Math.addExact(Math.multiplyExact(tokensIn, rateMicroPerToken(p.centsPer1kInput)), Math.multiplyExact(tokensOut, rateMicroPerToken(p.centsPer1kOutput)))
+        if (m > Budget.MAX_SAFE_INTEGER) throw IllegalArgumentException("price too large to count exactly")
+        return m
+    }
+
+    /** Integer minor units: the CEILING of the exact price (D2 rounding ruling; the old per-direction floor under-counted). */
+    fun moneyMinor(tokensIn: Long, tokensOut: Long, p: ModelPricing): Long = Budget.microToMinor(moneyMicro(tokensIn, tokensOut, p))
 
     /** The book keys for a usage report: pricingKey, else model, else provider:model. */
     fun pricingKeys(u: Map<*, *>): List<String> {
@@ -62,7 +81,8 @@ object Pricing {
         val total = (tokensIn ?: 0) + (tokensOut ?: 0)
         if (total <= 0) return StepCost("unknown", reason = "the provider reported no usage")
         if (tokenizerId == null || book == null || !book.isExplicit(tokenizerId)) return StepCost("unknown", reason = "no price is set for this model")
-        return StepCost("priced", minor = moneyMinor(tokensIn ?: 0, tokensOut ?: 0, book.priceFor(tokenizerId)), source = "explicit-price")
+        val micro = try { moneyMicro(tokensIn ?: 0, tokensOut ?: 0, book.priceFor(tokenizerId)) } catch (e: Exception) { return StepCost("unknown", reason = "unreadable price: ${e.message}") }
+        return StepCost("priced", minor = Budget.microToMinor(micro), source = "explicit-price", micro = micro)
     }
 
     data class Resolved(val tier: String?, val cost: StepCost, val deprecated: Boolean = false) {
@@ -76,7 +96,7 @@ object Pricing {
     private fun long(x: Any?): Long? = (x as? Number)?.toDouble()?.toLong()
 
     /** The StepCost of one attempt (pricing.js resolveCost); [u] is the accumulated usage report or null. */
-    fun resolveCost(u: Map<*, *>?, category: String?, declaredTier: Any?, book: PricingBook?, currency: String?): Resolved {
+    fun resolveCost(u: Map<*, *>?, category: String?, declaredTier: Any?, book: PricingBook?, currency: String?, dispatched: Boolean = true): Resolved {
         val tier = Budget.normalizeTier(u?.get("tier")) ?: Budget.normalizeTier(declaredTier)
         val cu = u?.get("costUnknown")
         if (cu is String && cu.isNotEmpty()) return Resolved(tier, StepCost("unknown", reason = cu))
@@ -85,12 +105,13 @@ object Pricing {
             if (Budget.isMoney(cost)) {
                 cost as Map<*, *>
                 if (currency != null && cost["currency"] != currency) return Resolved(tier, StepCost("unknown", reason = "cost reported in ${cost["currency"]}, budget is in $currency; there is no exchange rate"))
-                return Resolved(tier, StepCost("priced", minor = Budget.safeInt(cost["amountMinor"]), source = "measured"))
+                return Resolved(tier, StepCost("priced", minor = Budget.safeInt(cost["amountMinor"]), source = "measured", micro = Budget.moneyMicroOf(cost)))
             }
             if (cost is Number) {
                 if (currency == null) return Resolved(tier, StepCost("unknown", reason = "a bare cost number has no currency"), true)
                 return try {
-                    Resolved(tier, StepCost("priced", minor = Budget.toMinor(cost, currency, "up"), source = "measured"), true)
+                    val micro = Budget.toMicroMinor(cost, currency)
+                    Resolved(tier, StepCost("priced", minor = Budget.microToMinor(micro), source = "measured", micro = micro), true)
                 } catch (e: Budget.MoneyError) {
                     Resolved(tier, StepCost("unknown", reason = "unreadable cost: ${e.message}"), true)
                 }
@@ -98,6 +119,8 @@ object Pricing {
             return Resolved(tier, StepCost("unknown", reason = "unreadable cost (expected { amountMinor, currency })"))
         }
         if (tier == "on-device") return Resolved(tier, StepCost("free", reason = "on-device"))
+        // a subloop attempt that reported nothing (cut off before its child finished) may have spent: not measured
+        if (u == null && category == "BOUNDED_SUBLOOP" && dispatched) return Resolved(tier, StepCost("not-measured", reason = "the subloop reported no usage (its child run may have spent)"))
         if (category != "MODEL_INFERENCE" && tier != "cloud") return Resolved(tier, StepCost("free", reason = "${category?.ifEmpty { null } ?: "node"} reports no spend"))
         if (u == null) return Resolved(tier, StepCost("not-measured", reason = "money was not measured for this step"))
         if (u["measured"] == false || (u["measured"] == null && u["estimated"] == true)) return Resolved(tier, StepCost("unknown", reason = "usage is an estimate, not provider-reported"))

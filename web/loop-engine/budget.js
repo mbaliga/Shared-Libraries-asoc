@@ -10,6 +10,12 @@
    exponent. A legacy bare fraction (0.05, a LOOP-PKG-003 error under fb-loop-canon-1) is still read, through its
    shortest decimal form, so existing files keep loading.
 
+   Rounding (orchestrator ruling under D2, 2026-12-09): money is never under-counted. A run accumulates its spend
+   exactly, in integer micro-minor units (1/1,000,000 of a minor unit: MICRO_PER_MINOR), and every total, cap check
+   and report is the CEILING of that exact sum in minor units. A single attempt's own minor amount (a step's costMinor,
+   an estimate) is the ceiling of that attempt alone. Per-token prices with at most three decimals of a minor unit per
+   1000 tokens are exact in micro-minor units; a finer rate is rounded up (pricing.js).
+
    Budget accounting lives in UsageMeter: every attempt's usage is charged whatever its outcome (runtime-06); limits
    are checked before dispatch ("is there room for another step?") and after every step receipt ("did the step that
    just finished overrun?", §18), and with a money cap an unknown or unmeasured cost stops the run (Kotlin StepCost
@@ -86,20 +92,70 @@ function decimalText(n) {
   return digits.slice(0, point) + '.' + digits.slice(point);
 }
 
+/** Micro-minor units per minor unit: the exact unit a run accumulates money in (D2 rounding ruling). */
+export const MICRO_PER_MINOR = 1_000_000;
+
+/** The ceiling, in minor units, of an exact amount of micro-minor units (a charge is never under-counted). */
+export function microToMinor(micro) { return micro <= 0 ? 0 : Math.ceil(micro / MICRO_PER_MINOR); }
+
+/** The exact micro-minor amount of a StepCost or a Money (`micro` / `microMinor` when present and consistent with the
+ *  minor amount, else the minor amount itself). 0 for anything that is not priced Money. */
+export function costMicroOf(c) {
+  if (!c) return 0;
+  const minor = c.state === 'priced' ? c.minor : Number.isSafeInteger(c.amountMinor) ? c.amountMinor : null;
+  if (!Number.isSafeInteger(minor) || minor < 0) return 0;
+  const micro = c.state === 'priced' ? c.micro : c.microMinor;
+  if (Number.isSafeInteger(micro) && micro >= 0 && microToMinor(micro) === minor) return micro;
+  return minor * MICRO_PER_MINOR;
+}
+
+/**
+ * Major units to integer micro-minor units of `currency`: exact up to six decimals beyond the currency's exponent,
+ * rounded UP beyond that (a charge is never under-counted). Same inputs as toMinor.
+ */
+export function toMicroMinor(amount, currency) {
+  const exp = currencyExponent(currency) + 6;
+  let text;
+  if (typeof amount === 'number') {
+    if (!Number.isFinite(amount) || amount < 0) throw new MoneyError(`money amount must be a finite non-negative number, got ${amount}`);
+    text = Number.isInteger(amount) ? BigInt(amount).toString() : decimalText(amount);
+  } else if (typeof amount === 'string') text = amount.trim();
+  else throw new MoneyError(`money amount must be a number or a decimal string, got ${typeof amount}`);
+  const m = DECIMAL_RE.exec(text);
+  if (!m) throw new MoneyError(`'${amount}' is not a decimal amount`);
+  const [, whole, frac = ''] = m;
+  let micro = BigInt(whole) * 10n ** BigInt(exp) + BigInt(frac.slice(0, exp).padEnd(exp, '0') || '0');
+  if (/[1-9]/.test(frac.slice(exp))) micro += 1n;
+  if (micro > BigInt(Number.MAX_SAFE_INTEGER)) throw new MoneyError(`${amount} ${currency} is too large`);
+  return Number(micro);
+}
+
 /** Minor units to a major-unit number (display and the legacy `totalCost` field only; never used for arithmetic). */
 export function toMajor(amountMinor, currency) {
   return amountMinor / 10 ** currencyExponent(currency);
 }
 
-/** The definition's money budget as Money, or null when it declares none (or an unreadable one: see moneyBudgetIssue). */
+/** The definition's money budget as Money, or null when it declares none (or an unreadable one: see moneyBudgetIssue).
+ *  When both `amountMinor` and the legacy `amount` are given and disagree, the STRICTER (smaller) cap wins and
+ *  validation reports LOOP-BUDGET-003 (moneyBudgetConflict). */
 export function budgetCostOf(def) {
   const c = def?.budgets?.cost;
   if (!c || typeof c !== 'object') return null;
-  try {
-    if (c.amountMinor != null) return money(c.amountMinor, c.currency);
-    if (c.amount != null) return money(toMinor(c.amount, c.currency, { rounding: 'down' }), c.currency);
-  } catch { return null; }
-  return null;
+  let fromMinor = null; let fromAmount = null;
+  try { if (c.amountMinor != null) fromMinor = money(c.amountMinor, c.currency); } catch { return null; }
+  try { if (c.amount != null) fromAmount = money(toMinor(c.amount, c.currency, { rounding: 'down' }), c.currency); } catch { if (!fromMinor) return null; }
+  if (fromMinor && fromAmount) return fromAmount.amountMinor < fromMinor.amountMinor ? fromAmount : fromMinor;
+  return fromMinor || fromAmount;
+}
+
+/** Both `amountMinor` and the legacy `amount` given, readable, and different: { amountMinor, amountAsMinor, currency,
+ *  effective } (effective = the stricter one, which budgetCostOf uses); else null. */
+export function moneyBudgetConflict(def) {
+  const c = def?.budgets?.cost;
+  if (!c || typeof c !== 'object' || c.amountMinor == null || c.amount == null) return null;
+  let a; let b;
+  try { a = money(c.amountMinor, c.currency).amountMinor; b = toMinor(c.amount, c.currency, { rounding: 'down' }); } catch { return null; }
+  return a === b ? null : { amountMinor: a, amountAsMinor: b, currency: c.currency, effective: Math.min(a, b) };
 }
 
 /** Why the definition's money budget cannot be read (null when it can, or when there is none). */
@@ -183,12 +239,14 @@ export class UsageMeter {
   constructor(limits, { pool = null, now = Date.now, runStart = now(), steps = () => 0 } = {}) {
     this.limits = limits; this.pool = pool; this.now = now; this.runStart = runStart; this.stepCount = steps;
     this.tokensIn = 0; this.tokensOut = 0; this.tokensCounted = false;
-    this.costMinor = 0; this.unknownCost = null; this.unknownCostCount = 0;
+    this.costMicro = 0; this.unknownCost = null; this.unknownCostCount = 0;
     this.toolCalls = 0; this.rounds = 1; this.attempts = 0;
     this.tierSplit = { cloud: blankTier(), 'on-device': blankTier(), unknown: blankTier() };
     this.poolErrors = [];
   }
   get tokens() { return this.tokensIn + this.tokensOut; }
+  /** Known spend in minor units: the ceiling of the exact micro-minor sum (D2 rounding ruling). */
+  get costMinor() { return microToMinor(this.costMicro); }
   elapsed() { return this.now() - this.runStart; }
 
   /** Charges one resolved attempt (or a late report of one): { tokensIn, tokensOut, toolCalls, tier, cost:{state, minor, reason} }. */
@@ -197,11 +255,14 @@ export class UsageMeter {
     if (c.tokensOut != null) { this.tokensOut += c.tokensOut; this.tokensCounted = true; }
     this.toolCalls += c.toolCalls || 0;
     const st = c.cost?.state;
-    if (st === 'priced') this.costMinor += c.cost.minor;
-    else if (st === 'unknown' || st === 'not-measured') { this.unknownCostCount++; if (this.unknownCost == null) this.unknownCost = c.cost.reason || 'cost unknown'; }
+    if (st === 'priced') {
+      this.costMicro += costMicroOf(c.cost);
+      // beyond 2^53 micro-minor units (about 9e9 minor units) the sum is no longer exact: fail closed
+      if (!Number.isSafeInteger(this.costMicro)) { this.unknownCostCount++; if (this.unknownCost == null) this.unknownCost = 'spend too large to count exactly'; }
+    } else if (st === 'unknown' || st === 'not-measured') { this.unknownCostCount++; if (this.unknownCost == null) this.unknownCost = c.cost.reason || 'cost unknown'; }
     const t = this.tierSplit[c.tier === 'cloud' || c.tier === 'on-device' ? c.tier : 'unknown'];
     t.attempts++; t.tokensIn += c.tokensIn || 0; t.tokensOut += c.tokensOut || 0;
-    if (st === 'priced') t.costMinor += c.cost.minor;
+    if (st === 'priced') { t.costMicro += costMicroOf(c.cost); t.costMinor = microToMinor(t.costMicro); }
     if (st === 'unknown' || st === 'not-measured') t.unknownCostAttempts++;
     if (this.pool?.charge) {
       try { this.pool.charge({ tokensIn: c.tokensIn ?? 0, tokensOut: c.tokensOut ?? 0, toolCalls: c.toolCalls || 0, tier: c.tier ?? null, cost: c.cost ? { ...c.cost } : null, currency: this.limits.currency }); }
@@ -271,17 +332,34 @@ export class UsageMeter {
     return null;
   }
 
-  /** LoopRun.usage / GraphRunResult.usage: { tokensIn, tokensOut, cost: Money | {unknown, reason, atLeast}, toolCalls, steps, rounds, tierSplit }. */
+  /**
+   * How far the run went past a limit (steps, tokens, cost, toolCalls), [] when it stayed within every one. A step
+   * may overrun on receipt, and at a fork every branch may have one step in flight, so the overshoot is bounded by one
+   * in-flight step per running branch; it is reported here, never hidden (WP-14 / D2).
+   */
+  overshoot() {
+    const l = this.limits; const out = [];
+    for (const [dim, lim, used] of [['steps', l.steps, this.stepCount()], ['tokens', l.tokens, this.tokens], ['cost', l.cost, this.costMinor], ['toolCalls', l.toolCalls, this.toolCalls]]) {
+      if (lim != null && used > lim) out.push({ dimension: dim, limit: lim, used, by: used - lim });
+    }
+    return out;
+  }
+
+  /** LoopRun.usage / GraphRunResult.usage: { tokensIn, tokensOut, cost: Money | {unknown, reason, atLeast}, costMicroMinor,
+   *  toolCalls, steps, rounds, tierSplit, overshoot }. cost is the ceiling of the exact costMicroMinor. */
   summary() {
     const cur = this.limits.currency;
     const known = cur ? { amountMinor: this.costMinor, currency: cur } : { amountMinor: this.costMinor, currency: null };
+    const tierSplit = {};
+    for (const [k, v] of Object.entries(this.tierSplit)) { const { costMicro, ...rest } = v; tierSplit[k] = rest; }
     return {
       tokensIn: this.tokensCounted ? this.tokensIn : null, tokensOut: this.tokensCounted ? this.tokensOut : null,
       cost: this.unknownCost == null ? known : { unknown: true, reason: this.unknownCost, atLeast: known },
+      costMicroMinor: this.costMicro,
       toolCalls: this.toolCalls, steps: this.stepCount(), attempts: this.attempts, rounds: this.rounds,
-      tierSplit: JSON.parse(JSON.stringify(this.tierSplit)),
+      tierSplit, overshoot: this.overshoot(),
     };
   }
 }
 
-function blankTier() { return { attempts: 0, tokensIn: 0, tokensOut: 0, costMinor: 0, unknownCostAttempts: 0 }; }
+function blankTier() { return { attempts: 0, tokensIn: 0, tokensOut: 0, costMinor: 0, costMicro: 0, unknownCostAttempts: 0 }; }

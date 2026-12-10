@@ -30,7 +30,8 @@ import { LoopRunDriver } from './run-driver.js';
 import { stopCategory } from './run-driver.js';
 import { validateDefinition } from './validate.js';
 import { semanticDigest, canonicalize, sha256Hex } from './digest.js';
-import { effectiveLimits, budgetCostOf, isMoney, currencyExponent, normalizeTier } from './budget.js';
+import { effectiveLimits, budgetCostOf, isMoney, currencyExponent, normalizeTier, costMicroOf, microToMinor } from './budget.js';
+import { moneyMinor } from './pricing.js';
 import { ENGINE_VERSION } from './version.js';
 import { experimentSchema } from './experiment-schema.js';
 import { validate as validateJsonSchema } from './jsonschema.js';
@@ -121,6 +122,8 @@ export class SharedBudgetPool {
     this.perArm = perArm ? { costMinor: perArm.cost ? perArm.cost.amountMinor : null, tokens: nonNegInt(perArm.tokens), toolCalls: nonNegInt(perArm.toolCalls) } : null;
     this.currency = cap.cost?.currency ?? currency ?? null;
     this.spent = blank(); this.unknownCount = 0; this.firstUnknown = null;
+    // money is accumulated exactly in micro-minor units; spent.costMinor is its ceiling (D2 rounding ruling)
+    this.spentMicro = 0; this.armSpentMicro = new Map();
     this.armSpent = new Map();
     this.leases = []; // { armId, runKey, est }
     this.overrun = null; this.lateCharges = 0; this.refusals = 0;
@@ -171,16 +174,18 @@ export class SharedBudgetPool {
     const i = this.leases.findIndex((l) => l.runKey === runKey);
     if (i >= 0) this.leases.splice(i, 1); else this.lateCharges++;
     const tokens = (u.tokensIn || 0) + (u.tokensOut || 0);
-    let costMinor = 0;
+    let costMicro = 0;
     const st = u.cost?.state;
     if (st === 'priced') {
       if (this.currency == null && u.currency) this.currency = u.currency;
-      if (u.currency && u.currency === this.currency) costMinor = u.cost.minor;
+      if (u.currency && u.currency === this.currency) costMicro = costMicroOf(u.cost);
       else this.#unknown(`a cost in ${u.currency ?? 'no currency'} against a cap in ${this.currency}`);
     } else if (st === 'unknown' || st === 'not-measured') this.#unknown(u.cost.reason || 'cost unknown');
-    const add = { costMinor, tokens, toolCalls: u.toolCalls || 0 };
+    const add = { tokens, toolCalls: u.toolCalls || 0 };
     const as = this.armSpent.get(armId) || blank();
-    for (const d of ['costMinor', 'tokens', 'toolCalls']) { this.spent[d] += add[d]; as[d] += add[d]; }
+    for (const d of ['tokens', 'toolCalls']) { this.spent[d] += add[d]; as[d] += add[d]; }
+    this.spentMicro += costMicro; this.spent.costMinor = microToMinor(this.spentMicro);
+    const am = (this.armSpentMicro.get(armId) || 0) + costMicro; this.armSpentMicro.set(armId, am); as.costMinor = microToMinor(am);
     this.armSpent.set(armId, as);
     for (const [d, dim] of [['costMinor', 'cost'], ['tokens', 'tokens'], ['toolCalls', 'toolCalls']]) {
       if (this.cap[d] != null && this.spent[d] > this.cap[d]) this.overrun = { dimension: dim, by: this.spent[d] - this.cap[d] };
@@ -219,7 +224,9 @@ export function stepEstimate(node, { estimates = [], tierOf = null, pricingBook 
   let tier = null;
   try { tier = normalizeTier(tierOf ? tierOf(node) : null); } catch { tier = null; }
   const toolCalls = node.category === 'TYPED_TOOL' ? 1 : 0;
-  const spends = node.category === 'MODEL_INFERENCE' || tier === 'cloud';
+  // a node that can bill: a model, anything the host binds to the cloud, and a subloop (its child run may spend, review
+  // MINOR 1); it is estimated from the given estimates (a default layer counts) or left unestimated, never assumed free
+  const spends = node.category === 'MODEL_INFERENCE' || node.category === 'BOUNDED_SUBLOOP' || tier === 'cloud';
   if (!spends) return { costMinor: 0, tokens: 0, toolCalls };
   const e = pickEstimate(node.nodeId, estimates);
   const tokens = e ? (nonNegInt(e.tokens) ?? (e.tokensIn != null || e.tokensOut != null ? (nonNegInt(e.tokensIn) ?? 0) + (nonNegInt(e.tokensOut) ?? 0) : null)) : null;
@@ -230,9 +237,10 @@ export function stepEstimate(node, { estimates = [], tierOf = null, pricingBook 
     const p = pricingBook.priceFor(key);
     const tin = nonNegInt(e.tokensIn); const tout = nonNegInt(e.tokensOut);
     // an estimate rounds up (a reservation must not under-count); tokens without a split are priced at the dearer rate
+    // the ceiling of the exact price (pricing.js moneyMinor, D2 rounding ruling)
     const costMinor = tin != null || tout != null
-      ? Math.ceil(((tin ?? 0) * p.centsPer1kInput) / 1000) + Math.ceil(((tout ?? 0) * p.centsPer1kOutput) / 1000)
-      : Math.ceil((tokens * Math.max(p.centsPer1kInput, p.centsPer1kOutput)) / 1000);
+      ? moneyMinor(tin ?? 0, tout ?? 0, p)
+      : moneyMinor(tokens, 0, { centsPer1kInput: Math.max(p.centsPer1kInput, p.centsPer1kOutput), centsPer1kOutput: 0 });
     return { costMinor, tokens, toolCalls };
   }
   return { costMinor: null, tokens, toolCalls };

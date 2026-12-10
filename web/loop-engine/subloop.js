@@ -25,9 +25,11 @@
    - Depth. The top-level run is depth 0; a child runs at depth + 1. It fails (FAILED_SAFE by default, never retried)
      when that exceeds the node's maxRecursionDepth, any ancestor's, or MAX_SUBLOOP_DEPTH.
    - Budget. The child's limits are its own definition's, intersected with the carve above; its spend (tokens, money,
-     tool calls, steps) is charged to the parent as the subloop step's usage, so the parent's caps, pool and ledger see
-     it. A child whose cost is unknown makes the parent's cost unknown (fail closed under a money cap); a child whose
-     money budget is in another currency than the parent's capped budget is refused (no exchange rate, D2).
+     tool calls, steps; every attempt, failed and retried ones included) is charged to the parent as the subloop
+     step's usage, so the parent's caps, pool and ledger see it. A child whose cost is unknown makes the parent's cost
+     unknown (fail closed under a money cap), and so does a subloop attempt that reported nothing at all (cut off by
+     the wall clock or a cancel before its child finished: pricing.js resolveCost). A child whose money budget is in
+     another currency than the parent's capped budget is refused (no exchange rate, D2).
    - Authority is not inherited (non-transitive). Every child node must stay within the subloop node's own request:
      its requestedCapabilities a subset, its authorityClass and sideEffectClass no higher. Each child node is still
      authorised on its own through the run's `authorize` hook; the parent node's authorisation is not reused.
@@ -189,9 +191,12 @@ export function mapChildState(node, state) {
   return state;
 }
 
-/** The usage the subloop step reports to the parent (ctx.reportUsage): the child's totals. */
+/** The usage the subloop step reports to the parent (ctx.reportUsage): the child's totals over EVERY attempt (its
+ *  usage meter: failed and retried attempts included, review MAJOR 1), not only its completed steps. Money carries
+ *  the exact micro-minor amount so the parent's ceiling is taken once, over the exact sum (D2 rounding ruling). */
 export function childUsage(result) {
-  const u = { tokensIn: result.totalTokensIn ?? undefined, tokensOut: result.totalTokensOut ?? undefined, toolCalls: result.toolCalls || 0 };
+  const mu = result.usage || {};
+  const u = { tokensIn: mu.tokensIn ?? result.totalTokensIn ?? undefined, tokensOut: mu.tokensOut ?? result.totalTokensOut ?? undefined, toolCalls: result.toolCalls || 0 };
   const split = result.usage?.tierSplit;
   if (split) {
     const used = ['cloud', 'on-device', 'unknown'].filter((t) => split[t]?.attempts > 0);
@@ -199,7 +204,8 @@ export function childUsage(result) {
   }
   if (result.costUnknown) u.costUnknown = `subloop cost unknown: ${result.costUnknown}`;
   else if (result.totalCostMinor > 0) {
-    if (result.currency) u.cost = { amountMinor: result.totalCostMinor, currency: result.currency };
+    const micro = Number.isSafeInteger(result.totalCostMicro) ? result.totalCostMicro : null;
+    if (result.currency) u.cost = { amountMinor: result.totalCostMinor, currency: result.currency, ...(micro != null ? { microMinor: micro } : {}) };
     else u.costUnknown = 'subloop spent money with no currency';
   }
   return u;

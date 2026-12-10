@@ -53,7 +53,7 @@
     "findings": [
       "analytics-06"
     ],
-    "notes": "The ledger prices a cloud step the runner could not price (an estimate, 6 + 9 = 15) but never counts it as measured spend.",
+    "notes": "The ledger prices a cloud step the runner could not price (an estimate) but never counts it as measured spend. Expected estCostMinor changed from 15 to 16 by the orchestrator's D2 rounding ruling (2026-12-09): money is never under-counted, so an estimate is the CEILING of the exact price, 22*300/1000 + 6*1500/1000 = 6.6 + 9 = 15.6 -> 16 (the old per-direction floor gave 6 + 9 = 15).",
     "input": {
       "result": {
         "steps": [
@@ -115,7 +115,7 @@
         },
         {
           "tier": "CLOUD",
-          "estCostMinor": 15,
+          "estCostMinor": 16,
           "measuredCostMinor": 0,
           "costSource": "explicit"
         }
@@ -131,7 +131,7 @@
     "findings": [
       "analytics-06"
     ],
-    "notes": "analytics-06: the PricingBook fallback is a labelled placeholder, not a quote.",
+    "notes": "analytics-06: the PricingBook fallback is a labelled placeholder, not a quote. Expected estCostMinor changed from 15 to 16 by the D2 rounding ruling (2026-12-09): the ceiling of the exact 15.6, not the per-direction floor.",
     "input": {
       "result": {
         "steps": [
@@ -172,7 +172,7 @@
       "rows": [
         {
           "tier": "CLOUD",
-          "estCostMinor": 15,
+          "estCostMinor": 16,
           "measuredCostMinor": 0,
           "costSource": "placeholder"
         }

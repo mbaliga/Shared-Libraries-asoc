@@ -79,8 +79,11 @@ class GraphRunner(
                 out["cost"] = when {
                     a == null -> if (b is Map<*, *>) LinkedHashMap(b) else b
                     a is Number && b is Number -> a.toDouble() + b.toDouble()
-                    a is Map<*, *> && b is Map<*, *> && a["currency"] == b["currency"] && Budget.safeInt(a["amountMinor"]) != null && Budget.safeInt(b["amountMinor"]) != null ->
-                        linkedMapOf("amountMinor" to Budget.safeInt(a["amountMinor"])!! + Budget.safeInt(b["amountMinor"])!!, "currency" to a["currency"])
+                    a is Map<*, *> && b is Map<*, *> && a["currency"] == b["currency"] && Budget.safeInt(a["amountMinor"]) != null && Budget.safeInt(b["amountMinor"]) != null -> {
+                        // exact micro-minor amounts add up exactly; the minor amount is their ceiling (D2 rounding ruling)
+                        val micro = Budget.moneyMicroOf(a) + Budget.moneyMicroOf(b)
+                        linkedMapOf<String, Any?>("amountMinor" to Budget.microToMinor(micro), "currency" to a["currency"]).apply { if (micro % Budget.MICRO_PER_MINOR != 0L) put("microMinor", micro) }
+                    }
                     else -> mapOf("unreadable" to true)
                 }
             }
@@ -135,6 +138,8 @@ class GraphRunner(
         val stop: Map<String, Any?>,
         val totalTokensIn: Long?, val totalTokensOut: Long?,
         val totalCost: Double, val totalCostMinor: Long, val currency: String?, val costUnknown: String?,
+        /** The exact known spend in micro-minor units ([totalCostMinor] is its ceiling). */
+        val totalCostMicro: Long,
         val usage: Map<String, Any?>, val attemptCharges: List<UsageMeter.Charge>, val toolCalls: Long, val elapsedMs: Long,
         val attempts: List<Attempt>, val verifierResults: Map<String, Any?>, val outputs: Map<String, Any?>, val limits: Budget.Limits,
         val visits: Map<String, Int>, val totalVisits: Int, val hookErrors: List<Map<String, Any?>>,
@@ -146,7 +151,7 @@ class GraphRunner(
         /** The shape ledger.js / the corpus read (steps, stoppedBecause, currency, totalCostMinor, attemptCharges). */
         fun toJson(): Map<String, Any?> = linkedMapOf(
             "steps" to steps, "stoppedBecause" to stoppedBecause, "reachedEnd" to reachedEnd, "stop" to stop,
-            "totalTokensIn" to totalTokensIn, "totalTokensOut" to totalTokensOut, "totalCost" to totalCost, "totalCostMinor" to totalCostMinor,
+            "totalTokensIn" to totalTokensIn, "totalTokensOut" to totalTokensOut, "totalCost" to totalCost, "totalCostMinor" to totalCostMinor, "totalCostMicro" to totalCostMicro,
             "currency" to currency, "costUnknown" to costUnknown, "usage" to usage, "attemptCharges" to attemptCharges.map { it.toJson() },
             "toolCalls" to toolCalls, "elapsedMs" to elapsedMs, "visits" to visits, "totalVisits" to totalVisits,
         )
@@ -155,9 +160,10 @@ class GraphRunner(
     /** A branch's share of the budget at a fork. */
     private class Share(val lim: Map<String, Long?>) {
         val used = linkedMapOf("steps" to 0L, "tokens" to 0L, "costMinor" to 0L, "toolCalls" to 0L)
+        var costMicro = 0L
         fun charge(c: UsageMeter.Charge) {
             used["tokens"] = used["tokens"]!! + (c.tokensIn ?: 0) + (c.tokensOut ?: 0)
-            if (c.cost.state == "priced") used["costMinor"] = used["costMinor"]!! + (c.cost.minor ?: 0)
+            if (c.cost.state == "priced") { costMicro += Budget.costMicroOf(c.cost); used["costMinor"] = Budget.microToMinor(costMicro) }
             used["toolCalls"] = used["toolCalls"]!! + c.toolCalls
         }
         fun remaining(): Map<String, Long?> = used.keys.associateWith { k -> lim[k]?.let { maxOf(0L, it - used[k]!!) } }
@@ -179,6 +185,8 @@ class GraphRunner(
     ) {
         var joinInput: List<Map<String, Any?>>? = null
         var pick: Gateway.Pick? = null
+        /** budgets.rounds per token: a branch starts from its forking token's count; a join takes the highest branch count. */
+        var rounds: Long = 1
         fun cancelled(): Boolean = runCancelled() || (!isRoot && signal?.aborted == true)
     }
 
@@ -245,7 +253,6 @@ class GraphRunner(
         val attemptCharges = ArrayList<UsageMeter.Charge>()
         val stepCharge = java.util.IdentityHashMap<Map<String, Any?>, UsageMeter.Charge>()
         var deprecationWarned = false
-        var backEdges = 0L
         val maxVisits: Long = o.visitCap ?: (o.hardCap * 4L)
         val maxNodeVisits: Long = o.nodeVisitCap ?: (o.hardCap * 2L)
         val runMaxParallel = o.maxParallel?.takeIf { it >= 1 } ?: maxParallel?.takeIf { it >= 1 } ?: DEFAULT_MAX_PARALLEL
@@ -273,7 +280,7 @@ class GraphRunner(
             return Result(
                 steps, st, if (ins.isEmpty()) null else ins.sum(), if (outs.isEmpty()) null else outs.sum(),
                 if (limits.currency != null) Budget.toMajor(meter.costMinor, limits.currency!!) else meter.costMinor.toDouble(),
-                meter.costMinor, limits.currency, meter.unknownCost, meter.summary(), attemptCharges.toList(), meter.toolCalls, elapsed(),
+                meter.costMinor, limits.currency, meter.unknownCost, meter.costMicro, meter.summary(), attemptCharges.toList(), meter.toolCalls, elapsed(),
                 attempts, verifierResults, outputs, limits, LinkedHashMap(visits), hops, hookErrors,
             )
         }
@@ -307,6 +314,7 @@ class GraphRunner(
                 r["steps"] = mn(r["steps"], sr["steps"]); r["tokens"] = mn(r["tokens"], sr["tokens"]); r["costMinor"] = mn(r["costMinor"], sr["costMinor"]); r["toolCalls"] = mn(r["toolCalls"], sr["toolCalls"])
             }
             if (tok.shares.isNotEmpty()) r["cost"] = if (r["costMinor"] != null && limits.currency != null) linkedMapOf("amountMinor" to r["costMinor"], "currency" to limits.currency) else null
+            r["rounds"] = limits.rounds?.let { maxOf(0L, it - tok.rounds) }
             return r
         }
         fun preCheck(node: Map<*, *>, tok: Token, retry: Boolean = false): UsageMeter.Exhausted? {
@@ -324,7 +332,7 @@ class GraphRunner(
                 u!!["tokensIn"] = extraTokens["tokensIn"]; u["tokensOut"] = extraTokens["tokensOut"]
                 if (u["measured"] == null && extraTokens["estimated"] != null) u["measured"] = !Js.truthy(extraTokens["estimated"])
             }
-            val r = Pricing.resolveCost(u, node["category"] as String?, declaredTier(node), book, limits.currency)
+            val r = Pricing.resolveCost(u, node["category"] as String?, declaredTier(node), book, limits.currency, rec?.dispatched ?: true)
             if (r.deprecated && !deprecationWarned) {
                 deprecationWarned = true
                 safeEmit("usage:deprecated", linkedMapOf("nodeId" to node["nodeId"], "message" to "reportUsage({cost: number}) is read as major units of the budget currency; report { cost: { amountMinor, currency } } (owner decision D2)"))
@@ -348,7 +356,7 @@ class GraphRunner(
         fun makeToken(parent: Token?, key: String = "", joinNodeId: String? = null, signal: AbortSignal? = o.signal, shares: List<Share> = emptyList()) = Token(
             key, parent == null, joinNodeId, signal, shares, if (parent == null) steps else ArrayList(),
             parent?.transcript ?: "Objective:\n$resolvedObjective\n", parent?.lastOutput ?: "", parent?.lastRole, ::runCancelled,
-        )
+        ).also { if (parent != null) it.rounds = parent.rounds }
 
         lateinit var walk: suspend (Token, Map<*, *>) -> Map<String, Any?>
 
@@ -466,6 +474,7 @@ class GraphRunner(
             if (cancelledStops.isNotEmpty()) return mapOf("stop" to (unsafe ?: cancelledStops.firstOrNull { inflight(it) != null } ?: cancelledStops[0]))
             tok.lastOutput = branches.map { it.lastOutput }
             tok.lastRole = null
+            tok.rounds = maxOf(tok.rounds, branches.maxOf { it.rounds })
             return mapOf("joinInput" to branches.map { linkedMapOf("branchId" to it.key, "label" to it.pick!!.outcome?.get("label"), "toNodeId" to it.pick!!.edge["toNodeId"], "output" to it.lastOutput, "role" to it.lastRole) })
         }
 
@@ -577,6 +586,7 @@ class GraphRunner(
                         "costState" to c.state, "costSource" to c.source, "costReason" to c.reason, "tier" to charge.tier, "provider" to charge.provider,
                         "toolCalls" to ((su["toolCalls"] as? Number)?.toLong() ?: (if (node["category"] == "TYPED_TOOL") 1L else null)),
                     )
+                    if (c.state == "priced") step["costMicro"] = Budget.costMicroOf(c)
                     if (node["category"] == "TYPED_TOOL") {
                         val impl = node["implementation"] as? Map<*, *>
                         step["toolId"] = impl?.get("capabilityId") ?: impl?.get("slotId") ?: nodeId
@@ -653,8 +663,8 @@ class GraphRunner(
                     ).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) })
                 }
                 if (picked.edge["edgeId"] in backEdgeIds) {
-                    if (limits.rounds != null && meter.rounds + 1 > limits.rounds!!) return@walkFn stop("budget", Budget.stopReasonFor("rounds"), "dimension" to "rounds", "nodeId" to nodeId, "edgeId" to picked.edge["edgeId"])
-                    backEdges++; meter.rounds = 1 + backEdges
+                    if (limits.rounds != null && tok.rounds + 1 > limits.rounds!!) return@walkFn stop("budget", Budget.stopReasonFor("rounds"), "dimension" to "rounds", "nodeId" to nodeId, "edgeId" to picked.edge["edgeId"], "branch" to tok.key.ifEmpty { null })
+                    tok.rounds++; meter.rounds = maxOf(meter.rounds, tok.rounds)
                 }
                 current = byId[picked.edge["toNodeId"]] ?: return@walkFn stop("dead-end", "edge '${picked.edge["edgeId"]}' points at unknown node", "nodeId" to nodeId)
             }

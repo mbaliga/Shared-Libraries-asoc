@@ -8,6 +8,10 @@ import java.math.BigInteger
  * ISO 4217 minor units. There is no exchange rate anywhere: a charge in another currency is an unknown cost.
  * The definition's cap is `budgets.cost.amountMinor`, else the legacy `amount` (integer major units or a decimal
  * string, converted exactly; a legacy bare fraction is read through its shortest decimal form).
+ *
+ * Rounding (orchestrator ruling under D2, 2026-12-09): money is never under-counted. A run accumulates its spend exactly
+ * in integer micro-minor units ([MICRO_PER_MINOR] per minor unit) and every total, cap check and report is the CEILING
+ * of that exact sum in minor units; one attempt's own minor amount is the ceiling of that attempt alone.
  */
 object Budget {
 
@@ -86,20 +90,73 @@ object Budget {
         null -> "object"; Js.Undefined -> "undefined"; is Boolean -> "boolean"; is Map<*, *>, is List<*> -> "object"; else -> "object"
     }
 
+    /** Micro-minor units per minor unit: the exact unit a run accumulates money in (D2 rounding ruling). */
+    const val MICRO_PER_MINOR = 1_000_000L
+
+    /** The ceiling, in minor units, of an exact micro-minor amount. */
+    fun microToMinor(micro: Long): Long = if (micro <= 0) 0 else Math.floorDiv(micro + MICRO_PER_MINOR - 1, MICRO_PER_MINOR)
+
+    /** The exact micro-minor amount of a priced StepCost (its micro when consistent with its minor, else minor x 10^6). */
+    fun costMicroOf(c: Pricing.StepCost?): Long {
+        if (c == null || c.state != "priced") return 0
+        val minor = c.minor ?: return 0
+        if (minor < 0) return 0
+        val micro = c.micro
+        return if (micro != null && micro >= 0 && microToMinor(micro) == minor) micro else minor * MICRO_PER_MINOR
+    }
+
+    /** The exact micro-minor amount of a Money map ({amountMinor, currency, microMinor?}). */
+    fun moneyMicroOf(m: Map<*, *>): Long {
+        val minor = safeInt(m["amountMinor"]) ?: return 0
+        if (minor < 0) return 0
+        val micro = safeInt(m["microMinor"])
+        return if (micro != null && micro >= 0 && microToMinor(micro) == minor) micro else minor * MICRO_PER_MINOR
+    }
+
+    /** Major units to integer micro-minor units: exact to six decimals beyond the currency's exponent, rounded UP beyond. */
+    fun toMicroMinor(amount: Any?, currency: Any?): Long {
+        val exp = currencyExponent(currency) + 6
+        val text: String = when (amount) {
+            is Number -> {
+                val d = amount.toDouble()
+                if (d.isNaN() || d.isInfinite() || d < 0) throw MoneyError("money amount must be a finite non-negative number, got ${Js.toStringValue(amount)}")
+                if (d == Math.floor(d)) BigDecimal(d).toBigInteger().toString() else BigDecimal(Js.numberToString(d)).toPlainString()
+            }
+            is String -> Conditions.jsTrim(amount)
+            else -> throw MoneyError("money amount must be a number or a decimal string, got ${jsTypeOf(amount)}")
+        }
+        val m = DECIMAL_RE.find(text) ?: throw MoneyError("'${Js.toStringValue(amount)}' is not a decimal amount")
+        val frac = m.groupValues[2]
+        var micro = BigInteger(m.groupValues[1]).multiply(BigInteger.TEN.pow(exp)).add(BigInteger(frac.take(exp).padEnd(exp, '0').ifEmpty { "0" }))
+        if (frac.drop(exp).any { it in '1'..'9' }) micro = micro.add(BigInteger.ONE)
+        if (micro > BigInteger.valueOf(MAX_SAFE_INTEGER)) throw MoneyError("${Js.toStringValue(amount)} $currency is too large")
+        return micro.toLong()
+    }
+
     /** Minor units to a major-unit number (display only). */
     fun toMajor(amountMinor: Long, currency: String): Double = amountMinor / Math.pow(10.0, currencyExponent(currency).toDouble())
 
     private fun costOf(def: Map<*, *>?): Map<*, *>? = ((def?.get("budgets") as? Map<*, *>)?.get("cost")) as? Map<*, *>
 
-    /** The definition's money budget, or null when it declares none (or an unreadable one). */
+    /** The definition's money budget, or null when it declares none (or an unreadable one). When amountMinor and the
+     *  legacy amount are both given and disagree, the STRICTER (smaller) cap wins (validation reports LOOP-BUDGET-003). */
     fun budgetCostOf(def: Map<*, *>?): Money? {
         val c = costOf(def) ?: return null
+        val fromMinor = try { if (c["amountMinor"] != null) money(c["amountMinor"], c["currency"]) else null } catch (_: MoneyError) { return null }
+        val fromAmount = try { if (c["amount"] != null) money(toMinor(c["amount"], c["currency"], "down"), c["currency"]) else null } catch (_: MoneyError) { if (fromMinor == null) return null else null }
+        if (fromMinor != null && fromAmount != null) return if (fromAmount.amountMinor < fromMinor.amountMinor) fromAmount else fromMinor
+        return fromMinor ?: fromAmount
+    }
+
+    /** amountMinor and the legacy amount both given, readable and different (budget.js moneyBudgetConflict), else null. */
+    data class MoneyConflict(val amountMinor: Long, val amountAsMinor: Long, val currency: String) { val effective: Long get() = minOf(amountMinor, amountAsMinor) }
+    fun moneyBudgetConflict(def: Map<*, *>?): MoneyConflict? {
+        val c = costOf(def) ?: return null
+        if (c["amountMinor"] == null || c["amount"] == null) return null
         return try {
-            when {
-                c["amountMinor"] != null -> money(c["amountMinor"], c["currency"])
-                c["amount"] != null -> money(toMinor(c["amount"], c["currency"], "down"), c["currency"])
-                else -> null
-            }
+            val a = money(c["amountMinor"], c["currency"]).amountMinor
+            val b = toMinor(c["amount"], c["currency"], "down")
+            if (a == b) null else MoneyConflict(a, b, c["currency"] as String)
         } catch (_: MoneyError) { null }
     }
 

@@ -105,7 +105,7 @@ The run goes through the public run-driver API only, unless `surface` says other
 | `surface` | `"driver"` (default: `LoopRunDriver.start`, preflight included) or `"runner"` (`GraphRunner.run`, no preflight: for runner-level liveness vectors whose definition the driver rejects statically, such as the r3 passthrough cycle). On `"runner"` only `atMs` cancel / abortSignal actions apply, and `runState` is the §9 state the runner's stop maps to in the driver (`budget`/`cap` STOPPED_BUDGET, `cancelled` CANCELLED, `policy` STOPPED_POLICY, `failure` its state, `end` REACHED_END); the observation adds `stopKind`, `dimension`, `totalVisits`. |
 | `definition` | LoopDefinition v2 |
 | `objective` | default `"go"` |
-| `options` | `params`, `budget`, `hardCap`; `resolveBinding` / `resolveAuthority` (`true`, `false` or `"never"`, a promise that never settles); `onStepThrows: true` (a host hook that throws); `tiers: {key: "cloud" \| "on-device"}` (WP-13: the host's tier binding, `tierOf`, keys resolved like executor keys; an on-device node costs zero) |
+| `options` | `params`, `budget`, `hardCap`; `resolveBinding` / `resolveAuthority` (`true`, `false` or `"never"`, a promise that never settles); `onStepThrows: true` (a host hook that throws); `tiers: {key: "cloud" \| "on-device"}` (WP-13: the host's tier binding, `tierOf`, keys resolved like executor keys; an on-device node costs zero); `pricingBook: {entries: {model: {centsPer1kInput, centsPer1kOutput}}, fallback?, currency?}` (the run's PricingBook) |
 | `executors` | `{ key: [attempt, ...] }`, key resolved like any executor key (nodeId, capabilityId, slotId, category). Attempt n of a key uses entry n; the last repeats. An attempt is `{delayMs?, usage?, abortable?, return \| throw:{message, name?} \| hang:true}`. `usage` is passed to `ctx.reportUsage` when the attempt settles (`tokensIn`, `tokensOut`, `tier`, `provider`, `model`, `measured`, `cost` as Money `{amountMinor, currency}` or a legacy number of major units, `toolCalls`, `hosts`). `abortable: true` ends the attempt with an AbortError when the attempt's signal aborts; otherwise it ignores the signal. |
 | `actions` | `{atMs, do}`, `{onState, do}` or `{onEvent, count?, do}`, where `do` is `cancel`, `suspend`, `resume` or `abortSignal` (an AbortSignal handed to the run as `options.signal`) |
 | `subloops` | `{ref: definition \| {definition, packageDigest} \| "SELF"}`, offered to the engine as `options.resolveSubloop(ref)` (WP-14: the engine runs a `BOUNDED_SUBLOOP` child itself; the object form carries the package digest a `REFERENCED_SUBLOOP` pin is checked against) |
@@ -118,7 +118,8 @@ Observation: `settled`, `runState`, `category` (terminal reason), `sideEffectSta
 `callsAfterCancel`, and for `replay` a `replay: {ok, runState, error}` object (WP-16, runtime-12: the replay of a
 failed, stopped or cancelled run reaches the same state). WP-13 adds `detail` (the terminal
 reason detail), `totalCostMinor`, `currency`, `costUnknown` (the first unknown-cost reason, or null), `usageCost`
-(`LoopRun.usage.cost`: Money, or `{unknown, reason, atLeast}`), `ledgerMeasuredMinor` and `ledgerAgrees`; the
+(`LoopRun.usage.cost`: Money, or `{unknown, reason, atLeast}`), `ledgerMeasuredMinor` and `ledgerAgrees`; the wave-2 money fix adds `usageOvershoot` (`usage.overshoot`: `[{dimension, limit, used, by}]`),
+`usageTokens` (the usage meter's tokens over every attempt) and `usageRounds`; the
 `budget`, `scenario`, `replay` and `ledger` handlers fail any scripted vector whose runner total differs from the
 ledger's measured sum, whatever its `expected`. A run terminated from outside reports
 `{settled:false, terminated:true}`.
@@ -126,6 +127,9 @@ ledger's measured sum, whatever its `expected`. A run terminated from outside re
 Money (owner decision D2, approved): a definition budget may be `budgets.cost.amountMinor`; with the money cap every v2
 definition declares, a model step that reports neither a cost nor a tier stops the run as unmeasured (`budget/r2-*`).
 Vectors about something other than money bind their scripted model executors on-device with `options.tiers`.
+
+Rounding (orchestrator ruling under D2): money accumulates exactly in micro-minor units and every total and cap check
+is the ceiling in minor units; a per-attempt amount is the ceiling of that attempt (`budget/w2fix-rounding-*`).
 
 Durations in vectors are whole seconds, and money in definitions is whole units or `amountMinor` (bare fractional
 numbers are a LOOP-PKG-003 error under fb-loop-canon-1; the `budget/d2-*` vectors read a legacy fraction through the

@@ -85,6 +85,32 @@ The language is versioned per definition: `def.conditionLanguage`, default `fb-c
 - A zero money cap blocks a model node unless the host binds it on-device (`tierOf`). This is stricter than Kotlin when
   no tier is declared up front.
 
+**Orchestrator ruling on rounding (2026-12-09, wave-2 fix `claude/loop-w2fix-a`).** Money is never under-counted.
+- A run accumulates its spend exactly, in integer micro-minor units (`MICRO_PER_MINOR` = 1,000,000 per minor unit),
+  and every total, cap check and report is the CEILING of that exact sum in minor units. This applies to the run
+  meter, branch shares at a fork, an experiment's shared pool and the ledger's `measuredTotalMinor` (rows carry
+  `measuredCostMicro`), so the runner total and the ledger sum still agree.
+- A per-attempt amount (a step's `costMinor`, a book price, an estimate, a reservation) is the ceiling of that attempt
+  alone. A book rate is read in micro-minor units per token: exact with up to three decimals per 1000 tokens, rounded
+  up beyond. The old per-direction floor (`moneyMinor`: 22 x 300/1000 + 6 x 1500/1000 = 6 + 9 = 15) is gone; it gives
+  16 now. Review repro r2 (20 steps of 1.998 cents under a 10-cent cap, each floored to 0) now stops on the cap after
+  5 steps (`budget/w2fix-rounding-*`).
+- A priced StepCost carries `micro` (the exact amount) beside `minor`; Money may carry `microMinor`. A subloop reports
+  its child's exact amount, so the parent takes the ceiling once.
+- This changed the expected `estCostMinor` of `ledger/explicit-price-is-an-estimate-not-measured` and
+  `ledger/placeholder-price-is-flagged-and-never-measured` from 15 to 16 (noted in both vectors). Under the versioning
+  rules that is a major bump of the engine and the corpus; the integrator sets the release numbers.
+- JS and Kotlin agree on every new vector (`budget/w2fix-*`, `validate/w2fix-*`).
+
+**Further D2 rules (wave-2 fix).**
+- Both `amountMinor` and the legacy `amount` given and different: the STRICTER (smaller) cap is enforced, and
+  validation reports `LOOP-BUDGET-003` (WARNING; proposed for the v1.1 rule registry under D4).
+- A legacy fractional `cost.amount` (0.05) fails PREFLIGHT with `VALIDATION_FAILURE` (LOOP-PKG-003), not as an
+  internal error.
+- `budgets.rounds` is counted per token: a branch starts from the round count of the token that forked it, its own back
+  edges count only for it, and after a join the token goes on with the highest count of its branches. `usage.rounds` is
+  the highest count any token reached; `ctx.remaining.rounds` is the token's own allowance.
+
 **Open.** The contract half of D2 is not done in this branch:
 - The vendored `loop-definition.v2.schema.json` still requires `cost.amount`. A definition with only `amountMinor` fails
   the schema layer, although the runtime reads `amountMinor` when it is present.
@@ -205,6 +231,9 @@ Vectors: `roundtrip/library-*`.
 - Vectors: `scenario/*` (fork/join, subloops).
 
 **How it works.**
+- A subloop's spend charged to its parent is its child's usage meter (every attempt, failed and retried ones
+  included), and a subloop attempt that reported nothing (cut off by the wall clock, a timeout or a cancel before its
+  child finished) is not measured, so the run's cost becomes unknown instead of a known 0 (wave-2 fix).
 - `PARALLEL` takes every outcome.
 - `INCLUSIVE` takes every matching outcome, and otherwise the default path.
 - Both need a block-structured `joinNodeId`. `maxParallel` is optional (default 4).
@@ -219,7 +248,9 @@ Vectors: `roundtrip/library-*`.
   v2 schema does not list. They are proposed with D7.
 - Limits:
   - `maxParallel` applies per split;
-  - branch shares are fixed at the fork;
+  - branch shares are fixed at the fork and checked before every dispatch, so a fork can overshoot a cap by at most
+    one in-flight step per running branch; the overshoot is reported in `usage.overshoot`
+    (`[{dimension, limit, used, by}]`, `budget/w2fix-fork-overshoot-is-bounded-and-reported`);
   - only one branch at a time waits for a human;
   - a host executor that nests drivers itself is not depth-bounded.
 
