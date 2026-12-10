@@ -101,7 +101,7 @@ export function resolveExecutorKey(node, executors) {
 /** Run-state hooks. `decide(request, {signal})` asks a human (via the driver) and resolves to 'retry' | 'fail' |
  *  'cancelled' | 'stopped' ('stopped': `signal` aborted, i.e. the wall-clock budget ran out while waiting); without a
  *  driver there is nobody to ask, so the answer is 'fail'. */
-export const defaultControl = { enter() {}, async checkpoint() {}, isCancelled: () => false, async decide() { return 'fail'; } };
+export const defaultControl = { enter() {}, checkpoint() {}, isCancelled: () => false, async decide() { return 'fail'; } };
 
 /** Limits from the definition's budgets tightened by a per-run override (budget.js; WP-13, owner decision D2). */
 export { effectiveLimits };
@@ -179,8 +179,19 @@ export const DEFAULT_MAX_PARALLEL = 4;
 const positiveInt = (x) => (Number.isInteger(x) && x >= 1 ? x : null);
 const minN = (a, b) => (a == null ? b : b == null ? a : Math.min(a, b));
 const notDispatched = (e) => e instanceof NotDispatchedError || e?.notDispatched === true;
-/** Per-attempt hook the engine's own subloop executor uses to attach the child run's summary to the step. */
-const NOTE = Symbol('loop-engine.attemptNote');
+/** Per-attempt hook the engine's own subloop executor uses to attach the child run's summary to the step. Exported
+ *  for the replay player (timeline-replay.js), which re-attaches a recorded subloop step's summary. */
+export const NOTE = Symbol('loop-engine.attemptNote');
+/** Per-attempt: the attempt record (the engine's subloop executor notes its carve and child steps on it). */
+export const ATTEMPT = Symbol('loop-engine.attempt');
+/** Per-attempt: adds a subloop child's step count to the run's steps (the replay player re-applies a recorded one). */
+export const CHILD_STEPS = Symbol('loop-engine.childSteps');
+/** Per-attempt (timeline replay): the recorded timeout of this attempt happens now (instead of on a timer). */
+export const TIMEOUT_NOW = Symbol('loop-engine.timeoutNow');
+/** On an attempt record: whether the attempt's own signal has aborted (a report after that is an after-abort report). */
+const ABORTED = Symbol('loop-engine.attemptAborted');
+/** The five budget dimensions a subloop carve is taken from (what a recording keeps of ctx.remaining). */
+const CARVE_KEYS = ['steps', 'tokens', 'costMinor', 'toolCalls', 'wallMs'];
 
 /** A branch's share of the budget at a fork (WP-14): steps, tokens, money (minor units) and tool calls, checked before
  *  every dispatch in the branch (and its sub-branches) alongside the run's own limits. null = no limit. */
@@ -266,15 +277,21 @@ export class GraphRunner {
    * @param {number}   [cfg.maxParallel]   default bound on concurrently running branches of one split (WP-14; default 4)
    * @param {Function} [cfg.resolveSubloop] (ref, info) => LoopDefinition | {definition, packageDigest} | null (subloop.js)
    */
-  constructor({ executors = {}, gatewayPolicy = conditionGatewayPolicy, tokenCounter = null, now = Date.now, sleep = null, cancelGraceMs = 25, pricingBook = null, tierOf = null, maxParallel = null, resolveSubloop = null } = {}) {
-    this.executors = executors; this.gatewayPolicy = gatewayPolicy; this.tokenCounter = tokenCounter; this.now = now;
+  constructor({ executors = {}, gatewayPolicy = conditionGatewayPolicy, tokenCounter = null, now = Date.now, sleep = null, cancelGraceMs = 25, pricingBook = null, tierOf = null, maxParallel = null, resolveSubloop = null, clock = null } = {}) {
+    this.executors = executors; this.gatewayPolicy = gatewayPolicy; this.tokenCounter = tokenCounter;
     this.cancelGraceMs = cancelGraceMs; this.pricingBook = pricingBook; this.tierOf = tierOf;
     this.maxParallel = maxParallel; this.resolveSubloop = resolveSubloop;
-    this.sleep = sleep || ((ms, signal) => new Promise((res) => {
+    // clock.js: with a clock (a VirtualClock in replay, the what-if and deterministic tests) every wait of the run —
+    // timeouts, the wall deadline, backoff, grace windows, the periodic yield — is on that clock, never on real timers
+    this.clock = clock;
+    this.now = clock ? clock.now : now;
+    this.sleep = clock ? ((ms, signal) => clock.sleepFor(ms, signal)) : sleep || ((ms, signal) => new Promise((res) => {
       if (!ms || ms < 0) return res();
       if (signal?.aborted) return res();
       const cancel = longTimeout(res, ms); signal?.addEventListener('abort', () => { cancel(); res(); }, { once: true });
     }));
+    this.timer = clock ? ((fn, ms, tag) => clock.timer(fn, ms, { tag })) : ((fn, ms) => longTimeout(fn, ms));
+    this.yieldTurn = clock ? () => clock.yield() : macrotask;
   }
 
   /**
@@ -317,7 +334,7 @@ export class GraphRunner {
    * run goes on; a throwing tokenCounter stops FAILED_SAFE; a throwing authorize stops STOPPED_POLICY.
    * @returns {Promise<GraphRunResult>}
    */
-  async run(def, objective, { hardCap = 24, params = {}, budget = null, onStep = null, signal = null, control = defaultControl, emit = () => {}, authorize = null, visitCap = null, nodeVisitCap = null, idempotencyKeyBase = 'run', pricingBook = null, tierOf = null, budgetPool = null, maxParallel = null, resolveSubloop = null, subloopDepth = 0, subloopDepthLimit = Infinity, replayWall = null } = {}) {
+  async run(def, objective, { hardCap = 24, params = {}, budget = null, onStep = null, signal = null, control = defaultControl, emit = () => {}, authorize = null, visitCap = null, nodeVisitCap = null, idempotencyKeyBase = 'run', pricingBook = null, tierOf = null, budgetPool = null, maxParallel = null, resolveSubloop = null, subloopDepth = 0, subloopDepthLimit = Infinity, replayWall = null, timeline = null, observe = null } = {}) {
     const now = this.now;
     const runStart = now();
     const elapsed = () => now() - runStart;
@@ -330,8 +347,14 @@ export class GraphRunner {
     const limits = effectiveLimits(def, budget);
     if (!limits.currency && book?.currency) limits.currency = book.currency;
     // replay (runtime-12): the wall-clock budget is the recording's, not the live clock: it expires exactly when
-    // `replayWall` aborts (where the recorded run stopped), so a replay neither stops early nor runs past that point
-    const meter = new UsageMeter(replayWall ? { ...limits, wallMs: null } : limits, { pool: budgetPool, now, runStart, steps: () => stepsDone + childSteps });
+    // `replayWall` aborts (where the recorded run stopped), so a replay neither stops early nor runs past that point.
+    // A timeline replay (`timeline`, a recording with times) keeps the limit too: its clock is the recorded one, so the
+    // elapsed-time checks at hops and after steps hold as they did live, and only in-flight cuts come from replayWall
+    const wallByClock = !replayWall || !!timeline;
+    const meter = new UsageMeter(wallByClock ? limits : { ...limits, wallMs: null }, { pool: budgetPool, now, runStart, steps: () => stepsDone + childSteps });
+    // the run's budget check points (hops, step receipts, retries, authorize calls) with their times, for the recording
+    const checks = [];
+    const check = (k, nodeId, tok, extra = null) => { checks.push({ k, nodeId, branch: tok?.key || null, atMs: now(), ...(extra || {}) }); timeline?.checked?.(); };
     const attemptCharges = [];
     const stepCharge = new WeakMap();
     let deprecationWarned = false;
@@ -348,10 +371,17 @@ export class GraphRunner {
     // longTimeout: a budget past setTimeout's 2^31-1 ms horizon (about 24.8 days) is re-armed, never clamped to 1 ms,
     // and the timer only aborts once the real deadline has passed, so wallExpired() never trusts an early fire.
     const wallAc = new AbortController();
-    const wallDeadline = !replayWall && limits.wallMs != null ? Date.now() + Math.max(0, limits.wallMs - elapsed()) : null;
-    const wallTimer = wallDeadline != null ? longTimeout(() => wallAc.abort(), wallDeadline - Date.now()) : null;
+    const clock = this.clock;
+    const wallDeadline = !replayWall && !clock && limits.wallMs != null ? Date.now() + Math.max(0, limits.wallMs - elapsed()) : null;
+    const wallTimer = !replayWall && limits.wallMs != null
+      ? (clock ? clock.timer(() => wallAc.abort(), Math.max(0, limits.wallMs - elapsed()), { tag: 'wall' }) : longTimeout(() => wallAc.abort(), wallDeadline - Date.now()))
+      : null;
     if (replayWall) { if (replayWall.aborted) wallAc.abort(); else replayWall.addEventListener('abort', () => wallAc.abort(), { once: true }); }
-    const wallExpired = () => (replayWall ? replayWall.aborted : limits.wallMs != null && ((wallAc.signal.aborted && Date.now() >= wallDeadline) || elapsed() >= limits.wallMs));
+    // when the wall-clock deadline fired (a replay fires it there: it ends waits, not only attempts in flight)
+    let wallFiredAtMs = null;
+    if (wallAc.signal.aborted) wallFiredAtMs = now(); else wallAc.signal.addEventListener('abort', () => { wallFiredAtMs = now(); }, { once: true });
+    const clockWall = () => wallByClock && limits.wallMs != null && elapsed() >= limits.wallMs;
+    const wallExpired = () => (replayWall?.aborted ? true : clock || replayWall ? clockWall() : limits.wallMs != null && ((wallAc.signal.aborted && Date.now() >= wallDeadline) || elapsed() >= limits.wallMs));
     const safeEmit = (type, data) => {
       if (closed) { late('emit', { eventType: type }); return; }
       try { emit(type, data); } catch (e) {
@@ -376,7 +406,10 @@ export class GraphRunner {
         usage: meter.summary(), attemptCharges: attemptCharges.slice(),
         toolCalls: meter.toolCalls, elapsedMs: elapsed(),
         get finalOutput() { return steps.length ? steps[steps.length - 1].output : ''; },
-        attempts, verifierResults, outputs, limits, visits: { ...visits }, totalVisits: hops, hookErrors, ...extra,
+        attempts, verifierResults, outputs, limits, visits: { ...visits }, totalVisits: hops, hookErrors,
+        // the clock reading the run started at and its check points (absolute, on the run's clock): run-driver.js
+        // records them relative to the start, so a replay or what-if can re-execute the run on its own timeline
+        runStartMs: runStart, checks, wallFiredAtMs, ...extra,
       };
     };
 
@@ -402,6 +435,11 @@ export class GraphRunner {
     });
     const budgetStopOf = (x, nodeId) => ({ kind: 'budget', reason: stopReasonFor(x.dimension), dimension: x.dimension, ...(nodeId ? { nodeId } : {}), ...(x.detail ? { detail: x.detail } : {}), ...(x.costUnknown ? { costUnknown: true } : {}), ...(x.pool ? { pool: true } : {}), ...(x.branch ? { branch: x.branch } : {}) });
     const snapshot = () => ({ steps: stepsDone + childSteps, tokens: meter.tokens, cost: limits.currency ? toMajor(meter.costMinor, limits.currency) : meter.costMinor, costMinor: meter.costMinor, costKnown: meter.unknownCost == null, toolCalls: meter.toolCalls, rounds: meter.rounds, elapsedMs: elapsed(), limits });
+    // a timeline replay reads the run's spend where it leaves the recording (replay.js: an answer beyond the recording)
+    // how far the run has got (check points, attempts): the driver records where a cancel came, a replay re-applies it there
+    const counts = () => ({ checks: checks.length, attempts: attempts.length });
+    if (observe) observe({ counts });
+    if (timeline?.attach) timeline.attach({ counts, probe: () => ({ steps: stepsDone, childSteps, tokensIn: meter.tokensCounted ? meter.tokensIn : null, tokensOut: meter.tokensCounted ? meter.tokensOut : null, toolCalls: meter.toolCalls, costMinor: meter.costMinor, costKnown: meter.unknownCost == null, currency: limits.currency ?? null, elapsedMs: elapsed() }) });
     /** What is left for a token: the run's remaining budget, tightened by every branch share it runs under. */
     const tokenRemaining = (tok) => {
       const r = meter.remaining();
@@ -497,11 +535,16 @@ export class GraphRunner {
       }
       const child = got.definition;
       checkChild(node, child);
-      const cb = childBudget(node, child, tokenRemaining(tok), limits.currency);
+      const left = tokenRemaining(tok);
+      // the recording keeps what this token had left at dispatch (the carve is a function of it), so a what-if can tell
+      // whether the child would have had the same budget
+      const rec = actx[ATTEMPT];
+      if (rec) rec.remaining = Object.fromEntries(CARVE_KEYS.map((k) => [k, left[k] ?? null]));
+      const cb = childBudget(node, child, left, limits.currency);
       if (cb.refused) throw new BudgetExhaustedError(`subloop at '${node.nodeId}': ${cb.refused}`, 'cost');
       const ci = childInput(node, resolvedObjective, params);
       const basePolicy = unwrapPolicy(this.gatewayPolicy);
-      const runner = new GraphRunner({ executors: this.executors, gatewayPolicy: basePolicy, tokenCounter: this.tokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs, pricingBook: book, tierOf: tierFn, maxParallel: this.maxParallel });
+      const runner = new GraphRunner({ executors: this.executors, gatewayPolicy: basePolicy, tokenCounter: this.tokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs, pricingBook: book, tierOf: tierFn, maxParallel: this.maxParallel, clock: this.clock });
       // the child's limits are the carve (what this token had left, its branch share included); a shared pool above
       // this run (an experiment) is consulted by the child too, but charged once, by this run, when the subloop step ends
       const pool = budgetPool ? {
@@ -515,7 +558,9 @@ export class GraphRunner {
         authorize, visitCap, nodeVisitCap, idempotencyKeyBase: `${idempotencyKeyBase}:${node.nodeId}:${visits[node.nodeId]}`,
         budgetPool: pool, maxParallel, resolveSubloop: resolver, subloopDepth: childDepth, subloopDepthLimit: limit,
       });
-      childSteps += res.usage?.steps ?? res.steps.length;
+      const cs = res.usage?.steps ?? res.steps.length;
+      childSteps += cs;
+      if (rec) { rec.childSteps = cs; rec.childStop = { kind: res.stop?.kind ?? null, dimension: res.stop?.dimension ?? null }; }
       actx.reportUsage(childUsage(res));
       const state = childTerminalState(child, res);
       const info = { ref: got.ref, depth: childDepth, runState: state, steps: res.steps.length, stoppedBecause: res.stoppedBecause, totalCostMinor: res.totalCostMinor, currency: res.currency };
@@ -546,6 +591,7 @@ export class GraphRunner {
         for (const d of ['steps', 'tokens', 'costMinor', 'toolCalls']) lim[d] = base[d] == null ? null : Math.floor(base[d] / k) + (i < base[d] % k ? 1 : 0);
         const b = makeToken(tok, { key: branchKey(tok.key, gateway.gatewayId, visit, p.index), joinNodeId: gateway.joinNodeId, signal: anySignal([tok.signal, forkAc.signal]), shares: [...tok.shares, new Share(lim)] });
         b.pick = p;
+        b.onStop = (r) => { if (!forkAc.signal.aborted) forkAc.abort(new Error(`branch '${b.key}' stopped: ${r.reason}`)); };
         return b;
       });
       safeEmit('fork', { nodeId: node.nodeId, gatewayId: gateway.gatewayId, gatewayType: gatewayTypeOf(gateway), branches: branches.map((b) => ({ branch: b.key, label: b.pick.outcome?.label ?? null, toNodeId: b.pick.edge.toNodeId })), maxParallel: limit, ...(tok.key ? { branch: tok.key } : {}) });
@@ -593,42 +639,51 @@ export class GraphRunner {
       return { joinInput: branches.map((b) => ({ branchId: b.key, label: b.pick.outcome?.label ?? null, toNodeId: b.pick.edge.toNodeId, output: b.lastOutput, role: b.lastRole })) };
     };
 
+    /** A branch's stop takes effect on its siblings at once (its fork aborts them before any other branch moves), as
+     *  on the JVM, where a branch runs until it waits: a sibling that has not dispatched yet never does. */
+    const stopped = (tok, r) => { if (tok.onStop && r && r.kind !== 'joined') tok.onStop(r); return r; };
     /** Moves `tok` from `start` until it ends the run (returns the stop) or, for a branch token, reaches its join
      *  (returns { kind: 'joined' }). */
     const walk = async (tok, start, via = null) => {
       let current = start;
       let viaEdgeId = via; // the edge the walk crossed to reach `current` (RunProgress node_entered, WP-16)
       while (current) {
-        await tok.ctl.checkpoint(tok);
-        if (tok.cancelled()) return { kind: 'cancelled', reason: 'cancelled' };
+        // (awaited only when there is something to wait for: an idle turn would let concurrent branches overtake this one)
+        const cp = tok.ctl.checkpoint(tok);
+        if (cp && typeof cp.then === 'function') await cp;
+        if (tok.cancelled()) return stopped(tok, { kind: 'cancelled', reason: 'cancelled' });
         const node = current;
         if (tok.joinNodeId && node.nodeId === tok.joinNodeId) return { kind: 'joined' };
 
         // liveness (runtime-01): every visit counts, passthrough included, and the loop yields to the event loop
         hops++;
         if (hops % YIELD_EVERY_HOPS === 0) {
-          await macrotask();
-          if (tok.cancelled()) return { kind: 'cancelled', reason: 'cancelled' };
+          await this.yieldTurn();
+          if (tok.cancelled()) return stopped(tok, { kind: 'cancelled', reason: 'cancelled' });
         }
-        if (hops > maxVisits) return { kind: 'cap', reason: `hit visit cap (${maxVisits} node visits)`, dimension: 'visits', nodeId: node.nodeId };
+        if (hops > maxVisits) return stopped(tok, { kind: 'cap', reason: `hit visit cap (${maxVisits} node visits)`, dimension: 'visits', nodeId: node.nodeId });
         safeEmit('node:entered', { nodeId: node.nodeId, category: node.category, viaEdgeId, start: node.nodeId === def.startNodeId, terminal: terminals.has(node.nodeId), ...(tok.key ? { branch: tok.key } : {}) });
+        // a timeline replay reaches this check point when the recorded run did (time spent in hooks included)
+        // (only a wait that is needed is awaited: an extra turn would reorder concurrent branches at the same instant)
+        if (timeline) { const w = timeline.until('hop', node.nodeId, tok.key); if (w) { await w; if (tok.cancelled()) return stopped(tok, { kind: 'cancelled', reason: 'cancelled' }); } }
+        check('hop', node.nodeId, tok);
         // wall clock is checked on every hop (a passthrough cycle cannot outrun it); arriving at a terminal is not a new step
-        if (!terminals.has(node.nodeId) && (replayWall ? replayWall.aborted : limits.wallMs != null && elapsed() >= limits.wallMs)) return { kind: 'budget', reason: 'budget:wall', dimension: 'wall' };
+        if (!terminals.has(node.nodeId) && (replayWall?.aborted || clockWall())) return stopped(tok, { kind: 'budget', reason: 'budget:wall', dimension: 'wall' });
 
         if (node.config?.passthrough) {
           visits[node.nodeId] = (visits[node.nodeId] || 0) + 1;
-          if (visits[node.nodeId] > maxNodeVisits) return { kind: 'cap', reason: `hit per-node visit cap (${maxNodeVisits}) at '${node.nodeId}'`, dimension: 'visits', nodeId: node.nodeId };
+          if (visits[node.nodeId] > maxNodeVisits) return stopped(tok, { kind: 'cap', reason: `hit per-node visit cap (${maxNodeVisits}) at '${node.nodeId}'`, dimension: 'visits', nodeId: node.nodeId });
           safeEmit('node:passed', { nodeId: node.nodeId, round: visits[node.nodeId], ...(tok.key ? { branch: tok.key } : {}) });
         } else {
-          if (stepsDone >= hardCap) return { kind: 'cap', reason: `hit step cap (${hardCap})`, dimension: 'steps' };
+          if (stepsDone >= hardCap) return stopped(tok, { kind: 'cap', reason: `hit step cap (${hardCap})`, dimension: 'steps' });
           const pre = preCheck(node, tok);
-          if (pre) return budgetStopOf(pre);
+          if (pre) return stopped(tok, budgetStopOf(pre));
           const key = resolveExecutorKey(node, this.executors);
           const engineSubloop = isSubloopNode(node) && !!resolver;
-          if (!key && !engineSubloop) return { kind: 'failure', reason: `no executor for node '${node.nodeId}'`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: 'no executor bound' };
+          if (!key && !engineSubloop) return stopped(tok, { kind: 'failure', reason: `no executor for node '${node.nodeId}'`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: 'no executor bound' });
 
           visits[node.nodeId] = (visits[node.nodeId] || 0) + 1;
-          if (visits[node.nodeId] > maxNodeVisits) return { kind: 'cap', reason: `hit per-node visit cap (${maxNodeVisits}) at '${node.nodeId}'`, dimension: 'visits', nodeId: node.nodeId };
+          if (visits[node.nodeId] > maxNodeVisits) return stopped(tok, { kind: 'cap', reason: `hit per-node visit cap (${maxNodeVisits}) at '${node.nodeId}'`, dimension: 'visits', nodeId: node.nodeId });
           // the branches of the last join reach the first node that runs after it (a passthrough join hands them on)
           const joinInput = tok.joinInput; tok.joinInput = null;
           const role = node.config?.role || node.config?.name || node.nodeId;
@@ -642,10 +697,12 @@ export class GraphRunner {
 
           if (authorize) {
             let ok;
-            try { ok = await authorize(node, { steps, usage: snapshot(), ...(tok.key ? { branch: tok.key } : {}) }); } catch (e) {
-              return { kind: 'policy', reason: `policy: authorize failed at '${node.nodeId}': ${e?.message ?? e}`, nodeId: node.nodeId, hook: 'authorize' };
+            try { ok = authorize(node, { steps, usage: snapshot(), ...(tok.key ? { branch: tok.key } : {}) }); if (ok && typeof ok.then === 'function') ok = await ok; } catch (e) {
+              check('auth', node.nodeId, tok, { ok: false, error: String(e?.message ?? e) });
+              return stopped(tok, { kind: 'policy', reason: `policy: authorize failed at '${node.nodeId}': ${e?.message ?? e}`, nodeId: node.nodeId, hook: 'authorize' });
             }
-            if (!ok) return { kind: 'policy', reason: `policy: node '${node.nodeId}' not authorised`, nodeId: node.nodeId };
+            check('auth', node.nodeId, tok, { ok: !!ok });
+            if (!ok) return stopped(tok, { kind: 'policy', reason: `policy: node '${node.nodeId}' not authorised`, nodeId: node.nodeId });
           }
 
           safeEmit('node:started', { nodeId: node.nodeId, category: node.category, stepIndex: tok.isRoot ? steps.length : null, round: visits[node.nodeId], role, model: node.config?.model ?? null, ...(tok.key ? { branch: tok.key } : {}) });
@@ -661,7 +718,11 @@ export class GraphRunner {
           const report = (buf, rec) => (u = {}) => {
             if (closed) { late('reportUsage', { nodeId: node.nodeId }); return; }
             if (!u || typeof u !== 'object') return;
-            if (buf.charged) { chargeAttempt(node, { u: mergeUsage(null, u) }, rec, null, true, tok); return; }
+            // every report is kept with its time (the recording replays it then), checked as it is charged: a rejected
+            // value is kept as the rejection (usageInvalid / toolCallsInvalid), which mergeUsage passes on
+            const m = mergeUsage(null, u);
+            rec.reports?.push({ atMs: now(), usage: m, ...(rec[ABORTED]?.() ? { afterAbort: true } : {}), ...(buf.charged ? { late: true } : {}) });
+            if (buf.charged) { chargeAttempt(node, { u: m }, rec, null, true, tok); return; }
             buf.u = mergeUsage(buf.u, u);
           };
           const ctx = {
@@ -677,7 +738,16 @@ export class GraphRunner {
             report,
             charge: (buf, rec) => chargeAttempt(node, buf, rec, null, false, tok),
             // between retries: a dispatch needs room in every dimension (and a known cost under a money cap)
-            recheck: () => preCheck(node, tok, true),
+            recheck: () => { check('retry', node.nodeId, tok); return preCheck(node, tok, true); },
+            runCancelled,
+            branch: tok.key || null,
+            addChildSteps: (n) => { if (Number.isSafeInteger(n) && n > 0) childSteps += n; },
+            // a timeline replay dispatches each attempt and re-checks a retry when the recorded run did, and times attempts
+            // out where the recording says (replay mode) instead of on a timer
+            ...(timeline ? {
+              beforeStart: () => timeline.attemptStart(node.nodeId, tok.key), beforeRecheck: () => timeline.until('retry', node.nodeId, tok.key),
+              recordedTimeouts: !!timeline.recordedTimeouts,
+            } : {}),
           };
 
           const exec = engineSubloop ? subloopExecutor(node, tok, key) : this.executors[key];
@@ -696,16 +766,16 @@ export class GraphRunner {
               ctl.release(tok);
             }
           }
-          if (run.wall) return { kind: 'budget', reason: 'budget:wall', dimension: 'wall', nodeId: node.nodeId, inFlight: { nodeId: node.nodeId, sideEffectClass: node.sideEffectClass, settled: run.settled !== false } };
-          if (run.budget) return budgetStopOf(run.budget, node.nodeId);
-          if (run.cancelled) return { kind: 'cancelled', reason: 'cancelled', inFlight: { nodeId: node.nodeId, sideEffectClass: node.sideEffectClass, settled: run.settled } };
+          if (run.wall) return stopped(tok, { kind: 'budget', reason: 'budget:wall', dimension: 'wall', nodeId: node.nodeId, inFlight: { nodeId: node.nodeId, sideEffectClass: node.sideEffectClass, settled: run.settled !== false } });
+          if (run.budget) return stopped(tok, budgetStopOf(run.budget, node.nodeId));
+          if (run.cancelled) return stopped(tok, { kind: 'cancelled', reason: 'cancelled', inFlight: { nodeId: node.nodeId, sideEffectClass: node.sideEffectClass, settled: run.settled } });
           if (run.error) {
             const e = run.error;
             const state = failureState(def, node, e, run);
             const kind = state === 'STOPPED_POLICY' ? 'policy' : 'failure';
             const dimension = state === 'STOPPED_BUDGET' && BUDGET_DIMENSIONS.has(e?.dimension) ? e.dimension : undefined;
             safeEmit('node:failed', { nodeId: node.nodeId, stepIndex: input.stepIndex, message: e.message, state, ...(tok.key ? { branch: tok.key } : {}) });
-            return { kind, reason: `node failed: ${node.nodeId}: ${e.message}`, nodeId: node.nodeId, state, message: e.message, dimension, dispatched: !run.notDispatched, settled: run.settled !== false, ...(e instanceof SubloopError ? { subloopError: e.code } : {}) };
+            return stopped(tok, { kind, reason: `node failed: ${node.nodeId}: ${e.message}`, nodeId: node.nodeId, state, message: e.message, dimension, dispatched: !run.notDispatched, settled: run.settled !== false, ...(e instanceof SubloopError ? { subloopError: e.code } : {}) });
           }
 
           const output = typeof run.output === 'string' ? run.output.trim() : run.output;
@@ -715,9 +785,11 @@ export class GraphRunner {
           if (this.tokenCounter && tIn == null && tOut == null) {
             let tk;
             try { tk = await this.tokenCounter(node, input, output); } catch (e) {
+              run.rec.counted = { error: String(e?.message ?? e) };
               chargeAttempt(node, run.buf, run.rec, null, false, tok); // the attempt ran: its spend counts even though the run stops
-              return { kind: 'failure', reason: `token counter failed at '${node.nodeId}': ${e?.message ?? e}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: String(e?.message ?? e), hook: 'tokenCounter' };
+              return stopped(tok, { kind: 'failure', reason: `token counter failed at '${node.nodeId}': ${e?.message ?? e}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: String(e?.message ?? e), hook: 'tokenCounter' });
             }
+            run.rec.counted = { result: tk ? { inputTokens: tk.inputTokens, outputTokens: tk.outputTokens, estimated: tk.estimated } : null };
             if (tk) { tIn = tk.inputTokens; tOut = tk.outputTokens; est = tk.estimated; counted = { tokensIn: tIn, tokensOut: tOut, estimated: tk.estimated }; }
           }
           const charge = chargeAttempt(node, run.buf, run.rec, counted, false, tok);
@@ -762,13 +834,15 @@ export class GraphRunner {
           tok.lastOutput = output; tok.lastRole = role;
           // §18: limits are checked again after the step receipt, so an overrunning step (the terminal one included)
           // stops the run instead of ending it as a success (runtime-04, analytics-03)
+          if (timeline) { const w = timeline.until('post', node.nodeId, tok.key); if (w) await w; }
+          check('post', node.nodeId, tok);
           const post = meter.exhausted('post');
-          if (post) return budgetStopOf(post, node.nodeId);
+          if (post) return stopped(tok, budgetStopOf(post, node.nodeId));
         }
 
         if (terminals.has(node.nodeId)) {
-          if (!tok.isRoot) return { kind: 'dead-end', reason: `branch '${tok.key}' reached terminal '${node.nodeId}' before its join '${tok.joinNodeId}'`, nodeId: node.nodeId };
-          return { kind: 'end', reason: 'reached end', terminalNodeId: node.nodeId };
+          if (!tok.isRoot) return stopped(tok, { kind: 'dead-end', reason: `branch '${tok.key}' reached terminal '${node.nodeId}' before its join '${tok.joinNodeId}'`, nodeId: node.nodeId });
+          return stopped(tok, { kind: 'end', reason: 'reached end', terminalNodeId: node.nodeId });
         }
 
         const outgoing = (def.edges || []).filter((e) => e.fromNodeId === node.nodeId);
@@ -779,18 +853,18 @@ export class GraphRunner {
         if (gateway && isForkGateway(gateway)) {
           // fork/join (WP-14, owner decision D7)
           const type = gatewayTypeOf(gateway);
-          if (!gateway.joinNodeId || !byId.has(gateway.joinNodeId)) return { kind: 'failure', reason: `gateway '${gateway.gatewayId}' is ${type} but declares no joinNodeId that is a node`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: `${type} gateway without a join` };
+          if (!gateway.joinNodeId || !byId.has(gateway.joinNodeId)) return stopped(tok, { kind: 'failure', reason: `gateway '${gateway.gatewayId}' is ${type} but declares no joinNodeId that is a node`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: `${type} gateway without a join` });
           let picked;
           try { picked = chooseAllWith(this.gatewayPolicy, gctx); } catch (e) {
-            return { kind: 'failure', reason: `gateway error at '${node.nodeId}': ${e.message}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: e.message };
+            return stopped(tok, { kind: 'failure', reason: `gateway error at '${node.nodeId}': ${e.message}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: e.message });
           }
-          if (!picked || !picked.picks.length) return { kind: 'dead-end', reason: `gateway gap: no outcome matched at '${gateway.gatewayId}'`, nodeId: node.nodeId, gap: true };
+          if (!picked || !picked.picks.length) return stopped(tok, { kind: 'dead-end', reason: `gateway gap: no outcome matched at '${gateway.gatewayId}'`, nodeId: node.nodeId, gap: true });
           safeEmit('gateway', {
             nodeId: node.nodeId, gatewayId: gateway.gatewayId, gatewayType: type, edgeIds: picked.picks.map((p) => p.edge.edgeId), labels: picked.picks.map((p) => p.outcome?.label ?? p.edge.label ?? null),
             via: picked.via, toNodeIds: picked.picks.map((p) => p.edge.toNodeId), reason: picked.reason ?? null, ...(tok.key ? { branch: tok.key } : {}),
           });
           const f = await fork(tok, node, gateway, picked);
-          if (f.stop) return f.stop;
+          if (f.stop) return stopped(tok, f.stop);
           safeEmit('join', { nodeId: gateway.joinNodeId, gatewayId: gateway.gatewayId, branches: f.joinInput.map((b) => b.branchId), ...(tok.key ? { branch: tok.key } : {}) });
           tok.joinInput = f.joinInput;
           viaEdgeId = null; // the join is reached by every branch, not by one edge
@@ -802,11 +876,11 @@ export class GraphRunner {
         try {
           picked = this.gatewayPolicy.choose(gctx);
         } catch (e) {
-          return { kind: 'failure', reason: `gateway error at '${node.nodeId}': ${e.message}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: e.message };
+          return stopped(tok, { kind: 'failure', reason: `gateway error at '${node.nodeId}': ${e.message}`, nodeId: node.nodeId, state: 'FAILED_SAFE', message: e.message });
         }
         if (!picked) {
           const reason = gateway ? `gateway gap: no outcome matched at '${gateway.gatewayId}'` : outgoing.length ? `ambiguous outgoing edges at '${node.nodeId}'` : 'no outgoing edge';
-          return { kind: 'dead-end', reason, nodeId: node.nodeId, gap: !!gateway };
+          return stopped(tok, { kind: 'dead-end', reason, nodeId: node.nodeId, gap: !!gateway });
         }
         if (gateway || outgoing.length > 1) {
           safeEmit('gateway', {
@@ -819,15 +893,15 @@ export class GraphRunner {
         // budgets.rounds (owner decision D2 amendment, consumers-15): a traversal back to an already visited node starts a
         // new round; the round that would exceed the bound never starts
         if (backEdgeIds.has(picked.edge.edgeId)) {
-          if (limits.rounds != null && tok.rounds + 1 > limits.rounds) return { kind: 'budget', reason: stopReasonFor('rounds'), dimension: 'rounds', nodeId: node.nodeId, edgeId: picked.edge.edgeId, ...(tok.key ? { branch: tok.key } : {}) };
+          if (limits.rounds != null && tok.rounds + 1 > limits.rounds) return stopped(tok, { kind: 'budget', reason: stopReasonFor('rounds'), dimension: 'rounds', nodeId: node.nodeId, edgeId: picked.edge.edgeId, ...(tok.key ? { branch: tok.key } : {}) });
           tok.rounds++; meter.rounds = Math.max(meter.rounds, tok.rounds);
         }
         safeEmit('edge', { edgeId: picked.edge.edgeId, fromNodeId: node.nodeId, toNodeId: picked.edge.toNodeId, ...(tok.key ? { branch: tok.key } : {}) });
         viaEdgeId = picked.edge.edgeId;
         current = byId.get(picked.edge.toNodeId);
-        if (!current) return { kind: 'dead-end', reason: `edge '${picked.edge.edgeId}' points at unknown node`, nodeId: node.nodeId };
+        if (!current) return stopped(tok, { kind: 'dead-end', reason: `edge '${picked.edge.edgeId}' points at unknown node`, nodeId: node.nodeId });
       }
-      return { kind: 'dead-end', reason: 'no outgoing edge' };
+      return stopped(tok, { kind: 'dead-end', reason: 'no outgoing edge' });
     };
 
     return finish(await walk(makeToken(null), startNode));
@@ -864,10 +938,16 @@ export class GraphRunner {
     let lastTimedOut = false;
     for (let n = 0; ; n++) {
       if (cancelled()) return { cancelled: true, settled: true };
+      // a timeline replay dispatches the attempt when the recorded one started
+      const startWait = charging?.beforeStart ? charging.beforeStart() : null;
+      if (startWait) { await startWait; if (cancelled()) return { cancelled: true, settled: true }; }
       const rec = {
         nodeId: node.nodeId, attemptNumber: attempts.filter((a) => a.nodeId === node.nodeId).length + 1, startedAtMs: now(), nodeCategory: node.category,
         outcome: null, endedAtMs: null, idempotencyKeyUsed: ctx.idempotencyKey ?? null, sideEffectClass: node.sideEffectClass ?? null,
         dispatched: true, settled: true,
+        // the timeline of the attempt (absolute on the run's clock): when its executor returned or threw (raisedAtMs),
+        // when the runner aborted it (timeout, cancel, wall: abortedAtMs), when its executor settled, and every usage report
+        branch: charging?.branch ?? null, raisedAtMs: null, abortedAtMs: null, settledAtMs: null, reports: [],
       };
       attempts.push(rec);
       const buf = { u: null, charged: false };
@@ -877,11 +957,19 @@ export class GraphRunner {
       const linkAbort = () => attemptAc.abort(signal?.reason);
       if (signal) { if (signal.aborted) linkAbort(); else signal.addEventListener('abort', linkAbort, { once: true }); }
       let cancelTimer = () => {}; let settled = false;
+      rec[ABORTED] = () => attemptAc.signal.aborted;
       const reportUsage = charging ? charging.report(buf, rec) : ctx.reportUsage;
-      const p = Promise.resolve().then(() => exec(node, input, { ...ctx, signal: attemptAc.signal, attempt: n + 1, reportUsage, [NOTE]: (info) => { buf.subloop = info; } })).finally(() => { settled = true; });
+      let timeoutNow = null;
+      const p = Promise.resolve().then(() => exec(node, input, {
+        ...ctx, signal: attemptAc.signal, attempt: n + 1, reportUsage, [NOTE]: (info) => { buf.subloop = info; rec.subloop = info; },
+        [ATTEMPT]: rec, [CHILD_STEPS]: charging?.addChildSteps ?? null, [TIMEOUT_NOW]: () => { timeoutNow?.(); },
+      })).finally(() => { settled = true; rec.settledAtMs = now(); });
       p.catch(() => {});
       const racers = [p.then((v) => ({ v }), (e) => ({ e }))];
-      if (timeoutS > 0) racers.push(new Promise((res) => { cancelTimer = longTimeout(() => res({ e: new TimeoutError(`node '${node.nodeId}' timed out after ${timeoutS}s`), timeout: true }), timeoutS * 1000); }));
+      const timedOut = () => ({ e: new TimeoutError(`node '${node.nodeId}' timed out after ${timeoutS}s`), timeout: true });
+      // a timeline replay times the attempt out where the recording did (a timeout does not depend on the budget)
+      if (timeoutS > 0 && charging?.recordedTimeouts) racers.push(new Promise((res) => { timeoutNow = () => res(timedOut()); }));
+      else if (timeoutS > 0) racers.push(new Promise((res) => { cancelTimer = this.timer(() => res(timedOut()), timeoutS * 1000, 'timeout'); }));
       let abortListener; let wallListener;
       if (signal) racers.push(new Promise((res) => {
         abortListener = () => res({ aborted: true });
@@ -895,6 +983,8 @@ export class GraphRunner {
       // replay (runtime-12): a recorded failure is re-raised as it ended live (timeout, unsettled)
       let replayUnsettled = false;
       if (r.e instanceof ReplayedAttemptError) { replayUnsettled = !r.e.settled; r = { e: r.e.original, timeout: r.e.timeout }; }
+      if (r.timeout || r.aborted || r.wall || (r.e && isAbortError(r.e) && cancelled())) rec.abortedAtMs = now();
+      else rec.raisedAtMs = now();
       cancelTimer();
       if (signal && abortListener) signal.removeEventListener('abort', abortListener);
       if (wallSignal && wallListener) wallSignal.removeEventListener('abort', wallListener);
@@ -936,7 +1026,10 @@ export class GraphRunner {
       rec.outcome = r.timeout ? 'TIMED_OUT' : 'FAILED';
       charge();
       const fail = (outcome, extra = {}) => { rec.outcome = outcome; if (rec.charge) rec.charge.outcome = outcome; return { error: lastError, timedOut: lastTimedOut, settled, notDispatched: notDispatched(lastError), ...extra }; };
-      if (cancelled()) { rec.outcome = 'FAILED'; return { cancelled: true, settled }; }
+      // a wait the wall clock ended reports the wall clock, even when a sibling branch's stop at that same instant has
+      // also cancelled this token (which of the two this token sees first is the engine's turn order, not the run's)
+      const siblingCut = () => cancelled() && !(wallExpired() && !charging?.runCancelled?.());
+      if (siblingCut()) { rec.outcome = 'FAILED'; return { cancelled: true, settled }; }
       if (!settled && sideEffecting) {
         // never dispatch again over an attempt that may still be writing (runtime-02)
         if (external) {
@@ -957,7 +1050,7 @@ export class GraphRunner {
         // control.decide honours `signal` itself (it must leave WAITING_USER before the run stops), so it is not raced here
         let d;
         try { d = await control.decide({ kind, nodeId: node.nodeId, attempt: n + 1, message: r.e.message, options: ['retry', 'fail'] }, { signal: wallSignal }); } catch { d = 'fail'; }
-        if (d === 'cancelled' || cancelled()) { rec.outcome = r.timeout ? 'TIMED_OUT' : 'FAILED'; return { cancelled: true, settled: true }; }
+        if (d === 'cancelled' || siblingCut()) { rec.outcome = r.timeout ? 'TIMED_OUT' : 'FAILED'; return { cancelled: true, settled: true }; }
         if (d === 'stopped' || wallExpired()) return wallStop();
         return { retry: d === 'retry' };
       };
@@ -984,13 +1077,15 @@ export class GraphRunner {
       rec.outcome = r.timeout ? 'TIMED_OUT' : 'RETRIED';
       if (rec.charge) rec.charge.outcome = rec.outcome;
       // runtime-06: the failed attempt's spend is charged; a retry is a new dispatch and needs room in the budget
+      const recheckWait = charging?.beforeRecheck ? charging.beforeRecheck() : null;
+      if (recheckWait) await recheckWait;
       const exhausted = charging ? charging.recheck() : null;
       if (exhausted) return { budget: exhausted, settled: true };
       retriesUsed++;
       const delay = node.retryPolicy?.backoff === 'EXPONENTIAL' ? base * 2 ** (retriesUsed - 1) : node.retryPolicy?.backoff === 'FIXED' ? base : 0;
       ctx.emit('node:retry', { nodeId: node.nodeId, stepIndex: input.stepIndex, attempt: n + 1, delayMs: delay, message: r.e.message, idempotencyKey: ctx.idempotencyKey ?? null });
       await Promise.race([this.sleep(delay, stopSignal), onAbort(stopSignal)]);
-      if (cancelled()) return { cancelled: true, settled: true }; // runtime-10: no dispatch after a cancel during backoff
+      if (siblingCut()) return { cancelled: true, settled: true }; // runtime-10: no dispatch after a cancel during backoff
       if (wallExpired()) return { wall: true, timedOut: false, settled: true, message: r.e.message };
     }
   }

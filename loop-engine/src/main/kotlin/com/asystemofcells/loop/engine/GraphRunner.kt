@@ -27,7 +27,12 @@ class GraphRunner(
     val tierOf: ((Map<*, *>) -> String?)? = null,
     val maxParallel: Int? = null,
     val resolveSubloop: (suspend (String, Map<String, Any?>) -> Any?)? = null,
+    /** clock.js: every wait of the run (timeouts, the wall deadline, backoff, grace windows, the periodic yield) on this
+     *  clock; a [VirtualClock] in replay, the what-if and deterministic tests. Its now() replaces [now]. */
+    val clock: LoopClock? = null,
 ) {
+    private val clockNow: () -> Long = if (clock != null) ({ clock.now() }) else now
+    private suspend fun sleepOn(ms: Long, signal: AbortSignal?) { if (clock != null) clock.sleep(ms, signal) else sleepFor(ms, signal) }
     companion object {
         val EXTERNAL_SIDE_EFFECTS = setOf("PERSISTENT_LOCAL", "EXTERNAL_VISIBLE", "DESTRUCTIVE")
         private val WAITING = setOf("HUMAN_DECISION", "WAIT_EVENT_GATE")
@@ -141,7 +146,21 @@ class GraphRunner(
         val subloopDepthLimit: Int = Int.MAX_VALUE,
         /** Replay only (runtime-12): aborts where the recorded run's wall clock stopped it; the live wall clock is then off. */
         val replayWall: AbortSignal? = null,
+        /** Timeline replay (TimelineReplay.kt): the recorded run's check points and attempt starts to wait for. */
+        val timeline: Timeline? = null,
+        /** How far the run has got (check points, attempts), for a driver that records where a cancel came. */
+        val observe: ((() -> Pair<Int, Int>) -> Unit)? = null,
     )
+
+    /** The runner's hooks for a timeline replay (timeline-replay.js `timeline`). A hook returns null when no wait is
+     *  needed: an extra suspension would reorder concurrent branches at the same instant. */
+    interface Timeline {
+        val recordedTimeouts: Boolean
+        fun attach(counts: () -> Pair<Int, Int>, probe: () -> Map<String, Any?>)
+        fun checked()
+        fun until(kind: String, nodeId: String, branch: String?): (suspend () -> Unit)?
+        fun attemptStart(nodeId: String, branch: String?): (suspend () -> Unit)?
+    }
 
     /** One attempt record (LoopRun.nodeAttempts before serialization). */
     class Attempt(
@@ -150,7 +169,20 @@ class GraphRunner(
         var dispatched: Boolean = true, var settled: Boolean = true, var charge: UsageMeter.Charge? = null,
         /** 'cancel' | 'wall' when a stop cut the attempt off; the error it raised otherwise ([errorRecord]). */
         var endedBy: String? = null, var error: Map<String, Any?>? = null,
-    )
+    ) {
+        // the attempt's timeline on the run's clock (absolute): see graph-runner.js #attempt
+        var branch: String? = null
+        var raisedAtMs: Long? = null
+        var abortedAtMs: Long? = null
+        var settledAtMs: Long? = null
+        val reports = ArrayList<Map<String, Any?>>()
+        var counted: Map<String, Any?>? = null
+        var remaining: Map<String, Any?>? = null
+        var childSteps: Long? = null
+        var childStop: Map<String, Any?>? = null
+        var subloop: Map<String, Any?>? = null
+        internal var isAborted: (() -> Boolean)? = null
+    }
 
     /** The result of a run (GraphRunResult). [steps] are JSON-shaped maps. */
     class Result(
@@ -163,6 +195,8 @@ class GraphRunner(
         val usage: Map<String, Any?>, val attemptCharges: List<UsageMeter.Charge>, val toolCalls: Long, val elapsedMs: Long,
         val attempts: List<Attempt>, val verifierResults: Map<String, Any?>, val outputs: Map<String, Any?>, val limits: Budget.Limits,
         val visits: Map<String, Int>, val totalVisits: Int, val hookErrors: List<Map<String, Any?>>,
+        /** The clock reading the run started at and its check points (absolute), for the recording. */
+        val runStartMs: Long = 0, val checks: List<Map<String, Any?>> = emptyList(), val wallFiredAtMs: Long? = null,
     ) {
         val stoppedBecause: String get() = stop["reason"] as String
         val reachedEnd: Boolean get() = stop["kind"] == "end"
@@ -256,8 +290,10 @@ class GraphRunner(
 
     /** Runs [def] toward [objective]. Never throws for a run outcome. */
     suspend fun run(def: Map<*, *>, objective: String, o: Options = Options()): Result {
+        val now = clockNow
         val runStart = now()
         fun elapsed() = now() - runStart
+        val timeline = o.timeline
         val steps = ArrayList<MutableMap<String, Any?>>()
         val attempts = ArrayList<Attempt>()
         val verifierResults = LinkedHashMap<String, Any?>()
@@ -269,7 +305,10 @@ class GraphRunner(
         val resolver = o.resolveSubloop ?: resolveSubloop
         var limits = Budget.effectiveLimits(def, o.budget)
         if (limits.currency == null && book?.currency != null) limits = limits.copy(currency = book.currency)
-        val meter = UsageMeter(if (o.replayWall != null) limits.copy(wallMs = null) else limits, o.budgetPool, now, runStart) { stepsDone + childSteps }
+        // a timeline replay keeps the wall limit (its clock is the recorded one); only in-flight cuts come from replayWall
+        val wallByClock = o.replayWall == null || timeline != null
+        val meter = UsageMeter(if (!wallByClock) limits.copy(wallMs = null) else limits, o.budgetPool, now, runStart) { stepsDone + childSteps }
+        val checks = ArrayList<Map<String, Any?>>()
         val attemptCharges = ArrayList<UsageMeter.Charge>()
         val stepCharge = java.util.IdentityHashMap<Map<String, Any?>, UsageMeter.Charge>()
         var deprecationWarned = false
@@ -284,10 +323,15 @@ class GraphRunner(
         fun late(hook: String, data: Map<String, Any?>) { try { o.emit("hook:late", linkedMapOf<String, Any?>("hook" to hook) + data) } catch (_: Throwable) { } }
         val wallSignal = AbortSignal()
         val replayWall = o.replayWall
-        val wallDeadline = if (replayWall == null) limits.wallMs?.let { System.currentTimeMillis() + maxOf(0L, it - elapsed()) } else null
+        val wallDeadline = if (replayWall == null && clock == null) limits.wallMs?.let { System.currentTimeMillis() + maxOf(0L, it - elapsed()) } else null
         val wallJob: Job? = wallDeadline?.let { d -> scope.launch { delay(maxOf(0L, d - System.currentTimeMillis())); wallSignal.abort("wall") } }
+        val wallTimer: (() -> Unit)? = if (replayWall == null && clock != null) limits.wallMs?.let { w -> clock.timer(maxOf(0L, w - elapsed()), "wall") { wallSignal.abort("wall") } } else null
         if (replayWall != null) { if (replayWall.aborted) wallSignal.abort("wall") else replayWall.onAbort { wallSignal.abort("wall") } }
-        fun wallExpired() = if (replayWall != null) replayWall.aborted else limits.wallMs != null && ((wallSignal.aborted && System.currentTimeMillis() >= wallDeadline!!) || elapsed() >= limits.wallMs!!)
+        // when the wall-clock deadline fired (a replay fires it there: it ends waits, not only attempts in flight)
+        var wallFiredAtMs: Long? = null
+        wallSignal.onAbort { wallFiredAtMs = now() }
+        fun clockWall() = wallByClock && limits.wallMs != null && elapsed() >= limits.wallMs!!
+        fun wallExpired() = if (replayWall?.aborted == true) true else if (clock != null || replayWall != null) clockWall() else limits.wallMs != null && ((wallSignal.aborted && System.currentTimeMillis() >= wallDeadline!!) || elapsed() >= limits.wallMs!!)
         fun safeEmit(type: String, data: Map<String, Any?>) {
             if (closed) { late("emit", mapOf("eventType" to type)); return }
             try { o.emit(type, data) } catch (e: Throwable) {
@@ -298,14 +342,14 @@ class GraphRunner(
         fun finish(st: Map<String, Any?>): Result {
             // RunProgress v1 (WP-16): the runner's last event, whatever ended the run
             safeEmit("run:finished", linkedMapOf("stoppedBecause" to st["reason"], "reachedEnd" to (st["kind"] == "end"), "stopKind" to st["kind"], "stepCount" to steps.size, "elapsedMs" to elapsed()))
-            closed = true; wallJob?.cancel()
+            closed = true; wallJob?.cancel(); wallTimer?.invoke()
             val ins = steps.mapNotNull { (it["tokensIn"] as? Number)?.toLong() }
             val outs = steps.mapNotNull { (it["tokensOut"] as? Number)?.toLong() }
             return Result(
                 steps, st, if (ins.isEmpty()) null else ins.sum(), if (outs.isEmpty()) null else outs.sum(),
                 if (limits.currency != null) Budget.toMajor(meter.costMinor, limits.currency!!) else meter.costMinor.toDouble(),
                 meter.costMinor, limits.currency, meter.unknownCost, meter.costMicro, meter.summary(), attemptCharges.toList(), meter.toolCalls, elapsed(),
-                attempts, verifierResults, outputs, limits, LinkedHashMap(visits), hops, hookErrors,
+                attempts, verifierResults, outputs, limits, LinkedHashMap(visits), hops, hookErrors, runStart, checks, wallFiredAtMs,
             )
         }
 
@@ -331,6 +375,17 @@ class GraphRunner(
             "costMinor" to meter.costMinor, "costKnown" to (meter.unknownCost == null), "toolCalls" to meter.toolCalls, "rounds" to meter.rounds,
             "elapsedMs" to elapsed(), "limits" to limits.toJson(),
         )
+        fun check(k: String, nodeId: Any?, tok: Token?, extra: Map<String, Any?>? = null) {
+            checks.add(linkedMapOf<String, Any?>("k" to k, "nodeId" to nodeId, "branch" to tok?.key?.ifEmpty { null }, "atMs" to now()).apply { if (extra != null) putAll(extra) })
+            timeline?.checked()
+        }
+        // how far the run has got (check points, attempts): the driver records where a cancel came, a replay re-applies it there
+        val counts: () -> Pair<Int, Int> = { checks.size to attempts.size }
+        o.observe?.invoke(counts)
+        timeline?.attach(counts) {
+            linkedMapOf("steps" to stepsDone, "childSteps" to childSteps, "tokensIn" to (if (meter.tokensCounted) meter.tokensIn else null), "tokensOut" to (if (meter.tokensCounted) meter.tokensOut else null),
+                "toolCalls" to meter.toolCalls, "costMinor" to meter.costMinor, "costKnown" to (meter.unknownCost == null), "currency" to limits.currency, "elapsedMs" to elapsed())
+        }
         fun tokenRemaining(tok: Token): Map<String, Any?> {
             val r = meter.remaining()
             fun mn(a: Any?, b: Long?): Long? { val x = (a as? Number)?.toLong(); return if (x == null) b else if (b == null) x else minOf(x, b) }
@@ -405,12 +460,16 @@ class GraphRunner(
             }
             val child = got.first
             Subloop.checkChild(node, child)
-            val cb = Subloop.childBudget(node, child, tokenRemaining(tok), limits.currency)
+            val left = tokenRemaining(tok)
+            // the recording keeps what this token had left at dispatch (the carve is a function of it)
+            val rec = actx.attemptRec
+            if (rec != null) rec.remaining = linkedMapOf<String, Any?>().apply { for (k in listOf("steps", "tokens", "costMinor", "toolCalls", "wallMs")) put(k, left[k]) }
+            val cb = Subloop.childBudget(node, child, left, limits.currency)
             cb["refused"]?.let { throw BudgetExhaustedError("subloop at '${node["nodeId"]}': $it", "cost") }
             val (cObjective, cParams) = Subloop.childInput(node, resolvedObjective, o.params)
             var basePolicy = gatewayPolicy
             while (basePolicy is Gateway.RecordingPolicy || basePolicy is Gateway.ReplayPolicy) basePolicy = (if (basePolicy is Gateway.RecordingPolicy) basePolicy.innerPolicy else (basePolicy as Gateway.ReplayPolicy).innerPolicy)
-            val runner = GraphRunner(executors, basePolicy, tokenCounter, now, cancelGraceMs, book, tierFn, maxParallel)
+            val runner = GraphRunner(executors, basePolicy, tokenCounter, now, cancelGraceMs, book, tierFn, maxParallel, clock = clock)
             val parentPool = o.budgetPool
             val pool = if (parentPool == null) null else object : UsageMeter.BudgetPool {
                 override val hasRemaining get() = parentPool.hasRemaining
@@ -424,7 +483,9 @@ class GraphRunner(
                 o.hardCap, cParams, cb, null, actx.signal, o.control, { type, data -> safeEmit("subloop:event", linkedMapOf("nodeId" to node["nodeId"], "depth" to childDepth, "type" to type, "data" to data)) },
                 o.authorize, o.visitCap, o.nodeVisitCap, "${o.idempotencyKeyBase}:${node["nodeId"]}:$visit", null, null, pool, o.maxParallel, resolver, childDepth, limit,
             ))
-            childSteps += (res.usage["steps"] as? Number)?.toLong() ?: res.steps.size.toLong()
+            val cs = (res.usage["steps"] as? Number)?.toLong() ?: res.steps.size.toLong()
+            childSteps += cs
+            if (rec != null) { rec.childSteps = cs; rec.childStop = linkedMapOf("kind" to res.stop["kind"], "dimension" to res.stop["dimension"]) }
             actx.reportUsage(Subloop.childUsage(res))
             val state = Subloop.childTerminalState(child, res)
             val info = linkedMapOf<String, Any?>("ref" to got.second, "depth" to childDepth, "runState" to state, "steps" to res.steps.size, "stoppedBecause" to res.stoppedBecause, "totalCostMinor" to res.totalCostMinor, "currency" to res.currency)
@@ -525,10 +586,13 @@ class GraphRunner(
                 val nodeId = node["nodeId"] as String
                 if (tok.joinNodeId != null && nodeId == tok.joinNodeId) return@walkFn mapOf("kind" to "joined")
                 hops++
-                if (hops % YIELD_EVERY_HOPS == 0) { yieldTick(); if (tok.cancelled()) return@walkFn stop("cancelled", "cancelled") }
+                if (hops % YIELD_EVERY_HOPS == 0) { if (clock != null) clock.yieldTurn() else yieldTick(); if (tok.cancelled()) return@walkFn stop("cancelled", "cancelled") }
                 if (hops > maxVisits) return@walkFn stop("cap", "hit visit cap ($maxVisits node visits)", "dimension" to "visits", "nodeId" to nodeId)
                 safeEmit("node:entered", linkedMapOf<String, Any?>("nodeId" to nodeId, "category" to node["category"], "viaEdgeId" to viaEdgeId, "start" to (nodeId == def["startNodeId"]), "terminal" to (nodeId in terminals)).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) })
-                if (nodeId !in terminals && (if (replayWall != null) replayWall.aborted else limits.wallMs != null && elapsed() >= limits.wallMs!!)) return@walkFn stop("budget", "budget:wall", "dimension" to "wall")
+                // a timeline replay reaches this check point when the recorded run did
+                if (timeline != null) { val w = timeline.until("hop", nodeId, tok.key.ifEmpty { null }); if (w != null) { w(); if (tok.cancelled()) return@walkFn stop("cancelled", "cancelled") } }
+                check("hop", nodeId, tok)
+                if (nodeId !in terminals && (replayWall?.aborted == true || clockWall())) return@walkFn stop("budget", "budget:wall", "dimension" to "wall")
                 val config = node["config"] as? Map<*, *>
                 if (Js.truthy(config?.get("passthrough"))) {
                     visits[nodeId] = (visits[nodeId] ?: 0) + 1
@@ -555,8 +619,10 @@ class GraphRunner(
                     if (o.authorize != null) {
                         val ok = try { o.authorize.invoke(node, linkedMapOf<String, Any?>("steps" to steps, "usage" to snapshot()).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) }) } catch (e: Throwable) {
                             if (e is kotlinx.coroutines.CancellationException) throw e
+                            check("auth", nodeId, tok, linkedMapOf("ok" to false, "error" to (e.message ?: e.toString())))
                             return@walkFn stop("policy", "policy: authorize failed at '$nodeId': ${e.message}", "nodeId" to nodeId, "hook" to "authorize")
                         }
+                        check("auth", nodeId, tok, linkedMapOf("ok" to ok))
                         if (!ok) return@walkFn stop("policy", "policy: node '$nodeId' not authorised", "nodeId" to nodeId)
                     }
                     safeEmit("node:started", linkedMapOf<String, Any?>("nodeId" to nodeId, "category" to node["category"], "stepIndex" to (if (tok.isRoot) steps.size else null), "round" to visits[nodeId], "role" to role, "model" to config?.get("model")).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) })
@@ -569,9 +635,19 @@ class GraphRunner(
                     var runR: AttemptRun? = null
                     try {
                         runR = attempt(node, exec, input, tok, attempts, ::snapshot, { tokenRemaining(tok) }, outputs, o, ::safeEmit, scope, wallSignal, ::wallExpired, ctl,
-                            report = { buf, rec -> { u -> if (closed) late("reportUsage", mapOf("nodeId" to nodeId)) else if (buf.charged) chargeAttempt(node, Buf().apply { this.u = mergeUsage(null, u) }, rec, null, true, tok) else buf.u = mergeUsage(buf.u, u) } },
+                            report = { buf, rec -> { u ->
+                                if (closed) late("reportUsage", mapOf("nodeId" to nodeId)) else {
+                                    // every report is kept with its time; a rejected value is kept as the rejection (mergeUsage passes it on)
+                                    val mm = mergeUsage(null, u)
+                                    rec.reports.add(linkedMapOf<String, Any?>("atMs" to now(), "usage" to mm).apply { if (rec.isAborted?.invoke() == true) put("afterAbort", true); if (buf.charged) put("late", true) })
+                                    if (buf.charged) chargeAttempt(node, Buf().apply { this.u = mm }, rec, null, true, tok) else buf.u = mergeUsage(buf.u, u)
+                                }
+                            } },
                             charge = { buf, rec -> chargeAttempt(node, buf, rec, null, false, tok) },
-                            recheck = { preCheck(node, tok, true) })
+                            recheck = { check("retry", nodeId, tok); preCheck(node, tok, true) },
+                            addChildSteps = { n -> if (n > 0) childSteps += n },
+                            beforeStart = timeline?.let { t -> { t.attemptStart(nodeId, tok.key.ifEmpty { null }) } },
+                            beforeRecheck = timeline?.let { t -> { t.until("retry", nodeId, tok.key.ifEmpty { null }) } })
                     } finally {
                         if (waiting) {
                             val r = runR
@@ -606,9 +682,11 @@ class GraphRunner(
                     if (tokenCounter != null && tIn == null && tOut == null) {
                         val tk = try { tokenCounter.invoke(node, input, output) } catch (e: Throwable) {
                             if (e is kotlinx.coroutines.CancellationException) throw e
+                            run.rec?.counted = linkedMapOf("error" to (e.message ?: e.toString()))
                             chargeAttempt(node, run.buf, run.rec, null, false, tok)
                             return@walkFn stop("failure", "token counter failed at '$nodeId': ${e.message}", "nodeId" to nodeId, "state" to "FAILED_SAFE", "message" to (e.message ?: ""), "hook" to "tokenCounter")
                         }
+                        run.rec?.counted = linkedMapOf("result" to tk?.let { linkedMapOf("inputTokens" to it["inputTokens"], "outputTokens" to it["outputTokens"], "estimated" to it["estimated"]) })
                         if (tk != null) {
                             est = tk["estimated"]
                             counted = linkedMapOf("tokensIn" to tk["inputTokens"], "tokensOut" to tk["outputTokens"], "estimated" to tk["estimated"])
@@ -657,6 +735,8 @@ class GraphRunner(
                     }
                     tok.transcript += "\n$role:\n${if (output is String) output else Conditions.textOf(output)}\n"
                     tok.lastOutput = output; tok.lastRole = role
+                    if (timeline != null) timeline.until("post", nodeId, tok.key.ifEmpty { null })?.invoke()
+                    check("post", nodeId, tok)
                     meter.exhausted("post")?.let { return@walkFn budgetStopOf(it, nodeId) }
                 }
 
@@ -725,7 +805,10 @@ class GraphRunner(
         usageFn: () -> Map<String, Any?>, remainingFn: () -> Map<String, Any?>, outputs: Map<String, Any?>, o: Options,
         emit: (String, Map<String, Any?>) -> Unit, scope: CoroutineScope, wallSignal: AbortSignal, wallExpired: () -> Boolean, ctl: TokenControl,
         report: (Buf, Attempt) -> (Map<String, Any?>) -> Unit, charge: (Buf, Attempt) -> Unit, recheck: () -> UsageMeter.Exhausted?,
+        addChildSteps: ((Long) -> Unit)? = null, beforeStart: (() -> (suspend () -> Unit)?)? = null, beforeRecheck: (() -> (suspend () -> Unit)?)? = null,
     ): AttemptRun {
+        val now = clockNow
+        val recordedTimeouts = o.timeline?.recordedTimeouts == true
         val nodeId = node["nodeId"] as String
         val rp = node["retryPolicy"] as? Map<*, *>
         val tp = node["timeoutPolicy"] as? Map<*, *>
@@ -749,39 +832,53 @@ class GraphRunner(
         var n = 0
         while (true) {
             if (tok.cancelled()) return AttemptRun(cancelled = true, settled = true)
+            // a timeline replay dispatches the attempt when the recorded one started
+            val startWait = beforeStart?.invoke()
+            if (startWait != null) { startWait(); if (tok.cancelled()) return AttemptRun(cancelled = true, settled = true) }
             val rec = Attempt(nodeId, attempts.count { it.nodeId == nodeId } + 1, now(), node["category"], idempotencyKeyUsed = idemKey, sideEffectClass = node["sideEffectClass"])
+            rec.branch = tok.key.ifEmpty { null }
             attempts.add(rec)
             val buf = Buf()
             fun doCharge() { if (!buf.charged) charge(buf, rec) }
             val started = now()
             val attemptSignal = AbortSignal()
+            rec.isAborted = { attemptSignal.aborted }
             val unlink = signal?.onAbort { attemptSignal.abort(signal.reason) }
             var settled = false
             val race = CompletableDeferred<Race>()
+            val timedOut = { Race.Err(TimeoutError("node '$nodeId' timed out after ${Js.numberToString(timeoutS ?: 0.0)}s"), true) }
             val ctx = ExecContext(attemptSignal, o.params, input["objective"] as String, node, visit, role, idemKey, n + 1, o.subloopDepth, tok.key.ifEmpty { null },
-                usageFn, remainingFn, outputs, emit, report(buf, rec), { info -> buf.subloop = info },
-                delta = { text -> if (!text.isNullOrEmpty()) emit("step:delta", linkedMapOf<String, Any?>("nodeId" to nodeId, "stepIndex" to input["stepIndex"], "text" to text).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) }) })
+                usageFn, remainingFn, outputs, emit, report(buf, rec), { info -> buf.subloop = info; rec.subloop = info },
+                delta = { text -> if (!text.isNullOrEmpty()) emit("step:delta", linkedMapOf<String, Any?>("nodeId" to nodeId, "stepIndex" to input["stepIndex"], "text" to text).apply { if (tok.key.isNotEmpty()) put("branch", tok.key) }) },
+                attemptRec = rec, addChildSteps = addChildSteps,
+                // a timeline replay times the attempt out where the recording did (a timeout does not depend on the budget)
+                timeoutNow = { if (recordedTimeouts && timeoutS != null && timeoutS > 0) race.complete(timedOut()) })
             val job = scope.launch {
                 try {
                     val v = exec.execute(node, input, ctx)
-                    settled = true; race.complete(Race.Value(v))
+                    settled = true; rec.settledAtMs = now(); race.complete(Race.Value(v))
                 } catch (e: kotlinx.coroutines.CancellationException) {
-                    settled = true; race.complete(Race.Err(AbortError("cancelled")))
-                } catch (e: Throwable) { settled = true; race.complete(Race.Err(e)) }
+                    settled = true; rec.settledAtMs = now(); race.complete(Race.Err(AbortError("cancelled")))
+                } catch (e: Throwable) { settled = true; rec.settledAtMs = now(); race.complete(Race.Err(e)) }
             }
-            val timer = if (timeoutS != null && timeoutS > 0) scope.launch { delay((timeoutS * 1000).toLong()); race.complete(Race.Err(TimeoutError("node '$nodeId' timed out after ${Js.numberToString(timeoutS)}s"), true)) } else null
+            var clockTimer: (() -> Unit)? = null
+            val timer = if (timeoutS != null && timeoutS > 0 && !recordedTimeouts) {
+                if (clock != null) { clockTimer = clock.timer((timeoutS * 1000).toLong(), "timeout") { race.complete(timedOut()) }; null }
+                else scope.launch { delay((timeoutS * 1000).toLong()); race.complete(timedOut()) }
+            } else null
             val rmAbort = signal?.onAbort { race.complete(Race.Aborted) }
             val rmWall = wallSignal.onAbort { race.complete(Race.Wall) }
             var r = race.await()
             // replay (runtime-12): a recorded failure is re-raised as it ended live (timeout, unsettled)
             var replayUnsettled = false
             if (r is Race.Err && r.e is ReplayedAttemptError) { val x = r.e as ReplayedAttemptError; replayUnsettled = !x.settled; r = Race.Err(x.original, x.timeout) }
-            timer?.cancel(); rmAbort?.invoke(); rmWall()
+            if (r is Race.Aborted || r is Race.Wall || (r is Race.Err && (r.timeout || (isAbortError(r.e) && tok.cancelled())))) rec.abortedAtMs = now() else rec.raisedAtMs = now()
+            timer?.cancel(); clockTimer?.invoke(); rmAbort?.invoke(); rmWall()
             suspend fun waitFor(ms: Long, s: AbortSignal?) {
                 if (settled) return
                 val d = CompletableDeferred<Unit>()
                 val j1 = scope.launch { job.join(); d.complete(Unit) }
-                val j2 = scope.launch { sleepFor(ms, s); d.complete(Unit) }
+                val j2 = scope.launch { sleepOn(ms, s); d.complete(Unit) }
                 val rm = s?.onAbort { d.complete(Unit) }
                 d.await(); j1.cancel(); j2.cancel(); rm?.invoke()
             }
@@ -823,7 +920,10 @@ class GraphRunner(
                 rec.outcome = outcome; rec.charge?.outcome = outcome
                 return AttemptRun(error = lastError, timedOut = lastTimedOut, settled = settledOverride ?: settled, notDispatched = (lastError as? LoopError)?.notDispatched == true)
             }
-            if (tok.cancelled()) { rec.outcome = "FAILED"; return AttemptRun(cancelled = true, settled = settled) }
+            // a wait the wall clock ended reports the wall clock, even when a sibling branch's stop at that same instant has
+            // also cancelled this token (which of the two this token sees first is the engine's turn order, not the run's)
+            val siblingCut = { tok.cancelled() && !(wallExpired() && !tok.runCancelled()) }
+            if (siblingCut()) { rec.outcome = "FAILED"; return AttemptRun(cancelled = true, settled = settled) }
             if (!settled && sideEffecting) {
                 if (external) lastError = TargetStateUnknownError("node '$nodeId' ${if (r.timeout) "timed out" else "failed"} and its $sec attempt did not stop within ${graceMs}ms: ${r.e.message}")
                 return fail(if (r.timeout) "TIMED_OUT" else "FAILED", false)
@@ -837,7 +937,7 @@ class GraphRunner(
                     ctl.acquire(tok)
                     try { o.control.decide(linkedMapOf("kind" to kind, "nodeId" to nodeId, "attempt" to n + 1, "message" to r.e.message, "options" to listOf("retry", "fail")), wallSignal) } finally { ctl.release(tok) }
                 } catch (e: Throwable) { if (e is kotlinx.coroutines.CancellationException) throw e; "fail" }
-                if (d == "cancelled" || tok.cancelled()) { rec.outcome = if (r.timeout) "TIMED_OUT" else "FAILED"; return AttemptRun(cancelled = true, settled = true) }
+                if (d == "cancelled" || siblingCut()) { rec.outcome = if (r.timeout) "TIMED_OUT" else "FAILED"; return AttemptRun(cancelled = true, settled = true) }
                 if (d == "stopped" || wallExpired()) return wallStop()
                 return d == "retry"
             }
@@ -859,13 +959,14 @@ class GraphRunner(
             if (!retry) return fail(if (r.timeout) "TIMED_OUT" else "FAILED")
             rec.outcome = if (r.timeout) "TIMED_OUT" else "RETRIED"
             rec.charge?.outcome = rec.outcome
+            beforeRecheck?.invoke()?.invoke()
             recheck()?.let { return AttemptRun(budget = it, settled = true) }
             retriesUsed++
             val backoff = rp?.get("backoff")
             val delayMs = if (backoff == "EXPONENTIAL") baseDelay * (1L shl (retriesUsed - 1)) else if (backoff == "FIXED") baseDelay else 0L
             emit("node:retry", linkedMapOf("nodeId" to nodeId, "stepIndex" to input["stepIndex"], "attempt" to n + 1, "delayMs" to delayMs, "message" to r.e.message, "idempotencyKey" to idemKey))
-            sleepFor(delayMs, stopSignal)
-            if (tok.cancelled()) return AttemptRun(cancelled = true, settled = true)
+            sleepOn(delayMs, stopSignal)
+            if (siblingCut()) return AttemptRun(cancelled = true, settled = true)
             if (wallExpired()) return AttemptRun(wall = true, timedOut = false, settled = true, message = r.e.message)
             n++
         }

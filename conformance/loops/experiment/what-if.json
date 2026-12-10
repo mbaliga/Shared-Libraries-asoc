@@ -1908,7 +1908,7 @@
     "findings": [
       "analytics-13"
     ],
-    "notes": "Each recorded step took about 50 ms. Under maxWallMs 125 the virtual clock (advanced by recorded durations) passes the limit after the third step.",
+    "notes": "Each recorded step took about 50 ms. Under maxWallMs 125 the live run cuts the third step in flight at 125 ms and stops after the second (wouldStopAt 1, after-step, 2 steps), and the timeline what-if (wave-2 fix 4) answers the same. Expected value changed in wave-2 fix 4: the earlier value (wouldStopAt 2, 3 steps) encoded verify:replay MAJOR 2 (wave-2 fix 3), a what-if clock that moved only after a step completed and so reported a wall stop one step late.",
     "input": {
       "op": "whatIf",
       "definition": {
@@ -2268,12 +2268,12 @@
     "expected": {
       "whatIf": {
         "wouldStop": true,
-        "wouldStopAt": 2,
+        "wouldStopAt": 1,
         "phase": "after-step",
         "dimension": "wall",
         "category": "BUDGET_WALL_CLOCK_EXHAUSTED",
         "spendAtStop": {
-          "steps": 3,
+          "steps": 2,
           "elapsedMs": {
             "$gte": 125
           }

@@ -7,7 +7,7 @@ plain `kotlin("jvm")` with JDK 17. Its only runtime dependency is `kotlinx-corou
 in-module `MiniJson`.
 
 Status: WP-10 built the scaffold; WP-17 ports the engine onto LoopDefinition v2 (owner decision D10: retarget
-first, no BpmnGraph move). At 2.0.0 (corpus 3.0.0) the JVM passes 655 of 693 vectors. The other 38: the 37
+first, no BpmnGraph move). At 2.0.0 (corpus 3.0.0) the JVM passes 672 of 710 vectors. The other 38: the 37
 `editScript` vectors (the designer, WP-20) and `packageScan/fonebrew-inventory-path-traversal` (fails on every surface,
 WP-05). The Kotlin `LoopLibrary` follows `library.js` after wave-2 fix B (built-in ids are protected, reads return
 copies, `install()` re-checks each candidate), so the 4 `roundtrip/w2fix-library-*` vectors pass on the JVM. The engine works on the JSON shapes the corpus uses
@@ -18,7 +18,7 @@ copies, `install()` re-checks each candidate), so the 4 `roundtrip/w2fix-library
 | `com.asystemofcells.loop.contracts` | Copies of Fonebrew's `contracts/kotlin` loop contracts (android-ide-core `a7e64b1`). This module holds the full `LoopDefinitionContracts.kt` and `LoopRuntimeContracts.kt`. `CommonRefs.kt` and `LoopRuntimeRefs.kt` hold only the declarations those two files use from the other contract files. The package is new; the declarations are verbatim. Fonebrew keeps its copy until it switches to typealiases. |
 | `com.asystemofcells.loop.json` | `MiniJson`: a JSON reader and writer. Number literals are kept as written, so the text-level rules can be checked. |
 | `com.asystemofcells.loop.canon` | `Canonical`: fb-loop-canon-1 (`canonicalize`, `issues`, `parseCanonicalJson`, `canonicalizeJson`). `Digest`: `semanticDigest` (fb-semantic-digest-1), `stripExcluded`, `sha256Hex` and `packageContentDigest` (floop-container-format.v1). Ports of `web/loop-engine/digest.js`. |
-| `com.asystemofcells.loop.engine` | The WP-17 port, file for file: `Conditions` (fb-cond-1, D1), `Gateway` (policies, fork decisions, recording, replay), `Params`, `Budget` and `UsageMeter` (D2 money and limits), `Pricing`, `Validate` and `JsonSchema`, `PackageScan`, `Ledger` (projection and D3 tags), `Egress` (the TYPED_TOOL preflight, WP-17b), `GraphRunner`, `LoopRunDriver` and `States` (the §9 lifecycle), `Subloop`, `BpmnGraphMapper` (legacy read path), `Replay` (record/replay of every run outcome, runtime-12, and the what-if replay), `Xml` and `Bpmn` (BPMN 2.0 XML read and write, no DTD), `Package` (`.floop.json` and legacy Fonebrew packages), `Library` (`importLoops`, `importAny`) and `LoopLibrary` / `Lineage` (createLibrary: fork-to-edit, the D6 lifecycle, installation records), `Compat` (compatibility per axis and the report), `Progress` (RunProgress v1 codec and mapper), `Runs` (run records, aggregations, CSV), `Summary` (LoopRunSummary and bucketing), `Experiment` (arms under one shared cap, D8). `Js` holds the JavaScript value semantics the reference relies on. |
+| `com.asystemofcells.loop.engine` | The WP-17 port, file for file: `Conditions` (fb-cond-1, D1), `Gateway` (policies, fork decisions, recording, replay), `Params`, `Budget` and `UsageMeter` (D2 money and limits), `Pricing`, `Validate` and `JsonSchema`, `PackageScan`, `Ledger` (projection and D3 tags), `Egress` (the TYPED_TOOL preflight, WP-17b), `GraphRunner`, `LoopRunDriver` and `States` (the §9 lifecycle), `Subloop`, `BpmnGraphMapper` (legacy read path), `Replay` and `TimelineReplay` (record/replay of every run outcome, runtime-12; since wave-2 fix 4 a version-2 recording is re-executed on a `VirtualClock` (`LoopClock`), and the what-if is that simulation under the asked budget), `Xml` and `Bpmn` (BPMN 2.0 XML read and write, no DTD), `Package` (`.floop.json` and legacy Fonebrew packages), `Library` (`importLoops`, `importAny`) and `LoopLibrary` / `Lineage` (createLibrary: fork-to-edit, the D6 lifecycle, installation records), `Compat` (compatibility per axis and the report), `Progress` (RunProgress v1 codec and mapper), `Runs` (run records, aggregations, CSV), `Summary` (LoopRunSummary and bucketing), `Experiment` (arms under one shared cap, D8). `Js` holds the JavaScript value semantics the reference relies on. |
 
 ## Tests
 
@@ -53,6 +53,13 @@ registry copy in this repository. `ContractsTest` pins the run-state table. `Egr
 `web/loop-engine/test/differential/gen.mjs` generates the inputs from a seed and records the JS observation; the test
 needs `node` (skipped without it, a failure when `LOOP_DIFF_REQUIRED=1`, as CI sets). Clock and duration fields are
 not compared, and a null member equals an absent one. More cases: `LOOP_DIFF_SEEDS=1,2,...,16 LOOP_DIFF_N=12`.
+
+`WhatIfFuzzTest` (wave-2 fix 4) runs `web/loop-engine/test/differential/whatif-fuzz.mjs`: seeded random definitions
+with forks, retries, timeouts, subloops and tool nodes, scripted executors on a virtual clock, a loose live run and its
+recording, and many tighter budgets in all five dimensions. On the JVM every recording must replay exactly, every
+answered `replayWhatIf` must equal the live JVM run under that budget, and every observation must equal the JS one.
+More cases: `LOOP_WHATIF_SEEDS=11,12,13 LOOP_WHATIF_N=200` (`LOOP_WHATIF_VERBOSE=1` prints differences skipped for a
+same-instant timer tie, of which there are none in the default seeds).
 
 The engine reads its contract files from the jar: every `*.schema.json` and the registries are packed from
 `web/loop-engine/schemas` at build time (one copy), with `contracts/loops/loop-experiment.schema.json` (D8), and `scan-patterns.json` is

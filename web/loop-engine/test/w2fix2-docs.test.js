@@ -22,10 +22,11 @@ test('docs/loop-engine/DECISIONS.md states the current engine and corpus version
   assert.ok(line.includes(`engine ${ENGINE_VERSION}, corpus ${corpus}`), line);
 });
 
-test('replay.js does not claim a subloop what-if equals the live run; it says it is conservative', () => {
+test('replay.js does not claim a subloop what-if it cannot know; it refuses a different child budget carve', () => {
+  // wave-2 fix 4: the subloop what-if is no longer conservative but exact or refused (SUBLOOP_CARVE); the docs say so
   const src = read('../replay.js');
   const doc = src.slice(src.indexOf('What-if replay'), src.indexOf('export async function replayWhatIf'));
   assert.ok(!/so the answer equals what the live run would have charged/.test(doc));
-  assert.match(doc.replace(/\s*\*\s*/g, ' '), /BOUNDED_SUBLOOP step .*conservative/);
-  assert.match(read('../README.md').replace(/\s+/g, ' '), /over a subloop step the answer is conservative/);
+  assert.match(doc.replace(/\s*\*\s*/g, ' '), /a subloop child that would have run on a different budget carve/);
+  assert.match(read('../README.md').replace(/\s+/g, ' '), /over a subloop step the answer is exact only when the child's carve is unchanged/);
 });

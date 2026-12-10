@@ -33,6 +33,56 @@ and fix B's check now refuses only a negative, non-finite or non-number rate. Fi
 the priced result; their notes say so). Both were added in this same release, so
 no released vector's `expected` changed for this.
 
+### Wave-2 fix 4: replay and the what-if as a timeline simulation
+
+Folded into the unreleased 2.0.0 (corpus 3.0.0). The verifiers of fix 3 (verify:replay, verify:parity) found one class
+of defect: replay and the what-if approximated the live run instead of reproducing it (tool calls of successful steps
+dropped, failed attempts' time ignored by the wall-clock what-if, fork completion order lost, in-flight fork cuts
+answered as "would not stop"). Both are redesigned, on JS and the JVM alike, as a deterministic re-execution of the
+recorded timeline by the live engine itself.
+
+- **Clocks (`clock.js`, `LoopClock.kt`).** Every wait of a run (attempt timeout, wall deadline, backoff, grace windows,
+  the periodic yield) goes through one clock. `VirtualClock` is a discrete-event timeline: timers fire in (time,
+  priority, registration) order, executor events before engine timers at the same millisecond, and every task a timer
+  starts runs before the next one fires. `LoopRunDriver` and `GraphRunner` take `clock`.
+- **Recording version 2.** `loop-recording/1` recordings now carry `version: 2` and, relative to the run's start, every
+  attempt's node, branch, start, raise, abort and settle times and every usage report with its time (tokens, tool
+  calls, money, tier, and a rejected report as the rejection); the run's check points (hops, step receipts, retry
+  re-checks, authorize calls); decisions with their times; a cancel with how far the run had got; each node's tier,
+  the pricing book, which host hooks ran, `maxParallel` and the cancel grace; recorded steps carry their branch. Older
+  recordings still load and replay as before.
+- **`replayRun`** re-executes a version-2 recording on a virtual clock: recorded attempts report and end at their
+  recorded times, so it reproduces the terminal state, stop reason and dimension exactly, toolCalls-cap stops, a
+  TYPED_TOOL step's own tool-call count and failed attempts' time included (verify:replay MAJOR 1, 2).
+- **`replayWhatIf`** runs the same simulation under the asked budget, so the live engine's own checks decide at the same
+  check points (dispatch-time branch shares, in-flight cuts, the wall clock with failed attempts' time): the answer is
+  the live run's, fork completion order and in-flight fork cuts included, the same on JS and the JVM (verify:parity
+  MAJOR 1, 2, 3; minors 1, 2). Past what the recording holds the answer is `beyondRecording` with `beyondAt` (and
+  `runState: 'RUNNING'`); an answer the recording cannot give is refused with `WhatIfUnanswerableError` (`code`
+  RECORDING_TOO_OLD for a recording without the timeline, "recording too old for what-if"; SUBLOOP_CARVE; CUT_UNKNOWN),
+  never a wrong answer. The regex on "replay: " in stop messages is gone (verify:replay minor 2). New exports:
+  `simulateWhatIf`, `whatIfAnswer`, `WhatIfUnanswerableError`, `isTimelineRecording`, `RECORDING_VERSION`,
+  `VirtualClock` (JVM: `TimelineReplay`, `VirtualClock`, `LoopClock`, `Replay.simulateWhatIf`, `Replay.whatIfAnswer`).
+- **Fork start, JS and JVM alike.** A branch that stops at the instant its fork starts now stops its siblings before any
+  of them dispatches, as on the JVM (JS used to dispatch the siblings it had already started, so a cut attempt was
+  charged on JS only); JS no longer yields at an idle checkpoint or a synchronous authorize. A wait (grace window,
+  backoff, decision) that the wall clock ended reports the wall clock even when a sibling branch's stop at that same
+  instant has also cancelled the token, on both surfaces (which of the two a token saw first was turn order).
+- **Known limit.** Events a real-clock recording places in the same millisecond replay in a fixed order (executor
+  events before engine timers, then in registration order), which can differ from the live run's order within that
+  millisecond (executors that return without waiting at all). On a virtual clock, and for events a millisecond or more
+  apart, replay and the what-if are exact. A subloop child on a different budget carve is refused, not simulated.
+- **Proof.** `test/differential/whatif-fuzz.mjs` generates random definitions (sequences, forks of 2-4 branches with a
+  maxParallel bound, retries, timeouts, subloops, tool nodes, a refine loop) with scripted executors on a virtual clock,
+  records a live run under a loose budget, checks that it replays exactly, and for every dimension and many tighter
+  budgets compares `replayWhatIf` with a live run under that budget (answer and re-executed run). `WhatIfFuzzTest.kt`
+  runs the same seeded cases on the JVM and requires JS and JVM to agree. 13 `experiment/w2fix4-*` vectors (new op
+  `whatIfLive`) pin the verifiers' repros and the bug classes the fuzzer found, and the verifier's own 4 repro vectors
+  are added as `experiment/w2fix4-v4r-*` and `replay/w2fix4-v4r-*`; all 17 pass on js and jvm.
+- **Changed expected value.** `experiment/what-if-wall-uses-recorded-durations`: wouldStopAt 2 / 3 steps becomes 1 /
+  2 steps, the live run's answer (the old value encoded verify:replay MAJOR 2, a wall stop reported one step late). It is
+  inside the same unreleased major (corpus 3.0.0).
+
 ### Wave-2 fix 3: what-if over forks, tool-call counts, replay of rejected usage
 
 Folded into the unreleased 2.0.0 (corpus 3.0.0): no existing vector's `expected` changed; 17 vectors were added

@@ -137,6 +137,12 @@ class ExecContext(
     internal val note: ((Map<String, Any?>) -> Unit)? = null,
     /** Streamed output (RunProgress step_delta, WP-16): a chunk of this step's text as it is produced. */
     val delta: (String?) -> Unit = {},
+    /** The attempt record (the engine's subloop executor notes its carve and child steps on it). */
+    internal val attemptRec: GraphRunner.Attempt? = null,
+    /** Adds a subloop child's step count to the run's steps (the replay player re-applies a recorded one). */
+    internal val addChildSteps: ((Long) -> Unit)? = null,
+    /** Timeline replay: the recorded timeout of this attempt happens now. */
+    internal val timeoutNow: (() -> Unit)? = null,
 ) {
     val usage: Map<String, Any?> get() = usageFn()
     val remaining: Map<String, Any?> get() = remainingFn()

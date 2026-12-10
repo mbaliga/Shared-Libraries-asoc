@@ -14,10 +14,12 @@ import { RunLedger } from './ledger.js';
 import { isValidTransition, isTerminal } from './states.js';
 import { validateDefinition, evaluateVerification } from './validate.js';
 import { semanticDigest } from './digest.js';
+import { semanticDigestSync } from './lineage.js';
 import { isSubloopNode } from './subloop.js';
 import * as Params from './params.js';
 import { costMicroOf } from './budget.js';
 import { planRun, preflightEgress, callTimeGaps, isToolNode, EGRESS_NOT_CONFIRMED } from './egress.js';
+import { makeTimelineReplay, isTimelineRecording, RECORDING_VERSION } from './timeline-replay.js';
 
 const iso = (ms) => new Date(ms).toISOString();
 let counter = 0;
@@ -101,9 +103,10 @@ export class LoopRunDriver {
    * @param {Function} [cfg.sleep]
    * @param {PricingBook} [cfg.pricingBook]  explicit rates that price reported usage (WP-13)
    * @param {Function} [cfg.tierOf]          (node) => 'cloud' | 'on-device' | null: the tier the host binds each node to
+   * @param {object} [cfg.clock]             a clock (clock.js VirtualClock) for every wait of the run; its now() is the run's clock
    */
-  constructor({ executors = {}, gatewayPolicy = conditionGatewayPolicy, tokenCounter = null, idGenerator = () => rid('run_'), now = Date.now, sleep = null, cancelGraceMs, pricingBook = null, tierOf = null } = {}) {
-    Object.assign(this, { executors, gatewayPolicy, tokenCounter, idGenerator, now, sleep, cancelGraceMs, pricingBook, tierOf });
+  constructor({ executors = {}, gatewayPolicy = conditionGatewayPolicy, tokenCounter = null, idGenerator = () => rid('run_'), now = Date.now, sleep = null, cancelGraceMs, pricingBook = null, tierOf = null, clock = null } = {}) {
+    Object.assign(this, { executors, gatewayPolicy, tokenCounter, idGenerator, now: clock ? clock.now : now, sleep, cancelGraceMs, pricingBook, tierOf, clock });
   }
 
   /** Convenience: the LoopRun only (Kotlin `run`). */
@@ -133,9 +136,17 @@ export class LoopRunDriver {
     let decisionWaiter = null; // { resolve, request } while a WAITING_USER decision is pending
     let doneEmitted = false;
     const decisions = []; // every WAITING_USER decision and how it ended, for the recording (runtime-12)
+    let cancelAtMs = null; let cancelMark = null; // when a cancel was requested and how far the run had got (a replay re-applies it there)
+    let runnerCounts = null;
     // replay (runtime-12): the recorded run's own stop (wall clock, cancel, decisions, authorize) is replayed, not
-    // re-derived from the live clock or a live host
-    const replayCtl = opts.replay ? makeReplayControl(opts.replay, { cancel: () => handle.cancel('replayed cancellation') }) : null;
+    // re-derived from the live clock or a live host. A recording with the attempt timeline (version 2) is re-executed on
+    // this driver's clock instead (timeline-replay.js), in 'recorded' mode (replayRun) or 'whatIf' mode (replayWhatIf)
+    // (a driver without a clock given a recording replays it the earlier way: per node, the recorded stop replayed in place)
+    const timelineReplay = !!(opts.replay && isTimelineRecording(opts.replay) && this.clock);
+    const replayCtl = !opts.replay ? null : timelineReplay
+      ? makeTimelineReplay(opts.replay, { clock: this.clock, mode: opts.replayMode === 'whatIf' ? 'whatIf' : 'recorded', cancel: (r) => handle.cancel(r), rebuildError })
+      : makeReplayControl(opts.replay, { cancel: () => handle.cancel('replayed cancellation') });
+    if (replayCtl && opts.onReplayControl) opts.onReplayControl(replayCtl);
 
     const emitEvent = (type, data = {}) => {
       // anything after 'done' (an abandoned attempt that still emits or reports usage) is not part of the run: it is
@@ -192,8 +203,9 @@ export class LoopRunDriver {
           d = await Promise.race([answer, stopped, Promise.resolve().then(() => onDecision({ ...request })).then((x) => (typeof x === 'string' ? x : x?.action), () => 'fail')]);
         } else d = await Promise.race([answer, stopped]);
         decisionWaiter = null;
+        replayCtl?.decided?.();
         const outcome = cancelRequested || d === 'cancelled' ? 'cancelled' : d === 'stopped' ? 'stopped' : d === 'retry' ? 'retry' : 'fail';
-        decisions.push({ nodeId: request.nodeId, kind: request.kind, attempt: request.attempt ?? null, action: outcome });
+        decisions.push({ nodeId: request.nodeId, kind: request.kind, attempt: request.attempt ?? null, action: outcome, atMs: now() });
         if (cancelRequested || d === 'cancelled') return 'cancelled';
         if (d === 'stopped') {
           if (entered) enter('RUNNING', `No decision at '${request.nodeId}' before the wall-clock budget ran out.`, request.nodeId, { decisionKind: request.kind, decision: 'NOT_SUPPLIED' });
@@ -204,13 +216,15 @@ export class LoopRunDriver {
         if (entered) enter('RUNNING', `Decision supplied at '${request.nodeId}': ${action}.`, request.nodeId, { decisionKind: request.kind, decision: action });
         return action;
       },
-      checkpoint: async () => {
-        if (suspendRequested && !cancelRequested) {
+      // a promise only when there is a pause to wait for (an idle turn would reorder concurrent branches)
+      checkpoint: () => {
+        if (!(suspendRequested && !cancelRequested)) return undefined;
+        return (async () => {
           enter('SUSPENDED', 'Operational pause requested.');
           await new Promise((res) => { resumeWaiter = res; });
           resumeWaiter = null;
           if (!cancelRequested) enter('RUNNING', 'Run resumed.');
-        }
+        })();
       },
     };
 
@@ -221,6 +235,7 @@ export class LoopRunDriver {
       cancel(reason = 'cancelled by user') {
         if (isTerminal(state) || cancelRequested) return;
         cancelRequested = true;
+        cancelAtMs = now(); cancelMark = runnerCounts ? runnerCounts() : null;
         intervene('CANCELLATION_REQUESTED', { details: reason });
         ac.abort(); resumeWaiter?.(); decisionWaiter?.resolve('cancelled');
       },
@@ -248,6 +263,8 @@ export class LoopRunDriver {
       let recorder = null;
       let digest = null;
       let result = null;
+      // what the run was bound to, for the recording (the tier of each node, the prices, which host hooks ran)
+      let runTierOf = null; let runBook = null; let runAuthorize = null; let runTokenCounter = null;
 
       const build = (terminalReason, res, extra = {}) => ({
         schemaVersion: '1.0.0', runId, definitionDigest: digest?.digest ?? UNKNOWN_DIGEST, sourceRef, bindingProfileRef, runState: state, createdAtUtc: createdAt,
@@ -265,7 +282,12 @@ export class LoopRunDriver {
       const done = (terminalReason, res, extra) => {
         const run = build(terminalReason, res, extra);
         let recording = null;
-        try { recording = recorder && res ? makeRecording(digest?.digest ?? UNKNOWN_DIGEST, opts, objective, res, recorder, decisions) : null; } catch { recording = null; }
+        try {
+          recording = recorder && res ? makeRecording(digest?.digest ?? UNKNOWN_DIGEST, opts, objective, res, recorder, decisions, {
+            def, cancelAtMs, cancelMark, cancelGraceMs: this.cancelGraceMs ?? null, tierOf: runTierOf, pricingBook: runBook,
+            hooks: { authorize: !!runAuthorize, tokenCounter: !!runTokenCounter },
+          }) : null;
+        } catch { recording = null; }
         const out = { run, result: res, ledger, recording, handle };
         // RunProgress v1 run_finished (WP-16) reads the runner's stop alongside the §9 state
         emitEvent('done', { runState: state, terminalReason, stoppedBecause: res?.stoppedBecause ?? terminalReason?.detail ?? null, reachedEnd: !!res?.reachedEnd, stepCount: res ? res.steps.length : 0, elapsedMs: res?.elapsedMs ?? 0 });
@@ -281,7 +303,8 @@ export class LoopRunDriver {
         // a definition the canonicalizer refuses (a legacy fractional cost.amount, LOOP-PKG-003) is a validation
         // failure of that definition, reported at preflight, not an internal error (review MINOR 4)
         let digestProblem = null;
-        try { digest = await semanticDigest(def); } catch (e) { if (e?.name !== 'CanonicalizationError') throw e; digestProblem = e.message; }
+        // on a clock (clock.js) nothing may wait on real asynchronous work, which would not keep to the virtual timeline
+        try { digest = this.clock ? { digest: semanticDigestSync(def) } : await semanticDigest(def); } catch (e) { if (e?.name !== 'CanonicalizationError') throw e; digestProblem = e.message; }
         enter('CREATED', 'Run initiated.');
         enter('PREFLIGHT', 'Preflight: static validation, budget declaration, parameters, executors.');
 
@@ -292,7 +315,7 @@ export class LoopRunDriver {
         if (!report.valid) problems.push(...report.findings.filter((f) => f.severity === 'ERROR').map((f) => `${f.code}: ${f.message}`));
         const missing = Params.missing(def, objective, params);
         if (missing.length) problems.push(`Missing params: ${missing.join(', ')}`);
-        const execs = opts.replay ? replayExecutors(def, opts.replay, replayCtl) : this.executors;
+        const execs = !opts.replay ? this.executors : timelineReplay ? replayCtl.executors(def) : replayExecutors(def, opts.replay, replayCtl);
         // a BOUNDED_SUBLOOP node needs no executor when the engine can resolve its child (WP-14; never on replay, which
         // replays the subloop step's recorded output)
         const resolver = opts.replay ? null : (opts.resolveSubloop || null);
@@ -341,17 +364,24 @@ export class LoopRunDriver {
         userInterventions.push({ interventionId: 'int_authority', occurredAtUtc: iso(now()), kind: 'AUTHORITY_GRANT_APPROVED' });
         enter('READY', 'Ready to run.');
         enter('RUNNING', 'Execution started.');
-        if (replayCtl) replayCtl.started();
+        if (replayCtl && !timelineReplay) replayCtl.started();
 
         // --- run
-        const policy = opts.replay ? new ReplayGatewayPolicy(opts.replay.gateways, this.gatewayPolicy) : this.gatewayPolicy;
+        let policy = opts.replay ? new ReplayGatewayPolicy(opts.replay.gateways, this.gatewayPolicy) : this.gatewayPolicy;
+        if (timelineReplay) policy = replayCtl.gatewayPolicy(policy, this.gatewayPolicy);
         recorder = new RecordingGatewayPolicy(policy);
-        const runner = new GraphRunner({ executors: execs, gatewayPolicy: recorder, tokenCounter: replayCtl ? replayCtl.tokenCounter : this.tokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs, pricingBook: opts.pricingBook || this.pricingBook || null, tierOf: replayCtl ? replayCtl.tierOf : (opts.tierOf || this.tierOf || null) });
+        runBook = timelineReplay ? replayCtl.pricingBook : opts.pricingBook || this.pricingBook || null;
+        runTierOf = replayCtl ? replayCtl.tierOf : (opts.tierOf || this.tierOf || null);
+        runTokenCounter = replayCtl ? replayCtl.tokenCounter : this.tokenCounter;
+        runAuthorize = replayCtl ? replayCtl.authorize : egressAuthorize(toolPlan, params, opts.authorize || null);
+        const runner = new GraphRunner({ executors: execs, gatewayPolicy: recorder, tokenCounter: runTokenCounter, now, sleep: this.sleep, cancelGraceMs: this.cancelGraceMs, pricingBook: runBook, tierOf: runTierOf, clock: this.clock });
+        if (timelineReplay) replayCtl.started();
         result = await runner.run(def, objective, {
-          hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: replayCtl ? replayCtl.authorize : egressAuthorize(toolPlan, params, opts.authorize || null),
-          onStep: opts.onStep || null, emit: (t, d) => { emitEvent(t, d); if (replayCtl) replayCtl.onEmit(t, d); }, visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null,
-          idempotencyKeyBase: runId, budgetPool: opts.budgetPool || null, replayWall: replayCtl ? replayCtl.wallSignal : null,
+          hardCap: opts.hardCap ?? 24, params, budget: opts.budget || null, signal: ac.signal, control, authorize: runAuthorize,
+          onStep: opts.onStep || null, emit: (t, d) => { emitEvent(t, d); if (replayCtl?.onEmit) replayCtl.onEmit(t, d); }, visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null,
+          idempotencyKeyBase: runId, budgetPool: opts.budgetPool || null, replayWall: !replayCtl ? null : timelineReplay ? replayCtl.replayWall : replayCtl.wallSignal,
           maxParallel: opts.maxParallel ?? null, resolveSubloop: resolver, // WP-14
+          timeline: timelineReplay ? replayCtl.timeline : null, observe: ({ counts }) => { runnerCounts = counts; },
         });
         const stop = result.stop;
         const detail = result.stoppedBecause;
@@ -421,12 +451,19 @@ function egressAuthorize(toolPlan, params, hostAuthorize) {
   };
 }
 
-function makeRecording(digest, opts, objective, result, recorder, decisions = []) {
+function makeRecording(digest, opts, objective, result, recorder, decisions = [], extra = {}) {
   const stop = result?.stop || {};
+  // version 2: the run's timeline on its own clock, relative to the run's start (timeline-replay.js)
+  const base = typeof result?.runStartMs === 'number' ? result.runStartMs : 0;
+  const rel = (t) => (typeof t === 'number' && Number.isFinite(t) ? t - base : null);
+  const tierOf = extra.tierOf;
+  const tiers = {};
+  for (const n of extra.def?.nodes || []) { let t = null; try { t = tierOf ? tierOf(n) ?? null : null; } catch { t = null; } tiers[n.nodeId] = t; }
+  const book = extra.pricingBook;
   return {
-    format: 'loop-recording/1', definitionDigest: digest, objective, params: opts.params || {},
+    format: 'loop-recording/1', version: RECORDING_VERSION, definitionDigest: digest, objective, params: opts.params || {},
     steps: (result?.steps || []).map((s) => ({
-      nodeId: s.nodeId, output: s.output, tokensIn: s.tokensIn, tokensOut: s.tokensOut, cost: s.cost, toolCalls: s.toolCalls, estimated: s.estimated, durationMs: s.durationMs,
+      nodeId: s.nodeId, branch: s.branch ?? null, output: s.output, tokensIn: s.tokensIn, tokensOut: s.tokensOut, cost: s.cost, toolCalls: s.toolCalls, estimated: s.estimated, durationMs: s.durationMs,
       // WP-13: enough to reproduce the step's money outcome on replay (tier, measured Money or unknown)
       tier: s.tier ?? null, costState: s.costState ?? null, costMinor: s.costMinor ?? null, currency: s.currency ?? null, costSource: s.costSource ?? null,
       ...(Number.isSafeInteger(s.costMicro) ? { costMicro: s.costMicro } : {}),
@@ -441,11 +478,21 @@ function makeRecording(digest, opts, objective, result, recorder, decisions = []
     // failed, stopped or cancelled run replays to the same end. Absent in older recordings, which replay as before.
     attempts: (result?.attempts || []).map((a) => ({
       nodeId: a.nodeId, attemptNumber: a.attemptNumber, outcome: a.outcome, error: a.error ?? null, endedBy: a.endedBy ?? null, settled: a.settled !== false,
+      branch: a.branch ?? null, startedAtMs: rel(a.startedAtMs), endedAtMs: rel(a.endedAtMs), raisedAtMs: rel(a.raisedAtMs), abortedAtMs: rel(a.abortedAtMs), settledAtMs: rel(a.settledAtMs),
+      reports: (a.reports || []).map((r) => ({ atMs: rel(r.atMs), usage: r.usage, ...(r.afterAbort ? { afterAbort: true } : {}), ...(r.late ? { late: true } : {}) })),
+      ...(a.counted ? { counted: a.counted } : {}), ...(a.remaining ? { remaining: a.remaining } : {}),
+      ...(a.childSteps != null ? { childSteps: a.childSteps, childStop: a.childStop ?? null } : {}), ...(a.subloop ? { subloop: a.subloop } : {}),
       usage: a.charge ? { tokensIn: a.charge.tokensIn, tokensOut: a.charge.tokensOut, toolCalls: a.charge.toolCalls, tier: a.charge.tier ?? null, costState: a.charge.cost?.state ?? null, costMinor: a.charge.cost?.minor ?? null, ...(a.charge.cost?.state === 'priced' ? { costMicro: costMicroOf(a.charge.cost) } : {}), currency: result?.currency ?? null, ...(a.charge.usageInvalid ? { usageInvalid: a.charge.usageInvalid } : {}), ...(a.charge.toolCallsInvalid ? { toolCallsInvalid: a.charge.toolCallsInvalid } : {}) } : null,
     })),
-    decisions: decisions.map((d) => ({ ...d })),
+    decisions: decisions.map((d) => ({ ...d, atMs: rel(d.atMs) })),
     stop: { kind: stop.kind ?? null, reason: stop.reason ?? null, dimension: stop.dimension ?? null, nodeId: stop.nodeId ?? null, state: stop.state ?? null, hook: stop.hook ?? null, message: stop.message ?? null },
-    options: { hardCap: opts.hardCap ?? null, budget: opts.budget ?? null, visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null },
+    options: { hardCap: opts.hardCap ?? null, budget: opts.budget ?? null, visitCap: opts.visitCap ?? null, nodeVisitCap: opts.nodeVisitCap ?? null, maxParallel: opts.maxParallel ?? null, cancelGraceMs: extra.cancelGraceMs ?? null },
+    // version 2: check points, a cancel, the host's tier per node, prices and which host hooks ran
+    checks: (result?.checks || []).map((c) => ({ ...c, atMs: rel(c.atMs) })), runEndMs: typeof result?.elapsedMs === 'number' ? result.elapsedMs : null,
+    wallFiredAtMs: rel(result?.wallFiredAtMs),
+    cancelAtMs: rel(extra.cancelAtMs), ...(extra.cancelMark ? { cancelMark: extra.cancelMark } : {}), tiers,
+    pricing: book ? { byModel: { ...book.byModel }, fallback: book.fallback ? { ...book.fallback } : null, currency: book.currency ?? null } : null,
+    hooks: extra.hooks || {},
   };
 }
 

@@ -191,83 +191,139 @@ object Replay {
     }
 
     /** Re-runs [def] from a recording (replay.js replayRun). Recorded run options apply unless [opts] overrides them.
-     *  Throws [Gateway.ReplayDivergenceError] on divergence. */
+     *  A version-2 recording is re-executed on a [VirtualClock] (TimelineReplay.kt). Throws [Gateway.ReplayDivergenceError] on divergence. */
     @Suppress("UNCHECKED_CAST")
     suspend fun replayRun(scope: CoroutineScope, def: Map<*, *>, recording: Map<*, *>?, driver: LoopRunDriver = LoopRunDriver()): LoopRunDriver.Outcome {
         if (recording == null || recording["format"] != "loop-recording/1") throw Gateway.ReplayDivergenceError("not a loop recording")
         val d = Digest.semanticDigest(def).digest
         if (recording["definitionDigest"] != d) throw Gateway.ReplayDivergenceError("definition changed since the recording (${recording["definitionDigest"]} vs $d)")
         val ro = recording["options"] as? Map<*, *> ?: emptyMap<String, Any?>()
-        val out = driver.start(scope, def, recording["objective"] as String, LoopRunDriver.StartOptions(
-            params = (recording["params"] as? Map<String, Any?>) ?: emptyMap(), replay = recording,
-            hardCap = (ro["hardCap"] as? Number)?.toInt() ?: 24, budget = ro["budget"] as? Map<*, *>,
-            visitCap = (ro["visitCap"] as? Number)?.toLong(), nodeVisitCap = (ro["nodeVisitCap"] as? Number)?.toLong(),
-        )).promise.await()
+        val out: LoopRunDriver.Outcome
+        if (TimelineReplay.isTimelineRecording(recording)) {
+            val clock = VirtualClock()
+            val drv = LoopRunDriver(gatewayPolicy = driver.gatewayPolicy, idGenerator = driver.idGenerator, cancelGraceMs = (ro["cancelGraceMs"] as? Number)?.toLong() ?: driver.cancelGraceMs, clock = clock)
+            var ctl: TimelineReplay.Controller? = null
+            val got = try {
+                clock.run {
+                    drv.start(this, def, recording["objective"] as String, LoopRunDriver.StartOptions(
+                        params = (recording["params"] as? Map<String, Any?>) ?: emptyMap(), replay = recording, replayMode = "recorded", onReplayControl = { ctl = it },
+                        hardCap = (ro["hardCap"] as? Number)?.toInt() ?: 24, budget = ro["budget"] as? Map<*, *>,
+                        visitCap = (ro["visitCap"] as? Number)?.toLong(), nodeVisitCap = (ro["nodeVisitCap"] as? Number)?.toLong(), maxParallel = (ro["maxParallel"] as? Number)?.toInt(),
+                    )).promise.await()
+                }
+            } catch (e: Exception) { throw Gateway.ReplayDivergenceError("replay diverged: ${e.message}") }
+            ctl?.state?.divergence?.let { throw Gateway.ReplayDivergenceError("replay diverged: $it") }
+            out = got as LoopRunDriver.Outcome
+        } else {
+            out = driver.start(scope, def, recording["objective"] as String, LoopRunDriver.StartOptions(
+                params = (recording["params"] as? Map<String, Any?>) ?: emptyMap(), replay = recording,
+                hardCap = (ro["hardCap"] as? Number)?.toInt() ?: 24, budget = ro["budget"] as? Map<*, *>,
+                visitCap = (ro["visitCap"] as? Number)?.toLong(), nodeVisitCap = (ro["nodeVisitCap"] as? Number)?.toLong(),
+            )).promise.await()
+        }
         val diffs = compareRuns(recording, out)
         if (diffs.isNotEmpty()) throw Gateway.ReplayDivergenceError("replay diverged: " + diffs.joinToString("; "))
         return out
     }
 
-    /** What-if replay (replay.js replayWhatIf, WP-15): would this recorded run have stopped under [budget], and where? */
+    /** What-if replay (replay.js replayWhatIf, WP-15; wave-2 fix 4): the recorded timeline re-executed on a virtual clock
+     *  under [budget], answered as the live run would have. See replay.js for the answer and its refusals. */
+    suspend fun replayWhatIf(scope: CoroutineScope, def: Map<*, *>, recording: Map<*, *>?, budget: Map<*, *>? = null, hardCap: Int? = null): Map<String, Any?> =
+        simulateWhatIf(def, recording, budget, hardCap).first
+
+    /** replayWhatIf with the replayed run kept (null beyond the recording). */
     @Suppress("UNCHECKED_CAST")
-    suspend fun replayWhatIf(scope: CoroutineScope, def: Map<*, *>, recording: Map<*, *>?, budget: Map<*, *>? = null, hardCap: Int = 24): Map<String, Any?> {
+    fun simulateWhatIf(def: Map<*, *>, recording: Map<*, *>?, budget: Map<*, *>? = null, hardCap: Int? = null): Pair<Map<String, Any?>, LoopRunDriver.Outcome?> {
         if (recording == null || recording["format"] != "loop-recording/1") throw Gateway.ReplayDivergenceError("not a loop recording")
         val d = Digest.semanticDigest(def).digest
         if (recording["definitionDigest"] != d) throw Gateway.ReplayDivergenceError("definition changed since the recording (${recording["definitionDigest"]} vs $d)")
-        var clock = 0L
+        if (!TimelineReplay.isTimelineRecording(recording)) throw TimelineReplay.WhatIfUnanswerableError("recording too old for what-if: it was made before loop-recording version 2 and has no attempt timeline, so the budget checks cannot be re-run at their check points; replay it with replayRun, or record the run again", "RECORDING_TOO_OLD")
+        val ro = recording["options"] as? Map<*, *> ?: emptyMap<String, Any?>()
+        val clock = VirtualClock()
+        val drv = LoopRunDriver(idGenerator = { "run_whatif" }, cancelGraceMs = (ro["cancelGraceMs"] as? Number)?.toLong(), clock = clock)
+        var ctl: TimelineReplay.Controller? = null
+        val got = try {
+            clock.run {
+                drv.start(this, def, recording["objective"] as String, LoopRunDriver.StartOptions(
+                    params = (recording["params"] as? Map<String, Any?>) ?: emptyMap(), budget = budget, hardCap = hardCap ?: (ro["hardCap"] as? Number)?.toInt() ?: 24,
+                    visitCap = (ro["visitCap"] as? Number)?.toLong(), nodeVisitCap = (ro["nodeVisitCap"] as? Number)?.toLong(), maxParallel = (ro["maxParallel"] as? Number)?.toInt(),
+                    replay = recording, replayMode = "whatIf", onReplayControl = { ctl = it },
+                )).promise.await()
+            }
+        } catch (e: Exception) { throw Gateway.ReplayDivergenceError("what-if replay diverged: ${e.message}") }
+        val st = ctl!!.state
+        if (got !== VirtualClock.Halted) ctl!!.settle()
+        st.unanswerable?.let { throw TimelineReplay.WhatIfUnanswerableError(it.second, it.first) }
+        st.divergence?.let { throw Gateway.ReplayDivergenceError("what-if replay diverged: $it") }
         val rec = GraphRunnerMaps.of(recording["steps"])
-        // node-attempt identity (replay.js): the k-th completed step of a node is the k-th recorded step of that node, so
-        // a fork branch cut by the budget while a later step of another branch completes is still the budget answer
-        val recIdx = LinkedHashMap<Any?, MutableList<Int>>()
-        rec.forEachIndexed { j, s -> recIdx.getOrPut(s["nodeId"]) { ArrayList() }.add(j) }
-        val seen = HashMap<Any?, Int>()
-        fun matchStep(nodeId: Any?): Int? { val k = seen[nodeId] ?: 0; seen[nodeId] = k + 1; return recIdx[nodeId]?.getOrNull(k) }
-        val drv = LoopRunDriver(now = { clock }, idGenerator = { "run_whatif" })
-        val replay = LinkedHashMap<Any?, Any?>(recording).apply { remove("stop"); put("whatIf", true) }
-        val out = drv.start(scope, def, recording["objective"] as String, LoopRunDriver.StartOptions(
-            params = (recording["params"] as? Map<String, Any?>) ?: emptyMap(), budget = budget, hardCap = hardCap, replay = replay,
-            onStep = { step -> val j = matchStep(step["nodeId"]); val ms = (j?.let { rec[it]["durationMs"] } as? Number)?.toDouble(); if (ms != null && ms.isFinite() && ms > 0) clock += ms.toLong() },
-        )).promise.await()
+        st.beyond?.let { b ->
+            val sp = (b["spend"] as? Map<*, *>).orEmpty()
+            val answer = linkedMapOf<String, Any?>(
+                "wouldStop" to false, "stopsEarlier" to false, "wouldStopAt" to null, "phase" to null, "dimension" to null, "reason" to null, "detail" to null,
+                "spendAtStop" to linkedMapOf("costMinor" to (sp["costMinor"] ?: 0L), "currency" to sp["currency"], "costKnown" to (sp["costKnown"] != false), "tokensIn" to sp["tokensIn"], "tokensOut" to sp["tokensOut"],
+                    "toolCalls" to (sp["toolCalls"] ?: 0L), "steps" to (sp["steps"] ?: 0L), "elapsedMs" to b["atMs"]),
+                "stepsRun" to (sp["steps"] ?: 0L), "recordedSteps" to rec.size, "runState" to "RUNNING", "category" to null,
+                "beyondRecording" to true, "beyondAt" to linkedMapOf("atMs" to b["atMs"], "nodeId" to b["nodeId"], "branch" to b["branch"], "needs" to b["what"]),
+                "sameAsRecorded" to false, "recorded" to linkedMapOf("stoppedBecause" to recording["stoppedBecause"]),
+            )
+            return answer to null
+        }
+        val out = got as LoopRunDriver.Outcome
         val res = out.result ?: throw Gateway.ReplayDivergenceError("what-if replay did not run: ${((out.run["terminalReason"] as? Map<*, *>)?.get("detail")) ?: out.run["runState"]}")
         val steps = res.steps
-        val n = steps.size
+        val mapped = mapSteps(rec, steps)
         val diffs = ArrayList<String>()
-        seen.clear()
-        val mapped = steps.map { matchStep(it["nodeId"]) }
-        for (i in 0 until n) {
+        steps.forEachIndexed { i, s ->
             val j = mapped[i]
-            if (j == null) diffs.add("step $i: node ${steps[i]["nodeId"]} was not recorded${if (recIdx.containsKey(steps[i]["nodeId"])) " that often" else ""}")
-            else if (Js.stringify(rec[j]["output"]) != Js.stringify(steps[i]["output"])) diffs.add("step $i: output differs")
-            else diffs.addAll(usageDrift(i, rec[j], steps[i]))
+            if (j == null) diffs.add("step $i: node ${s["nodeId"]}${if (s["branch"] != null) " (branch ${s["branch"]})" else ""} was not recorded")
+            else if (Js.stringify(rec[j]["output"]) != Js.stringify(s["output"])) diffs.add("step $i: output differs")
+            else diffs.addAll(usageDrift(i, rec[j], s))
         }
-        val got = (out.recording?.get("gateways") as? List<*>).orEmpty()
-        val want = (recording["gateways"] as? List<*>).orEmpty()
-        if (Js.stringify(got) != Js.stringify(want.take(got.size))) diffs.add("gateway decisions differ")
+        val wantPer = LinkedHashMap<String, MutableList<String>>()
+        for (g in GraphRunnerMaps.of(recording["gateways"])) wantPer.getOrPut((g["branch"] as? String) ?: "") { ArrayList() }.add(Js.stringify(g))
+        val seenPer = HashMap<String, Int>()
+        for (g in GraphRunnerMaps.of(out.recording?.get("gateways"))) {
+            val k = (g["branch"] as? String) ?: ""
+            val i = seenPer[k] ?: 0; seenPer[k] = i + 1
+            if (wantPer[k]?.getOrNull(i) != Js.stringify(g)) { diffs.add("gateway decisions differ"); break }
+        }
+        if (diffs.isNotEmpty()) throw Gateway.ReplayDivergenceError("what-if replay diverged: " + diffs.joinToString("; "))
+        return whatIfAnswer(recording, out) to out
+    }
+
+    private fun mapSteps(rec: List<Map<*, *>>, steps: List<Map<*, *>>): List<Int?> {
+        val idx = LinkedHashMap<String, MutableList<Int>>()
+        rec.forEachIndexed { j, s -> idx.getOrPut(TimelineReplay.keyOf(s["nodeId"], s["branch"])) { ArrayList() }.add(j) }
+        val seen = HashMap<String, Int>()
+        return steps.map { s -> val k = TimelineReplay.keyOf(s["nodeId"], s["branch"]); val n = seen[k] ?: 0; seen[k] = n + 1; idx[k]?.getOrNull(n) }
+    }
+
+    /** The what-if answer for a run against the recording it is asked about (replay.js whatIfAnswer). */
+    fun whatIfAnswer(recording: Map<*, *>, out: LoopRunDriver.Outcome): Map<String, Any?> {
+        val rec = GraphRunnerMaps.of(recording["steps"])
+        val res = out.result!!
+        val steps = res.steps
+        val n = steps.size
+        val mapped = mapSteps(rec, steps)
         val stop = res.stop
-        val beyondRecording = stop["kind"] == "failure" && ((stop["message"] as? String) ?: "").contains("replay: no recorded output left") && n >= rec.size
-        if (diffs.isNotEmpty() || n > rec.size) throw Gateway.ReplayDivergenceError("what-if replay diverged: " + (diffs.joinToString("; ").ifEmpty { "ran $n steps, ${rec.size} recorded" }))
-        // a failure raised by the replay itself (a recorded decision the definition cannot take, a node asked for an output the
-        // recording does not have while recorded steps remain) is a divergence, not an answer
-        if (stop["kind"] == "failure" && !beyondRecording && "${stop["message"] ?: ""} ${res.stoppedBecause ?: ""}".contains("replay: "))
-            throw Gateway.ReplayDivergenceError("what-if replay diverged: " + ((stop["message"] as? String) ?: res.stoppedBecause))
+        val budgetStop = stop["kind"] == "budget" || stop["kind"] == "cap"
+        val after = budgetStop && stop["kind"] == "budget" && stop["nodeId"] != null && stop["dimension"] != "rounds"
         val ran = mapped.toSet()
         var firstMissing = 0
         while (firstMissing in ran) firstMissing++
-        val budgetStop = stop["kind"] == "budget" || stop["kind"] == "cap"
-        val after = budgetStop && stop["kind"] == "budget" && stop["nodeId"] != null && stop["dimension"] != "rounds"
         val same = n == rec.size && res.stoppedBecause == recording["stoppedBecause"]
         val u = res.usage
         return linkedMapOf(
             "wouldStop" to budgetStop,
             "stopsEarlier" to (budgetStop && !same && (n < rec.size || res.stoppedBecause != recording["stoppedBecause"])),
-            "wouldStopAt" to (if (budgetStop) (if (after) (if (n > 0) mapped[n - 1] else -1) else firstMissing) else null), "phase" to (if (budgetStop) (if (after) "after-step" else "before-step") else null),
+            "wouldStopAt" to (if (budgetStop) (if (after) (if (n > 0) mapped[n - 1] ?: -1 else -1) else firstMissing) else null), "phase" to (if (budgetStop) (if (after) "after-step" else "before-step") else null),
             "dimension" to (if (budgetStop) stop["dimension"] else null), "reason" to res.stoppedBecause, "detail" to stop["detail"],
             "spendAtStop" to linkedMapOf(
                 "costMinor" to res.totalCostMinor, "currency" to res.currency, "costKnown" to (res.costUnknown == null),
-                "tokensIn" to u["tokensIn"], "tokensOut" to u["tokensOut"], "toolCalls" to res.toolCalls, "steps" to n, "elapsedMs" to clock,
+                "tokensIn" to u["tokensIn"], "tokensOut" to u["tokensOut"], "toolCalls" to res.toolCalls, "steps" to n, "elapsedMs" to res.elapsedMs,
             ),
             "stepsRun" to n, "recordedSteps" to rec.size, "runState" to out.run["runState"], "category" to (out.run["terminalReason"] as? Map<*, *>)?.get("category"),
-            "beyondRecording" to beyondRecording, "sameAsRecorded" to same,
+            "beyondRecording" to false, "sameAsRecorded" to same,
             "recorded" to linkedMapOf("stoppedBecause" to recording["stoppedBecause"]),
         )
     }

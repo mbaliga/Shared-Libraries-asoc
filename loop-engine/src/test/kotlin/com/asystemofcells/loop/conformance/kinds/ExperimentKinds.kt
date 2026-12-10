@@ -94,9 +94,9 @@ object ExperimentKinds {
         val runObs = linkedMapOf("runState" to out.run["runState"], "steps" to (out.result?.steps?.size ?: 0), "totalCostMinor" to out.result?.totalCostMinor)
         val w = m(input["whatIf"])
         return try {
-            linkedMapOf("run" to runObs, "whatIf" to Replay.replayWhatIf(scope, input["definition"] as Map<*, *>, out.recording, w["budget"] as? Map<*, *>, (w["hardCap"] as? Number)?.toInt() ?: 24))
+            linkedMapOf("run" to runObs, "whatIf" to Replay.replayWhatIf(scope, input["definition"] as Map<*, *>, out.recording, w["budget"] as? Map<*, *>, (w["hardCap"] as? Number)?.toInt()))
         } catch (e: Exception) {
-            linkedMapOf("run" to runObs, "whatIf" to linkedMapOf("error" to (if (e is com.asystemofcells.loop.engine.Gateway.ReplayDivergenceError) "ReplayDivergenceError" else "Error"), "message" to e.message))
+            linkedMapOf("run" to runObs, "whatIf" to linkedMapOf("error" to (if (e is com.asystemofcells.loop.engine.TimelineReplay.WhatIfUnanswerableError) "WhatIfUnanswerableError" else if (e is com.asystemofcells.loop.engine.Gateway.ReplayDivergenceError) "ReplayDivergenceError" else "Error"), "message" to e.message))
         }
     }
 
@@ -113,6 +113,7 @@ object ExperimentKinds {
                 val (ranking, c) = Experiment.compareArms(l(m["arms"]).map { statsFrom(it as Map<*, *>) })
                 linkedMapOf("ranking" to ranking, "winner" to c["winner"], "clear" to c["clear"], "basis" to c["basis"], "reason" to c["reason"])
             }
+            "whatIfLive" -> WhatIfLive.op(m)
             "validateRecord" -> { val errors = Experiment.validateRecord(m["record"]); linkedMapOf("valid" to errors.isEmpty(), "errors" to errors.map { it.path }) }
             "whatIf", null, "run" -> runBlocking {
                 val scope = CoroutineScope(coroutineContext + SupervisorJob())

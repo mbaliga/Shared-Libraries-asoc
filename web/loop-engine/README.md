@@ -62,8 +62,8 @@ await replayRun(def, recording);                     // deterministic replay, no
 
 `npm test` runs the engine's unit tests and the shared conformance corpus (`test/conformance.test.js` over
 [`conformance/loops/`](../../conformance/loops/README.md)) with `node --test` (Node 22+ for the test script's glob; the
-engine itself runs on Node 20); at 2.0.0 that is 1091 tests, 694 of them the corpus (693 vectors plus the file check;
-692 pass and 1 is a known failure on js, `packageScan/fonebrew-inventory-path-traversal`, WP-05), with 4 skipped unless
+engine itself runs on Node 20); at 2.0.0 that is 1111 tests, 711 of them the corpus (710 vectors plus the file check;
+709 pass and 1 is a known failure on js, `packageScan/fonebrew-inventory-path-traversal`, WP-05), with 4 skipped unless
 `ALLOY_FORGE_LOOPS` points at an Alloy `forge/loops` checkout (Forge's built-ins are not copied here: owner decision D5,
 `test/forge-builtins.test.js`) and 1 unless `FONEBREW_CHECKOUT` points at an android-ide-core checkout
 (`test/codes-registry.test.js`). The owner decisions
@@ -313,30 +313,53 @@ gateway decision); `replayRun(def, recording)` reproduces the run without callin
 `ReplayDivergenceError` if the definition's digest changed or behaviour diverges. Behaviour includes usage (WP-15,
 analytics-13): `compareRuns` also reports each step's tokens, tool calls and money outcome (`unknown` and
 `not-measured` count as one class, since a replay re-reports an unmeasured step as unmeasured); durations are not
-compared. The recording also holds every
-attempt with how it ended (the error, a timeout, a cut-off by the wall clock or a cancel, whether it settled), the
-WAITING_USER decisions, the structured stop and the run options (hardCap, budget, visit caps), so a failed, timed-out,
-budget-stopped, policy-stopped or cancelled run replays to the same terminal state: recorded errors are re-raised and a
-stop that did not come from an executor is replayed where it happened, never re-derived from the live clock
-(runtime-12, R10/R19). Not replayed: a stop by a shared budget pool (`budgetPool`), which is not in the recording.
+compared.
 
-`replayWhatIf(def, recording, { budget })` answers "would this budget have stopped the run, and where?" without
-treating the budget stop as divergence. It replays through the driver with the what-if budget (a per-run override:
-`maxCostMinor`, `maxTokensTotal`, `maxSteps`, `maxWallMs`, ...) on a virtual clock advanced by each recorded step's
-`durationMs`, and returns `{ wouldStop, stopsEarlier, wouldStopAt, phase: 'before-step' | 'after-step', dimension,
-spendAtStop: { costMinor, currency, costKnown, tokensIn, tokensOut, toolCalls, steps, elapsedMs }, runState, category,
-beyondRecording, sameAsRecorded }`. A looser budget than the one that ended the recording reports `beyondRecording`
-(what would happen next is not in the recording). Spend counts every recorded attempt, failed and retried ones
-included. A `BOUNDED_SUBLOOP` step is recorded as one step with its whole child's spend, so the what-if cannot re-apply
-the child's budget carve: over a subloop step the answer is conservative (it can report more spend at the stop than the
-live run would have, never less, and never misses a stop the live run would make). What-if steps are matched to the
-recording by node and occurrence (the k-th completed step of a node is its k-th recorded step), not by index: a budget
-that cuts one fork branch (say a proposer that retried) while another branch's later step completes is answered, and
-`wouldStopAt` is then the recorded index of the last step that ran (after-step) or of the first recorded step that never
-completed (before-step). A step the recording never made, a decision out of order, or a failure raised by the replay
-itself still throws `ReplayDivergenceError`. A recording keeps a usage report that was rejected when the run was made
-(`usageInvalid`, `toolCallsInvalid`, whose messages name the rejected values), and replay re-reports it as rejected, so
-`replayRun` and `replayWhatIf` stop where the run stopped and on the same dimension.
+**Timeline replay (wave-2 fix 4).** A recording made by this engine has `version: 2` and carries the run's timeline on
+its own clock, relative to the run's start: every attempt, successful or failed, with its node, branch, start, when its
+executor returned or threw, when the runner aborted it (a timeout, the wall clock, a cancel, a sibling branch's stop)
+and when it settled, and every usage report it made with its time (tokens, tool calls, money, tier, and a rejected
+report as the rejection, `usageInvalid` / `toolCallsInvalid`); the run's check points (every hop, step receipt, retry
+re-check and authorize call), each WAITING_USER decision with when it was answered, a cancel with how far the run had
+got, the tier the host bound each node to, the pricing book, which host hooks ran (authorize, token counter) and the
+run options (hardCap, budget, visit caps, maxParallel, cancel grace). `replayRun` re-executes the run with the live
+engine itself on a `VirtualClock` (`clock.js`): executors play each recorded attempt back, its reports at their times
+and its end at its recorded end, so branch completion order, failed attempts' time, tool calls (a `TYPED_TOOL` node's
+own count included), timeouts and cuts are reproduced, and the run reaches the same terminal state, stop reason and
+dimension. In replay a timeout, a wall-clock cut, a cancel and a stop during a decision happen where the recording
+says. An older recording (no timeline) replays the earlier way: per node, the recorded stop replayed in place.
+Not replayed: a stop by a shared budget pool (`budgetPool`), which is not in the recording.
+
+`replayWhatIf(def, recording, { budget })` answers "would this budget have stopped the run, and where?" by running the
+same simulation under `budget` (a per-run override: `maxCostMinor`, `maxTokensTotal`, `maxToolCalls`, `maxSteps`,
+`maxWallMs`, `maxRounds`): the engine's own budget logic decides at the same check points (before each dispatch with
+the branch shares, after each step receipt, between retries, the wall deadline cutting an attempt in flight, failed
+attempts' time and spend included), so the answer is the live run's. It returns `{ wouldStop, stopsEarlier,
+wouldStopAt, phase: 'before-step' | 'after-step', dimension, reason, detail, spendAtStop: { costMinor, currency,
+costKnown, tokensIn, tokensOut, toolCalls, steps, elapsedMs }, stepsRun, recordedSteps, runState, category,
+beyondRecording, sameAsRecorded }`; `wouldStopAt` is the recorded index of the last step that completed (after-step) or
+of the first recorded step that never completed (before-step), steps being matched by node, branch and occurrence.
+`whatIfAnswer(recording, out)` gives the same answer for a live run, and `simulateWhatIf` returns the re-executed run
+too. When the run under the asked budget needs something the recording does not hold (an attempt it never made, an
+attempt it cut off running on past that cut, a decision or a gateway decision it never made), the answer is
+`beyondRecording: true` with `wouldStop: false` and `beyondAt`: the run would still be running then, and what happens
+next is not known. It is refused with `WhatIfUnanswerableError` (a `ReplayDivergenceError`, with `code`) when the
+answer depends on what the recording cannot tell: `RECORDING_TOO_OLD` ("recording too old for what-if": a recording
+without the timeline), `SUBLOOP_CARVE` (a `BOUNDED_SUBLOOP` child would run on a different budget carve than it did:
+over a subloop step the answer is exact only when the child's carve is unchanged, or larger for a child that did not
+stop on its budget), `CUT_UNKNOWN` (an attempt cut at another time than recorded, when the recording did not see it
+for as long as the engine's grace window needs, or a subloop child cut at another point). An attempt the what-if stops
+at another time than the recorded run did is assumed to run on as recorded (a stopped provider call is still billed),
+and the engine's grace window decides what is charged and whether it settled, so money is never under-counted. A
+changed definition, a step the recording never made or a decision out of order throws `ReplayDivergenceError`.
+Known limit: a real-clock recording has millisecond times, so events it places in the same millisecond (executors that
+return without waiting at all) replay in a fixed order (executor events before engine timers, then registration
+order), which can differ from the live run's order inside that millisecond; on a virtual clock, and for events a
+millisecond or more apart, replay and the what-if are exact.
+`test/differential/whatif-fuzz.mjs` is the proof: random definitions (sequences, forks of 2-4 branches, retries,
+timeouts, subloops, tool nodes, a refine loop) with scripted executors on a virtual clock, recorded live under a loose
+budget, then for every dimension and many tighter budgets `replayWhatIf` is compared with a live run under that budget
+(`test/w2fix4-timeline-replay.test.js` runs 40 cases; the JVM runs the same cases, `WhatIfFuzzTest.kt`).
 
 ## Experiments (WP-15, owner decision D8)
 

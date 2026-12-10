@@ -76,7 +76,7 @@ tasks.test {
     // DifferentialTest runs web/loop-engine (the JS reference) through node: a JS change re-runs it
     val jsEngine = rootProject.file("web/loop-engine")
     if (jsEngine.isDirectory) inputs.files(fileTree(jsEngine) { include("**/*.js", "**/*.mjs", "**/*.json") }).withPathSensitivity(PathSensitivity.RELATIVE)
-    for (k in listOf("LOOP_DIFF_SEEDS", "LOOP_DIFF_N", "LOOP_NODE", "LOOP_DIFF_REQUIRED")) System.getenv(k)?.let { inputs.property(k, it); environment(k, it) }
+    for (k in listOf("LOOP_DIFF_SEEDS", "LOOP_DIFF_N", "LOOP_NODE", "LOOP_DIFF_REQUIRED", "LOOP_WHATIF_SEEDS", "LOOP_WHATIF_N", "LOOP_WHATIF_VERBOSE")) System.getenv(k)?.let { inputs.property(k, it); environment(k, it) }
     // LOOP_CONFORMANCE_VERBOSE=1 prints why each xfail vector still fails
     System.getenv("LOOP_CONFORMANCE_VERBOSE")?.let { environment("LOOP_CONFORMANCE_VERBOSE", it) }
     testLogging {

@@ -11,7 +11,7 @@ package com.asystemofcells.loop.engine
 object Gateway {
 
     class GatewayEvaluationError(msg: String) : RuntimeException(msg)
-    class ReplayDivergenceError(msg: String) : RuntimeException(msg)
+    open class ReplayDivergenceError(msg: String) : RuntimeException(msg)
 
     val SUPPORTED_GATEWAY_TYPES = listOf("EXCLUSIVE", "PARALLEL", "INCLUSIVE")
     val FORK_GATEWAY_TYPES = listOf("PARALLEL", "INCLUSIVE")
@@ -203,6 +203,9 @@ object Gateway {
         }
 
         val exhausted: Boolean @Synchronized get() = queues.values.all { it.isEmpty() }
+
+        /** The recorded decisions left for a branch ("" or null: the top level). */
+        @Synchronized fun remaining(branch: String?): Int = queues[branch ?: ""]?.size ?: 0
 
         @Synchronized
         private fun next(ctx: Context): Recorded {

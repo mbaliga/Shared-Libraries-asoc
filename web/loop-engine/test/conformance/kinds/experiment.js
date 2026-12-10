@@ -17,6 +17,14 @@
 //   whatIf         a scripted run (corpus README "Scripted runs") plus { whatIf: { budget, hardCap? } }
 //                  -> { run: {runState, steps, totalCostMinor}, whatIf: replayWhatIf(...) } or { whatIf: { error } }
 //   validateRecord { record }                                       -> { valid, errors: [path] }
+//   whatIfLive     (wave-2 fix 4) a timeline case: { definition, children?, script, pricing, tiers?, options?, budgets,
+//                  looseBudget?, observeAnswers? } with executors scripted on a virtual clock (test/differential/whatif-fuzz.mjs: the
+//                  k-th call of a node plays script[node][k]: { dur, reports: [{ at, usage }], return | throw, hang? }).
+//                  Records a live run under looseBudget (default: the definition's own), replays it, and for each budget runs the case
+//                  live and asks replayWhatIf on the recording.
+//                  -> { replayExact, answers: [{ budget, agree, refused, beyond, whatIf (the answer, or { error, code }),
+//                       live (the live run's answer) }] }: agree = the what-if answer and its re-executed run equal the
+//                       live ones; with observeAnswers false only { budget, agree, refused, beyond } are reported
 import {
   runExperiment, experimentSchedule, wilsonInterval, meanInterval, experimentPercentile as percentile, compareArms, validateExperimentRecord,
   replayWhatIf, LoopRunDriver, PricingBook, loopRunSchema, validateJsonSchema,
@@ -85,6 +93,32 @@ async function runOp(input) {
   };
 }
 
+async function whatIfLiveOp(input) {
+  const { liveRun, fingerprint } = await import('../../differential/whatif-fuzz.mjs');
+  const { replayRun, simulateWhatIf, whatIfAnswer, WhatIfUnanswerableError } = await import('../../../index.js');
+  const c = { children: {}, tiers: {}, options: {}, ...input, pricing: input.pricing || { byModel: {}, fallback: { centsPer1kInput: 1, centsPer1kOutput: 3 }, currency: 'USD' } };
+  c.options = { hardCap: 60, maxParallel: null, cancelGraceMs: 25, ...c.options };
+  const json = (x) => JSON.parse(JSON.stringify(x));
+  const loose = await liveRun(c, input.looseBudget ?? null);
+  const recording = json(loose.out.recording);
+  let replayExact;
+  try { replayExact = JSON.stringify(json(fingerprint(await replayRun(c.definition, recording)))) === JSON.stringify(json(fingerprint(loose.out))); } catch { replayExact = false; }
+  const answers = [];
+  for (const budget of input.budgets || []) {
+    const live = await liveRun(c, budget);
+    const liveAnswer = json(whatIfAnswer(recording, live.out));
+    let wi = null; let err = null;
+    try { wi = await simulateWhatIf(c.definition, recording, { budget }); } catch (e) { err = e; }
+    const refused = !!err && err instanceof WhatIfUnanswerableError;
+    const beyond = !!wi?.answer.beyondRecording;
+    const agree = !err && !beyond && JSON.stringify(json(wi.answer)) === JSON.stringify(liveAnswer) && JSON.stringify(json(fingerprint(wi.out))) === JSON.stringify(json(fingerprint(live.out)));
+    const row = { budget, agree, refused, beyond };
+    if (input.observeAnswers !== false) { row.whatIf = err ? { error: err.name, code: err.code ?? null } : json(wi.answer); row.live = liveAnswer; }
+    answers.push(row);
+  }
+  return { replayExact, answers };
+}
+
 async function whatIfOp(input) {
   const o = input.options || {};
   const driver = new LoopRunDriver({ executors: scripted(input.executors) });
@@ -108,6 +142,7 @@ export async function run(input) {
       return { ranking, winner: comparison.winner, clear: comparison.clear, basis: comparison.basis, reason: comparison.reason };
     }
     case 'whatIf': return whatIfOp(input);
+    case 'whatIfLive': return whatIfLiveOp(input);
     case 'validateRecord': {
       const errors = validateExperimentRecord(input.record);
       return { valid: errors.length === 0, errors: errors.map((e) => e.path) };

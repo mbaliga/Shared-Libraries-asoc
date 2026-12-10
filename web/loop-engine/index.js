@@ -50,3 +50,5 @@ export { SUMMARY_SCHEMA_VERSION, RATIO_VERSION, BUCKETING_VERSION, SummaryError,
 export { loopRunSummarySchema, capabilityIdsRegistry } from './schemas.js'; // WP-16
 export { planRun as planToolRun, uncovered as uncoveredEgress, accepting as acceptToolPlan, preflightEgress, callTimeGaps as egressCallTimeGaps, egressNotice, toolIdOf, toolArgs, rawToolArgs, findTool, isToolNode, EGRESS_NOT_CONFIRMED, UNSUPPORTED_TOOL } from './egress.js'; // WP-17b
 export { SCHEMA_CODES, STAGE_PRESENTER_CODES, DESIGNER_CODES, LIBRARY_CODES, RUNTIME_CODES, V1_1_CODES, registryCodeOf } from './codes.js'; // w2fix-b: owner decision D4, the proposed v1.1 registry codes
+export { simulateWhatIf, whatIfAnswer, WhatIfUnanswerableError, isTimelineRecording, RECORDING_VERSION } from './replay.js'; // wave-2 fix 4: timeline replay
+export { VirtualClock, HALTED as CLOCK_HALTED, PRIO_EXEC, PRIO_ENGINE } from './clock.js'; // wave-2 fix 4
