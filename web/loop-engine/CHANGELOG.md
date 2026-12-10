@@ -80,8 +80,9 @@ attempt is aborted (abort, `reportUsage`, reject, all in one millisecond) was re
   `LOOP_TEST_TIMEOUT_MIN`), so a hang fails the build instead of blocking it. On the JVM an attempt abandoned by a
   finished run is cancelled (on JS it can still report, as `hook:late`).
 - **Known limits.** On a real clock, once a what-if has left the recorded timeline its own turns take no time, so where
-  they come against recorded events a millisecond or two later can differ from a live run (fail-safe, counted by the
-  fuzzer's `realtime` variant); replay, and a what-if on the recorded timeline, are exact. An executor event and the wall
+  they come against recorded events a millisecond or two later can differ from a live run (counted as drift by the fuzzer's
+  `realtime` variant; 9 of 9,294 real-time what-ifs in the final run reported a known cost below the live run's, so such
+  an answer is an estimate, not a bound); replay, and a what-if on the recorded timeline, are exact. An executor event and the wall
   deadline in the same millisecond: the executor event comes first. A call stopped where the recording did not stop it
   is an assumption (upper bound by default), and the fuzzer checks those answers are fail-safe, not equal.
 - **Proof.** `whatif-fuzz.mjs` has variants: `honour` (abort-honouring executors reporting partial usage, late reports),

@@ -384,7 +384,9 @@ is exact for such executors. `simulateWhatIf` also returns `runOnCuts` (calls ch
 recording cannot tell; a late report then counts) and `offTimeline`. Known limits: on a real clock, time passes inside
 the live run's turns; once a what-if has left the recorded timeline its own turns take no time, so where they come
 against recorded events a millisecond or two later can differ from a live run under that budget (the fuzzer's
-`realtime` variant counts these as drift and requires them to be fail-safe); replay itself, and a what-if that stays on
+`realtime` variant counts these as drift; they are fail-safe in almost all cases, but in about 1 in 1,000 what-ifs on
+the real clock the known cost came out below the live run's, so a real-clock what-if that left the recorded timeline is
+an estimate); replay itself, and a what-if that stays on
 the recorded timeline, are exact on both clocks. An executor event and the wall deadline in the same millisecond: the
 executor event comes first (as on a virtual clock), whatever the host's timers did.
 `test/differential/whatif-fuzz.mjs` is the proof: random definitions (sequences, forks of 2-4 branches, retries,
