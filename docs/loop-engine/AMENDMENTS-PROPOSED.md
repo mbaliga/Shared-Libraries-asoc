@@ -24,11 +24,14 @@ implemented and tested.
 | `amount` | number, minimum 0 | legacy: integer major units, or a decimal string; converted to minor units by the engine |
 | `currency` | ISO 4217 code | unchanged |
 
-- When both `amountMinor` and `amount` are present, `amountMinor` is the cap. Writers emit `amountMinor` only (the
-  designer's `setBudget` drops the other field when it writes one).
+- When `amountMinor` and `amount` are both present and disagree, the smaller cap is enforced and validation warns
+  LOOP-BUDGET-003. Money is never under-counted, so the looser figure is never the cap. Writers emit `amountMinor` only
+  (the designer's `setBudget` drops the other field when it writes one).
 - A bare fractional number (`0.05`) stays forbidden by canonicalization.v1 `numberPolicy` (LOOP-PKG-003). That is why
   money moves to integers rather than the number policy moving.
 - LOOP-BUDGET-001 counts the cost dimension as declared when `amountMinor` is an integer or `amount` is present.
+- **New rule LOOP-BUDGET-003** (WARNING, proposed in the v1.1 registry, A2): `budgets.cost` declares both `amountMinor`
+  and `amount`, and they disagree. The message names both figures and the enforced (smaller) cap.
 - Durations stay whole seconds (`wallClockSeconds`).
 
 **Fixture `fixtures/loops/loop-definition.v2/valid/01-minimal-linear-loop.json`.** `budgets.cost`
@@ -52,8 +55,8 @@ of `steps`, `wall`, `tokens`, `cost`, `toolCalls`, `rounds`; its string form is 
 (`cost unknown - cannot enforce the money budget`) is `cost` with `costUnknown: true`. Terminal categories are
 unchanged (`BUDGET_*_EXHAUSTED`; `rounds` maps to `BUDGET_STEPS_EXHAUSTED`).
 
-**Where.** `web/loop-engine/budget.js` (`STOP_REASON_ALIASES`, `parseStopReason`, `BUDGET_DIMENSIONS`), `designer.js`
-`setBudget`, `validate.js` LOOP-BUDGET-001, `summary.js`; Kotlin `Budget.kt`, `Validate.kt`. Vectors:
+**Where.** `web/loop-engine/budget.js` (`budgetCostOf`, `moneyBudgetConflict`, `STOP_REASON_ALIASES`, `parseStopReason`,
+`BUDGET_DIMENSIONS`), `designer.js` `setBudget`, `validate.js` LOOP-BUDGET-001 and LOOP-BUDGET-003, `summary.js`; Kotlin `Budget.kt`, `Validate.kt`. Vectors:
 `validate/wp02-fixture-valid-01`, `editScript/noop-fixture-01`, `editScript/set-budget-cost-minor-units`,
 `roundtrip/wp12-package-fonebrew-valid-01` (all flipped to pass with this amendment), `budget/*`.
 
@@ -71,9 +74,15 @@ every name an engine or app already emits is kept as the `alias` of a new number
 | `LOOP-STRUCT-NON-STRUCTURABLE` | `LOOP-STRUCT-001` | Fonebrew StagePresenter |
 | `DESIGNER-NOT-A-LOOP`, `-KIND-UNKNOWN`, `-KIND-SINGLE`, `-KIND-REQUIRED`, `-KIND-NEEDS`, `-KIND-PROMPT`, `-KIND-NODE-ID`, `-MAX-STEPS`, `-BUDGET-STEPS` | `LOOP-DESIGNER-001` .. `009` | designer.js |
 | `LIBRARY-NOT-EDITABLE`, `LIBRARY-INVALID`, `LIBRARY-NO-SUCH-LOOP`, `LIBRARY-NO-PROFILE` | `LOOP-LIBRARY-001` .. `004` | library.js |
+| - (emitted as the numbered code) | `LOOP-BUDGET-003` (WARNING): `amountMinor` and the legacy `amount` disagree; the smaller cap is enforced (A1) | validate.js, Validate.kt |
+| `LOOP-BUDGET-OVERRIDE` | `LOOP-BUDGET-004`: a per-run budget override is not a whole number | budget.js, Budget.kt |
+| `LOOP-MONEY` | `LOOP-BUDGET-005`: a money amount cannot be read (unknown currency, negative or fractional minor units, too large) | budget.js, Budget.kt (`MoneyError` default code) |
+| `LOOP-PRICING-RATE` | `LOOP-PRICING-001`: a pricing rate is negative or not a finite number | pricing.js, Pricing.kt |
+| `LOOP-USAGE-INVALID` | `LOOP-USAGE-001`: a step's usage report has a token count that is not a non-negative integer; the step's usage is not measured and the run fails closed on money and tokens | graph-runner.js, GraphRunner.kt |
 
-New namespaces: `LOOP-PARAMS`, `LOOP-STRUCT`, `LOOP-DESIGNER`, `LOOP-LIBRARY`. `web/loop-engine/codes.js` holds the
-alias tables; `test/codes-registry.test.js` ties them to the registry file and to the codes the sources emit (and to
+New namespaces: `LOOP-PARAMS`, `LOOP-STRUCT`, `LOOP-DESIGNER`, `LOOP-LIBRARY`, `LOOP-PRICING`, `LOOP-USAGE`. `web/loop-engine/codes.js` holds the
+alias tables; `test/codes-registry.test.js` ties them to the registry file and checks that every `LOOP-*` code and
+every named code that the JS and Kotlin sources emit is in the v1 registry or in this v1.1 proposal (and ties them to
 StagePresenter.kt when `FONEBREW_CHECKOUT` is set). The numbering is this programme's proposal; if Fonebrew ratifies
 other numbers, the registry and `codes.js` change together.
 

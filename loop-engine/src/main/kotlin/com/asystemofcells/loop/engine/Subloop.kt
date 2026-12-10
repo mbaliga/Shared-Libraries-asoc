@@ -132,8 +132,10 @@ object Subloop {
             val used = listOf("cloud", "on-device", "unknown").filter { (split[it]?.get("attempts") ?: 0) > 0 }
             if (used.size == 1 && used[0] != "unknown") u["tier"] = used[0]
         }
+        (result.usage["tokensUnknown"] as? String)?.let { u["usageInvalid"] = "subloop: $it" }
         if (result.costUnknown != null) u["costUnknown"] = "subloop cost unknown: ${result.costUnknown}"
-        else if (result.totalCostMinor > 0) {
+        else if (result.totalCostMinor <= 0) u["costKnownZero"] = true // the child's meter knows it spent nothing (never free by default)
+        else {
             if (result.currency != null) u["cost"] = linkedMapOf("amountMinor" to result.totalCostMinor, "currency" to result.currency, "microMinor" to result.totalCostMicro)
             else u["costUnknown"] = "subloop spent money with no currency"
         }

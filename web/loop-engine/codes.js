@@ -7,7 +7,8 @@
    - SCHEMA: the provisional schema-layer code of validate.js and Validate.kt (a JSON Schema failure, or a schema-level extra).
    - STAGE_PRESENTER_CODES: Fonebrew ui/loops/StagePresenter.kt validationSummary (android-ide-core a7e64b1).
    - DESIGNER_CODES: designer.js validateLoop's own findings (the host's step kinds and the designer's limits).
-   - LIBRARY_CODES: library.js LibraryError codes (LOOP-ID-002 is already a v1 registry code and is not listed). */
+   - LIBRARY_CODES: library.js LibraryError codes (LOOP-ID-002 is already a v1 registry code and is not listed).
+   - RUNTIME_CODES: the money and usage error names of budget.js, pricing.js and graph-runner.js. */
 
 export const SCHEMA_CODES = Object.freeze({ SCHEMA: 'LOOP-SCHEMA-003' });
 export const STAGE_PRESENTER_CODES = Object.freeze({
@@ -34,8 +35,16 @@ export const LIBRARY_CODES = Object.freeze({
   'LIBRARY-NO-SUCH-LOOP': 'LOOP-LIBRARY-003',
   'LIBRARY-NO-PROFILE': 'LOOP-LIBRARY-004',
 });
+/** Run-time money and usage errors (owner decision D2): MoneyError codes of budget.js / pricing.js and the usage-report hook error of
+ *  graph-runner.js (and their Kotlin ports). LOOP-BUDGET-003 is emitted as its numbered code and needs no alias. */
+export const RUNTIME_CODES = Object.freeze({
+  'LOOP-BUDGET-OVERRIDE': 'LOOP-BUDGET-004',
+  'LOOP-MONEY': 'LOOP-BUDGET-005',
+  'LOOP-PRICING-RATE': 'LOOP-PRICING-001',
+  'LOOP-USAGE-INVALID': 'LOOP-USAGE-001',
+});
 /** Every alias -> numbered code of the proposed v1.1 registry outside LOOP-COMPAT (compat.js COMPAT_CODES has those). */
-export const V1_1_CODES = Object.freeze({ ...SCHEMA_CODES, ...STAGE_PRESENTER_CODES, ...DESIGNER_CODES, ...LIBRARY_CODES });
+export const V1_1_CODES = Object.freeze({ ...SCHEMA_CODES, ...STAGE_PRESENTER_CODES, ...DESIGNER_CODES, ...LIBRARY_CODES, ...RUNTIME_CODES });
 /** The numbered registry code for an emitted name (an already-numbered code is returned as it is; unknown: null). */
 export function registryCodeOf(code) {
   if (typeof code !== 'string') return null;

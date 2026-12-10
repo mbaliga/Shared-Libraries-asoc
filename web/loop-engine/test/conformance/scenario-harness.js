@@ -40,6 +40,7 @@
      (the runner's total equals the ledger's measured sum: checked for every scripted vector by the kind handlers);
      usageOvershoot (LoopRun.usage.overshoot / GraphRunResult.usage.overshoot: how far the run went past a limit),
      usageTokens (the usage meter's tokensIn + tokensOut over every attempt, or null), usageRounds;
+     usageTokensUnknown (a usage report was rejected, LOOP-USAGE-INVALID), hookErrorCodes (codes of GraphRunResult.hookErrors);
      with input.observeLedger, ledger: the rows (model, provider, tier, inputTokens, outputTokens, estCostMinor,
      measuredCostMinor, costSource, status). */
 
@@ -166,6 +167,7 @@ export async function runScenario(input) {
     detail: run?.terminalReason?.detail ?? null, totalCostMinor: result?.totalCostMinor ?? null, currency: result?.currency ?? null,
     costUnknown: result?.costUnknown ?? null, usageCost: run?.usage?.cost ?? null,
     usageOvershoot: run?.usage?.overshoot ?? null, usageTokens: usageTokens(result?.usage), usageRounds: run?.usage?.rounds ?? null,
+    usageTokensUnknown: result ? result.usage?.tokensUnknown != null : null, hookErrorCodes: result ? (result.hookErrors || []).map((e) => e.code).filter(Boolean) : null,
   };
   if (result) {
     const lv = ledgerView(result);
@@ -244,6 +246,7 @@ async function runRunner(input, executors, counters, o, markCancel) {
     detail: res?.stop?.detail ?? null, totalCostMinor: res?.totalCostMinor ?? null, totalCost: res?.totalCost ?? null, currency: res?.currency ?? null,
     costUnknown: res?.costUnknown ?? null, usageCost: res?.usage?.cost ?? null,
     usageOvershoot: res?.usage?.overshoot ?? null, usageTokens: usageTokens(res?.usage), usageRounds: res?.usage?.rounds ?? null,
+    usageTokensUnknown: res ? res.usage?.tokensUnknown != null : null, hookErrorCodes: res ? (res.hookErrors || []).map((e) => e.code).filter(Boolean) : null,
   };
   if (res) {
     const lv = ledgerView(res);

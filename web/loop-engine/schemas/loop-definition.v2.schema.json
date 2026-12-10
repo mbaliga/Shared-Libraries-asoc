@@ -343,7 +343,7 @@
       "type": "object",
       "required": ["currency"],
       "anyOf": [{ "required": ["amountMinor"] }, { "required": ["amount"] }],
-      "$comment": "AMENDED here per owner decision D2 (approved 2026-12-09), PROPOSED for Fonebrew ratification in docs/loop-engine/AMENDMENTS-PROPOSED.md: money is the integer amountMinor in the currency's ISO 4217 minor units; the legacy amount (integer major units, or a decimal string) is still read and converted, and amountMinor wins when both are present. Upstream at a7e64b1 still requires amount.",
+      "$comment": "AMENDED here per owner decision D2 (approved 2026-12-09), PROPOSED for Fonebrew ratification in docs/loop-engine/AMENDMENTS-PROPOSED.md: money is the integer amountMinor in the currency's ISO 4217 minor units; the legacy amount (integer major units, or a decimal string) is still read and converted; when amountMinor and amount are both present and disagree, the smaller cap is enforced and validation warns LOOP-BUDGET-003. Upstream at a7e64b1 still requires amount.",
       "properties": {
         "amountMinor": { "type": "integer", "minimum": 0, "description": "Owner decision D2: the cap in the currency's minor units (cents for USD, yen for JPY)." },
         "amount": { "type": ["number", "string"], "minimum": 0, "description": "Legacy (pre-D2): integer major units, or a decimal string; converted to minor units by the engine." },

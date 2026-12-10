@@ -27,7 +27,7 @@ object BudgetKinds {
             "stopReason" -> mapOf("stop" to Budget.parseStopReason(m["reason"]))
             "price" -> moneyErr {
                 val u = m["usage"] as Map<*, *>?
-                Pricing.priceStep(m["isCloud"] == true, long(u?.get("tokensIn")), long(u?.get("tokensOut")), m["tokenizerId"] as String?, Pricing.PricingBook.fromJson(m["book"] as Map<*, *>?)).toJson()
+                Pricing.priceStepRaw(m["isCloud"] == true, u?.get("tokensIn"), u?.get("tokensOut"), m["tokenizerId"] as String?, Pricing.PricingBook.fromJson(m["book"] as Map<*, *>?)).toJson()
             }
             "resolveCost" -> moneyErr { Pricing.resolveCost(m["usage"] as Map<*, *>?, m["category"] as String?, m["declaredTier"], Pricing.PricingBook.fromJson(m["book"] as Map<*, *>?), m["currency"] as String?).toJson() }
             else -> scripted(m)

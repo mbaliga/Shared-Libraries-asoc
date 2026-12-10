@@ -12,7 +12,7 @@
    The PricingBook's fallback rate is a labelled placeholder, never a quote: the budget never uses it, and the ledger
    flags it (costSource 'placeholder') and never sums it as measured. */
 
-import { isMoney, currencyExponent, normalizeTier, microToMinor, costMicroOf, toMicroMinor, MoneyError } from './budget.js';
+import { isMoney, currencyExponent, normalizeTier, microToMinor, costMicroOf, toMicroMinor, MoneyError, tokenCountIssue } from './budget.js';
 
 export const ON_DEVICE_PRICING = Object.freeze({ centsPer1kInput: 0, centsPer1kOutput: 0 });
 export const CONSERVATIVE_DEFAULT_PRICING = Object.freeze({ centsPer1kInput: 1, centsPer1kOutput: 3 });
@@ -85,6 +85,8 @@ export function pricingKeys(u) {
 /** Kotlin StepPricing.price: never a guess. `isCloud` is the executing engine's own tier, never inferred from tokens. */
 export function priceStep({ isCloud, tokensIn = null, tokensOut = null, tokenizerId = null, book = null }) {
   if (!isCloud) return { state: 'free', reason: 'on-device' };
+  // token counts are non-negative integers; anything else is never coerced ("10") or truncated (LOOP-USAGE-INVALID)
+  for (const [k, v] of [['tokensIn', tokensIn], ['tokensOut', tokensOut]]) { const issue = tokenCountIssue(v); if (issue) return { state: 'not-measured', reason: `usage report rejected: ${k} is ${issue}` }; }
   const total = (tokensIn ?? 0) + (tokensOut ?? 0);
   if (tokensIn == null && tokensOut == null) return { state: 'unknown', reason: 'the provider reported no usage' };
   if (total <= 0) return { state: 'unknown', reason: 'the provider reported no usage' };
@@ -111,6 +113,9 @@ export function priceStep({ isCloud, tokensIn = null, tokensOut = null, tokenize
  */
 export function resolveCost({ u = null, category = null, declaredTier = null, book = null, currency = null, dispatched = true }) {
   const tier = normalizeTier(u?.tier) ?? normalizeTier(declaredTier);
+  // a rejected usage report (a token count that is not a non-negative integer, LOOP-USAGE-INVALID): nothing it says is
+  // measured, so the attempt's money is not measured either, whatever tier or cost it claimed (fail closed)
+  if (u && typeof u.usageInvalid === 'string' && u.usageInvalid) return { tier, cost: { state: 'not-measured', reason: `usage report rejected: ${u.usageInvalid}` } };
   // WP-14: a subloop step whose child run could not measure its money reports why; it is unknown, never free
   if (u && typeof u.costUnknown === 'string' && u.costUnknown) return { tier, cost: { state: 'unknown', reason: u.costUnknown } };
   if (u && u.cost != null) {
@@ -126,7 +131,14 @@ export function resolveCost({ u = null, category = null, declaredTier = null, bo
     return { tier, cost: { state: 'unknown', reason: 'unreadable cost (expected { amountMinor, currency })' } };
   }
   if (tier === 'on-device') return { tier, cost: { state: 'free', reason: 'on-device' } };
-  if (!u && category === 'BOUNDED_SUBLOOP' && dispatched !== false) return { tier, cost: { state: 'not-measured', reason: 'the subloop reported no usage (its child run may have spent)' } };
+  // a subloop (host-run or engine-run) bills whatever its child spent: it is free only when it says its child spent
+  // nothing (costKnownZero, from subloop.js childUsage; the child's tokens are not priced again) or ran on-device; tokens
+  // without a cost or a tier are not a known zero (verify:money wave-2 minor 1), and nothing reported is not either (review MAJOR 2)
+  if (category === 'BOUNDED_SUBLOOP' && u?.costKnownZero === true) return { tier, cost: { state: 'free', reason: 'the subloop\'s child run spent no money' } };
+  if (category === 'BOUNDED_SUBLOOP' && tier !== 'cloud') {
+    if (u) return { tier, cost: { state: 'not-measured', reason: 'the subloop reported usage without a cost or a tier (its child run may have spent)' } };
+    if (dispatched !== false) return { tier, cost: { state: 'not-measured', reason: 'the subloop reported no usage (its child run may have spent)' } };
+  }
   if (category !== 'MODEL_INFERENCE' && tier !== 'cloud') return { tier, cost: { state: 'free', reason: `${category || 'node'} reports no spend` } };
   if (!u) return { tier, cost: { state: 'not-measured', reason: 'money was not measured for this step' } };
   if (u.measured === false || (u.measured == null && u.estimated === true)) return { tier, cost: { state: 'unknown', reason: 'usage is an estimate, not provider-reported' } };

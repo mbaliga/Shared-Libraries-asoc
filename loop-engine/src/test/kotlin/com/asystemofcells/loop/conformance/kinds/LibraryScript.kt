@@ -2,6 +2,7 @@ package com.asystemofcells.loop.conformance.kinds
 
 import com.asystemofcells.loop.engine.Compat
 import com.asystemofcells.loop.engine.Js
+import com.asystemofcells.loop.engine.Library
 import com.asystemofcells.loop.engine.Lineage
 import com.asystemofcells.loop.engine.LoopLibrary
 
@@ -15,7 +16,18 @@ object LibraryScript {
         val builtins = (input["builtins"] as? List<*>).orEmpty().map { it as Map<String, Any?> }
         val profile = input["profile"]?.let { Compat.profileFromServers(it) }
         val principal = input["principal"] as? String ?: "user:local"
-        fun make(): LoopLibrary { var t = 1767225600000L; return LoopLibrary(LoopLibrary.MemoryStorage(), builtins, profile, principal = principal, now = { t += 1000; t }) }
+        // input.stored (optional): library entries already in storage (key 'loops.v2') before the first library opens
+        val stored = (input["stored"] as? List<*>)?.map { e0 ->
+            val e = e0 as Map<*, *>
+            linkedMapOf<Any?, Any?>("v" to 2L, "entryId" to "entry_" + Js.toStringValue((e["def"] as Map<*, *>)["loopId"]), "lineage" to null, "contributions" to emptyList<Any?>(), "createdAt" to 0L, "updatedAt" to 0L).apply { putAll(e) }
+        }
+        var first = true
+        fun make(): LoopLibrary {
+            var t = 1767225600000L
+            val storage = LoopLibrary.MemoryStorage()
+            if (first) { first = false; if (stored != null) storage.set("loops.v2", Js.stringify(stored)) }
+            return LoopLibrary(storage, builtins, profile, principal = principal, now = { t += 1000; t })
+        }
         val lib = make()
         val alias = HashMap<String, Any?>()
         fun id(x: Any?): Any? = if (x is String && x.startsWith("$")) alias[x.substring(1)] else x
@@ -62,6 +74,27 @@ object LibraryScript {
                         "semanticDigestsEqual" to mine.all { x -> val d = x["def"] as Map<*, *>; val y = other.entry(d["loopId"], d["semanticVersion"]); y != null && (y["identity"] as Map<*, *>)["semanticDigest"] == (x["identity"] as Map<*, *>)["semanticDigest"] },
                         "definitionsEqual" to mine.all { x -> val d = x["def"] as Map<*, *>; Js.stringify(other.get(d["loopId"], d["semanticVersion"])) == Js.stringify(d) },
                     ))
+                }
+                "remove" -> out.add(err { lib.remove(id(s["loopId"]), s["version"]); mapOf("removed" to true) })
+                "get" -> {
+                    val d = lib.get(id(s["loopId"]), s["version"])
+                    out.add(if (d == null) mapOf("missing" to true) else linkedMapOf("version" to d["semanticVersion"], "objective" to d["objective"], "builtin" to lib.isBuiltin(id(s["loopId"]))))
+                }
+                "mutateReturned" -> {
+                    val before = Js.stringify(lib.get(id(s["loopId"])))
+                    fun mutate(d: Any?) { try { (d as MutableMap<Any?, Any?>)["objective"] = "MUTATED"; (d["nodes"] as MutableList<Any?>).clear() } catch (_: Exception) { /* an unmodifiable copy is fine too */ } }
+                    mutate(lib.get(id(s["loopId"])))
+                    for (r in lib.list()) if (Js.strictEquals((r["def"] as Map<*, *>)["loopId"], id(s["loopId"]))) mutate(r["def"])
+                    out.add(mapOf("unchanged" to (Js.stringify(lib.get(id(s["loopId"]))) == before)))
+                }
+                "installEdited" -> {
+                    val p = lib.previewImport(Js.stringify(s["file"]))
+                    val set = s["set"] as Map<*, *>
+                    for (c in p.candidates) (c.def as MutableMap<Any?, Any?>).putAll(set)
+                    for (d in p.loops) if (d is MutableMap<*, *>) (d as MutableMap<Any?, Any?>).putAll(set)
+                    val (inst, rej) = lib.install(p.candidates)
+                    out.add(linkedMapOf("loops" to inst.map(::tag), "rejected" to rej.map { linkedMapOf("stage" to it.stage, "code" to it.code) },
+                        "storedDigestIsOwn" to inst.all { d -> val e = lib.entry(d["loopId"], d["semanticVersion"]); e != null && (e["identity"] as Map<*, *>)["semanticDigest"] == Library.releaseIdentity(e["def"] as Map<*, *>).semanticDigest }))
                 }
                 else -> throw IllegalArgumentException("roundtrip library: unknown step \"${s["do"]}\"")
             }

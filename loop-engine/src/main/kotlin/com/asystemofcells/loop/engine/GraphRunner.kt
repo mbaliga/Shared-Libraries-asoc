@@ -63,10 +63,22 @@ class GraphRunner(
         /** Accumulates reportUsage calls of one attempt (graph-runner.js mergeUsage). */
         fun mergeUsage(acc: Map<String, Any?>?, u: Map<String, Any?>): MutableMap<String, Any?> {
             val out = LinkedHashMap<String, Any?>(acc ?: emptyMap())
-            for (k in listOf("tokensIn", "tokensOut", "toolCalls")) {
+            // token counts must be non-negative integers (graph-runner.js mergeUsage): a fractional, negative, string or non-finite
+            // count is rejected (LOOP-USAGE-INVALID), never added, truncated or dropped silently; the attempt is then not measured
+            val bad = ArrayList<String>()
+            for (k in listOf("tokensIn", "tokensOut")) {
                 val v = u[k]
-                if (v is Number && !v.toDouble().isNaN() && !v.toDouble().isInfinite()) out[k] = ((out[k] as? Number)?.toLong() ?: 0L) + v.toLong()
+                val issue = Budget.tokenCountIssue(v)
+                if (issue != null) bad.add("$k ${if (v is String) Js.stringify(v) else Js.toStringValue(v)} is $issue")
+                else if (v is Number) out[k] = ((out[k] as? Number)?.toLong() ?: 0L) + v.toLong()
             }
+            (u["usageInvalid"] as? String)?.takeIf { it.isNotEmpty() }?.let { bad.add(it) }
+            if (bad.isNotEmpty()) out["usageInvalid"] = (listOfNotNull(out["usageInvalid"] as? String) + bad).joinToString("; ")
+            run {
+                val v = u["toolCalls"]
+                if (v is Number && !v.toDouble().isNaN() && !v.toDouble().isInfinite()) out["toolCalls"] = ((out["toolCalls"] as? Number)?.toLong() ?: 0L) + v.toLong()
+            }
+            if (u["costKnownZero"] == true && out["costKnownZero"] != false) out["costKnownZero"] = true
             if (u["tier"] != null) out["tier"] = if (out["tier"] == null || out["tier"] == u["tier"]) u["tier"] else "mixed"
             for (k in listOf("provider", "model", "pricingKey")) if (u[k] != null && out[k] == null) out[k] = u[k]
             if (u["measured"] != null) out["measured"] = if (out["measured"] == false) false else Js.truthy(u["measured"])
@@ -233,7 +245,7 @@ class GraphRunner(
         val cancelled: Boolean = false, val settled: Boolean = true, val wall: Boolean = false, val timedOut: Boolean = false, val message: String? = null,
         val error: Throwable? = null, val notDispatched: Boolean = false, val budget: UsageMeter.Exhausted? = null,
     )
-    private class Buf { var u: MutableMap<String, Any?>? = null; var charged = false; var charge: UsageMeter.Charge? = null; var subloop: Map<String, Any?>? = null }
+    private class Buf { var u: MutableMap<String, Any?>? = null; var charged = false; var charge: UsageMeter.Charge? = null; var subloop: Map<String, Any?>? = null; var usageErrorRecorded = false }
 
     private fun stop(kind: String, reason: String, vararg extra: Pair<String, Any?>): MutableMap<String, Any?> =
         LinkedHashMap<String, Any?>().apply { put("kind", kind); put("reason", reason); for ((k, v) in extra) if (v != null) put(k, v) }
@@ -338,8 +350,17 @@ class GraphRunner(
         fun chargeAttempt(node: Map<*, *>, buf: Buf, rec: Attempt?, extraTokens: Map<String, Any?>? = null, isLate: Boolean = false, tok: Token? = null): UsageMeter.Charge {
             val u: MutableMap<String, Any?>? = buf.u?.let { LinkedHashMap(it) } ?: if (extraTokens != null) LinkedHashMap() else null
             if (extraTokens != null) {
-                u!!["tokensIn"] = extraTokens["tokensIn"]; u["tokensOut"] = extraTokens["tokensOut"]
+                // the host's token counter is a usage report too: its counts go through the same check
+                val mm = mergeUsage(null, linkedMapOf("tokensIn" to extraTokens["tokensIn"], "tokensOut" to extraTokens["tokensOut"]))
+                u!!["tokensIn"] = mm["tokensIn"]; u["tokensOut"] = mm["tokensOut"]
+                (mm["usageInvalid"] as? String)?.let { bad -> u["usageInvalid"] = listOfNotNull(u["usageInvalid"] as? String, bad).joinToString("; ") }
                 if (u["measured"] == null && extraTokens["estimated"] != null) u["measured"] = !Js.truthy(extraTokens["estimated"])
+            }
+            val invalid = u?.get("usageInvalid") as? String
+            if (invalid != null && !buf.usageErrorRecorded) {
+                buf.usageErrorRecorded = true
+                val err = linkedMapOf<String, Any?>("hook" to "reportUsage", "nodeId" to node["nodeId"], "code" to Budget.USAGE_INVALID_CODE, "registryCode" to "LOOP-USAGE-001", "message" to "usage report rejected: $invalid")
+                hookErrors.add(err); safeEmit("hook:error", err)
             }
             val r = Pricing.resolveCost(u, node["category"] as String?, declaredTier(node), book, limits.currency, rec?.dispatched ?: true)
             if (r.deprecated && !deprecationWarned) {
@@ -351,7 +372,7 @@ class GraphRunner(
                 node["nodeId"] as String, rec?.attemptNumber, node["category"] as String?, (u?.get("tokensIn") as? Number)?.toLong(), (u?.get("tokensOut") as? Number)?.toLong(),
                 (u?.get("toolCalls") as? Number)?.toLong() ?: (if (node["category"] == "TYPED_TOOL" && dispatched && !isLate) 1L else 0L),
                 r.tier, u?.get("provider"), u?.get("model") ?: (node["config"] as? Map<*, *>)?.get("model"), (u?.get("hosts") as? List<*>)?.map { Js.toStringValue(it) } ?: emptyList(),
-                r.cost, rec?.outcome, null, isLate, tok?.key?.ifEmpty { null },
+                r.cost, rec?.outcome, null, isLate, tok?.key?.ifEmpty { null }, invalid,
             )
             if (!isLate) meter.attempts++
             meter.charge(c)
@@ -585,11 +606,12 @@ class GraphRunner(
                             return@walkFn stop("failure", "token counter failed at '$nodeId': ${e.message}", "nodeId" to nodeId, "state" to "FAILED_SAFE", "message" to (e.message ?: ""), "hook" to "tokenCounter")
                         }
                         if (tk != null) {
-                            tIn = (tk["inputTokens"] as? Number)?.toLong(); tOut = (tk["outputTokens"] as? Number)?.toLong(); est = tk["estimated"]
-                            counted = linkedMapOf("tokensIn" to tIn, "tokensOut" to tOut, "estimated" to tk["estimated"])
+                            est = tk["estimated"]
+                            counted = linkedMapOf("tokensIn" to tk["inputTokens"], "tokensOut" to tk["outputTokens"], "estimated" to tk["estimated"])
                         }
                     }
                     val charge = chargeAttempt(node, run.buf, run.rec, counted, false, tok)
+                    if (counted != null) { tIn = charge.tokensIn; tOut = charge.tokensOut } // only the counts that passed the check
                     charge.stepIndex = if (tok.isRoot) steps.size else null
                     val c = charge.cost
                     val step = linkedMapOf<String, Any?>(

@@ -15,7 +15,7 @@ import { makeScope, textOf } from './conditions.js';
 import { conditionGatewayPolicy, chooseAllWith, isForkGateway, gatewayTypeOf, branchKey, RecordingGatewayPolicy, ReplayGatewayPolicy } from './gateway.js';
 import { SubloopError, SubloopFailedError, isSubloopNode, subloopRefOf, depthLimitFor, resolveChild, checkChild, childBudget, childInput, childOutput, childTerminalState, mapChildState, childUsage } from './subloop.js';
 import { MAX_GRACE_SECONDS } from './validate.js';
-import { effectiveLimits, UsageMeter, BUDGET_DIMENSIONS as BUDGET_DIMS, toMajor, stopReasonFor, costMicroOf, microToMinor, MICRO_PER_MINOR } from './budget.js';
+import { effectiveLimits, UsageMeter, BUDGET_DIMENSIONS as BUDGET_DIMS, toMajor, stopReasonFor, costMicroOf, microToMinor, MICRO_PER_MINOR, tokenCountIssue, USAGE_INVALID_CODE } from './budget.js';
 import { resolveCost } from './pricing.js';
 
 /** An executor throws these to steer the terminal state of the run (§9). */
@@ -133,7 +133,18 @@ const backEdges_ = backEdgesOf;
 export function mergeUsage(acc, u) {
   const out = acc ? { ...acc } : {};
   const add = (k) => { if (u[k] != null && Number.isFinite(u[k])) out[k] = (out[k] ?? 0) + u[k]; };
-  add('tokensIn'); add('tokensOut'); add('toolCalls');
+  // token counts must be non-negative integers: a fractional, negative, string or non-finite count is rejected
+  // (LOOP-USAGE-INVALID), never added, truncated or dropped silently; the attempt's usage is then not measured
+  const bad = [];
+  for (const k of ['tokensIn', 'tokensOut']) {
+    const issue = tokenCountIssue(u[k]);
+    if (issue) bad.push(`${k} ${typeof u[k] === 'string' ? JSON.stringify(u[k]) : String(u[k])} is ${issue}`);
+    else add(k);
+  }
+  if (typeof u.usageInvalid === 'string' && u.usageInvalid) bad.push(u.usageInvalid); // a subloop's child had a rejected report
+  if (bad.length) out.usageInvalid = [...(out.usageInvalid ? [out.usageInvalid] : []), ...bad].join('; ');
+  add('toolCalls');
+  if (u.costKnownZero === true && out.costKnownZero !== false) out.costKnownZero = true;
   if (u.tier != null) out.tier = out.tier == null || out.tier === u.tier ? u.tier : 'mixed';
   for (const k of ['provider', 'model', 'pricingKey']) if (u[k] != null && out[k] == null) out[k] = u[k];
   if (u.measured != null) out.measured = out.measured === false ? false : !!u.measured;
@@ -405,8 +416,19 @@ export class GraphRunner {
 
     /** Charges one attempt's reported usage (whatever its outcome) to the run, once; later reports are charged as they come. */
     const chargeAttempt = (node, buf, rec, extraTokens = null, late = false, tok = null) => {
-      const u = buf.u ? { ...buf.u } : (extraTokens ? {} : null);
-      if (extraTokens) { u.tokensIn = extraTokens.tokensIn; u.tokensOut = extraTokens.tokensOut; if (u.measured == null && extraTokens.estimated != null) u.measured = !extraTokens.estimated; }
+      let u = buf.u ? { ...buf.u } : (extraTokens ? {} : null);
+      if (extraTokens) {
+        // the host's token counter is a usage report too: its counts go through the same check
+        const m = mergeUsage(null, { tokensIn: extraTokens.tokensIn, tokensOut: extraTokens.tokensOut });
+        u.tokensIn = m.tokensIn; u.tokensOut = m.tokensOut;
+        if (m.usageInvalid) u.usageInvalid = [u.usageInvalid, m.usageInvalid].filter(Boolean).join('; ');
+        if (u.measured == null && extraTokens.estimated != null) u.measured = !extraTokens.estimated;
+      }
+      if (u?.usageInvalid && !buf.usageErrorRecorded) {
+        buf.usageErrorRecorded = true;
+        const err = { hook: 'reportUsage', nodeId: node.nodeId, code: USAGE_INVALID_CODE, registryCode: 'LOOP-USAGE-001', message: `usage report rejected: ${u.usageInvalid}` };
+        hookErrors.push(err); safeEmit('hook:error', err);
+      }
       const dispatched = rec ? rec.dispatched !== false : true;
       const r = resolveCost({ u, category: node.category, declaredTier: declaredTier(node), book, currency: limits.currency, dispatched });
       if (r.deprecated && !deprecationWarned) {
@@ -419,6 +441,7 @@ export class GraphRunner {
         toolCalls: u?.toolCalls ?? (node.category === 'TYPED_TOOL' && dispatched && !late ? 1 : 0),
         tier: r.tier, provider: u?.provider ?? null, model: u?.model ?? node.config?.model ?? null, hosts: Array.isArray(u?.hosts) ? [...u.hosts] : [],
         cost: r.cost, outcome: rec?.outcome ?? null, stepIndex: null, ...(late ? { late: true } : {}), ...(tok?.key ? { branch: tok.key } : {}),
+        ...(u?.usageInvalid ? { usageInvalid: u.usageInvalid } : {}),
       };
       if (!late) meter.attempts++;
       meter.charge(charge);
@@ -690,6 +713,7 @@ export class GraphRunner {
             if (tk) { tIn = tk.inputTokens; tOut = tk.outputTokens; est = tk.estimated; counted = { tokensIn: tIn, tokensOut: tOut, estimated: tk.estimated }; }
           }
           const charge = chargeAttempt(node, run.buf, run.rec, counted, false, tok);
+          if (counted) { tIn = charge.tokensIn ?? null; tOut = charge.tokensOut ?? null; } // only the counts that passed the check
           charge.stepIndex = tok.isRoot ? steps.length : null;
           const c = charge.cost;
 

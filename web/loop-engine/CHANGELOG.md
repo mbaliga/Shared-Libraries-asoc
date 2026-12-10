@@ -33,6 +33,36 @@ and fix B's check now refuses only a negative, non-finite or non-number rate. Fi
 the priced result; their notes say so). Both were added in this same release, so
 no released vector's `expected` changed for this.
 
+### Wave-2 fix 2: contract text, JVM library, usage inputs
+
+Folded into the unreleased 2.0.0 (corpus 3.0.0): no existing vector's `expected` changed; vectors were added and four
+JVM statuses flipped from `xfail` to `pass`.
+
+- **D2 contract text (verify:io MAJOR).** `docs/loop-engine/AMENDMENTS-PROPOSED.md` A1 and the BudgetCost `$comment`
+  (schema file and `schemas.js`) said `amountMinor` wins over a conflicting legacy `amount`; the engine enforces the
+  smaller cap. The text now states the enforced rule (the smaller cap is enforced and validation warns
+  LOOP-BUDGET-003), and a test reads A1, the schema comment and the engine together.
+- **Registry (D4).** The proposed v1.1 registry gains `LOOP-BUDGET-003` (no alias), `LOOP-BUDGET-004`
+  (`LOOP-BUDGET-OVERRIDE`), `LOOP-BUDGET-005` (`LOOP-MONEY`), `LOOP-PRICING-001` (`LOOP-PRICING-RATE`) and
+  `LOOP-USAGE-001` (`LOOP-USAGE-INVALID`); A2 lists them; `codes.js` exports `RUNTIME_CODES`. `test/codes-registry.test.js`
+  now checks every `LOOP-*` and named code the JS and Kotlin sources emit against the v1 and proposed v1.1 registries.
+- **Kotlin `LoopLibrary`.** Same built-in protection and copy semantics as `library.js`: an import of a built-in id is
+  refused (LOOP-ID-002), a built-in id never resolves to another row, `remove()` deletes stored rows that share a
+  built-in id, `get()`/`list()` return copies, `install()` re-scans, re-validates and re-identifies each candidate. The
+  4 `roundtrip/w2fix-library-*` vectors pass on the JVM.
+- **Usage inputs (verify:parity minors 1 and 2).** Token counts must be non-negative integers on both surfaces. A
+  fractional, negative, string or non-finite report is rejected (`LOOP-USAGE-INVALID`): the attempt's usage is
+  `not-measured`, the run fails closed on money and tokens (`usage.tokensUnknown`; a token cap stops with
+  "token count unknown"), and `hookErrors` records it. `priceStep` never coerces or truncates a count. New exports in
+  `budget.js`: `tokenCountIssue`, `USAGE_INVALID_CODE`, `UNKNOWN_TOKENS_STOP_REASON`; Kotlin `Budget.tokenCountIssue`,
+  `Pricing.priceStepRaw`.
+- **Subloops (verify:money minor 1).** A `BOUNDED_SUBLOOP` attempt (host-run or engine-run) that reports tokens without a
+  cost or a tier is `not-measured`, never free; an engine-run child that spent nothing reports `costKnownZero`.
+- **Docs.** `replayWhatIf` over a subloop step is conservative (documented in `replay.js` and the README);
+  `DECISIONS.md` names engine 2.0.0 and corpus 3.0.0 (a test checks the versions and the CHANGELOG heading).
+- **Corpus.** New vectors `budget/w2fix2-*` (12, js and jvm). Scripted runs observe `usageTokensUnknown` and
+  `hookErrorCodes` (both surfaces).
+
 ### Wave-2 fix A: money and runtime
 
 The major part of this release: the orchestrator's D2 rounding ruling changes two existing

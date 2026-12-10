@@ -85,6 +85,7 @@ object Pricing {
     /** Kotlin StepPricing.price: never a guess. */
     fun priceStep(isCloud: Boolean, tokensIn: Long?, tokensOut: Long?, tokenizerId: String?, book: PricingBook?): StepCost {
         if (!isCloud) return StepCost("free", reason = "on-device")
+        if ((tokensIn ?: 0L) < 0L || (tokensOut ?: 0L) < 0L) return StepCost("not-measured", reason = "usage report rejected: ${if ((tokensIn ?: 0L) < 0L) "tokensIn" else "tokensOut"} is negative")
         if (tokensIn == null && tokensOut == null) return StepCost("unknown", reason = "the provider reported no usage")
         val total = (tokensIn ?: 0) + (tokensOut ?: 0)
         if (total <= 0) return StepCost("unknown", reason = "the provider reported no usage")
@@ -101,11 +102,20 @@ object Pricing {
         }
     }
 
-    private fun long(x: Any?): Long? = (x as? Number)?.toDouble()?.toLong()
+    /** priceStep over raw reported counts (pricing.js priceStep): a count that is not a non-negative integer is never
+     *  truncated or coerced (a "10" string, 10.5, -1, NaN): the step is not measured (LOOP-USAGE-INVALID). */
+    fun priceStepRaw(isCloud: Boolean, tokensIn: Any?, tokensOut: Any?, tokenizerId: String?, book: PricingBook?): StepCost {
+        if (!isCloud) return StepCost("free", reason = "on-device")
+        for ((k, v) in listOf("tokensIn" to tokensIn, "tokensOut" to tokensOut)) Budget.tokenCountIssue(v)?.let { return StepCost("not-measured", reason = "usage report rejected: $k is $it") }
+        return priceStep(true, (tokensIn as? Number)?.toLong(), (tokensOut as? Number)?.toLong(), tokenizerId, book)
+    }
 
     /** The StepCost of one attempt (pricing.js resolveCost); [u] is the accumulated usage report or null. */
     fun resolveCost(u: Map<*, *>?, category: String?, declaredTier: Any?, book: PricingBook?, currency: String?, dispatched: Boolean = true): Resolved {
         val tier = Budget.normalizeTier(u?.get("tier")) ?: Budget.normalizeTier(declaredTier)
+        // a rejected usage report (LOOP-USAGE-INVALID): nothing it says is measured, so its money is not either (fail closed)
+        val inv = u?.get("usageInvalid")
+        if (inv is String && inv.isNotEmpty()) return Resolved(tier, StepCost("not-measured", reason = "usage report rejected: $inv"))
         val cu = u?.get("costUnknown")
         if (cu is String && cu.isNotEmpty()) return Resolved(tier, StepCost("unknown", reason = cu))
         val cost = u?.get("cost")
@@ -127,15 +137,21 @@ object Pricing {
             return Resolved(tier, StepCost("unknown", reason = "unreadable cost (expected { amountMinor, currency })"))
         }
         if (tier == "on-device") return Resolved(tier, StepCost("free", reason = "on-device"))
-        // a subloop attempt that reported nothing (cut off before its child finished) may have spent: not measured
-        if (u == null && category == "BOUNDED_SUBLOOP" && dispatched) return Resolved(tier, StepCost("not-measured", reason = "the subloop reported no usage (its child run may have spent)"))
+        // a subloop (host-run or engine-run) bills whatever its child spent (pricing.js): free only when it says its child spent
+        // nothing (costKnownZero, Subloop.childUsage) or ran on-device; tokens without a cost or a tier are not a known zero,
+        // and a subloop attempt that reported nothing (cut off before its child finished) may have spent: not measured
+        if (category == "BOUNDED_SUBLOOP" && u?.get("costKnownZero") == true) return Resolved(tier, StepCost("free", reason = "the subloop's child run spent no money"))
+        if (category == "BOUNDED_SUBLOOP" && tier != "cloud") {
+            if (u != null) return Resolved(tier, StepCost("not-measured", reason = "the subloop reported usage without a cost or a tier (its child run may have spent)"))
+            if (dispatched) return Resolved(tier, StepCost("not-measured", reason = "the subloop reported no usage (its child run may have spent)"))
+        }
         if (category != "MODEL_INFERENCE" && tier != "cloud") return Resolved(tier, StepCost("free", reason = "${category?.ifEmpty { null } ?: "node"} reports no spend"))
         if (u == null) return Resolved(tier, StepCost("not-measured", reason = "money was not measured for this step"))
         if (u["measured"] == false || (u["measured"] == null && u["estimated"] == true)) return Resolved(tier, StepCost("unknown", reason = "usage is an estimate, not provider-reported"))
         if (book != null && currency != null && book.currency != currency) return Resolved(tier, StepCost("unknown", reason = "prices are in ${book.currency}, budget is in $currency; there is no exchange rate"))
         val keys = pricingKeys(u)
         val key = keys.firstOrNull { book?.isExplicit(it) == true } ?: keys.firstOrNull()
-        val p = priceStep(true, long(u["tokensIn"]), long(u["tokensOut"]), key, book)
+        val p = priceStepRaw(true, u["tokensIn"], u["tokensOut"], key, book)
         return Resolved(if (p.state == "priced") tier ?: "cloud" else tier, p)
     }
 }

@@ -105,7 +105,8 @@ class LoopLibrary(
     private fun slim(id: Library.Identity?): Map<String, Any?>? = id?.let { linkedMapOf("semanticDigest" to it.semanticDigest, "packageDigest" to it.packageDigest) }
     private fun clone(v: Any?): Any? = MiniJson.parse(Js.stringify(v))
     private val builtinIds = builtins.map { it["loopId"] }.toSet()
-    private val builtinRows = builtins.map { d -> linkedMapOf<String, Any?>("source" to "built-in", "def" to d, "identity" to slim(identityOr(d)), "readOnly" to true, "state" to null, "lineage" to null) }
+    // built-ins are copied once here, and every read returns a copy: nothing a caller does to a returned map reaches them (library.js)
+    private val builtinRows = builtins.map { d0 -> val d = clone(d0) as Map<String, Any?>; linkedMapOf<String, Any?>("source" to "built-in", "def" to d, "identity" to slim(identityOr(d)), "readOnly" to true, "state" to null, "lineage" to null) }
     private val pendingLineage = HashMap<Any?, Map<String, Any?>>()
     private var entries: MutableList<MutableMap<String, Any?>> = try {
         (MiniJson.parse(storage.get(keyEntries) ?: "null") as? List<*>)?.map { (it as Map<String, Any?>).toMutableMap() }?.toMutableList() ?: ArrayList()
@@ -120,11 +121,16 @@ class LoopLibrary(
     private fun rowOf(e: Map<String, Any?>): MutableMap<String, Any?> = LinkedHashMap(e).apply {
         put("readOnly", e["source"] != "yours" || (e["lifecycle"] ?: "UNUSED") != "UNUSED")
         put("state", if (e["source"] == "yours") e["lifecycle"] ?: "UNUSED" else null)
+        if ((e["def"] as? Map<*, *>)?.get("loopId") in builtinIds) put("shadowsBuiltin", true)
     }
     private fun allRows(): List<MutableMap<String, Any?>> = builtinRows.map { LinkedHashMap(it) } + entries.map(::rowOf)
     private fun defOf(r: Map<String, Any?>) = r["def"] as Map<String, Any?>
     private fun newest(rows: List<MutableMap<String, Any?>>) = rows.sortedWith { a, b -> Lineage.compareVersions(defOf(b)["semanticVersion"], defOf(a)["semanticVersion"]) }.firstOrNull()
-    private fun rowFor(id: Any?, version: Any? = null) = newest(allRows().filter { Js.strictEquals(defOf(it)["loopId"], id) && (version == null || Js.strictEquals(defOf(it)["semanticVersion"], version)) })
+    // A built-in's id resolves only to the built-in, never to a stored row that shares it (one imported before LOOP-ID-002 covered
+    // built-ins): such a row is listed (shadowsBuiltin) so it can be removed, and nothing else ever reads it (library.js rowFor).
+    private fun rowFor(id: Any?, version: Any? = null) = newest(allRows().filter {
+        Js.strictEquals(defOf(it)["loopId"], id) && (version == null || Js.strictEquals(defOf(it)["semanticVersion"], version)) && (id !in builtinIds || it["source"] == "built-in")
+    })
     private fun installedList() = allRows().map { r -> Library.Installed(defOf(r)["loopId"], defOf(r)["semanticVersion"], (r["identity"] as? Map<*, *>)?.get("semanticDigest") as String?, r["source"] as String?) }
 
     private fun readOnlyError(def: Map<*, *>, r: Map<String, Any?>?): LibraryError {
@@ -192,9 +198,10 @@ class LoopLibrary(
         e["lifecycle"] = to; e["updatedAt"] = now(); persist(); return to
     }
 
-    /** Rows filtered by source (one or a list). */
-    fun list(source: List<String>? = null): List<Map<String, Any?>> = allRows().filter { source == null || it["source"] in source }
-    fun get(id: Any?, version: Any? = null): Map<String, Any?>? = rowFor(id, version)?.let { defOf(it) }
+    /** Rows filtered by source (one or a list); deep copies, as library.js list(). */
+    fun list(source: List<String>? = null): List<Map<String, Any?>> = allRows().filter { source == null || it["source"] in source }.map { clone(it) as Map<String, Any?> }
+    /** The definition (the newest version unless [version] is given), a deep copy, or null. */
+    fun get(id: Any?, version: Any? = null): Map<String, Any?>? = rowFor(id, version)?.let { clone(defOf(it)) as Map<String, Any?> }
     fun entry(id: Any?, version: Any? = null): Map<String, Any?>? = rowFor(id, version)?.let { clone(it) as Map<String, Any?> }
     fun isBuiltin(id: Any?) = id in builtinIds
     fun isReadOnly(id: Any?, version: Any? = null) = rowFor(id, version)?.get("readOnly") == true
@@ -232,21 +239,45 @@ class LoopLibrary(
     fun draft(id: Any?, name: String = "New loop"): Map<String, Any?> = forkDef(id, name, "new loop from ${Js.toStringValue(id)}")
     fun trigger(id: Any?) = transition(id, "UNUSED", "RUNNING")
     fun retire(id: Any?) = transition(id, "RUNNING", "RETIRED")
+    /** Remove a person's loop, or uninstall an imported one (every version, or one). Built-ins cannot be removed; a stored row that
+     *  shares a built-in's id (imported before such imports were refused) is removed, and the built-in stays (library.js remove). */
     fun remove(id: Any?, version: Any? = null) {
-        if (id in builtinIds) throw LibraryError("LOOP-ID-002", "built-in loops cannot be removed")
-        entries = entries.filter { !(defOf(it)["loopId"] == id && (version == null || defOf(it)["semanticVersion"] == version)) }.toMutableList(); persist()
+        val hit = { e: Map<String, Any?> -> Js.strictEquals(defOf(e)["loopId"], id) && (version == null || Js.strictEquals(defOf(e)["semanticVersion"], version)) }
+        if (id in builtinIds && entries.none(hit)) throw LibraryError("LOOP-ID-002", "built-in loops cannot be removed")
+        entries = entries.filterNot(hit).toMutableList(); persist()
     }
 
     fun previewImport(text: Any?): Library.ImportResult = Library.importLoops(text, installedList(), profile = profile)
 
     fun install(candidates: List<Library.Candidate>, channel: String = "FILE", sourceName: String? = null): Pair<List<Map<String, Any?>>, List<Library.Rejected>> {
         val installed = ArrayList<Map<String, Any?>>(); val rejected = ArrayList<Library.Rejected>()
-        for (c in candidates) {
-            when (Library.identityStatus(c.identity, installedList())) {
+        for (c0 in candidates) {
+            // nothing in a candidate is trusted (library.js install): the definition is copied, then scanned, validated and identified
+            // again here, so a candidate changed after previewImport installs only what passes, under the identity of what is stored
+            val def = (clone(c0.def) as? Map<String, Any?>) ?: emptyMap()
+            val nm = Js.toStringValue(def["loopId"]?.takeIf { Js.truthy(it) } ?: "loop")
+            val scan = PackageScan.scanPackage(def)
+            if (!scan.ok) {
+                val errs = scan.findings.filter { it.severity == "ERROR" }
+                rejected.add(Library.Rejected(nm, "REJECTED_UNSAFE", errs.map { "${it.code}${if (it.path.isNotEmpty()) " at " + it.path else ""}" }.distinct(), errs.firstOrNull()?.code)); continue
+            }
+            val (ok, errors, findings) = validate(def)
+            if (!ok) { rejected.add(Library.Rejected(nm, "REJECTED_POLICY", errors, findings = findings)); continue }
+            val identity = try { Library.releaseIdentity(def) } catch (e: com.asystemofcells.loop.canon.CanonicalizationError) { rejected.add(Library.Rejected(nm, "REJECTED_POLICY", listOf("${e.code}: ${e.message}"), e.code)); continue }
+            val compat = profile?.let { Compat.evaluate(def, it) }
+            if (compat != null && (compat["outcome"] == "BLOCKED" || compat["outcome"] == "UNSUPPORTED")) { rejected.add(Library.Rejected(nm, "BLOCKED_INCOMPATIBLE", Compat.errorsOf(compat), compat = compat)); continue }
+            val validation = linkedMapOf<String, Any?>("rulesetVersion" to Validate.RULESET_VERSION, "findings" to findings.map { linkedMapOf("code" to it["code"], "severity" to it["severity"], "objectId" to it["objectId"]) })
+            when (Library.identityStatus(identity, installedList())) {
                 "already-installed" -> continue
-                "conflict" -> { rejected.add(Library.Rejected(Js.toStringValue(c.def["loopId"]), "REJECTED_POLICY", listOf("LOOP-ID-002: ${c.def["loopId"]}@${c.def["semanticVersion"]} is already here with different content"), "LOOP-ID-002")); continue }
+                "conflict" -> {
+                    val msg = if (def["loopId"] in builtinIds) "LOOP-ID-002: ${Js.toStringValue(def["loopId"])} is the id of a loop built into this app; an imported loop can never take it over"
+                        else "LOOP-ID-002: ${Js.toStringValue(def["loopId"])}@${Js.toStringValue(def["semanticVersion"])} is already here with different content"
+                    rejected.add(Library.Rejected(nm, "REJECTED_POLICY", listOf(msg), "LOOP-ID-002")); continue
+                }
             }
             val t = now()
+            val scanRec = linkedMapOf<String, Any?>("patternsVersion" to scan.patternsVersion, "warnings" to scan.findings.filter { it.severity != "ERROR" }.map { it.code })
+            val c = Library.Candidate(def, identity, compat, c0.status, validation, scanRec, c0.sourceDigest, c0.warnings)
             val recs = installRecords(c.def, c.identity, c.compat, channel, sourceName ?: "a loop file", c.sourceDigest ?: c.identity.packageDigest, c.validation, c.warnings, t, c.scan)
             entries.add((linkedMapOf<String, Any?>("v" to 2L, "entryId" to newId("entry_"), "source" to "imported", "def" to clone(c.def), "identity" to slim(c.identity), "lineage" to null) + recs + mapOf("createdAt" to t, "updatedAt" to t)).toMutableMap())
             installed.add(clone(c.def) as Map<String, Any?>)

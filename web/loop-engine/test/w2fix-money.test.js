@@ -60,7 +60,10 @@ test('a subloop attempt that reported nothing is not measured; one that never di
   assert.equal(resolveCost({ u: null, category: 'BOUNDED_SUBLOOP', currency: 'USD' }).cost.state, 'not-measured');
   assert.equal(resolveCost({ u: null, category: 'BOUNDED_SUBLOOP', currency: 'USD', dispatched: false }).cost.state, 'free');
   assert.equal(resolveCost({ u: null, category: 'BOUNDED_SUBLOOP', declaredTier: 'on-device', currency: 'USD' }).cost.state, 'free');
-  assert.equal(resolveCost({ u: {}, category: 'BOUNDED_SUBLOOP', currency: 'USD' }).cost.state, 'free', 'a child that spent nothing reports usage without cost');
+  // wave-2 fix (task item 4): a subloop report without a cost or a tier is not a known zero; a child that spent nothing says so
+  // (subloop.js childUsage sets costKnownZero), and only that is free
+  assert.equal(resolveCost({ u: {}, category: 'BOUNDED_SUBLOOP', currency: 'USD' }).cost.state, 'not-measured');
+  assert.equal(resolveCost({ u: { costKnownZero: true }, category: 'BOUNDED_SUBLOOP', currency: 'USD' }).cost.state, 'free', 'a child that spent nothing says so');
 });
 
 test('conflicting amount and amountMinor: the stricter cap wins whichever is smaller', () => {

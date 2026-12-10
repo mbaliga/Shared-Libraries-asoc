@@ -202,8 +202,10 @@ export function childUsage(result) {
     const used = ['cloud', 'on-device', 'unknown'].filter((t) => split[t]?.attempts > 0);
     if (used.length === 1 && used[0] !== 'unknown') u.tier = used[0];
   }
+  if (result.usage?.tokensUnknown) u.usageInvalid = `subloop: ${result.usage.tokensUnknown}`;
   if (result.costUnknown) u.costUnknown = `subloop cost unknown: ${result.costUnknown}`;
-  else if (result.totalCostMinor > 0) {
+  else if (!(result.totalCostMinor > 0)) u.costKnownZero = true; // the child's meter knows it spent nothing (never free by default)
+  else {
     const micro = Number.isSafeInteger(result.totalCostMicro) ? result.totalCostMicro : null;
     if (result.currency) u.cost = { amountMinor: result.totalCostMinor, currency: result.currency, ...(micro != null ? { microMinor: micro } : {}) };
     else u.costUnknown = 'subloop spent money with no currency';

@@ -169,8 +169,23 @@ export function moneyBudgetIssue(def) {
   return null;
 }
 
+/** The code of a rejected usage report (proposed v1.1 LOOP-USAGE-001). */
+export const USAGE_INVALID_CODE = 'LOOP-USAGE-INVALID';
+
+/** Why a reported token count is unusable, or null when it is absent (null/undefined) or a non-negative safe integer.
+ *  A fractional, negative, string, boolean or non-finite count is rejected on every surface (Kotlin Budget.tokenCountIssue):
+ *  the step's usage becomes not-measured and the run fails closed on money and tokens (owner decision D2: never under-count). */
+export function tokenCountIssue(v) {
+  if (v == null) return null;
+  if (typeof v === 'number' && Number.isSafeInteger(v) && v >= 0) return null;
+  return typeof v === 'number' ? (Number.isFinite(v) ? (v < 0 ? 'negative' : 'not a whole number') : 'not finite') : `a ${typeof v}, not a number`;
+}
+
 /** Budget dimensions, in the order checks report them. `rounds` is the D2 amendment's cycle bound (budgets.rounds). */
 export const BUDGET_DIMENSIONS = Object.freeze(['steps', 'wall', 'tokens', 'cost', 'toolCalls', 'rounds']);
+
+/** The stop detail when a token cap cannot be enforced because a usage report was rejected (LOOP-USAGE-INVALID). */
+export const UNKNOWN_TOKENS_STOP_REASON = 'token count unknown - cannot enforce the token budget';
 
 /** Kotlin StepPricing.UNKNOWN_STOP_REASON: the stop detail when a money cap cannot be enforced. */
 export const UNKNOWN_COST_STOP_REASON = 'cost unknown - cannot enforce the money budget';
@@ -248,7 +263,7 @@ export const normalizeTier = (t) => (TIERS.has(t) ? t : t === 'ON_DEVICE' || t =
 export class UsageMeter {
   constructor(limits, { pool = null, now = Date.now, runStart = now(), steps = () => 0 } = {}) {
     this.limits = limits; this.pool = pool; this.now = now; this.runStart = runStart; this.stepCount = steps;
-    this.tokensIn = 0; this.tokensOut = 0; this.tokensCounted = false;
+    this.tokensIn = 0; this.tokensOut = 0; this.tokensCounted = false; this.unknownTokens = null;
     this.costMicro = 0; this.unknownCost = null; this.unknownCostCount = 0;
     this.toolCalls = 0; this.rounds = 1; this.attempts = 0;
     this.tierSplit = { cloud: blankTier(), 'on-device': blankTier(), unknown: blankTier() };
@@ -261,6 +276,8 @@ export class UsageMeter {
 
   /** Charges one resolved attempt (or a late report of one): { tokensIn, tokensOut, toolCalls, tier, cost:{state, minor, reason} }. */
   charge(c) {
+    // a rejected usage report (LOOP-USAGE-INVALID): the token count is unknown, so a token cap can no longer be enforced
+    if (c.usageInvalid && this.unknownTokens == null) this.unknownTokens = String(c.usageInvalid);
     if (c.tokensIn != null) { this.tokensIn += c.tokensIn; this.tokensCounted = true; }
     if (c.tokensOut != null) { this.tokensOut += c.tokensOut; this.tokensCounted = true; }
     this.toolCalls += c.toolCalls || 0;
@@ -316,6 +333,7 @@ export class UsageMeter {
     if (pre && l.steps != null && this.stepCount() >= l.steps) return { dimension: 'steps' };
     if (l.wallMs != null && this.elapsed() >= l.wallMs) return { dimension: 'wall' };
     if (over(l.tokens, this.tokens, blocks.tokens)) return { dimension: 'tokens' };
+    if (l.tokens != null && this.unknownTokens != null) return { dimension: 'tokens', tokensUnknown: true, detail: `${UNKNOWN_TOKENS_STOP_REASON} (${this.unknownTokens})` };
     if (l.cost != null) {
       if (over(l.cost, this.costMinor, blocks.cost)) return { dimension: 'cost' };
       if (this.unknownCost != null) return { dimension: 'cost', costUnknown: true, detail: `${UNKNOWN_COST_STOP_REASON} (${this.unknownCost})` };
@@ -368,6 +386,7 @@ export class UsageMeter {
       costMicroMinor: this.costMicro,
       toolCalls: this.toolCalls, steps: this.stepCount(), attempts: this.attempts, rounds: this.rounds,
       tierSplit, overshoot: this.overshoot(),
+      ...(this.unknownTokens != null ? { tokensUnknown: this.unknownTokens } : {}),
     };
   }
 }

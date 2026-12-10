@@ -62,8 +62,8 @@ await replayRun(def, recording);                     // deterministic replay, no
 
 `npm test` runs the engine's unit tests and the shared conformance corpus (`test/conformance.test.js` over
 [`conformance/loops/`](../../conformance/loops/README.md)) with `node --test` (Node 22+ for the test script's glob; the
-engine itself runs on Node 20); at 2.0.0 that is 1042 tests, 665 of them the corpus (664 vectors plus the file check;
-663 pass and 1 is a known failure on js, `packageScan/fonebrew-inventory-path-traversal`, WP-05), with 4 skipped unless
+engine itself runs on Node 20); at 2.0.0 that is 1070 tests, 677 of them the corpus (676 vectors plus the file check;
+675 pass and 1 is a known failure on js, `packageScan/fonebrew-inventory-path-traversal`, WP-05), with 4 skipped unless
 `ALLOY_FORGE_LOOPS` points at an Alloy `forge/loops` checkout (Forge's built-ins are not copied here: owner decision D5,
 `test/forge-builtins.test.js`) and 1 unless `FONEBREW_CHECKOUT` points at an android-ide-core checkout
 (`test/codes-registry.test.js`). The owner decisions
@@ -326,7 +326,10 @@ treating the budget stop as divergence. It replays through the driver with the w
 `durationMs`, and returns `{ wouldStop, stopsEarlier, wouldStopAt, phase: 'before-step' | 'after-step', dimension,
 spendAtStop: { costMinor, currency, costKnown, tokensIn, tokensOut, toolCalls, steps, elapsedMs }, runState, category,
 beyondRecording, sameAsRecorded }`. A looser budget than the one that ended the recording reports `beyondRecording`
-(what would happen next is not in the recording). Spend counts recorded steps only: failed attempts are not recorded.
+(what would happen next is not in the recording). Spend counts every recorded attempt, failed and retried ones
+included. A `BOUNDED_SUBLOOP` step is recorded as one step with its whole child's spend, so the what-if cannot re-apply
+the child's budget carve: over a subloop step the answer is conservative (it can report more spend at the stop than the
+live run would have, never less, and never misses a stop the live run would make).
 
 ## Experiments (WP-15, owner decision D8)
 

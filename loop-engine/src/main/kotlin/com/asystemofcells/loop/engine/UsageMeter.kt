@@ -26,18 +26,21 @@ class UsageMeter(
     data class Charge(
         val nodeId: String, var attemptNumber: Int?, val category: String?, val tokensIn: Long?, val tokensOut: Long?, val toolCalls: Long,
         val tier: String?, val provider: Any?, val model: Any?, val hosts: List<String>, val cost: Pricing.StepCost, var outcome: String?,
-        var stepIndex: Int? = null, val late: Boolean = false, val branch: String? = null,
+        var stepIndex: Int? = null, val late: Boolean = false, val branch: String? = null, val usageInvalid: String? = null,
     ) {
         fun toJson(): Map<String, Any?> = LinkedHashMap<String, Any?>().apply {
             put("nodeId", nodeId); put("attemptNumber", attemptNumber); put("category", category); put("tokensIn", tokensIn); put("tokensOut", tokensOut)
             put("toolCalls", toolCalls); put("tier", tier); put("provider", provider); put("model", model); put("hosts", hosts); put("cost", cost.toJson())
             put("outcome", outcome); put("stepIndex", stepIndex); if (late) put("late", true); if (branch != null) put("branch", branch)
+            if (usageInvalid != null) put("usageInvalid", usageInvalid)
         }
     }
 
-    data class Exhausted(val dimension: String, val detail: String? = null, val costUnknown: Boolean = false, val pool: Boolean = false, val branch: String? = null)
+    data class Exhausted(val dimension: String, val detail: String? = null, val costUnknown: Boolean = false, val pool: Boolean = false, val branch: String? = null, val tokensUnknown: Boolean = false)
 
     var tokensIn = 0L; var tokensOut = 0L; var tokensCounted = false
+    /** Set by a rejected usage report (LOOP-USAGE-INVALID): the token count is unknown, so a token cap cannot be enforced. */
+    var unknownTokens: String? = null
     /** Known spend, exact, in micro-minor units; [costMinor] is its ceiling (D2 rounding ruling). */
     var costMicro = 0L; var unknownCost: String? = null; var unknownCostCount = 0
     val costMinor: Long get() = Budget.microToMinor(costMicro)
@@ -51,6 +54,7 @@ class UsageMeter(
     fun elapsed(): Long = now() - runStart
 
     fun charge(c: Charge) {
+        if (c.usageInvalid != null && unknownTokens == null) unknownTokens = c.usageInvalid
         if (c.tokensIn != null) { tokensIn += c.tokensIn; tokensCounted = true }
         if (c.tokensOut != null) { tokensOut += c.tokensOut; tokensCounted = true }
         toolCalls += c.toolCalls
@@ -106,6 +110,7 @@ class UsageMeter(
         if (pre && limits.steps != null && stepCount() >= limits.steps) return Exhausted("steps")
         if (limits.wallMs != null && elapsed() >= limits.wallMs) return Exhausted("wall")
         if (over(limits.tokens, tokens, blockTokens)) return Exhausted("tokens")
+        if (limits.tokens != null && unknownTokens != null) return Exhausted("tokens", "${Budget.UNKNOWN_TOKENS_STOP_REASON} ($unknownTokens)", tokensUnknown = true)
         if (limits.cost != null) {
             if (over(limits.cost, costMinor, blockCost)) return Exhausted("cost")
             if (unknownCost != null) return Exhausted("cost", "${Budget.UNKNOWN_COST_STOP_REASON} ($unknownCost)", costUnknown = true)
@@ -151,6 +156,6 @@ class UsageMeter(
             "costMicroMinor" to costMicro,
             "toolCalls" to toolCalls, "steps" to stepCount(), "attempts" to attempts, "rounds" to rounds,
             "tierSplit" to tierSplit.mapValues { LinkedHashMap(it.value) }, "overshoot" to overshoot(),
-        )
+        ).apply { if (unknownTokens != null) put("tokensUnknown", unknownTokens) }
     }
 }

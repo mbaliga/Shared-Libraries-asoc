@@ -8,7 +8,7 @@ Some decisions change a contract that Fonebrew (`mbaliga/android-ide-core`) rati
 holds the proposed text, marked PROPOSED, and Fonebrew ratifies it through `docs/ratified/loops/AMENDMENTS.md`. Until
 that happens, the shared copies here are the source.
 
-Status as of `claude/loop-engine-wave2` (wave 2 integration, engine 1.2.0, corpus 2.0.0).
+Status as of `claude/loop-engine-wave2` (wave-2 fix integration and fix 2, engine 2.0.0, corpus 3.0.0).
 
 | Id | Decision | Status |
 |---|---|---|
@@ -104,7 +104,13 @@ The language is versioned per definition: `def.conditionLanguage`, default `fb-c
 
 **Further D2 rules (wave-2 fix).**
 - Both `amountMinor` and the legacy `amount` given and different: the STRICTER (smaller) cap is enforced, and
-  validation reports `LOOP-BUDGET-003` (WARNING; proposed for the v1.1 rule registry under D4).
+  validation reports `LOOP-BUDGET-003` (WARNING; in the proposed v1.1 rule registry under D4). The proposed contract text
+  (`AMENDMENTS-PROPOSED.md` A1, the schema `$comment`) states the same rule; `test/codes-registry.test.js` checks it.
+- Token counts in a usage report are non-negative integers on every surface (wave-2 fix 2). A fractional, negative,
+  string or non-finite count is rejected (`LOOP-USAGE-INVALID`, proposed v1.1 `LOOP-USAGE-001`), never truncated or
+  dropped: the attempt's usage is not measured, the run fails closed on money and tokens, and `hookErrors` records it.
+- A `BOUNDED_SUBLOOP` attempt (host-run or engine-run) that reports tokens without a cost or a tier is not measured,
+  never free. An engine-run child that spent nothing says so (`childUsage` sets `costKnownZero`).
 - A legacy fractional `cost.amount` (0.05) fails PREFLIGHT with `VALIDATION_FAILURE` (LOOP-PKG-003), not as an
   internal error.
 - `budgets.rounds` is counted per token: a branch starts from the round count of the token that forked it, its own back

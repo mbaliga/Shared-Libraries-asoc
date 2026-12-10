@@ -174,6 +174,24 @@ object Budget {
 
     val BUDGET_DIMENSIONS = listOf("steps", "wall", "tokens", "cost", "toolCalls", "rounds")
     const val UNKNOWN_COST_STOP_REASON = "cost unknown - cannot enforce the money budget"
+    /** The stop detail when a token cap cannot be enforced because a usage report was rejected (budget.js). */
+    const val UNKNOWN_TOKENS_STOP_REASON = "token count unknown - cannot enforce the token budget"
+    /** The code of a rejected usage report (proposed v1.1 LOOP-USAGE-001; budget.js USAGE_INVALID_CODE). */
+    const val USAGE_INVALID_CODE = "LOOP-USAGE-INVALID"
+
+    /** Why a reported token count is unusable, or null when it is absent or a non-negative safe integer (budget.js
+     *  tokenCountIssue): a fractional, negative, string, boolean or non-finite count is rejected, never truncated or dropped. */
+    fun tokenCountIssue(v: Any?): String? {
+        if (v == null) return null
+        if (v is Number) {
+            val d = v.toDouble()
+            if (d.isNaN() || d.isInfinite()) return "not finite"
+            if (d < 0) return "negative"
+            if (d != Math.floor(d) || d > MAX_SAFE_INTEGER.toDouble()) return "not a whole number"
+            return null
+        }
+        return "a ${when (v) { is String -> "string"; is Boolean -> "boolean"; else -> "object" }}, not a number"
+    }
     val STOP_REASON_ALIASES: Map<String, String> = mapOf(
         "budget:steps" to "steps", "budget:wall" to "wall", "budget:tokens" to "tokens", "budget:cost" to "cost",
         "budget:toolCalls" to "toolCalls", "budget:rounds" to "rounds", "budget:spend" to "cost", UNKNOWN_COST_STOP_REASON to "cost",

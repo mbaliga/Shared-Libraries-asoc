@@ -2,7 +2,7 @@
   "registryId": "loop-validation-rules.v1.1-compat",
   "status": "PROPOSED",
   "proposedFor": "loop-validation-rules.v1 -> v1.1 (additive minor bump, LOOP_COMPATIBILITY_CONTRACT §3: 'a new LOOP-COMPAT-* code is an additive minor-version bump')",
-  "ratification": "Owner decision D4 (approved 2026-12-09) ratifies compat.js's LOOP-COMPAT-SCHEMA/ENGINE/NODE/CAPABILITY/BINDING names into a v1.1 registry in this repository; this fragment is the proposed v1.1 entry set for Fonebrew ratification through docs/ratified/loops/AMENDMENTS.md. The report schema's AxisFinding.code pattern (^LOOP-[A-Z]+-[0-9]{3}$) needs numbered codes, so each ratified name is the alias of one numbered code. LOOP-COMPAT-001 and LOOP-COMPAT-002 keep their v1 meaning. w2fix-b adds, under the same D4 approval: the provisional schema-layer code SCHEMA (LOOP-SCHEMA-003), Fonebrew StagePresenter's five non-registry codes (LOOP-GRAPH-005..007, LOOP-PARAMS-001, LOOP-STRUCT-001), the designer's DESIGNER-* codes (LOOP-DESIGNER-001..009) and the library's LIBRARY-* codes (LOOP-LIBRARY-001..004). Each emitted name is the alias of its numbered code; emitters keep emitting the name.",
+  "ratification": "Owner decision D4 (approved 2026-12-09) ratifies compat.js's LOOP-COMPAT-SCHEMA/ENGINE/NODE/CAPABILITY/BINDING names into a v1.1 registry in this repository; this fragment is the proposed v1.1 entry set for Fonebrew ratification through docs/ratified/loops/AMENDMENTS.md. The report schema's AxisFinding.code pattern (^LOOP-[A-Z]+-[0-9]{3}$) needs numbered codes, so each ratified name is the alias of one numbered code. LOOP-COMPAT-001 and LOOP-COMPAT-002 keep their v1 meaning. w2fix-b adds, under the same D4 approval: the provisional schema-layer code SCHEMA (LOOP-SCHEMA-003), Fonebrew StagePresenter's five non-registry codes (LOOP-GRAPH-005..007, LOOP-PARAMS-001, LOOP-STRUCT-001), the designer's DESIGNER-* codes (LOOP-DESIGNER-001..009) and the library's LIBRARY-* codes (LOOP-LIBRARY-001..004). Each emitted name is the alias of its numbered code; emitters keep emitting the name. The wave-2 fixes add, under the same approvals (D2 and D4): LOOP-BUDGET-003 (conflicting amountMinor and amount, emitted as the numbered code), LOOP-BUDGET-004 (alias LOOP-BUDGET-OVERRIDE), LOOP-BUDGET-005 (alias LOOP-MONEY, the generic money error), LOOP-PRICING-001 (alias LOOP-PRICING-RATE) and LOOP-USAGE-001 (alias LOOP-USAGE-INVALID).",
   "license": "Apache-2.0 (owner decision D5)",
   "source": "web/loop-engine/compat.js COMPAT_CODES and web/loop-engine/codes.js (SCHEMA_CODES, STAGE_PRESENTER_CODES, DESIGNER_CODES, LIBRARY_CODES); test/compat.test.js and test/codes-registry.test.js check they agree",
   "rules": [
@@ -261,6 +261,56 @@
       "messageTemplate": "A compatibility question was asked without a profile.",
       "outcomeAndRemediation": "Pass a profile, or give the library a profile or step kinds.",
       "sourceObligation": "web/loop-engine/library.js LibraryError (owner decision D4)"
+    },
+    {
+      "code": "LOOP-BUDGET-003",
+      "alias": null,
+      "namespace": "LOOP-BUDGET",
+      "severity": "WARNING",
+      "objectType": "definition",
+      "messageTemplate": "budgets.cost declares amountMinor {amountMinor} and amount {amount} ({amountAsMinor} minor units of {currency}); they disagree, so the smaller cap of {effective} is enforced.",
+      "outcomeAndRemediation": "The smaller cap is enforced (money is never under-counted). Keep one money field: budgets.cost.amountMinor.",
+      "sourceObligation": "Owner decision D2; docs/loop-engine/AMENDMENTS-PROPOSED.md A1; web/loop-engine/validate.js, Validate.kt"
+    },
+    {
+      "code": "LOOP-BUDGET-004",
+      "alias": "LOOP-BUDGET-OVERRIDE",
+      "namespace": "LOOP-BUDGET",
+      "severity": "ERROR",
+      "objectType": "run",
+      "messageTemplate": "budget override {key} must be a whole number, got {value}.",
+      "outcomeAndRemediation": "The run is refused; pass whole numbers (minor units, milliseconds, counts) as per-run overrides.",
+      "sourceObligation": "Owner decision D2; web/loop-engine/budget.js effectiveLimits, Budget.kt (MoneyError code)"
+    },
+    {
+      "code": "LOOP-BUDGET-005",
+      "alias": "LOOP-MONEY",
+      "namespace": "LOOP-BUDGET",
+      "severity": "ERROR",
+      "objectType": "definition|run",
+      "messageTemplate": "A money amount cannot be read: {reason} (an unknown currency, a negative or fractional minor amount, or an amount too large to count exactly).",
+      "outcomeAndRemediation": "The amount is refused (a budget that cannot be read fails closed); write money as an integer amountMinor and an ISO 4217 currency.",
+      "sourceObligation": "Owner decision D2; web/loop-engine/budget.js MoneyError default code, Budget.kt MoneyError"
+    },
+    {
+      "code": "LOOP-PRICING-001",
+      "alias": "LOOP-PRICING-RATE",
+      "namespace": "LOOP-PRICING",
+      "severity": "ERROR",
+      "objectType": "run",
+      "messageTemplate": "pricing {rate} must be a finite number of minor units per 1000 tokens, at least 0, got {value}.",
+      "outcomeAndRemediation": "The pricing book is refused; fix the host's rate table.",
+      "sourceObligation": "Owner decision D2; web/loop-engine/pricing.js PricingBook, Pricing.kt (MoneyError code)"
+    },
+    {
+      "code": "LOOP-USAGE-001",
+      "alias": "LOOP-USAGE-INVALID",
+      "namespace": "LOOP-USAGE",
+      "severity": "ERROR",
+      "objectType": "node",
+      "messageTemplate": "Step '{nodeId}' reported usage {field} = {value}; token counts must be non-negative integers.",
+      "outcomeAndRemediation": "The step's usage is recorded as not measured and the run fails closed on the money and token caps; fix the host's usage report.",
+      "sourceObligation": "Owner decision D2 (money is never under-counted); web/loop-engine/graph-runner.js, GraphRunner.kt"
     }
   ]
 }

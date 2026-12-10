@@ -60,6 +60,8 @@ object Library {
         val sameVersion = same.filter { Js.strictEquals(it.semanticVersion, id.semanticVersion) }
         if (sameVersion.any { !it.semanticDigest.isNullOrEmpty() && it.semanticDigest == id.semanticDigest }) return "already-installed"
         if (sameVersion.isNotEmpty()) return "conflict"
+        // a built-in's loopId belongs to the app: an import never installs beside it or takes it over (LOOP-ID-002)
+        if (same.any { it.source == "built-in" }) return "conflict"
         if (same.any { it.source == "yours" || !Js.truthy(it.semanticVersion) }) return "conflict"
         return "update"
     }
@@ -141,6 +143,10 @@ object Library {
             when (identityStatus(id, installed)) {
                 "already-installed" -> { already.add(linkedMapOf("loopId" to id.loopId, "semanticVersion" to id.semanticVersion, "semanticDigest" to id.semanticDigest)); continue }
                 "conflict" -> {
+                    if (installed.any { Js.strictEquals(it.loopId, id.loopId) && it.source == "built-in" }) {
+                        rejected.add(Rejected(nm, "REJECTED_POLICY", listOf("LOOP-ID-002: ${Js.toStringValue(id.loopId)} is the id of a loop built into this app; an imported loop can never take it over. Ask the author to publish it under its own loopId."), "LOOP-ID-002"))
+                        continue
+                    }
                     rejected.add(Rejected(nm, "REJECTED_POLICY", listOf("LOOP-ID-002: ${Js.toStringValue(id.loopId)}@${Js.toStringValue(id.semanticVersion)} is already here with different content (package digest ${(id.packageDigest["digestHex"] as String).take(12)}…); an installed release is never replaced in place. Ask the author for a new version."), "LOOP-ID-002"))
                     continue
                 }

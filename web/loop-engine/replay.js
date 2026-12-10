@@ -86,8 +86,12 @@ function usageDrift(i, r, p) {
  * dispatched) or 'after-step' (it ran and overran the budget). beyondRecording: the budget is looser than whatever
  * ended the recorded run, so the run would go on past what was recorded (what happens next is unknown).
  * Spend counts every recorded attempt, failed and retried ones included (a recording made before runtime-12 has no
- * attempts and counts its steps only), so the answer equals what the live run would have charged. A changed definition, or a replay that departs
- * from the recording before the budget stops it, still throws ReplayDivergenceError.
+ * attempts and counts its steps only). For a run of plain steps the answer equals what the live run would have charged.
+ * A BOUNDED_SUBLOOP step is recorded as one step carrying its whole child's spend, so the what-if cannot re-apply the
+ * child's own budget carve under the asked budget: it charges the whole recorded child at once, and the answer is
+ * conservative (it may report more spend at the stop than the live run, whose child would have been cut off earlier
+ * by its carve; it never reports less, and a stop the live run would make is never missed). A changed definition, or a
+ * replay that departs from the recording before the budget stops it, still throws ReplayDivergenceError.
  */
 export async function replayWhatIf(def, recording, { budget = null, hardCap = 24 } = {}) {
   if (!recording || recording.format !== 'loop-recording/1') throw new ReplayDivergenceError('not a loop recording');
