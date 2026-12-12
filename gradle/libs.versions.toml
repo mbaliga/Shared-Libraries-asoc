@@ -22,8 +22,12 @@ androidxCoreKtx = "1.13.1"
 # trusting the writer by inspection. Never on the main classpath (testImplementation only); the
 # shipped module stays as dependency-free as :search-core/:diagnostics-core.
 jsonSchemaValidator = "1.5.1"
+# :loop-engine is plain JVM and its only runtime dependency is coroutines (loop-engine plan §2.2: the run
+# driver and executors are suspend functions once WP-17 ports them). 1.9.0 is the line built for Kotlin 2.0/2.1.
+kotlinxCoroutines = "1.9.0"
 
 [libraries]
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 json-schema-validator = { group = "com.networknt", name = "json-schema-validator", version.ref = "jsonSchemaValidator" }
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }

@@ -1,0 +1,156 @@
+{
+  "id": "packageScan/wp05-floop-json-paths-and-payloads",
+  "kind": "packageScan",
+  "status": {
+    "js": "pass",
+    "jvm": "pass"
+  },
+  "input": {
+    "mode": "package",
+    "document": {
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "packageInventory": [
+          {
+            "path": "definition.json",
+            "byteLength": 1,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "classification": "semanticFile"
+          },
+          {
+            "path": "assets/libhelper.so",
+            "byteLength": 1,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "classification": "semanticFile"
+          },
+          {
+            "path": "/abs/file.json",
+            "byteLength": 1,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "classification": "semanticFile"
+          },
+          {
+            "path": "docs\\README.md",
+            "byteLength": 1,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "classification": "semanticFile"
+          },
+          {
+            "path": "C:/x.json",
+            "byteLength": 1,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "classification": "semanticFile"
+          },
+          {
+            "path": "schemas/./in.json",
+            "byteLength": 1,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "classification": "semanticFile"
+          },
+          {
+            "path": "docs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md",
+            "byteLength": 1,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "classification": "semanticFile"
+          }
+        ]
+      },
+      "files": {
+        "definition.json": {
+          "loopId": "loop.scan",
+          "semanticVersion": "1.0.0",
+          "objective": "Scan test.",
+          "nodes": [
+            {
+              "nodeId": "a",
+              "category": "MODEL_INFERENCE",
+              "explanation": "A step.",
+              "config": {
+                "name": "A",
+                "systemPrompt": "Write a haiku."
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e1",
+              "fromNodeId": "a",
+              "toNodeId": "b",
+              "label": "next",
+              "gatewayId": null
+            }
+          ],
+          "gateways": []
+        },
+        "assets/run.SH": "echo hi",
+        "docs/README.md": "Readme.",
+        "Docs/readme.md": "Readme 2."
+      }
+    }
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "/files/Docs~1readme.md",
+        "nonDismissible": false,
+        "class": "duplicate-normalized-path"
+      },
+      {
+        "code": "LOOP-PKG-002",
+        "severity": "ERROR",
+        "path": "/files/assets~1run.SH",
+        "nonDismissible": false,
+        "class": "executable-payload"
+      },
+      {
+        "code": "LOOP-PKG-002",
+        "severity": "ERROR",
+        "path": "/manifest/packageInventory/1/path",
+        "nonDismissible": false,
+        "class": "executable-payload"
+      },
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "/manifest/packageInventory/2/path",
+        "nonDismissible": false,
+        "class": "absolute-path"
+      },
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "/manifest/packageInventory/3/path",
+        "nonDismissible": false,
+        "class": "backslash-separator"
+      },
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "/manifest/packageInventory/4/path",
+        "nonDismissible": false,
+        "class": "drive-or-unc-prefix"
+      },
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "/manifest/packageInventory/5/path",
+        "nonDismissible": false,
+        "class": "dot-segment"
+      },
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "/manifest/packageInventory/6/path",
+        "nonDismissible": false,
+        "class": "path-too-long"
+      }
+    ]
+  },
+  "notes": "floop-container-format.v1 pathRules (absolute, backslash, drive prefix, dot segment, >255 bytes, case collision) and LOOP-PKG-002 (a native library; a shell script, extension matched case-insensitively), on both the manifest inventory and the files map. Pointers escape '/' as '~1'.",
+  "findings": [
+    "parity-08"
+  ]
+}

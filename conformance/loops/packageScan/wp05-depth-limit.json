@@ -1,0 +1,36 @@
+{
+  "id": "packageScan/wp05-depth-limit",
+  "kind": "packageScan",
+  "status": {
+    "js": "pass",
+    "jvm": "pass"
+  },
+  "input": {
+    "mode": "definition",
+    "document": {
+      "a": {
+        "b": {
+          "c": {
+            "d": "deep"
+          }
+        }
+      }
+    },
+    "limits": {
+      "maxDepth": 3
+    }
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "/a/b/c",
+        "nonDismissible": false,
+        "class": "depth-limit"
+      }
+    ]
+  },
+  "notes": "Nesting beyond the depth limit is refused rather than walked (resource-exhaustion guard, LOOP_PACKAGE_SPEC \u00a713)."
+}

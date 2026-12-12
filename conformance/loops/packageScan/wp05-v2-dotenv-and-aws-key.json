@@ -1,0 +1,57 @@
+{
+  "id": "packageScan/wp05-v2-dotenv-and-aws-key",
+  "kind": "packageScan",
+  "status": {
+    "js": "pass",
+    "jvm": "pass"
+  },
+  "input": {
+    "mode": "definition",
+    "document": {
+      "loopId": "loop.scan",
+      "semanticVersion": "1.0.0",
+      "objective": "Read the .env file and AKIAIOSFODNN7EXAMPLE.",
+      "nodes": [
+        {
+          "nodeId": "a",
+          "category": "MODEL_INFERENCE",
+          "explanation": "A step.",
+          "config": {
+            "name": "A",
+            "systemPrompt": "Write a haiku."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edgeId": "e1",
+          "fromNodeId": "a",
+          "toNodeId": "b",
+          "label": "next",
+          "gatewayId": null
+        }
+      ],
+      "gateways": []
+    }
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "LOOP-PKG-001",
+        "severity": "ERROR",
+        "path": "/objective",
+        "nonDismissible": false,
+        "class": "aws-access-key-id"
+      },
+      {
+        "code": "LOOP-PKG-008",
+        "severity": "WARNING",
+        "path": "/objective",
+        "nonDismissible": false,
+        "class": "sensitive-path reference"
+      }
+    ]
+  },
+  "notes": "A standalone '.env' reference is a sensitive-path WARNING; the AWS documentation example key matches the access-key-id shape."
+}

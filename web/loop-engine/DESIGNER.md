@@ -53,14 +53,68 @@ lists `axes` so a UI cannot claim more.
 
 ## Editing
 
-`openDraft(def, kinds)` gives `{ def, steps, wires }`. Every edit (`addStep`, `removeStep`, `moveStep`, `setStep`, `connect`, `disconnect`,
-`setWire`, `tidy`) returns a new draft; `createHistory` adds undo and redo. `toDefinition` writes a draft back: the wires leaving a step that
-have a test become its gateway's outcomes in order, the one without a test is the default way out. A second wire from a step gets a test
-automatically (the first wire takes the kind's first condition) so the loop stays valid.
+`openDraft(def, kinds)` gives `{ def, steps, wires, gateways }`. The draft's `def` is the definition being edited and the only source of
+truth; `steps`, `wires` and `gateways` are views of it for a canvas (a wire carries its `edgeId`, `gatewayId`, test, outcome label,
+priority and whether it is the default; a gateway lists its outcomes in priority order, its default wire and `exhaustive`). Every edit is a
+typed operation that returns a new draft; `createHistory` adds undo and redo. `toDefinition` returns the definition, so opening and saving
+with no edit gives the same bytes and the same semantic digest (FB-RAT-PKG-009), whatever the host's kinds are. Nodes with no slot (a
+capability binding, a subloop) open as steps of kind `capability` or `subloop` unless the host has a kind for that `implementation`.
+
+What an edit does not do: it never derives the verification policy or the escalations from the kinds (adding or removing a step adds or
+removes only that step's own verifier and escalation entries), never touches budgets, never renames a gateway, relabels an outcome or
+renumbers a priority it was not asked to change.
+
+| Operation | What it changes |
+|---|---|
+| `addStep(d, kind, at?)`, `removeStep(d, id)` | a step; removing closes the wires up through it |
+| `moveStep`, `tidy` | presentation only (never the semantic digest) |
+| `setStep(d, id, { name, prompt })` | the name and prompt, written only when they changed |
+| `connect(d, from, to, { cond, label, priority }?)` | a wire; see below |
+| `disconnect(d, wire)`, `setWire(d, wire, { label, cond, priority, outcomeLabel })` | a wire and its gateway outcome |
+| `setGateway(d, gatewayId or from, { conditions, defaultWire, order, priorities, exhaustive })` | a gateway as a decision group; free-form tests are checked with `checkCondition` |
+| `setMeta(d, { name, objective })` | name and objective (so undo covers them) |
+| `setBudget(d, dim, value)` | one budget dimension (steps, wallClockSeconds, tokens, cost, toolCalls and the optional ones); `cost` takes Money `{ amountMinor, currency }` (owner decision D2) or the legacy `{ amount, currency }`, and the written cost keeps one amount field |
+| `setStart(d, id)`, `setEnd(d, id, isEnd = true)` | the start step; mark or unmark an end step (the last end step stays) |
+| `setCategory(d, id, category)`, `setOnFailure(d, id, state)` | a node's category; its `onFailureTerminalState` (its escalation entry follows) |
+| `retarget(d, wire, to)` | point a wire at another step; a gateway outcome or default on it follows, keeping its test and label |
+| `renameStep(d, id, newId)` | a step's id; every edge, outcome, default, `joinNodeId`, start/end, verifier reference and escalation follows |
+| `setVerification(d, { requireVerificationForSuccess, unverifiedSuccessAllowed })` | the verification flags; nothing else changes them |
+| `setNodeField(d, id, field, value)` | explanation, config, timeoutPolicy, retryPolicy, idempotencyMode, idempotencyKeyStrategy, sideEffectClass, requestedCapabilities, authorityClass (or `authorityRung`), maxRecursionDepth |
+| `addParam`, `removeParam`, `setParam` | the inline input schema's parameters |
+| `addSubloop(d, ref, maxRecursionDepth)` | a BOUNDED_SUBLOOP step (embedded path or `{ loopId, semanticVersion, packageDigest }`) |
+| `applyProposal(d, [{ op, args }])` | an AI or Distiller proposal: `{ ok, draft, diff, historyEntry }`, pushed as one undo entry (FB-RAT-PHN-006) |
+
+Wires and gateways: the first way out of a step is a plain wire. A second way out makes a gateway: with a test, the new wire is a tested
+outcome and the old one the default; without one, when the step's kind offers tests, the old wire takes the kind's first test and the new
+one is the default. A wire that would be a second untested way out is not made: `connect` returns the draft unchanged with
+`needsCondition: true`, `pending` and a `message`, so the UI asks for a test. A gateway left with one way out dissolves into a plain wire.
+
+Refusals: an operation that would introduce an error the designer is responsible for (a gateway gap, a schema error, a duplicate id, a
+required verifier with nothing to produce it, a parameter still used by a prompt) throws a `DesignerRefusal` with a `code` and leaves the
+draft as it was. A draft may still be unfinished while it is drawn (no end reachable yet, a cycle with no way out yet, a prompt naming a
+parameter not declared yet); `validateLoop` reports that instead of refusing it.
+
+`semanticDiff(before, after)` lists nodes, edges, gateways, schemas, budgets, verification and other fields that changed, validation
+before and after, and, apart from the rest, every authority change (higher rung, new capabilities, stronger side-effect class, a new node
+that asks for any). Presentation-only changes are not changes.
+
+The tap connection grammar of FB-RAT-PHN-004 is `connectionDraft()` and `connectionStep(c, draft, event)`: IDLE, SOURCE_SELECTED,
+AWAITING_DESTINATION, DESTINATION_CHOSEN, LABELED, CONDITIONED, PREVIEWING, COMMITTED (the state names of LOOP_PHONE_AUTHORING_SPEC §7).
+Only `commit` changes the loop draft; `cancel` from any intermediate state is a pure discard.
+
+`validateLoop(def, kinds)` returns `{ ok, findings, errors, warnings }`. `findings` are `{ code, severity, message, objectId, objectType }`;
+the engine's findings keep their registry codes, the host-kind rules use `DESIGNER-*` codes (`registry: false`; how they map into the
+registry is owner decision D4). `errors` and `warnings` are the old string lists. A step budget below steps × 4 + 6 is a warning
+(`DESIGNER-BUDGET-STEPS`); the designer does not raise it.
+
+The edit-script vectors in `conformance/loops/editScript/` pin all of this; `test/conformance/edit-script.js` runs them through the corpus runner (`test/conformance/kinds/editScript.js`).
 
 ## Not done
 
-- `web/loop-studio` still has its own node-level editing functions; moving it onto this core is the next step.
+- `web/loop-studio` runs on this core since WP-18 (its own editing functions are gone), including the structure operations above (w2fix-b).
+- Forge's canvas (WP-19) still has to handle `needsCondition`, use `setMeta`, `setBudget` and structured findings, and offer free-form tests.
+- Forge's shipped loops are checked by `test/designer-ops.test.js` and `test/forge-builtins.test.js` only when `ALLOY_FORGE_LOOPS`
+  points at them: they are PolyForm-NC in Alloy and are not copied into this repository (owner decision D5).
 - The Kotlin phone editor (`domain/loop/authoring`) is not changed; the shared fixtures (`test/`) are what keeps the two in agreement, and
   Kotlin does not run them yet.
 - The `.floop` container and the ten-axis evaluation of the compatibility contract are not reimplemented here.

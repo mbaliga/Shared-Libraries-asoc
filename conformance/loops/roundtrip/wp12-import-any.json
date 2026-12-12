@@ -1,0 +1,730 @@
+[
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "android-ide-core@a7e64b1 core-engine/src/main/assets/loops/localization-draft.floop.json",
+    "id": "roundtrip/wp12-import-any-legacy-package",
+    "findings": [
+      "library-01"
+    ],
+    "input": {
+      "op": "importAny",
+      "text": "{\n  \"packageFormatVersion\": \"1.0.0\",\n  \"definitionBpmnXml\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<bpmn:definitions xmlns:bpmn=\\\"http://www.omg.org/spec/BPMN/20100524/MODEL\\\" xmlns:bpmndi=\\\"http://www.omg.org/spec/BPMN/20100524/DI\\\" xmlns:dc=\\\"http://www.omg.org/spec/DD/20100524/DC\\\" xmlns:di=\\\"http://www.omg.org/spec/DD/20100524/DI\\\" xmlns:xsi=\\\"http://www.w3.org/2001/XMLSchema-instance\\\" xmlns:aarso=\\\"https://aarso.dev/bpmn\\\" id=\\\"defs_localization-draft\\\" targetNamespace=\\\"https://aarso.dev/loops\\\">\\n  <bpmn:process id=\\\"localization-draft\\\" name=\\\"Localization draft\\\" isExecutable=\\\"false\\\">\\n    <bpmn:startEvent id=\\\"start\\\" name=\\\"Start\\\">\\n      <bpmn:outgoing>e0<\\/bpmn:outgoing>\\n    <\\/bpmn:startEvent>\\n    <bpmn:task id=\\\"translate\\\" name=\\\"Translate\\\">\\n      <bpmn:extensionElements><aarso:meta role=\\\"translator\\\" systemPrompt=\\\"You are a professional localization translator. Translate the field &quot;${fieldKey}&quot; into ${locale}, preserving any placeholders, tags, or formatting exactly as they appear in the source. Return only the translated text \\u2014 no commentary, no surrounding quotes, no explanation.\\n\\nSource text:\\n${sourceText}\\\"/><\\/bpmn:extensionElements>\\n      <bpmn:incoming>e0<\\/bpmn:incoming>\\n      <bpmn:outgoing>e1<\\/bpmn:outgoing>\\n    <\\/bpmn:task>\\n    <bpmn:endEvent id=\\\"end\\\" name=\\\"End\\\">\\n      <bpmn:incoming>e1<\\/bpmn:incoming>\\n    <\\/bpmn:endEvent>\\n    <bpmn:sequenceFlow id=\\\"e0\\\" sourceRef=\\\"start\\\" targetRef=\\\"translate\\\"/>\\n    <bpmn:sequenceFlow id=\\\"e1\\\" sourceRef=\\\"translate\\\" targetRef=\\\"end\\\"/>\\n  <\\/bpmn:process>\\n  <bpmndi:BPMNDiagram id=\\\"diagram_localization-draft\\\">\\n    <bpmndi:BPMNPlane id=\\\"plane_localization-draft\\\" bpmnElement=\\\"localization-draft\\\">\\n      <bpmndi:BPMNShape id=\\\"shape_start\\\" bpmnElement=\\\"start\\\">\\n        <dc:Bounds x=\\\"0.0\\\" y=\\\"0.0\\\" width=\\\"130.0\\\" height=\\\"64.0\\\"/>\\n      <\\/bpmndi:BPMNShape>\\n      <bpmndi:BPMNShape id=\\\"shape_translate\\\" bpmnElement=\\\"translate\\\">\\n        <dc:Bounds x=\\\"160.0\\\" y=\\\"0.0\\\" width=\\\"130.0\\\" height=\\\"64.0\\\"/>\\n      <\\/bpmndi:BPMNShape>\\n      <bpmndi:BPMNShape id=\\\"shape_end\\\" bpmnElement=\\\"end\\\">\\n        <dc:Bounds x=\\\"320.0\\\" y=\\\"0.0\\\" width=\\\"130.0\\\" height=\\\"64.0\\\"/>\\n      <\\/bpmndi:BPMNShape>\\n      <bpmndi:BPMNEdge id=\\\"edge_e0\\\" bpmnElement=\\\"e0\\\"/>\\n      <bpmndi:BPMNEdge id=\\\"edge_e1\\\" bpmnElement=\\\"e1\\\"/>\\n    <\\/bpmndi:BPMNPlane>\\n  <\\/bpmndi:BPMNDiagram>\\n<\\/bpmn:definitions>\\n\",\n  \"manifest\": {\n    \"packageContentDigest\": {\n      \"byteLength\": 240,\n      \"digestHex\": \"691dca0ec1587878a89101ba6a93b98795348d2b5a37e2e05ae2692a971fd1f1\",\n      \"algorithm\": \"SHA-256\"\n    },\n    \"license\": \"Apache-2.0\",\n    \"schemaVersion\": \"1.0.0\",\n    \"provenance\": {\n      \"sourceDraftRevision\": null,\n      \"authorName\": \"Fonebrew\",\n      \"createdAtUtc\": \"2026-09-01T07:04:39.334164966Z\",\n      \"producer\": {\n        \"instanceId\": null,\n        \"name\": \"Fonebrew\",\n        \"version\": \"0.2.7\"\n      }\n    },\n    \"compatibilityDeclaration\": {\"engineVersionRange\": \">=1.0.0 <2.0.0\"},\n    \"capabilityRequests\": [],\n    \"packageInventory\": [\n      {\n        \"path\": \"definition.json\",\n        \"sha256\": \"07a1a53a96d75f666d78d7bbd651efa6a5e6b0c8345cffe4b47c918f95109660\",\n        \"byteLength\": 957,\n        \"classification\": \"semanticFile\"\n      },\n      {\n        \"path\": \"definition.bpmn\",\n        \"sha256\": \"25ccc30d88549afcadee1c2d1512382a1dceec7ebd220b7846eb54f847a0391a\",\n        \"byteLength\": 2239,\n        \"classification\": \"derivedFile\"\n      },\n      {\n        \"path\": \"docs/README.md\",\n        \"sha256\": \"ffd1b49c0ffd43d9fdeea6c97369bc09512b8b4e0bb9ab489cc1e9a3ca1650b3\",\n        \"byteLength\": 784,\n        \"classification\": \"semanticFile\"\n      }\n    ],\n    \"signatureRef\": null,\n    \"packageIdentity\": {\n      \"loopId\": \"fonebrew.oss.localization-draft\",\n      \"semanticVersion\": \"1.0.0\"\n    }\n  },\n  \"packageFormat\": \"fonebrew-loop-package-document\",\n  \"definition\": {\n    \"nodes\": [\n      {\n        \"ext\": {},\n        \"kind\": \"START_EVENT\",\n        \"name\": \"Start\",\n        \"x\": 0,\n        \"width\": 130,\n        \"y\": 0,\n        \"id\": \"start\",\n        \"height\": 64\n      },\n      {\n        \"ext\": {\n          \"systemPrompt\": \"You are a professional localization translator. Translate the field \\\"${fieldKey}\\\" into ${locale}, preserving any placeholders, tags, or formatting exactly as they appear in the source. Return only the translated text \\u2014 no commentary, no surrounding quotes, no explanation.\\n\\nSource text:\\n${sourceText}\",\n          \"role\": \"translator\"\n        },\n        \"kind\": \"TASK\",\n        \"name\": \"Translate\",\n        \"x\": 160,\n        \"width\": 130,\n        \"y\": 0,\n        \"id\": \"translate\",\n        \"height\": 64\n      },\n      {\n        \"ext\": {},\n        \"kind\": \"END_EVENT\",\n        \"name\": \"End\",\n        \"x\": 320,\n        \"width\": 130,\n        \"y\": 0,\n        \"id\": \"end\",\n        \"height\": 64\n      }\n    ],\n    \"name\": \"Localization draft\",\n    \"edges\": [\n      {\n        \"sourceId\": \"start\",\n        \"condition\": null,\n        \"targetId\": \"translate\",\n        \"name\": null,\n        \"id\": \"e0\"\n      },\n      {\n        \"sourceId\": \"translate\",\n        \"condition\": null,\n        \"targetId\": \"end\",\n        \"name\": null,\n        \"id\": \"e1\"\n      }\n    ],\n    \"id\": \"localization-draft\",\n    \"objective\": \"Produce a translation draft for field \\\"${fieldKey}\\\" into ${locale}.\"\n  },\n  \"readme\": \"Localization draft (OSS template)\\n\\nOne params-driven step: given a source string, its field key, and a target locale, produces a first-pass translation draft for a human reviewer \\u2014 it never writes anything back on its own. Ships in core as an open, forkable starting point (Studio P8's content-localization surface runs this template; anyone is free to fork or replace it with their own).\\n\\nParams (filled in at run time, same `${key}` mechanism every loop uses):\\n- locale \\u2014 the target locale, e.g. \\\"es-MX\\\" or \\\"fr-FR\\\"\\n- fieldKey \\u2014 the string-table key or field name being localized\\n- sourceText \\u2014 the source-locale text to translate\\n\\nOutput: the translated draft text (single step, no built-in critic pass \\u2014 duplicate-and-extend this loop with a review node for stricter QA).\"\n}",
+      "name": "localization-draft.floop.json"
+    },
+    "expected": {
+      "format": "legacy-package",
+      "loops": [
+        "fonebrew.oss.localization-draft@1.0.0"
+      ],
+      "rejected": [],
+      "notes": [
+        "legacy-budgets-defaulted"
+      ],
+      "findings": [],
+      "signatureState": "UNSIGNED"
+    },
+    "notes": "Fonebrew's bundled template imports into the shared library (before WP-12: 'this is not a loop definition')."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-import-any-floop-json",
+    "input": {
+      "op": "importAny",
+      "text": "{\n  \"packageFormat\": \"floop-json\",\n  \"packageFormatVersion\": 1,\n  \"manifest\": {\n    \"schemaVersion\": \"1.0.0\",\n    \"packageIdentity\": {\n      \"loopId\": \"wp12.refine\",\n      \"semanticVersion\": \"1.0.0\"\n    },\n    \"capabilityRequests\": [],\n    \"compatibilityDeclaration\": {\n      \"engineVersionRange\": \">=1.0.0 <2.0.0\"\n    },\n    \"packageInventory\": [\n      {\n        \"path\": \"definition.json\",\n        \"byteLength\": 5054,\n        \"sha256\": \"099dce7b98ce9e2245c4c2cc69f69c278de70920c146725b3781dbaf96a61fae\",\n        \"classification\": \"semanticFile\"\n      },\n      {\n        \"path\": \"definition.bpmn\",\n        \"byteLength\": 10832,\n        \"sha256\": \"3b0ccd3662cfb210a7d88dd55cb3d31c29b7b9215a5faa34cd0226178b5c0cc9\",\n        \"classification\": \"derivedFile\"\n      },\n      {\n        \"path\": \"docs/README.md\",\n        \"byteLength\": 12,\n        \"sha256\": \"bc3c78ad98c85e5a6b8eb17b830cc375432c7f67a56da7de66e421087008f874\",\n        \"classification\": \"semanticFile\"\n      }\n    ],\n    \"packageContentDigest\": {\n      \"algorithm\": \"SHA-256\",\n      \"digestHex\": \"6c1f99c1870db44e72467ad1e8c2a7d7c43aac96e64d629f6720ee0d1da236c5\",\n      \"byteLength\": 182\n    },\n    \"signatureRef\": null,\n    \"license\": null,\n    \"provenance\": {\n      \"producer\": {\n        \"name\": \"conformance\",\n        \"version\": \"1\",\n        \"instanceId\": null\n      },\n      \"sourceDraftRevision\": null,\n      \"createdAtUtc\": null\n    }\n  },\n  \"files\": {\n    \"definition.json\": \"{\\\"bindingSlots\\\":[{\\\"kind\\\":\\\"MODEL\\\",\\\"required\\\":false,\\\"slotId\\\":\\\"proposer-model\\\"},{\\\"kind\\\":\\\"MODEL\\\",\\\"required\\\":false,\\\"slotId\\\":\\\"critic-model\\\"}],\\\"budgets\\\":{\\\"cost\\\":{\\\"amount\\\":5,\\\"currency\\\":\\\"USD\\\"},\\\"steps\\\":6,\\\"tokens\\\":200000,\\\"toolCalls\\\":0,\\\"wallClockSeconds\\\":600},\\\"distributionConstraints\\\":{},\\\"documentationRef\\\":null,\\\"edges\\\":[{\\\"edgeId\\\":\\\"e1\\\",\\\"fromNodeId\\\":\\\"start\\\",\\\"gatewayId\\\":null,\\\"label\\\":null,\\\"toNodeId\\\":\\\"proposer\\\"},{\\\"edgeId\\\":\\\"e2\\\",\\\"fromNodeId\\\":\\\"proposer\\\",\\\"gatewayId\\\":null,\\\"label\\\":null,\\\"toNodeId\\\":\\\"critic\\\"},{\\\"edgeId\\\":\\\"e3\\\",\\\"fromNodeId\\\":\\\"critic\\\",\\\"gatewayId\\\":\\\"g1\\\",\\\"label\\\":\\\"refine\\\",\\\"toNodeId\\\":\\\"proposer\\\"},{\\\"edgeId\\\":\\\"e4\\\",\\\"fromNodeId\\\":\\\"critic\\\",\\\"gatewayId\\\":\\\"g1\\\",\\\"label\\\":\\\"approve\\\",\\\"toNodeId\\\":\\\"end\\\"}],\\\"executionTargetConstraints\\\":{\\\"permittedTargetTypes\\\":[\\\"LOCAL_ANDROID\\\"],\\\"preferredTargetTypes\\\":[\\\"LOCAL_ANDROID\\\"],\\\"requiresAlwaysOnLocal\\\":false},\\\"gateways\\\":[{\\\"defaultOrTerminalFailurePath\\\":{\\\"conditionExpression\\\":null,\\\"label\\\":\\\"refine\\\",\\\"priority\\\":null,\\\"targetNodeId\\\":\\\"proposer\\\"},\\\"exhaustive\\\":false,\\\"gatewayId\\\":\\\"g1\\\",\\\"outcomes\\\":[{\\\"conditionExpression\\\":\\\"approved\\\",\\\"label\\\":\\\"approve\\\",\\\"priority\\\":1,\\\"targetNodeId\\\":\\\"end\\\"}]}],\\\"inputSchema\\\":{\\\"inlineSchema\\\":{\\\"properties\\\":{},\\\"type\\\":\\\"object\\\"},\\\"location\\\":\\\"INLINE\\\"},\\\"licenseRef\\\":{\\\"spdxId\\\":\\\"NOASSERTION\\\"},\\\"loopId\\\":\\\"wp12.refine\\\",\\\"maxEngineVersion\\\":null,\\\"minEngineVersion\\\":\\\"1.0.0\\\",\\\"name\\\":\\\"Refine\\\",\\\"nodes\\\":[{\\\"authorityClass\\\":\\\"OBSERVE\\\",\\\"category\\\":\\\"DETERMINISTIC_TRANSFORMATION\\\",\\\"compensation\\\":{\\\"compensable\\\":false,\\\"nonCompensabilityAcknowledged\\\":true},\\\"config\\\":{\\\"objective\\\":\\\"Draft a release note.\\\",\\\"passthrough\\\":true},\\\"explanation\\\":\\\"Start\\\",\\\"idempotencyMode\\\":\\\"PURE\\\",\\\"implementation\\\":{\\\"kind\\\":\\\"TYPED_SLOT\\\",\\\"slotId\\\":\\\"marker\\\"},\\\"inputPorts\\\":[],\\\"nodeId\\\":\\\"start\\\",\\\"onFailureTerminalState\\\":\\\"FAILED_SAFE\\\",\\\"outputPorts\\\":[],\\\"permittedExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"preferredExecutionTargets\\\":[],\\\"presentation\\\":{\\\"x\\\":40,\\\"y\\\":140},\\\"requestedCapabilities\\\":[],\\\"retryPolicy\\\":{\\\"backoff\\\":\\\"NONE\\\",\\\"maxRetries\\\":0},\\\"sideEffectClass\\\":\\\"NONE\\\",\\\"timeoutPolicy\\\":{\\\"onTimeout\\\":\\\"FAIL_SAFE\\\",\\\"timeoutSeconds\\\":null},\\\"verificationRequirements\\\":{\\\"requiredForSuccess\\\":false,\\\"verifierIds\\\":[]}},{\\\"authorityClass\\\":\\\"PROPOSE\\\",\\\"category\\\":\\\"MODEL_INFERENCE\\\",\\\"compensation\\\":{\\\"compensable\\\":false,\\\"nonCompensabilityAcknowledged\\\":true},\\\"config\\\":{\\\"name\\\":\\\"Proposer\\\",\\\"role\\\":\\\"proposer\\\",\\\"systemPrompt\\\":\\\"Line one.\\\\nLine two:\\\\r\\\\n\\\\t- indented \\\\\\\"quoted\\\\\\\" <tag> & ampersand\\\"},\\\"explanation\\\":\\\"Proposer\\\",\\\"idempotencyMode\\\":\\\"PURE\\\",\\\"implementation\\\":{\\\"kind\\\":\\\"TYPED_SLOT\\\",\\\"slotId\\\":\\\"proposer-model\\\"},\\\"inputPorts\\\":[{\\\"mediaType\\\":\\\"text/plain\\\",\\\"portId\\\":\\\"in\\\"}],\\\"nodeId\\\":\\\"proposer\\\",\\\"onFailureTerminalState\\\":\\\"FAILED_SAFE\\\",\\\"outputPorts\\\":[{\\\"mediaType\\\":\\\"text/plain\\\",\\\"portId\\\":\\\"out\\\"}],\\\"permittedExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"preferredExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"presentation\\\":{\\\"x\\\":0,\\\"y\\\":0},\\\"requestedCapabilities\\\":[],\\\"retryPolicy\\\":{\\\"backoff\\\":\\\"NONE\\\",\\\"maxRetries\\\":0},\\\"sideEffectClass\\\":\\\"NONE\\\",\\\"timeoutPolicy\\\":{\\\"onTimeout\\\":\\\"FAIL_SAFE\\\",\\\"timeoutSeconds\\\":null},\\\"verificationRequirements\\\":{\\\"requiredForSuccess\\\":false,\\\"verifierIds\\\":[]}},{\\\"authorityClass\\\":\\\"PROPOSE\\\",\\\"category\\\":\\\"MODEL_INFERENCE\\\",\\\"compensation\\\":{\\\"compensable\\\":false,\\\"nonCompensabilityAcknowledged\\\":true},\\\"config\\\":{\\\"iterations\\\":3,\\\"name\\\":\\\"Critic\\\",\\\"role\\\":\\\"critic\\\",\\\"systemPrompt\\\":\\\"Reply APPROVE when it is done.\\\\n\\\\nOtherwise list fixes.\\\"},\\\"explanation\\\":\\\"Critic\\\",\\\"idempotencyMode\\\":\\\"PURE\\\",\\\"implementation\\\":{\\\"kind\\\":\\\"TYPED_SLOT\\\",\\\"slotId\\\":\\\"critic-model\\\"},\\\"inputPorts\\\":[{\\\"mediaType\\\":\\\"text/plain\\\",\\\"portId\\\":\\\"in\\\"}],\\\"nodeId\\\":\\\"critic\\\",\\\"onFailureTerminalState\\\":\\\"FAILED_SAFE\\\",\\\"outputPorts\\\":[{\\\"mediaType\\\":\\\"text/plain\\\",\\\"portId\\\":\\\"out\\\"}],\\\"permittedExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"preferredExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"presentation\\\":{\\\"x\\\":0,\\\"y\\\":0},\\\"requestedCapabilities\\\":[],\\\"retryPolicy\\\":{\\\"backoff\\\":\\\"NONE\\\",\\\"maxRetries\\\":0},\\\"sideEffectClass\\\":\\\"NONE\\\",\\\"timeoutPolicy\\\":{\\\"onTimeout\\\":\\\"FAIL_SAFE\\\",\\\"timeoutSeconds\\\":null},\\\"verificationRequirements\\\":{\\\"requiredForSuccess\\\":false,\\\"verifierIds\\\":[]}},{\\\"authorityClass\\\":\\\"OBSERVE\\\",\\\"category\\\":\\\"DETERMINISTIC_TRANSFORMATION\\\",\\\"compensation\\\":{\\\"compensable\\\":false,\\\"nonCompensabilityAcknowledged\\\":true},\\\"config\\\":{\\\"passthrough\\\":true},\\\"explanation\\\":\\\"End\\\",\\\"idempotencyMode\\\":\\\"PURE\\\",\\\"implementation\\\":{\\\"kind\\\":\\\"TYPED_SLOT\\\",\\\"slotId\\\":\\\"marker\\\"},\\\"inputPorts\\\":[],\\\"nodeId\\\":\\\"end\\\",\\\"onFailureTerminalState\\\":\\\"FAILED_SAFE\\\",\\\"outputPorts\\\":[],\\\"permittedExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"preferredExecutionTargets\\\":[],\\\"presentation\\\":{\\\"x\\\":560,\\\"y\\\":240},\\\"requestedCapabilities\\\":[],\\\"retryPolicy\\\":{\\\"backoff\\\":\\\"NONE\\\",\\\"maxRetries\\\":0},\\\"sideEffectClass\\\":\\\"NONE\\\",\\\"timeoutPolicy\\\":{\\\"onTimeout\\\":\\\"FAIL_SAFE\\\",\\\"timeoutSeconds\\\":null},\\\"verificationRequirements\\\":{\\\"requiredForSuccess\\\":false,\\\"verifierIds\\\":[]}}],\\\"objective\\\":\\\"Draft a release note.\\\",\\\"outputSchema\\\":{\\\"inlineSchema\\\":{\\\"type\\\":\\\"string\\\"},\\\"location\\\":\\\"INLINE\\\"},\\\"provenance\\\":{\\\"initiatingPrincipal\\\":\\\"user:local\\\",\\\"projectRevision\\\":\\\"n/a\\\",\\\"sourceLocation\\\":\\\"loop-config\\\"},\\\"requiredCapabilities\\\":[],\\\"semanticVersion\\\":\\\"1.0.0\\\",\\\"startNodeId\\\":\\\"start\\\",\\\"terminalNodeIds\\\":[\\\"end\\\"],\\\"terminalStateMapping\\\":{\\\"nodeFailureEscalations\\\":[],\\\"unverifiedSuccessAllowed\\\":true},\\\"verificationPolicy\\\":{\\\"requireVerificationForSuccess\\\":false,\\\"verifiers\\\":[]}}\",\n    \"definition.bpmn\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<bpmn:definitions xmlns:bpmn=\\\"http://www.omg.org/spec/BPMN/20100524/MODEL\\\" xmlns:bpmndi=\\\"http://www.omg.org/spec/BPMN/20100524/DI\\\" xmlns:dc=\\\"http://www.omg.org/spec/DD/20100524/DC\\\" xmlns:di=\\\"http://www.omg.org/spec/DD/20100524/DI\\\" xmlns:xsi=\\\"http://www.w3.org/2001/XMLSchema-instance\\\" xmlns:loop=\\\"https://fonebrew.dev/bpmn/loop-definition-v2\\\" id=\\\"defs_wp12.refine\\\" targetNamespace=\\\"https://fonebrew.dev/loops\\\" exporter=\\\"asoc-loop-engine\\\" exporterVersion=\\\"1.1.0\\\">\\n  <bpmn:process id=\\\"wp12.refine\\\" name=\\\"Refine\\\" isExecutable=\\\"false\\\">\\n    <bpmn:extensionElements>\\n      <loop:definition format=\\\"loop-definition-v2\\\">{\\\"bindingSlots\\\":[{\\\"kind\\\":\\\"MODEL\\\",\\\"required\\\":false,\\\"slotId\\\":\\\"proposer-model\\\"},{\\\"kind\\\":\\\"MODEL\\\",\\\"required\\\":false,\\\"slotId\\\":\\\"critic-model\\\"}],\\\"budgets\\\":{\\\"cost\\\":{\\\"amount\\\":5,\\\"currency\\\":\\\"USD\\\"},\\\"steps\\\":6,\\\"tokens\\\":200000,\\\"toolCalls\\\":0,\\\"wallClockSeconds\\\":600},\\\"distributionConstraints\\\":{},\\\"documentationRef\\\":null,\\\"edges\\\":\\\"@bpmn\\\",\\\"executionTargetConstraints\\\":{\\\"permittedTargetTypes\\\":[\\\"LOCAL_ANDROID\\\"],\\\"preferredTargetTypes\\\":[\\\"LOCAL_ANDROID\\\"],\\\"requiresAlwaysOnLocal\\\":false},\\\"gateways\\\":\\\"@bpmn\\\",\\\"inputSchema\\\":{\\\"inlineSchema\\\":{\\\"properties\\\":{},\\\"type\\\":\\\"object\\\"},\\\"location\\\":\\\"INLINE\\\"},\\\"licenseRef\\\":{\\\"spdxId\\\":\\\"NOASSERTION\\\"},\\\"loopId\\\":\\\"wp12.refine\\\",\\\"maxEngineVersion\\\":null,\\\"minEngineVersion\\\":\\\"1.0.0\\\",\\\"name\\\":\\\"Refine\\\",\\\"nodes\\\":\\\"@bpmn\\\",\\\"objective\\\":\\\"Draft a release note.\\\",\\\"outputSchema\\\":{\\\"inlineSchema\\\":{\\\"type\\\":\\\"string\\\"},\\\"location\\\":\\\"INLINE\\\"},\\\"provenance\\\":{\\\"initiatingPrincipal\\\":\\\"user:local\\\",\\\"projectRevision\\\":\\\"n/a\\\",\\\"sourceLocation\\\":\\\"loop-config\\\"},\\\"requiredCapabilities\\\":[],\\\"semanticVersion\\\":\\\"1.0.0\\\",\\\"startNodeId\\\":\\\"start\\\",\\\"terminalNodeIds\\\":[\\\"end\\\"],\\\"terminalStateMapping\\\":{\\\"nodeFailureEscalations\\\":[],\\\"unverifiedSuccessAllowed\\\":true},\\\"verificationPolicy\\\":{\\\"requireVerificationForSuccess\\\":false,\\\"verifiers\\\":[]}}</loop:definition>\\n    </bpmn:extensionElements>\\n    <bpmn:startEvent id=\\\"loop_start\\\" name=\\\"Start\\\">\\n      <bpmn:extensionElements>\\n        <loop:synthetic/>\\n      </bpmn:extensionElements>\\n      <bpmn:outgoing>loop_start_flow</bpmn:outgoing>\\n    </bpmn:startEvent>\\n    <bpmn:scriptTask id=\\\"start\\\" name=\\\"Start\\\">\\n      <bpmn:extensionElements>\\n        <loop:node>{\\\"authorityClass\\\":\\\"OBSERVE\\\",\\\"category\\\":\\\"DETERMINISTIC_TRANSFORMATION\\\",\\\"compensation\\\":{\\\"compensable\\\":false,\\\"nonCompensabilityAcknowledged\\\":true},\\\"config\\\":{\\\"objective\\\":\\\"Draft a release note.\\\",\\\"passthrough\\\":true},\\\"explanation\\\":\\\"Start\\\",\\\"idempotencyMode\\\":\\\"PURE\\\",\\\"implementation\\\":{\\\"kind\\\":\\\"TYPED_SLOT\\\",\\\"slotId\\\":\\\"marker\\\"},\\\"inputPorts\\\":[],\\\"nodeId\\\":\\\"start\\\",\\\"onFailureTerminalState\\\":\\\"FAILED_SAFE\\\",\\\"outputPorts\\\":[],\\\"permittedExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"preferredExecutionTargets\\\":[],\\\"presentation\\\":{\\\"x\\\":40,\\\"y\\\":140},\\\"requestedCapabilities\\\":[],\\\"retryPolicy\\\":{\\\"backoff\\\":\\\"NONE\\\",\\\"maxRetries\\\":0},\\\"sideEffectClass\\\":\\\"NONE\\\",\\\"timeoutPolicy\\\":{\\\"onTimeout\\\":\\\"FAIL_SAFE\\\",\\\"timeoutSeconds\\\":null},\\\"verificationRequirements\\\":{\\\"requiredForSuccess\\\":false,\\\"verifierIds\\\":[]}}</loop:node>\\n      </bpmn:extensionElements>\\n      <bpmn:incoming>loop_start_flow</bpmn:incoming>\\n      <bpmn:outgoing>e1</bpmn:outgoing>\\n    </bpmn:scriptTask>\\n    <bpmn:task id=\\\"proposer\\\" name=\\\"Proposer\\\">\\n      <bpmn:extensionElements>\\n        <loop:node>{\\\"authorityClass\\\":\\\"PROPOSE\\\",\\\"category\\\":\\\"MODEL_INFERENCE\\\",\\\"compensation\\\":{\\\"compensable\\\":false,\\\"nonCompensabilityAcknowledged\\\":true},\\\"config\\\":{\\\"name\\\":\\\"Proposer\\\",\\\"role\\\":\\\"proposer\\\",\\\"systemPrompt\\\":\\\"Line one.\\\\nLine two:\\\\r\\\\n\\\\t- indented \\\\\\\"quoted\\\\\\\" &lt;tag&gt; &amp; ampersand\\\"},\\\"explanation\\\":\\\"Proposer\\\",\\\"idempotencyMode\\\":\\\"PURE\\\",\\\"implementation\\\":{\\\"kind\\\":\\\"TYPED_SLOT\\\",\\\"slotId\\\":\\\"proposer-model\\\"},\\\"inputPorts\\\":[{\\\"mediaType\\\":\\\"text/plain\\\",\\\"portId\\\":\\\"in\\\"}],\\\"nodeId\\\":\\\"proposer\\\",\\\"onFailureTerminalState\\\":\\\"FAILED_SAFE\\\",\\\"outputPorts\\\":[{\\\"mediaType\\\":\\\"text/plain\\\",\\\"portId\\\":\\\"out\\\"}],\\\"permittedExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"preferredExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"presentation\\\":{\\\"x\\\":0,\\\"y\\\":0},\\\"requestedCapabilities\\\":[],\\\"retryPolicy\\\":{\\\"backoff\\\":\\\"NONE\\\",\\\"maxRetries\\\":0},\\\"sideEffectClass\\\":\\\"NONE\\\",\\\"timeoutPolicy\\\":{\\\"onTimeout\\\":\\\"FAIL_SAFE\\\",\\\"timeoutSeconds\\\":null},\\\"verificationRequirements\\\":{\\\"requiredForSuccess\\\":false,\\\"verifierIds\\\":[]}}</loop:node>\\n      </bpmn:extensionElements>\\n      <bpmn:incoming>e1</bpmn:incoming>\\n      <bpmn:incoming>e3</bpmn:incoming>\\n      <bpmn:outgoing>e2</bpmn:outgoing>\\n    </bpmn:task>\\n    <bpmn:task id=\\\"critic\\\" name=\\\"Critic\\\">\\n      <bpmn:extensionElements>\\n        <loop:node>{\\\"authorityClass\\\":\\\"PROPOSE\\\",\\\"category\\\":\\\"MODEL_INFERENCE\\\",\\\"compensation\\\":{\\\"compensable\\\":false,\\\"nonCompensabilityAcknowledged\\\":true},\\\"config\\\":{\\\"iterations\\\":3,\\\"name\\\":\\\"Critic\\\",\\\"role\\\":\\\"critic\\\",\\\"systemPrompt\\\":\\\"Reply APPROVE when it is done.\\\\n\\\\nOtherwise list fixes.\\\"},\\\"explanation\\\":\\\"Critic\\\",\\\"idempotencyMode\\\":\\\"PURE\\\",\\\"implementation\\\":{\\\"kind\\\":\\\"TYPED_SLOT\\\",\\\"slotId\\\":\\\"critic-model\\\"},\\\"inputPorts\\\":[{\\\"mediaType\\\":\\\"text/plain\\\",\\\"portId\\\":\\\"in\\\"}],\\\"nodeId\\\":\\\"critic\\\",\\\"onFailureTerminalState\\\":\\\"FAILED_SAFE\\\",\\\"outputPorts\\\":[{\\\"mediaType\\\":\\\"text/plain\\\",\\\"portId\\\":\\\"out\\\"}],\\\"permittedExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"preferredExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"presentation\\\":{\\\"x\\\":0,\\\"y\\\":0},\\\"requestedCapabilities\\\":[],\\\"retryPolicy\\\":{\\\"backoff\\\":\\\"NONE\\\",\\\"maxRetries\\\":0},\\\"sideEffectClass\\\":\\\"NONE\\\",\\\"timeoutPolicy\\\":{\\\"onTimeout\\\":\\\"FAIL_SAFE\\\",\\\"timeoutSeconds\\\":null},\\\"verificationRequirements\\\":{\\\"requiredForSuccess\\\":false,\\\"verifierIds\\\":[]}}</loop:node>\\n      </bpmn:extensionElements>\\n      <bpmn:incoming>e2</bpmn:incoming>\\n      <bpmn:outgoing>g1_in</bpmn:outgoing>\\n    </bpmn:task>\\n    <bpmn:scriptTask id=\\\"end\\\" name=\\\"End\\\">\\n      <bpmn:extensionElements>\\n        <loop:node>{\\\"authorityClass\\\":\\\"OBSERVE\\\",\\\"category\\\":\\\"DETERMINISTIC_TRANSFORMATION\\\",\\\"compensation\\\":{\\\"compensable\\\":false,\\\"nonCompensabilityAcknowledged\\\":true},\\\"config\\\":{\\\"passthrough\\\":true},\\\"explanation\\\":\\\"End\\\",\\\"idempotencyMode\\\":\\\"PURE\\\",\\\"implementation\\\":{\\\"kind\\\":\\\"TYPED_SLOT\\\",\\\"slotId\\\":\\\"marker\\\"},\\\"inputPorts\\\":[],\\\"nodeId\\\":\\\"end\\\",\\\"onFailureTerminalState\\\":\\\"FAILED_SAFE\\\",\\\"outputPorts\\\":[],\\\"permittedExecutionTargets\\\":[\\\"LOCAL_ANDROID\\\"],\\\"preferredExecutionTargets\\\":[],\\\"presentation\\\":{\\\"x\\\":560,\\\"y\\\":240},\\\"requestedCapabilities\\\":[],\\\"retryPolicy\\\":{\\\"backoff\\\":\\\"NONE\\\",\\\"maxRetries\\\":0},\\\"sideEffectClass\\\":\\\"NONE\\\",\\\"timeoutPolicy\\\":{\\\"onTimeout\\\":\\\"FAIL_SAFE\\\",\\\"timeoutSeconds\\\":null},\\\"verificationRequirements\\\":{\\\"requiredForSuccess\\\":false,\\\"verifierIds\\\":[]}}</loop:node>\\n      </bpmn:extensionElements>\\n      <bpmn:incoming>e4</bpmn:incoming>\\n      <bpmn:outgoing>loop_end_flow_end</bpmn:outgoing>\\n    </bpmn:scriptTask>\\n    <bpmn:exclusiveGateway id=\\\"g1\\\" gatewayDirection=\\\"Diverging\\\" default=\\\"e3\\\">\\n      <bpmn:extensionElements>\\n        <loop:gateway>{\\\"defaultOrTerminalFailurePath\\\":\\\"@bpmn\\\",\\\"exhaustive\\\":false,\\\"gatewayId\\\":\\\"g1\\\",\\\"outcomes\\\":\\\"@bpmn\\\"}</loop:gateway>\\n      </bpmn:extensionElements>\\n      <bpmn:incoming>g1_in</bpmn:incoming>\\n      <bpmn:outgoing>e3</bpmn:outgoing>\\n      <bpmn:outgoing>e4</bpmn:outgoing>\\n    </bpmn:exclusiveGateway>\\n    <bpmn:endEvent id=\\\"loop_end_end\\\" name=\\\"End\\\">\\n      <bpmn:extensionElements>\\n        <loop:synthetic/>\\n      </bpmn:extensionElements>\\n      <bpmn:incoming>loop_end_flow_end</bpmn:incoming>\\n    </bpmn:endEvent>\\n    <bpmn:sequenceFlow id=\\\"loop_start_flow\\\" sourceRef=\\\"loop_start\\\" targetRef=\\\"start\\\">\\n      <bpmn:extensionElements>\\n        <loop:synthetic/>\\n      </bpmn:extensionElements>\\n    </bpmn:sequenceFlow>\\n    <bpmn:sequenceFlow id=\\\"e1\\\" sourceRef=\\\"start\\\" targetRef=\\\"proposer\\\">\\n      <bpmn:extensionElements>\\n        <loop:edge>{\\\"edgeId\\\":\\\"e1\\\",\\\"fromNodeId\\\":\\\"start\\\",\\\"gatewayId\\\":null,\\\"label\\\":null,\\\"toNodeId\\\":\\\"proposer\\\"}</loop:edge>\\n      </bpmn:extensionElements>\\n    </bpmn:sequenceFlow>\\n    <bpmn:sequenceFlow id=\\\"e2\\\" sourceRef=\\\"proposer\\\" targetRef=\\\"critic\\\">\\n      <bpmn:extensionElements>\\n        <loop:edge>{\\\"edgeId\\\":\\\"e2\\\",\\\"fromNodeId\\\":\\\"proposer\\\",\\\"gatewayId\\\":null,\\\"label\\\":null,\\\"toNodeId\\\":\\\"critic\\\"}</loop:edge>\\n      </bpmn:extensionElements>\\n    </bpmn:sequenceFlow>\\n    <bpmn:sequenceFlow id=\\\"e3\\\" name=\\\"refine\\\" sourceRef=\\\"g1\\\" targetRef=\\\"proposer\\\">\\n      <bpmn:extensionElements>\\n        <loop:edge>{\\\"edgeId\\\":\\\"e3\\\",\\\"fromNodeId\\\":\\\"critic\\\",\\\"gatewayId\\\":\\\"g1\\\",\\\"label\\\":\\\"refine\\\",\\\"toNodeId\\\":\\\"proposer\\\"}</loop:edge>\\n        <loop:outcome role=\\\"default\\\">{\\\"conditionExpression\\\":\\\"@bpmn\\\",\\\"label\\\":\\\"refine\\\",\\\"priority\\\":null,\\\"targetNodeId\\\":\\\"@bpmn\\\"}</loop:outcome>\\n      </bpmn:extensionElements>\\n    </bpmn:sequenceFlow>\\n    <bpmn:sequenceFlow id=\\\"e4\\\" name=\\\"approve\\\" sourceRef=\\\"g1\\\" targetRef=\\\"end\\\">\\n      <bpmn:extensionElements>\\n        <loop:edge>{\\\"edgeId\\\":\\\"e4\\\",\\\"fromNodeId\\\":\\\"critic\\\",\\\"gatewayId\\\":\\\"g1\\\",\\\"label\\\":\\\"approve\\\",\\\"toNodeId\\\":\\\"end\\\"}</loop:edge>\\n        <loop:outcome index=\\\"0\\\">{\\\"conditionExpression\\\":\\\"@bpmn\\\",\\\"label\\\":\\\"approve\\\",\\\"priority\\\":1,\\\"targetNodeId\\\":\\\"@bpmn\\\"}</loop:outcome>\\n      </bpmn:extensionElements>\\n      <bpmn:conditionExpression xsi:type=\\\"bpmn:tFormalExpression\\\" language=\\\"fb-cond-1\\\">approved</bpmn:conditionExpression>\\n    </bpmn:sequenceFlow>\\n    <bpmn:sequenceFlow id=\\\"g1_in\\\" sourceRef=\\\"critic\\\" targetRef=\\\"g1\\\">\\n      <bpmn:extensionElements>\\n        <loop:synthetic/>\\n      </bpmn:extensionElements>\\n    </bpmn:sequenceFlow>\\n    <bpmn:sequenceFlow id=\\\"loop_end_flow_end\\\" sourceRef=\\\"end\\\" targetRef=\\\"loop_end_end\\\">\\n      <bpmn:extensionElements>\\n        <loop:synthetic/>\\n      </bpmn:extensionElements>\\n    </bpmn:sequenceFlow>\\n  </bpmn:process>\\n  <bpmndi:BPMNDiagram id=\\\"wp12.refine_diagram\\\">\\n    <bpmndi:BPMNPlane id=\\\"wp12.refine_plane\\\" bpmnElement=\\\"wp12.refine\\\">\\n      <bpmndi:BPMNShape id=\\\"loop_start_di\\\" bpmnElement=\\\"loop_start\\\">\\n        <dc:Bounds x=\\\"40\\\" y=\\\"98\\\" width=\\\"36\\\" height=\\\"36\\\"/>\\n      </bpmndi:BPMNShape>\\n      <bpmndi:BPMNShape id=\\\"start_di\\\" bpmnElement=\\\"start\\\">\\n        <dc:Bounds x=\\\"40\\\" y=\\\"140\\\" width=\\\"130\\\" height=\\\"64\\\"/>\\n      </bpmndi:BPMNShape>\\n      <bpmndi:BPMNShape id=\\\"proposer_di\\\" bpmnElement=\\\"proposer\\\">\\n        <dc:Bounds x=\\\"0\\\" y=\\\"0\\\" width=\\\"130\\\" height=\\\"64\\\"/>\\n      </bpmndi:BPMNShape>\\n      <bpmndi:BPMNShape id=\\\"critic_di\\\" bpmnElement=\\\"critic\\\">\\n        <dc:Bounds x=\\\"0\\\" y=\\\"0\\\" width=\\\"130\\\" height=\\\"64\\\"/>\\n      </bpmndi:BPMNShape>\\n      <bpmndi:BPMNShape id=\\\"end_di\\\" bpmnElement=\\\"end\\\">\\n        <dc:Bounds x=\\\"560\\\" y=\\\"240\\\" width=\\\"130\\\" height=\\\"64\\\"/>\\n      </bpmndi:BPMNShape>\\n      <bpmndi:BPMNShape id=\\\"g1_di\\\" bpmnElement=\\\"g1\\\">\\n        <dc:Bounds x=\\\"160\\\" y=\\\"240\\\" width=\\\"50\\\" height=\\\"50\\\"/>\\n      </bpmndi:BPMNShape>\\n      <bpmndi:BPMNShape id=\\\"loop_end_end_di\\\" bpmnElement=\\\"loop_end_end\\\">\\n        <dc:Bounds x=\\\"880\\\" y=\\\"98\\\" width=\\\"36\\\" height=\\\"36\\\"/>\\n      </bpmndi:BPMNShape>\\n      <bpmndi:BPMNEdge id=\\\"loop_start_flow_di\\\" bpmnElement=\\\"loop_start_flow\\\"/>\\n      <bpmndi:BPMNEdge id=\\\"e1_di\\\" bpmnElement=\\\"e1\\\"/>\\n      <bpmndi:BPMNEdge id=\\\"e2_di\\\" bpmnElement=\\\"e2\\\"/>\\n      <bpmndi:BPMNEdge id=\\\"e3_di\\\" bpmnElement=\\\"e3\\\"/>\\n      <bpmndi:BPMNEdge id=\\\"e4_di\\\" bpmnElement=\\\"e4\\\"/>\\n      <bpmndi:BPMNEdge id=\\\"g1_in_di\\\" bpmnElement=\\\"g1_in\\\"/>\\n      <bpmndi:BPMNEdge id=\\\"loop_end_flow_end_di\\\" bpmnElement=\\\"loop_end_flow_end\\\"/>\\n    </bpmndi:BPMNPlane>\\n  </bpmndi:BPMNDiagram>\\n</bpmn:definitions>\\n\",\n    \"docs/README.md\": \"Refine loop.\"\n  }\n}\n",
+      "name": "wp12.refine.floop.json"
+    },
+    "expected": {
+      "format": "floop-json",
+      "loops": [
+        "wp12.refine@1.0.0"
+      ],
+      "rejected": [],
+      "findings": [],
+      "signatureState": "UNSIGNED"
+    }
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-import-any-bpmn",
+    "input": {
+      "op": "importAny",
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\" xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\" xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:loop=\"https://fonebrew.dev/bpmn/loop-definition-v2\" id=\"defs_wp12.refine\" targetNamespace=\"https://fonebrew.dev/loops\" exporter=\"asoc-loop-engine\" exporterVersion=\"1.1.0\">\n  <bpmn:process id=\"wp12.refine\" name=\"Refine\" isExecutable=\"false\">\n    <bpmn:extensionElements>\n      <loop:definition format=\"loop-definition-v2\">{\"loopId\":\"wp12.refine\",\"semanticVersion\":\"1.0.0\",\"objective\":\"Draft a release note.\",\"documentationRef\":null,\"inputSchema\":{\"location\":\"INLINE\",\"inlineSchema\":{\"type\":\"object\",\"properties\":{}}},\"outputSchema\":{\"location\":\"INLINE\",\"inlineSchema\":{\"type\":\"string\"}},\"startNodeId\":\"start\",\"terminalNodeIds\":[\"end\"],\"nodes\":\"@bpmn\",\"edges\":\"@bpmn\",\"gateways\":\"@bpmn\",\"budgets\":{\"steps\":6,\"wallClockSeconds\":600,\"tokens\":200000,\"cost\":{\"amount\":5,\"currency\":\"USD\"},\"toolCalls\":0},\"bindingSlots\":[{\"slotId\":\"proposer-model\",\"kind\":\"MODEL\",\"required\":false},{\"slotId\":\"critic-model\",\"kind\":\"MODEL\",\"required\":false}],\"requiredCapabilities\":[],\"executionTargetConstraints\":{\"permittedTargetTypes\":[\"LOCAL_ANDROID\"],\"preferredTargetTypes\":[\"LOCAL_ANDROID\"],\"requiresAlwaysOnLocal\":false},\"distributionConstraints\":{},\"minEngineVersion\":\"1.0.0\",\"maxEngineVersion\":null,\"verificationPolicy\":{\"requireVerificationForSuccess\":false,\"verifiers\":[]},\"terminalStateMapping\":{\"unverifiedSuccessAllowed\":true,\"nodeFailureEscalations\":[]},\"provenance\":{\"sourceLocation\":\"loop-config\",\"projectRevision\":\"n/a\",\"initiatingPrincipal\":\"user:local\"},\"licenseRef\":{\"spdxId\":\"NOASSERTION\"},\"name\":\"Refine\"}</loop:definition>\n    </bpmn:extensionElements>\n    <bpmn:startEvent id=\"loop_start\" name=\"Start\">\n      <bpmn:extensionElements>\n        <loop:synthetic/>\n      </bpmn:extensionElements>\n      <bpmn:outgoing>loop_start_flow</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:scriptTask id=\"start\" name=\"Start\">\n      <bpmn:extensionElements>\n        <loop:node>{\"nodeId\":\"start\",\"category\":\"DETERMINISTIC_TRANSFORMATION\",\"inputPorts\":[],\"outputPorts\":[],\"implementation\":{\"kind\":\"TYPED_SLOT\",\"slotId\":\"marker\"},\"requestedCapabilities\":[],\"authorityClass\":\"OBSERVE\",\"preferredExecutionTargets\":[],\"permittedExecutionTargets\":[\"LOCAL_ANDROID\"],\"timeoutPolicy\":{\"timeoutSeconds\":null,\"onTimeout\":\"FAIL_SAFE\"},\"retryPolicy\":{\"maxRetries\":0,\"backoff\":\"NONE\"},\"idempotencyMode\":\"PURE\",\"compensation\":{\"compensable\":false,\"nonCompensabilityAcknowledged\":true},\"verificationRequirements\":{\"requiredForSuccess\":false,\"verifierIds\":[]},\"sideEffectClass\":\"NONE\",\"onFailureTerminalState\":\"FAILED_SAFE\",\"explanation\":\"Start\",\"config\":{\"passthrough\":true,\"objective\":\"Draft a release note.\"},\"presentation\":{\"x\":40,\"y\":140}}</loop:node>\n      </bpmn:extensionElements>\n      <bpmn:incoming>loop_start_flow</bpmn:incoming>\n      <bpmn:outgoing>e1</bpmn:outgoing>\n    </bpmn:scriptTask>\n    <bpmn:task id=\"proposer\" name=\"Proposer\">\n      <bpmn:extensionElements>\n        <loop:node>{\"nodeId\":\"proposer\",\"category\":\"MODEL_INFERENCE\",\"inputPorts\":[{\"portId\":\"in\",\"mediaType\":\"text/plain\"}],\"outputPorts\":[{\"portId\":\"out\",\"mediaType\":\"text/plain\"}],\"implementation\":{\"kind\":\"TYPED_SLOT\",\"slotId\":\"proposer-model\"},\"requestedCapabilities\":[],\"authorityClass\":\"PROPOSE\",\"preferredExecutionTargets\":[\"LOCAL_ANDROID\"],\"permittedExecutionTargets\":[\"LOCAL_ANDROID\"],\"timeoutPolicy\":{\"timeoutSeconds\":null,\"onTimeout\":\"FAIL_SAFE\"},\"retryPolicy\":{\"maxRetries\":0,\"backoff\":\"NONE\"},\"idempotencyMode\":\"PURE\",\"compensation\":{\"compensable\":false,\"nonCompensabilityAcknowledged\":true},\"verificationRequirements\":{\"requiredForSuccess\":false,\"verifierIds\":[]},\"sideEffectClass\":\"NONE\",\"onFailureTerminalState\":\"FAILED_SAFE\",\"explanation\":\"Proposer\",\"config\":{\"role\":\"proposer\",\"name\":\"Proposer\",\"systemPrompt\":\"Line one.\\nLine two:\\r\\n\\t- indented \\\"quoted\\\" &lt;tag&gt; &amp; ampersand\"},\"presentation\":{\"x\":0,\"y\":0}}</loop:node>\n      </bpmn:extensionElements>\n      <bpmn:incoming>e1</bpmn:incoming>\n      <bpmn:incoming>e3</bpmn:incoming>\n      <bpmn:outgoing>e2</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:task id=\"critic\" name=\"Critic\">\n      <bpmn:extensionElements>\n        <loop:node>{\"nodeId\":\"critic\",\"category\":\"MODEL_INFERENCE\",\"inputPorts\":[{\"portId\":\"in\",\"mediaType\":\"text/plain\"}],\"outputPorts\":[{\"portId\":\"out\",\"mediaType\":\"text/plain\"}],\"implementation\":{\"kind\":\"TYPED_SLOT\",\"slotId\":\"critic-model\"},\"requestedCapabilities\":[],\"authorityClass\":\"PROPOSE\",\"preferredExecutionTargets\":[\"LOCAL_ANDROID\"],\"permittedExecutionTargets\":[\"LOCAL_ANDROID\"],\"timeoutPolicy\":{\"timeoutSeconds\":null,\"onTimeout\":\"FAIL_SAFE\"},\"retryPolicy\":{\"maxRetries\":0,\"backoff\":\"NONE\"},\"idempotencyMode\":\"PURE\",\"compensation\":{\"compensable\":false,\"nonCompensabilityAcknowledged\":true},\"verificationRequirements\":{\"requiredForSuccess\":false,\"verifierIds\":[]},\"sideEffectClass\":\"NONE\",\"onFailureTerminalState\":\"FAILED_SAFE\",\"explanation\":\"Critic\",\"config\":{\"role\":\"critic\",\"name\":\"Critic\",\"systemPrompt\":\"Reply APPROVE when it is done.\\n\\nOtherwise list fixes.\",\"iterations\":3},\"presentation\":{\"x\":0,\"y\":0}}</loop:node>\n      </bpmn:extensionElements>\n      <bpmn:incoming>e2</bpmn:incoming>\n      <bpmn:outgoing>g1_in</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:scriptTask id=\"end\" name=\"End\">\n      <bpmn:extensionElements>\n        <loop:node>{\"nodeId\":\"end\",\"category\":\"DETERMINISTIC_TRANSFORMATION\",\"inputPorts\":[],\"outputPorts\":[],\"implementation\":{\"kind\":\"TYPED_SLOT\",\"slotId\":\"marker\"},\"requestedCapabilities\":[],\"authorityClass\":\"OBSERVE\",\"preferredExecutionTargets\":[],\"permittedExecutionTargets\":[\"LOCAL_ANDROID\"],\"timeoutPolicy\":{\"timeoutSeconds\":null,\"onTimeout\":\"FAIL_SAFE\"},\"retryPolicy\":{\"maxRetries\":0,\"backoff\":\"NONE\"},\"idempotencyMode\":\"PURE\",\"compensation\":{\"compensable\":false,\"nonCompensabilityAcknowledged\":true},\"verificationRequirements\":{\"requiredForSuccess\":false,\"verifierIds\":[]},\"sideEffectClass\":\"NONE\",\"onFailureTerminalState\":\"FAILED_SAFE\",\"explanation\":\"End\",\"config\":{\"passthrough\":true},\"presentation\":{\"x\":560,\"y\":240}}</loop:node>\n      </bpmn:extensionElements>\n      <bpmn:incoming>e4</bpmn:incoming>\n      <bpmn:outgoing>loop_end_flow_end</bpmn:outgoing>\n    </bpmn:scriptTask>\n    <bpmn:exclusiveGateway id=\"g1\" gatewayDirection=\"Diverging\" default=\"e3\">\n      <bpmn:extensionElements>\n        <loop:gateway>{\"gatewayId\":\"g1\",\"exhaustive\":false,\"outcomes\":\"@bpmn\",\"defaultOrTerminalFailurePath\":\"@bpmn\"}</loop:gateway>\n      </bpmn:extensionElements>\n      <bpmn:incoming>g1_in</bpmn:incoming>\n      <bpmn:outgoing>e3</bpmn:outgoing>\n      <bpmn:outgoing>e4</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n    <bpmn:endEvent id=\"loop_end_end\" name=\"End\">\n      <bpmn:extensionElements>\n        <loop:synthetic/>\n      </bpmn:extensionElements>\n      <bpmn:incoming>loop_end_flow_end</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:sequenceFlow id=\"loop_start_flow\" sourceRef=\"loop_start\" targetRef=\"start\">\n      <bpmn:extensionElements>\n        <loop:synthetic/>\n      </bpmn:extensionElements>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"e1\" sourceRef=\"start\" targetRef=\"proposer\">\n      <bpmn:extensionElements>\n        <loop:edge>{\"edgeId\":\"e1\",\"fromNodeId\":\"start\",\"toNodeId\":\"proposer\",\"label\":null,\"gatewayId\":null}</loop:edge>\n      </bpmn:extensionElements>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"e2\" sourceRef=\"proposer\" targetRef=\"critic\">\n      <bpmn:extensionElements>\n        <loop:edge>{\"edgeId\":\"e2\",\"fromNodeId\":\"proposer\",\"toNodeId\":\"critic\",\"label\":null,\"gatewayId\":null}</loop:edge>\n      </bpmn:extensionElements>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"e3\" name=\"refine\" sourceRef=\"g1\" targetRef=\"proposer\">\n      <bpmn:extensionElements>\n        <loop:edge>{\"edgeId\":\"e3\",\"fromNodeId\":\"critic\",\"toNodeId\":\"proposer\",\"label\":\"refine\",\"gatewayId\":\"g1\"}</loop:edge>\n        <loop:outcome role=\"default\">{\"label\":\"refine\",\"conditionExpression\":\"@bpmn\",\"priority\":null,\"targetNodeId\":\"@bpmn\"}</loop:outcome>\n      </bpmn:extensionElements>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"e4\" name=\"approve\" sourceRef=\"g1\" targetRef=\"end\">\n      <bpmn:extensionElements>\n        <loop:edge>{\"edgeId\":\"e4\",\"fromNodeId\":\"critic\",\"toNodeId\":\"end\",\"label\":\"approve\",\"gatewayId\":\"g1\"}</loop:edge>\n        <loop:outcome index=\"0\">{\"label\":\"approve\",\"conditionExpression\":\"@bpmn\",\"priority\":1,\"targetNodeId\":\"@bpmn\"}</loop:outcome>\n      </bpmn:extensionElements>\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\" language=\"fb-cond-1\">approved</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"g1_in\" sourceRef=\"critic\" targetRef=\"g1\">\n      <bpmn:extensionElements>\n        <loop:synthetic/>\n      </bpmn:extensionElements>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"loop_end_flow_end\" sourceRef=\"end\" targetRef=\"loop_end_end\">\n      <bpmn:extensionElements>\n        <loop:synthetic/>\n      </bpmn:extensionElements>\n    </bpmn:sequenceFlow>\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"wp12.refine_diagram\">\n    <bpmndi:BPMNPlane id=\"wp12.refine_plane\" bpmnElement=\"wp12.refine\">\n      <bpmndi:BPMNShape id=\"loop_start_di\" bpmnElement=\"loop_start\">\n        <dc:Bounds x=\"40\" y=\"98\" width=\"36\" height=\"36\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"start_di\" bpmnElement=\"start\">\n        <dc:Bounds x=\"40\" y=\"140\" width=\"130\" height=\"64\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"proposer_di\" bpmnElement=\"proposer\">\n        <dc:Bounds x=\"0\" y=\"0\" width=\"130\" height=\"64\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"critic_di\" bpmnElement=\"critic\">\n        <dc:Bounds x=\"0\" y=\"0\" width=\"130\" height=\"64\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"end_di\" bpmnElement=\"end\">\n        <dc:Bounds x=\"560\" y=\"240\" width=\"130\" height=\"64\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"g1_di\" bpmnElement=\"g1\">\n        <dc:Bounds x=\"160\" y=\"240\" width=\"50\" height=\"50\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"loop_end_end_di\" bpmnElement=\"loop_end_end\">\n        <dc:Bounds x=\"880\" y=\"98\" width=\"36\" height=\"36\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNEdge id=\"loop_start_flow_di\" bpmnElement=\"loop_start_flow\"/>\n      <bpmndi:BPMNEdge id=\"e1_di\" bpmnElement=\"e1\"/>\n      <bpmndi:BPMNEdge id=\"e2_di\" bpmnElement=\"e2\"/>\n      <bpmndi:BPMNEdge id=\"e3_di\" bpmnElement=\"e3\"/>\n      <bpmndi:BPMNEdge id=\"e4_di\" bpmnElement=\"e4\"/>\n      <bpmndi:BPMNEdge id=\"g1_in_di\" bpmnElement=\"g1_in\"/>\n      <bpmndi:BPMNEdge id=\"loop_end_flow_end_di\" bpmnElement=\"loop_end_flow_end\"/>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+      "name": "refine.bpmn"
+    },
+    "expected": {
+      "format": "bpmn",
+      "loops": [
+        "wp12.refine@1.0.0"
+      ],
+      "rejected": [],
+      "notes": []
+    }
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-import-any-fonebrew-bpmn",
+    "input": {
+      "op": "importAny",
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\" xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\" xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:fonebrew=\"https://fonebrew.dev/bpmn\" id=\"defs_refine-1\" targetNamespace=\"https://fonebrew.dev/loops\">\n  <bpmn:process id=\"refine-1\" name=\"Refine\" isExecutable=\"false\">\n    <bpmn:startEvent id=\"start\" name=\"Start\">\n      <bpmn:extensionElements><fonebrew:meta objective=\"Write a haiku about ${topic}.\"/></bpmn:extensionElements>\n      <bpmn:outgoing>e1</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:task id=\"proposer\" name=\"Poet\">\n      <bpmn:extensionElements><fonebrew:meta role=\"proposer\" prompt=\"Write the haiku.\nThree lines.\" model=\"m-small\"/></bpmn:extensionElements>\n      <bpmn:incoming>e1</bpmn:incoming>\n      <bpmn:incoming>e3</bpmn:incoming>\n      <bpmn:outgoing>e2</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:task id=\"critic\" name=\"Editor\">\n      <bpmn:extensionElements><fonebrew:meta role=\"critic\" prompt=\"Say APPROVE if it scans.\" iterations=\"3\"/></bpmn:extensionElements>\n      <bpmn:incoming>e2</bpmn:incoming>\n      <bpmn:outgoing>e3</bpmn:outgoing>\n      <bpmn:outgoing>e4</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:endEvent id=\"end\" name=\"End\">\n      <bpmn:incoming>e4</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:sequenceFlow id=\"e1\" sourceRef=\"start\" targetRef=\"proposer\"/>\n    <bpmn:sequenceFlow id=\"e2\" sourceRef=\"proposer\" targetRef=\"critic\"/>\n    <bpmn:sequenceFlow id=\"e3\" sourceRef=\"critic\" targetRef=\"proposer\" name=\"refine\"/>\n    <bpmn:sequenceFlow id=\"e4\" sourceRef=\"critic\" targetRef=\"end\" name=\"approve\"/>\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"diagram_refine-1\">\n    <bpmndi:BPMNPlane id=\"plane_refine-1\" bpmnElement=\"refine-1\">\n      <bpmndi:BPMNShape id=\"shape_start\" bpmnElement=\"start\">\n        <dc:Bounds x=\"40.0\" y=\"140.0\" width=\"48.0\" height=\"48.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_proposer\" bpmnElement=\"proposer\">\n        <dc:Bounds x=\"180.0\" y=\"120.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+      "name": "refine.bpmn"
+    },
+    "expected": {
+      "format": "bpmn-legacy",
+      "loops": [
+        "refine-1@1.0.0"
+      ],
+      "rejected": [],
+      "notes": [
+        "legacy-budgets-defaulted"
+      ]
+    }
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-import-any-doctype-refused",
+    "findings": [
+      "designer-09"
+    ],
+    "input": {
+      "op": "importAny",
+      "text": "<?xml version=\"1.0\"?>\n<!DOCTYPE d [<!ENTITY x SYSTEM \"file:///etc/passwd\">]>\n<d>&x;</d>\n",
+      "name": "evil.bpmn"
+    },
+    "expected": {
+      "format": "bpmn",
+      "loops": [],
+      "rejected": [
+        {
+          "code": "LOOP-PKG-003"
+        }
+      ],
+      "findings": [
+        {
+          "code": "LOOP-PKG-003",
+          "class": "XML-DOCTYPE"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-import-any-bpmngraph-json",
+    "input": {
+      "op": "importAny",
+      "document": {
+        "id": "refine",
+        "name": "Refine",
+        "objective": "Improve ${draft}.",
+        "nodes": [
+          {
+            "id": "start",
+            "kind": "START_EVENT",
+            "name": "Start",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "proposer",
+            "kind": "TASK",
+            "name": "Writer",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {
+              "role": "proposer",
+              "prompt": "Rewrite ${draft}."
+            }
+          },
+          {
+            "id": "critic",
+            "kind": "TASK",
+            "name": "Critic",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {
+              "role": "critic",
+              "systemPrompt": "APPROVE or say why not."
+            }
+          },
+          {
+            "id": "end",
+            "kind": "END_EVENT",
+            "name": "End",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "sourceId": "start",
+            "targetId": "proposer",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e2",
+            "sourceId": "proposer",
+            "targetId": "critic",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e3",
+            "sourceId": "critic",
+            "targetId": "proposer",
+            "name": "refine",
+            "condition": null
+          },
+          {
+            "id": "e4",
+            "sourceId": "critic",
+            "targetId": "end",
+            "name": "approve",
+            "condition": null
+          }
+        ]
+      },
+      "name": "refine.json"
+    },
+    "expected": {
+      "format": "bpmngraph",
+      "loops": [
+        "refine@1.0.0"
+      ],
+      "rejected": [],
+      "notes": [
+        "legacy-budgets-defaulted"
+      ]
+    }
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-import-any-loop-file",
+    "input": {
+      "op": "importAny",
+      "document": {
+        "loopId": "wp12.refine",
+        "semanticVersion": "1.0.0",
+        "objective": "Draft a release note.",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "marker"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "OBSERVE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Start",
+            "config": {
+              "passthrough": true,
+              "objective": "Draft a release note."
+            },
+            "presentation": {
+              "x": 40,
+              "y": 140
+            }
+          },
+          {
+            "nodeId": "proposer",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "text/plain"
+              }
+            ],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "mediaType": "text/plain"
+              }
+            ],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "proposer-model"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Proposer",
+            "config": {
+              "role": "proposer",
+              "name": "Proposer",
+              "systemPrompt": "Line one.\nLine two:\r\n\t- indented \"quoted\" <tag> & ampersand"
+            },
+            "presentation": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "nodeId": "critic",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [
+              {
+                "portId": "in",
+                "mediaType": "text/plain"
+              }
+            ],
+            "outputPorts": [
+              {
+                "portId": "out",
+                "mediaType": "text/plain"
+              }
+            ],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "critic-model"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Critic",
+            "config": {
+              "role": "critic",
+              "name": "Critic",
+              "systemPrompt": "Reply APPROVE when it is done.\n\nOtherwise list fixes.",
+              "iterations": 3
+            },
+            "presentation": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "marker"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "OBSERVE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "End",
+            "config": {
+              "passthrough": true
+            },
+            "presentation": {
+              "x": 560,
+              "y": 240
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e1",
+            "fromNodeId": "start",
+            "toNodeId": "proposer",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e2",
+            "fromNodeId": "proposer",
+            "toNodeId": "critic",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e3",
+            "fromNodeId": "critic",
+            "toNodeId": "proposer",
+            "label": "refine",
+            "gatewayId": "g1"
+          },
+          {
+            "edgeId": "e4",
+            "fromNodeId": "critic",
+            "toNodeId": "end",
+            "label": "approve",
+            "gatewayId": "g1"
+          }
+        ],
+        "gateways": [
+          {
+            "gatewayId": "g1",
+            "exhaustive": false,
+            "outcomes": [
+              {
+                "label": "approve",
+                "conditionExpression": "approved",
+                "priority": 1,
+                "targetNodeId": "end"
+              }
+            ],
+            "defaultOrTerminalFailurePath": {
+              "label": "refine",
+              "conditionExpression": null,
+              "priority": null,
+              "targetNodeId": "proposer"
+            }
+          }
+        ],
+        "budgets": {
+          "steps": 6,
+          "wallClockSeconds": 600,
+          "tokens": 200000,
+          "cost": {
+            "amount": 5,
+            "currency": "USD"
+          },
+          "toolCalls": 0
+        },
+        "bindingSlots": [
+          {
+            "slotId": "proposer-model",
+            "kind": "MODEL",
+            "required": false
+          },
+          {
+            "slotId": "critic-model",
+            "kind": "MODEL",
+            "required": false
+          }
+        ],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ],
+          "preferredTargetTypes": [
+            "LOCAL_ANDROID"
+          ],
+          "requiresAlwaysOnLocal": false
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "loop-config",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:local"
+        },
+        "licenseRef": {
+          "spdxId": "NOASSERTION"
+        },
+        "name": "Refine"
+      },
+      "name": "wp12.refine.loop.json"
+    },
+    "expected": {
+      "format": "loop-file",
+      "loops": [
+        "wp12.refine@1.0.0"
+      ],
+      "rejected": []
+    }
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "android-ide-core@a7e64b1 core-engine/src/main/assets/loops/localization-draft.floop.json",
+    "id": "roundtrip/wp12-import-any-legacy-secret-refused",
+    "findings": [
+      "consumers-07"
+    ],
+    "input": {
+      "op": "importAny",
+      "document": {
+        "packageFormatVersion": "1.0.0",
+        "definitionBpmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\" xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\" xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:aarso=\"https://aarso.dev/bpmn\" id=\"defs_localization-draft\" targetNamespace=\"https://aarso.dev/loops\">\n  <bpmn:process id=\"localization-draft\" name=\"Localization draft\" isExecutable=\"false\">\n    <bpmn:startEvent id=\"start\" name=\"Start\">\n      <bpmn:outgoing>e0</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:task id=\"translate\" name=\"Translate\">\n      <bpmn:extensionElements><aarso:meta role=\"translator\" systemPrompt=\"You are a professional localization translator. Translate the field &quot;${fieldKey}&quot; into ${locale}, preserving any placeholders, tags, or formatting exactly as they appear in the source. Return only the translated text — no commentary, no surrounding quotes, no explanation.\n\nSource text:\n${sourceText}\"/></bpmn:extensionElements>\n      <bpmn:incoming>e0</bpmn:incoming>\n      <bpmn:outgoing>e1</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:endEvent id=\"end\" name=\"End\">\n      <bpmn:incoming>e1</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:sequenceFlow id=\"e0\" sourceRef=\"start\" targetRef=\"translate\"/>\n    <bpmn:sequenceFlow id=\"e1\" sourceRef=\"translate\" targetRef=\"end\"/>\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"diagram_localization-draft\">\n    <bpmndi:BPMNPlane id=\"plane_localization-draft\" bpmnElement=\"localization-draft\">\n      <bpmndi:BPMNShape id=\"shape_start\" bpmnElement=\"start\">\n        <dc:Bounds x=\"0.0\" y=\"0.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_translate\" bpmnElement=\"translate\">\n        <dc:Bounds x=\"160.0\" y=\"0.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"shape_end\" bpmnElement=\"end\">\n        <dc:Bounds x=\"320.0\" y=\"0.0\" width=\"130.0\" height=\"64.0\"/>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNEdge id=\"edge_e0\" bpmnElement=\"e0\"/>\n      <bpmndi:BPMNEdge id=\"edge_e1\" bpmnElement=\"e1\"/>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+        "manifest": {
+          "packageContentDigest": {
+            "byteLength": 240,
+            "digestHex": "691dca0ec1587878a89101ba6a93b98795348d2b5a37e2e05ae2692a971fd1f1",
+            "algorithm": "SHA-256"
+          },
+          "license": "Apache-2.0",
+          "schemaVersion": "1.0.0",
+          "provenance": {
+            "sourceDraftRevision": null,
+            "authorName": "Fonebrew",
+            "createdAtUtc": "2026-09-01T07:04:39.334164966Z",
+            "producer": {
+              "instanceId": null,
+              "name": "Fonebrew",
+              "version": "0.2.7"
+            }
+          },
+          "compatibilityDeclaration": {
+            "engineVersionRange": ">=1.0.0 <2.0.0"
+          },
+          "capabilityRequests": [],
+          "packageInventory": [
+            {
+              "path": "definition.json",
+              "sha256": "07a1a53a96d75f666d78d7bbd651efa6a5e6b0c8345cffe4b47c918f95109660",
+              "byteLength": 957,
+              "classification": "semanticFile"
+            },
+            {
+              "path": "definition.bpmn",
+              "sha256": "25ccc30d88549afcadee1c2d1512382a1dceec7ebd220b7846eb54f847a0391a",
+              "byteLength": 2239,
+              "classification": "derivedFile"
+            },
+            {
+              "path": "docs/README.md",
+              "sha256": "ffd1b49c0ffd43d9fdeea6c97369bc09512b8b4e0bb9ab489cc1e9a3ca1650b3",
+              "byteLength": 784,
+              "classification": "semanticFile"
+            }
+          ],
+          "signatureRef": null,
+          "packageIdentity": {
+            "loopId": "fonebrew.oss.localization-draft",
+            "semanticVersion": "1.0.0"
+          }
+        },
+        "packageFormat": "fonebrew-loop-package-document",
+        "definition": {
+          "nodes": [
+            {
+              "ext": {},
+              "kind": "START_EVENT",
+              "name": "Start",
+              "x": 0,
+              "width": 130,
+              "y": 0,
+              "id": "start",
+              "height": 64
+            },
+            {
+              "ext": {
+                "systemPrompt": "You are a professional localization translator. Translate the field \"${fieldKey}\" into ${locale}, preserving any placeholders, tags, or formatting exactly as they appear in the source. Return only the translated text — no commentary, no surrounding quotes, no explanation.\n\nSource text:\n${sourceText} Token: ghp_abcdefghijklmnopqrstuvwxyz0123456789",
+                "role": "translator"
+              },
+              "kind": "TASK",
+              "name": "Translate",
+              "x": 160,
+              "width": 130,
+              "y": 0,
+              "id": "translate",
+              "height": 64
+            },
+            {
+              "ext": {},
+              "kind": "END_EVENT",
+              "name": "End",
+              "x": 320,
+              "width": 130,
+              "y": 0,
+              "id": "end",
+              "height": 64
+            }
+          ],
+          "name": "Localization draft",
+          "edges": [
+            {
+              "sourceId": "start",
+              "condition": null,
+              "targetId": "translate",
+              "name": null,
+              "id": "e0"
+            },
+            {
+              "sourceId": "translate",
+              "condition": null,
+              "targetId": "end",
+              "name": null,
+              "id": "e1"
+            }
+          ],
+          "id": "localization-draft",
+          "objective": "Produce a translation draft for field \"${fieldKey}\" into ${locale}."
+        },
+        "readme": "Localization draft (OSS template)\n\nOne params-driven step: given a source string, its field key, and a target locale, produces a first-pass translation draft for a human reviewer — it never writes anything back on its own. Ships in core as an open, forkable starting point (Studio P8's content-localization surface runs this template; anyone is free to fork or replace it with their own).\n\nParams (filled in at run time, same `${key}` mechanism every loop uses):\n- locale — the target locale, e.g. \"es-MX\" or \"fr-FR\"\n- fieldKey — the string-table key or field name being localized\n- sourceText — the source-locale text to translate\n\nOutput: the translated draft text (single step, no built-in critic pass — duplicate-and-extend this loop with a review node for stricter QA)."
+      },
+      "name": "x.floop.json"
+    },
+    "expected": {
+      "format": null,
+      "loops": [],
+      "rejected": [
+        {
+          "code": "LOOP-PKG-001"
+        }
+      ],
+      "findings": {
+        "$contains": {
+          "code": "LOOP-PKG-001",
+          "class": "github-token"
+        }
+      }
+    },
+    "notes": "The content-safety scan runs first and rejects the whole package before any integrity or mapping step."
+  }
+]

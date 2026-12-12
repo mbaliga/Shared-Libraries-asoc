@@ -1,0 +1,21 @@
+{
+  "id": "canonicalize/wp02-utf16-code-unit-order",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "｡": 2,
+      "😀": 1,
+      "a": 0
+    }
+  },
+  "expected": {
+    "canonical": "{\"a\":0,\"😀\":1,\"｡\":2}",
+    "digest": "sha256:abf6a64a0147df7f689c6ae36a16d1a1495d11fb527016120577dd5f8e9c5670"
+  },
+  "notes": "Closes the gap the Fonebrew README names: U+1F600 (UTF-16 D83D DE00) sorts before U+FF61 by UTF-16 code unit, although it sorts after it by code point."
+}

@@ -1,0 +1,5540 @@
+[
+  {
+    "id": "budget/w2fix-subloop-child-retries-are-charged-to-the-parent",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a r3-subloop-retry-tokens.mjs case 1",
+    "findings": [
+      "runtime-06",
+      "runtime-11"
+    ],
+    "notes": "The child run spent 40 + 40 tokens on two failed attempts, then 10 + 10: the parent is charged 100 (the child's usage meter, every attempt), not 20 (its completed steps). Review MAJOR 1.",
+    "input": {
+      "definition": {
+        "loopId": "parent",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "t1",
+            "category": "BOUNDED_SUBLOOP",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "EMBEDDED_SUBLOOP",
+              "subloopDefinitionRef": "child.loop"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t1.",
+            "maxRecursionDepth": 2
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e0",
+            "fromNodeId": "start",
+            "toNodeId": "t1",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e1",
+            "fromNodeId": "t1",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 0,
+          "tokens": 100000000,
+          "cost": {
+            "amount": 1000,
+            "currency": "USD"
+          },
+          "toolCalls": 1000
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "subloops": {
+        "child.loop": {
+          "loopId": "child.loop",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "child"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 2,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "child"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 2,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        }
+      },
+      "executors": {
+        "child": [
+          {
+            "usage": {
+              "tier": "on-device",
+              "tokensIn": 40,
+              "tokensOut": 0
+            },
+            "throw": {
+              "message": "flaky"
+            }
+          },
+          {
+            "usage": {
+              "tier": "on-device",
+              "tokensIn": 40,
+              "tokensOut": 0
+            },
+            "throw": {
+              "message": "flaky"
+            }
+          },
+          {
+            "usage": {
+              "tier": "on-device",
+              "tokensIn": 10,
+              "tokensOut": 0
+            },
+            "return": "ok"
+          }
+        ]
+      },
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device",
+          "BOUNDED_SUBLOOP": "on-device"
+        }
+      }
+    },
+    "expected": {
+      "runState": "SUCCEEDED_UNVERIFIED",
+      "totalTokensIn": 100,
+      "usageTokens": 100
+    }
+  },
+  {
+    "id": "budget/w2fix-subloop-child-retries-count-against-the-parent-token-cap",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a r3-subloop-retry-tokens.mjs case 2",
+    "findings": [
+      "runtime-06",
+      "runtime-11"
+    ],
+    "notes": "Parent token cap 120: the subloop really spends 100 (failed attempts included) and the parent step after it 60, so the post-receipt check stops the run on tokens. Before the fix the parent counted 20 + 60 and reached the end. Review MAJOR 1.",
+    "input": {
+      "definition": {
+        "loopId": "parent",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "t1",
+            "category": "BOUNDED_SUBLOOP",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "EMBEDDED_SUBLOOP",
+              "subloopDefinitionRef": "child.loop"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t1.",
+            "maxRecursionDepth": 2
+          },
+          {
+            "nodeId": "p2",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "p2-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node p2."
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e0",
+            "fromNodeId": "start",
+            "toNodeId": "t1",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e1",
+            "fromNodeId": "t1",
+            "toNodeId": "p2",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e2",
+            "fromNodeId": "p2",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 0,
+          "tokens": 120,
+          "cost": {
+            "amount": 1000,
+            "currency": "USD"
+          },
+          "toolCalls": 1000
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "subloops": {
+        "child.loop": {
+          "loopId": "child.loop",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "child"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 2,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "child"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 2,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        }
+      },
+      "executors": {
+        "child": [
+          {
+            "usage": {
+              "tier": "on-device",
+              "tokensIn": 40,
+              "tokensOut": 0
+            },
+            "throw": {
+              "message": "flaky"
+            }
+          },
+          {
+            "usage": {
+              "tier": "on-device",
+              "tokensIn": 40,
+              "tokensOut": 0
+            },
+            "throw": {
+              "message": "flaky"
+            }
+          },
+          {
+            "usage": {
+              "tier": "on-device",
+              "tokensIn": 10,
+              "tokensOut": 0
+            },
+            "return": "ok"
+          }
+        ],
+        "p2": [
+          {
+            "usage": {
+              "tier": "on-device",
+              "tokensIn": 60,
+              "tokensOut": 0
+            },
+            "return": "parent step"
+          }
+        ]
+      },
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device",
+          "BOUNDED_SUBLOOP": "on-device"
+        }
+      }
+    },
+    "expected": {
+      "runState": "STOPPED_BUDGET",
+      "category": "BUDGET_TOKENS_EXHAUSTED",
+      "stoppedBecause": "budget:tokens",
+      "usageTokens": 160
+    }
+  },
+  {
+    "id": "budget/w2fix-subloop-cut-off-by-its-timeout-is-not-a-known-zero",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a r4b.mjs (timeout form)",
+    "findings": [
+      "runtime-05",
+      "runtime-11"
+    ],
+    "notes": "The engine-run child spends 50 minor (measured Money), then stalls; the subloop node times out after 1 s with a 0 s grace and its child has not reported. The subloop attempt reported nothing, so its spend is not measured: the run cost is unknown (at least 0), never a known 0. Review MAJOR 2.",
+    "input": {
+      "definition": {
+        "loopId": "parent",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "t1",
+            "category": "BOUNDED_SUBLOOP",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "EMBEDDED_SUBLOOP",
+              "subloopDefinitionRef": "child.loop"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": 1,
+              "onTimeout": "FAIL_SAFE",
+              "graceSeconds": 0
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t1.",
+            "maxRecursionDepth": 2
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e0",
+            "fromNodeId": "start",
+            "toNodeId": "t1",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e1",
+            "fromNodeId": "t1",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 0,
+          "tokens": 100000000,
+          "cost": {
+            "amount": 1000,
+            "currency": "USD"
+          },
+          "toolCalls": 1000
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "subloops": {
+        "child.loop": {
+          "loopId": "child.loop",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "pay"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "stall"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        }
+      },
+      "executors": {
+        "pay": [
+          {
+            "usage": {
+              "tier": "cloud",
+              "cost": {
+                "amountMinor": 50,
+                "currency": "USD"
+              }
+            },
+            "return": "paid"
+          }
+        ],
+        "stall": [
+          {
+            "hang": true
+          }
+        ]
+      },
+      "settleMs": 4000
+    },
+    "expected": {
+      "runState": "FAILED_SAFE",
+      "costUnknown": {
+        "$any": true
+      },
+      "usageCost": {
+        "unknown": true,
+        "atLeast": {
+          "amountMinor": 0,
+          "currency": "USD"
+        }
+      }
+    }
+  },
+  {
+    "id": "budget/w2fix-subloop-cut-off-by-the-wall-clock-is-not-a-known-zero",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a r4b.mjs",
+    "findings": [
+      "runtime-04",
+      "runtime-05",
+      "runtime-11"
+    ],
+    "notes": "The parent's 1 s wall clock cuts the subloop off while its child stalls after spending 50 minor. Before the fix the subloop attempt was charged as free (BOUNDED_SUBLOOP is not a model node) and the run reported a known cost of 0. Now the cost is unknown, or, if the child settles inside the grace window, its 50 minor are charged: it is never a known 0. Review MAJOR 2.",
+    "input": {
+      "definition": {
+        "loopId": "parent",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "t1",
+            "category": "BOUNDED_SUBLOOP",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "EMBEDDED_SUBLOOP",
+              "subloopDefinitionRef": "child.loop"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t1.",
+            "maxRecursionDepth": 2
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e0",
+            "fromNodeId": "start",
+            "toNodeId": "t1",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e1",
+            "fromNodeId": "t1",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 1,
+          "tokens": 100000000,
+          "cost": {
+            "amount": 1000,
+            "currency": "USD"
+          },
+          "toolCalls": 1000
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "subloops": {
+        "child.loop": {
+          "loopId": "child.loop",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "t1",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "pay"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t1.",
+              "config": {
+                "name": "Task 1"
+              }
+            },
+            {
+              "nodeId": "t2",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "stall"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node t2.",
+              "config": {
+                "name": "Task 2"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e0",
+              "fromNodeId": "start",
+              "toNodeId": "t1",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e1",
+              "fromNodeId": "t1",
+              "toNodeId": "t2",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "t2",
+              "toNodeId": "end",
+              "label": null,
+              "gatewayId": null
+            }
+          ],
+          "gateways": [],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          }
+        }
+      },
+      "executors": {
+        "pay": [
+          {
+            "usage": {
+              "tier": "cloud",
+              "cost": {
+                "amountMinor": 50,
+                "currency": "USD"
+              }
+            },
+            "return": "paid"
+          }
+        ],
+        "stall": [
+          {
+            "hang": true
+          }
+        ]
+      },
+      "settleMs": 4000
+    },
+    "expected": {
+      "runState": "STOPPED_BUDGET",
+      "category": "BUDGET_WALL_CLOCK_EXHAUSTED",
+      "usageCost": {
+        "$notIn": [
+          {
+            "amountMinor": 0,
+            "currency": "USD"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "budget/w2fix-rounding-sub-minor-steps-reach-the-cap",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a r2-floor-undercount.mjs",
+    "findings": [
+      "analytics-05"
+    ],
+    "notes": "Orchestrator ruling under D2 (money is never under-counted): spend accumulates exactly (999 x 1 + 333 x 3 = 1998 micro-units of a cent per 1000 tokens, 1.998 cents a step) and the cap is enforced on the ceiling. After 5 steps the exact spend is 9.99 cents, charged as 10, which leaves no room for a sixth step under a 10-cent cap. Before the ruling each step was floored to 0 and 20 steps (about 40 cents) ran under the 10-cent cap.",
+    "input": {
+      "definition": {
+        "loopId": "seq",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "t1",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t1-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t1.",
+            "config": {
+              "name": "Task 1"
+            }
+          },
+          {
+            "nodeId": "t2",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t2-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t2.",
+            "config": {
+              "name": "Task 2"
+            }
+          },
+          {
+            "nodeId": "t3",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t3-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t3.",
+            "config": {
+              "name": "Task 3"
+            }
+          },
+          {
+            "nodeId": "t4",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t4-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t4.",
+            "config": {
+              "name": "Task 4"
+            }
+          },
+          {
+            "nodeId": "t5",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t5-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t5.",
+            "config": {
+              "name": "Task 5"
+            }
+          },
+          {
+            "nodeId": "t6",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t6-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t6.",
+            "config": {
+              "name": "Task 6"
+            }
+          },
+          {
+            "nodeId": "t7",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t7-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t7.",
+            "config": {
+              "name": "Task 7"
+            }
+          },
+          {
+            "nodeId": "t8",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t8-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t8.",
+            "config": {
+              "name": "Task 8"
+            }
+          },
+          {
+            "nodeId": "t9",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t9-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t9.",
+            "config": {
+              "name": "Task 9"
+            }
+          },
+          {
+            "nodeId": "t10",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t10-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t10.",
+            "config": {
+              "name": "Task 10"
+            }
+          },
+          {
+            "nodeId": "t11",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t11-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t11.",
+            "config": {
+              "name": "Task 11"
+            }
+          },
+          {
+            "nodeId": "t12",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t12-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t12.",
+            "config": {
+              "name": "Task 12"
+            }
+          },
+          {
+            "nodeId": "t13",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t13-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t13.",
+            "config": {
+              "name": "Task 13"
+            }
+          },
+          {
+            "nodeId": "t14",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t14-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t14.",
+            "config": {
+              "name": "Task 14"
+            }
+          },
+          {
+            "nodeId": "t15",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t15-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t15.",
+            "config": {
+              "name": "Task 15"
+            }
+          },
+          {
+            "nodeId": "t16",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t16-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t16.",
+            "config": {
+              "name": "Task 16"
+            }
+          },
+          {
+            "nodeId": "t17",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t17-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t17.",
+            "config": {
+              "name": "Task 17"
+            }
+          },
+          {
+            "nodeId": "t18",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t18-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t18.",
+            "config": {
+              "name": "Task 18"
+            }
+          },
+          {
+            "nodeId": "t19",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t19-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t19.",
+            "config": {
+              "name": "Task 19"
+            }
+          },
+          {
+            "nodeId": "t20",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t20-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t20.",
+            "config": {
+              "name": "Task 20"
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e0",
+            "fromNodeId": "start",
+            "toNodeId": "t1",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e1",
+            "fromNodeId": "t1",
+            "toNodeId": "t2",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e2",
+            "fromNodeId": "t2",
+            "toNodeId": "t3",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e3",
+            "fromNodeId": "t3",
+            "toNodeId": "t4",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e4",
+            "fromNodeId": "t4",
+            "toNodeId": "t5",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e5",
+            "fromNodeId": "t5",
+            "toNodeId": "t6",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e6",
+            "fromNodeId": "t6",
+            "toNodeId": "t7",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e7",
+            "fromNodeId": "t7",
+            "toNodeId": "t8",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e8",
+            "fromNodeId": "t8",
+            "toNodeId": "t9",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e9",
+            "fromNodeId": "t9",
+            "toNodeId": "t10",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e10",
+            "fromNodeId": "t10",
+            "toNodeId": "t11",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e11",
+            "fromNodeId": "t11",
+            "toNodeId": "t12",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e12",
+            "fromNodeId": "t12",
+            "toNodeId": "t13",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e13",
+            "fromNodeId": "t13",
+            "toNodeId": "t14",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e14",
+            "fromNodeId": "t14",
+            "toNodeId": "t15",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e15",
+            "fromNodeId": "t15",
+            "toNodeId": "t16",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e16",
+            "fromNodeId": "t16",
+            "toNodeId": "t17",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e17",
+            "fromNodeId": "t17",
+            "toNodeId": "t18",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e18",
+            "fromNodeId": "t18",
+            "toNodeId": "t19",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e19",
+            "fromNodeId": "t19",
+            "toNodeId": "t20",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e20",
+            "fromNodeId": "t20",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 0,
+          "tokens": 100000000,
+          "cost": {
+            "amount": 1000,
+            "currency": "USD"
+          },
+          "toolCalls": 1000
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "executors": {
+        "MODEL_INFERENCE": [
+          {
+            "usage": {
+              "tier": "cloud",
+              "model": "cloud:m",
+              "tokensIn": 999,
+              "tokensOut": 333,
+              "measured": true
+            },
+            "return": "ok"
+          }
+        ]
+      },
+      "options": {
+        "budget": {
+          "maxCostMinor": 10
+        },
+        "pricingBook": {
+          "entries": {
+            "cloud:m": {
+              "centsPer1kInput": 1,
+              "centsPer1kOutput": 3
+            }
+          },
+          "currency": "USD"
+        }
+      }
+    },
+    "expected": {
+      "runState": "STOPPED_BUDGET",
+      "category": "BUDGET_COST_EXHAUSTED",
+      "steps": 5,
+      "totalCostMinor": 10,
+      "costUnknown": null,
+      "usageCost": {
+        "amountMinor": 10,
+        "currency": "USD"
+      }
+    }
+  },
+  {
+    "id": "budget/w2fix-rounding-price-is-the-ceiling-of-the-exact-amount",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a r2-floor-undercount.mjs",
+    "findings": [
+      "analytics-05"
+    ],
+    "notes": "D2 rounding ruling: 999 x 1 + 333 x 3 per 1000 tokens is 1.998 minor units, charged as 2 (the old per-direction floor gave 0). `micro` is the exact amount in micro-minor units.",
+    "input": {
+      "op": "price",
+      "isCloud": true,
+      "usage": {
+        "tokensIn": 999,
+        "tokensOut": 333
+      },
+      "tokenizerId": "cloud:m",
+      "book": {
+        "entries": {
+          "cloud:m": {
+            "centsPer1kInput": 1,
+            "centsPer1kOutput": 3
+          }
+        }
+      }
+    },
+    "expected": {
+      "state": "priced",
+      "minor": 2,
+      "micro": 1998000
+    }
+  },
+  {
+    "id": "budget/w2fix-rounding-fractional-rate-is-exact-and-rounded-up",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity minor 3 (fractional rates)",
+    "findings": [
+      "analytics-05"
+    ],
+    "notes": "A rate of 1.5 minor units per 1000 tokens on 1000 input tokens is exactly 1.5 minor units, charged as 2. Before, JS floored it to 1 and the JVM truncated the rate to 1.",
+    "input": {
+      "op": "price",
+      "isCloud": true,
+      "usage": {
+        "tokensIn": 1000,
+        "tokensOut": 0
+      },
+      "tokenizerId": "cloud:m",
+      "book": {
+        "entries": {
+          "cloud:m": {
+            "centsPer1kInput": 1.5,
+            "centsPer1kOutput": 7.5
+          }
+        }
+      }
+    },
+    "expected": {
+      "state": "priced",
+      "minor": 2,
+      "micro": 1500000
+    }
+  },
+  {
+    "id": "budget/w2fix-fork-overshoot-is-bounded-and-reported",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a r6-fork-budgets.mjs F1",
+    "findings": [
+      "runtime-07"
+    ],
+    "notes": "Cap 100 minor, four parallel proposers each spending 90. Each branch has at most one step in flight when the cap is crossed, so the overshoot is bounded by one in-flight step per running branch (4 x 90 = 360); no branch dispatches a second step and the aggregator never runs. The overshoot is reported in LoopRun.usage.overshoot. Review MINOR 2.",
+    "input": {
+      "definition": {
+        "loopId": "distilled.moa",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "fork",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "fork-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node fork.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "p0",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "proposer"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node p0.",
+            "config": {
+              "role": "Proposer 1",
+              "systemPrompt": "Answer the objective."
+            }
+          },
+          {
+            "nodeId": "p1",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "proposer"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node p1.",
+            "config": {
+              "role": "Proposer 2",
+              "systemPrompt": "Answer the objective."
+            }
+          },
+          {
+            "nodeId": "p2",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "proposer"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node p2.",
+            "config": {
+              "role": "Proposer 3",
+              "systemPrompt": "Answer the objective."
+            }
+          },
+          {
+            "nodeId": "p3",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "proposer"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node p3.",
+            "config": {
+              "role": "Proposer 4",
+              "systemPrompt": "Answer the objective."
+            }
+          },
+          {
+            "nodeId": "join",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "join-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node join.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "agg",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "agg-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node agg.",
+            "config": {
+              "role": "Aggregator",
+              "systemPrompt": "Synthesise the proposals."
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e_in",
+            "fromNodeId": "start",
+            "toNodeId": "fork",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e_f0",
+            "fromNodeId": "fork",
+            "toNodeId": "p0",
+            "label": "p0",
+            "gatewayId": "gfork"
+          },
+          {
+            "edgeId": "e_j0",
+            "fromNodeId": "p0",
+            "toNodeId": "join",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e_f1",
+            "fromNodeId": "fork",
+            "toNodeId": "p1",
+            "label": "p1",
+            "gatewayId": "gfork"
+          },
+          {
+            "edgeId": "e_j1",
+            "fromNodeId": "p1",
+            "toNodeId": "join",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e_f2",
+            "fromNodeId": "fork",
+            "toNodeId": "p2",
+            "label": "p2",
+            "gatewayId": "gfork"
+          },
+          {
+            "edgeId": "e_j2",
+            "fromNodeId": "p2",
+            "toNodeId": "join",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e_f3",
+            "fromNodeId": "fork",
+            "toNodeId": "p3",
+            "label": "p3",
+            "gatewayId": "gfork"
+          },
+          {
+            "edgeId": "e_j3",
+            "fromNodeId": "p3",
+            "toNodeId": "join",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e_agg",
+            "fromNodeId": "join",
+            "toNodeId": "agg",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e_out",
+            "fromNodeId": "agg",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [
+          {
+            "gatewayId": "gfork",
+            "gatewayType": "PARALLEL",
+            "exhaustive": true,
+            "joinNodeId": "join",
+            "outcomes": [
+              {
+                "label": "p0",
+                "conditionExpression": null,
+                "priority": null,
+                "targetNodeId": "p0"
+              },
+              {
+                "label": "p1",
+                "conditionExpression": null,
+                "priority": null,
+                "targetNodeId": "p1"
+              },
+              {
+                "label": "p2",
+                "conditionExpression": null,
+                "priority": null,
+                "targetNodeId": "p2"
+              },
+              {
+                "label": "p3",
+                "conditionExpression": null,
+                "priority": null,
+                "targetNodeId": "p3"
+              }
+            ]
+          }
+        ],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 0,
+          "tokens": 100000000,
+          "cost": {
+            "amount": 1,
+            "currency": "USD"
+          },
+          "toolCalls": 1000
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "executors": {
+        "proposer": [
+          {
+            "delayMs": 10,
+            "usage": {
+              "tier": "cloud",
+              "cost": {
+                "amountMinor": 90,
+                "currency": "USD"
+              }
+            },
+            "return": "p"
+          }
+        ],
+        "agg": [
+          {
+            "usage": {
+              "tier": "cloud",
+              "cost": {
+                "amountMinor": 1,
+                "currency": "USD"
+              }
+            },
+            "return": "a"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "runState": "STOPPED_BUDGET",
+      "category": "BUDGET_COST_EXHAUSTED",
+      "totalCostMinor": 360,
+      "invocations": {
+        "proposer": 4
+      },
+      "usageOvershoot": [
+        {
+          "dimension": "cost",
+          "limit": 100,
+          "used": 360,
+          "by": 260
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget/w2fix-rounds-are-counted-per-branch",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a (review MINOR 5)",
+    "findings": [
+      "consumers-15"
+    ],
+    "notes": "budgets.rounds 2: each of two parallel branches refines once (one back edge each). Rounds are counted per token (a branch starts from the count of the token that forked it), so neither branch exceeds 2 and the run reaches its end; before, one shared counter reached 3 and stopped the run.",
+    "input": {
+      "definition": {
+        "loopId": "rounds.per.branch",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "fork",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "fork-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node fork.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "a",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "a-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node a."
+          },
+          {
+            "nodeId": "b",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "b-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node b."
+          },
+          {
+            "nodeId": "join",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "join-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node join.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e_in",
+            "fromNodeId": "start",
+            "toNodeId": "fork",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e_fa",
+            "fromNodeId": "fork",
+            "toNodeId": "a",
+            "label": "a",
+            "gatewayId": "gfork"
+          },
+          {
+            "edgeId": "e_fb",
+            "fromNodeId": "fork",
+            "toNodeId": "b",
+            "label": "b",
+            "gatewayId": "gfork"
+          },
+          {
+            "edgeId": "e_aa",
+            "fromNodeId": "a",
+            "toNodeId": "a",
+            "label": "again",
+            "gatewayId": "ga"
+          },
+          {
+            "edgeId": "e_aj",
+            "fromNodeId": "a",
+            "toNodeId": "join",
+            "label": "done",
+            "gatewayId": "ga"
+          },
+          {
+            "edgeId": "e_bb",
+            "fromNodeId": "b",
+            "toNodeId": "b",
+            "label": "again",
+            "gatewayId": "gb"
+          },
+          {
+            "edgeId": "e_bj",
+            "fromNodeId": "b",
+            "toNodeId": "join",
+            "label": "done",
+            "gatewayId": "gb"
+          },
+          {
+            "edgeId": "e_out",
+            "fromNodeId": "join",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [
+          {
+            "gatewayId": "gfork",
+            "gatewayType": "PARALLEL",
+            "exhaustive": true,
+            "joinNodeId": "join",
+            "outcomes": [
+              {
+                "label": "a",
+                "conditionExpression": null,
+                "priority": null,
+                "targetNodeId": "a"
+              },
+              {
+                "label": "b",
+                "conditionExpression": null,
+                "priority": null,
+                "targetNodeId": "b"
+              }
+            ]
+          },
+          {
+            "gatewayId": "ga",
+            "exhaustive": true,
+            "outcomes": [
+              {
+                "label": "again",
+                "conditionExpression": "contains(again)",
+                "priority": 1,
+                "targetNodeId": "a"
+              },
+              {
+                "label": "done",
+                "conditionExpression": "not contains(again)",
+                "priority": 2,
+                "targetNodeId": "join"
+              }
+            ]
+          },
+          {
+            "gatewayId": "gb",
+            "exhaustive": true,
+            "outcomes": [
+              {
+                "label": "again",
+                "conditionExpression": "contains(again)",
+                "priority": 1,
+                "targetNodeId": "b"
+              },
+              {
+                "label": "done",
+                "conditionExpression": "not contains(again)",
+                "priority": 2,
+                "targetNodeId": "join"
+              }
+            ]
+          }
+        ],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 0,
+          "tokens": 100000000,
+          "cost": {
+            "amount": 1000,
+            "currency": "USD"
+          },
+          "toolCalls": 1000,
+          "rounds": 2
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "executors": {
+        "a": [
+          {
+            "return": "again"
+          },
+          {
+            "return": "done"
+          }
+        ],
+        "b": [
+          {
+            "return": "again"
+          },
+          {
+            "return": "done"
+          }
+        ]
+      },
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
+      }
+    },
+    "expected": {
+      "runState": "SUCCEEDED_UNVERIFIED",
+      "steps": 4,
+      "usageRounds": 2
+    }
+  },
+  {
+    "id": "budget/w2fix-rounds-bound-still-applies-inside-a-branch",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a (review MINOR 5)",
+    "findings": [
+      "consumers-15"
+    ],
+    "notes": "budgets.rounds 1: a branch that tries to refine is stopped on rounds, as a sequential loop is.",
+    "input": {
+      "definition": {
+        "loopId": "rounds.per.branch.one",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "fork",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "fork-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node fork.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "a",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "a-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node a."
+          },
+          {
+            "nodeId": "b",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "b-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node b."
+          },
+          {
+            "nodeId": "join",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "join-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node join.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e_in",
+            "fromNodeId": "start",
+            "toNodeId": "fork",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e_fa",
+            "fromNodeId": "fork",
+            "toNodeId": "a",
+            "label": "a",
+            "gatewayId": "gfork"
+          },
+          {
+            "edgeId": "e_fb",
+            "fromNodeId": "fork",
+            "toNodeId": "b",
+            "label": "b",
+            "gatewayId": "gfork"
+          },
+          {
+            "edgeId": "e_aa",
+            "fromNodeId": "a",
+            "toNodeId": "a",
+            "label": "again",
+            "gatewayId": "ga"
+          },
+          {
+            "edgeId": "e_aj",
+            "fromNodeId": "a",
+            "toNodeId": "join",
+            "label": "done",
+            "gatewayId": "ga"
+          },
+          {
+            "edgeId": "e_bb",
+            "fromNodeId": "b",
+            "toNodeId": "b",
+            "label": "again",
+            "gatewayId": "gb"
+          },
+          {
+            "edgeId": "e_bj",
+            "fromNodeId": "b",
+            "toNodeId": "join",
+            "label": "done",
+            "gatewayId": "gb"
+          },
+          {
+            "edgeId": "e_out",
+            "fromNodeId": "join",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [
+          {
+            "gatewayId": "gfork",
+            "gatewayType": "PARALLEL",
+            "exhaustive": true,
+            "joinNodeId": "join",
+            "outcomes": [
+              {
+                "label": "a",
+                "conditionExpression": null,
+                "priority": null,
+                "targetNodeId": "a"
+              },
+              {
+                "label": "b",
+                "conditionExpression": null,
+                "priority": null,
+                "targetNodeId": "b"
+              }
+            ]
+          },
+          {
+            "gatewayId": "ga",
+            "exhaustive": true,
+            "outcomes": [
+              {
+                "label": "again",
+                "conditionExpression": "contains(again)",
+                "priority": 1,
+                "targetNodeId": "a"
+              },
+              {
+                "label": "done",
+                "conditionExpression": "not contains(again)",
+                "priority": 2,
+                "targetNodeId": "join"
+              }
+            ]
+          },
+          {
+            "gatewayId": "gb",
+            "exhaustive": true,
+            "outcomes": [
+              {
+                "label": "again",
+                "conditionExpression": "contains(again)",
+                "priority": 1,
+                "targetNodeId": "b"
+              },
+              {
+                "label": "done",
+                "conditionExpression": "not contains(again)",
+                "priority": 2,
+                "targetNodeId": "join"
+              }
+            ]
+          }
+        ],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 0,
+          "tokens": 100000000,
+          "cost": {
+            "amount": 1000,
+            "currency": "USD"
+          },
+          "toolCalls": 1000,
+          "rounds": 1
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "executors": {
+        "a": [
+          {
+            "return": "again"
+          },
+          {
+            "return": "done"
+          }
+        ],
+        "b": [
+          {
+            "return": "again"
+          },
+          {
+            "return": "done"
+          }
+        ]
+      },
+      "options": {
+        "tiers": {
+          "MODEL_INFERENCE": "on-device"
+        }
+      }
+    },
+    "expected": {
+      "runState": "STOPPED_BUDGET",
+      "stoppedBecause": "budget:rounds",
+      "steps": {
+        "$lte": 2
+      }
+    }
+  },
+  {
+    "id": "budget/w2fix-conflicting-money-fields-stricter-cap-wins",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a r1-money-budget-forms.mjs",
+    "findings": [
+      "analytics-05"
+    ],
+    "notes": "amount 1 USD (100 minor) and amountMinor 100000 disagree: the stricter cap (100) is enforced (validation also reports LOOP-BUDGET-003). Before, amountMinor won silently.",
+    "input": {
+      "op": "limits",
+      "definition": {
+        "loopId": "seq",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "t1",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t1-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t1.",
+            "config": {
+              "name": "Task 1"
+            }
+          },
+          {
+            "nodeId": "t2",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t2-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t2.",
+            "config": {
+              "name": "Task 2"
+            }
+          },
+          {
+            "nodeId": "t3",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t3-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t3.",
+            "config": {
+              "name": "Task 3"
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e0",
+            "fromNodeId": "start",
+            "toNodeId": "t1",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e1",
+            "fromNodeId": "t1",
+            "toNodeId": "t2",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e2",
+            "fromNodeId": "t2",
+            "toNodeId": "t3",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e3",
+            "fromNodeId": "t3",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 0,
+          "tokens": 100000000,
+          "cost": {
+            "amount": 1,
+            "amountMinor": 100000,
+            "currency": "USD"
+          },
+          "toolCalls": 1000
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      }
+    },
+    "expected": {
+      "cost": 100,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "budget/w2fix-conflicting-money-fields-run-stops-at-the-stricter-cap",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a r1-money-budget-forms.mjs",
+    "findings": [
+      "analytics-05"
+    ],
+    "notes": "Three cloud steps of 60 minor under amount 1 USD / amountMinor 100000: the run stops on cost after the second step (120 > 100). Before, it ran to the end spending 180.",
+    "input": {
+      "definition": {
+        "loopId": "seq",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "t1",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t1-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t1.",
+            "config": {
+              "name": "Task 1"
+            }
+          },
+          {
+            "nodeId": "t2",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t2-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t2.",
+            "config": {
+              "name": "Task 2"
+            }
+          },
+          {
+            "nodeId": "t3",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t3-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t3.",
+            "config": {
+              "name": "Task 3"
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e0",
+            "fromNodeId": "start",
+            "toNodeId": "t1",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e1",
+            "fromNodeId": "t1",
+            "toNodeId": "t2",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e2",
+            "fromNodeId": "t2",
+            "toNodeId": "t3",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e3",
+            "fromNodeId": "t3",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 0,
+          "tokens": 100000000,
+          "cost": {
+            "amount": 1,
+            "amountMinor": 100000,
+            "currency": "USD"
+          },
+          "toolCalls": 1000
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "executors": {
+        "MODEL_INFERENCE": [
+          {
+            "usage": {
+              "tier": "cloud",
+              "cost": {
+                "amountMinor": 60,
+                "currency": "USD"
+              }
+            },
+            "return": "x"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "runState": "STOPPED_BUDGET",
+      "category": "BUDGET_COST_EXHAUSTED",
+      "totalCostMinor": 120
+    }
+  },
+  {
+    "id": "budget/w2fix-fractional-legacy-cost-is-a-validation-failure",
+    "kind": "budget",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "wave-2 verifier repros (scratchpad w2/), fixed on claude/loop-w2fix-a r2-floor-undercount.mjs (legacy 0.05 cap)",
+    "findings": [
+      "parity-04"
+    ],
+    "notes": "A bare fractional cost.amount (0.05) is a LOOP-PKG-003 error under fb-loop-canon-1: the run fails at PREFLIGHT with VALIDATION_FAILURE, not with an internal error. Review MINOR 4.",
+    "input": {
+      "definition": {
+        "loopId": "seq",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "t1",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t1-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t1.",
+            "config": {
+              "name": "Task 1"
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e0",
+            "fromNodeId": "start",
+            "toNodeId": "t1",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e1",
+            "fromNodeId": "t1",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 1000,
+          "wallClockSeconds": 0,
+          "tokens": 100000000,
+          "cost": {
+            "amount": 0.05,
+            "currency": "USD"
+          },
+          "toolCalls": 1000
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "executors": {
+        "MODEL_INFERENCE": [
+          {
+            "usage": {
+              "tier": "on-device"
+            },
+            "return": "x"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "runState": "FAILED_SAFE",
+      "category": "VALIDATION_FAILURE",
+      "detail": {
+        "$contains": "LOOP-PKG-003"
+      }
+    }
+  }
+]

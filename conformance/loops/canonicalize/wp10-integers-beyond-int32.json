@@ -1,0 +1,18 @@
+{
+  "id": "canonicalize/wp10-integers-beyond-int32",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\"a\":4294967296,\"b\":-2147483649,\"c\":1000000000000,\"d\":9007199254740990}"
+  },
+  "expected": {
+    "canonical": "{\"a\":4294967296,\"b\":-2147483649,\"c\":1000000000000,\"d\":9007199254740990}",
+    "digest": "sha256:35c040cd079d690929db8d5910f037ace757f84fa8dd10160ba06d69b1a38114"
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "Integers wider than 32 bits are written as integers (a JVM reader that stores numbers as Int or formats doubles would break this)."
+}

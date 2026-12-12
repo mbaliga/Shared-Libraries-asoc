@@ -1,0 +1,92 @@
+{
+  "id": "packageScan/wp05-bundle-all-or-nothing",
+  "kind": "packageScan",
+  "status": {
+    "js": "pass",
+    "jvm": "pass"
+  },
+  "input": {
+    "mode": "package",
+    "document": {
+      "format": "asoc.loops",
+      "formatVersion": 1,
+      "loops": [
+        {
+          "loopId": "loop.clean",
+          "semanticVersion": "1.0.0",
+          "objective": "Scan test.",
+          "nodes": [
+            {
+              "nodeId": "a",
+              "category": "MODEL_INFERENCE",
+              "explanation": "A step.",
+              "config": {
+                "name": "A",
+                "systemPrompt": "Write a haiku."
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e1",
+              "fromNodeId": "a",
+              "toNodeId": "b",
+              "label": "next",
+              "gatewayId": null
+            }
+          ],
+          "gateways": []
+        },
+        {
+          "loopId": "loop.dirty",
+          "semanticVersion": "1.0.0",
+          "objective": "Token: ghp_EXAMPLEexampleEXAMPLEexample0123456789",
+          "nodes": [
+            {
+              "nodeId": "a",
+              "category": "MODEL_INFERENCE",
+              "explanation": "A step.",
+              "config": {
+                "name": "A",
+                "systemPrompt": "Write a haiku."
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e1",
+              "fromNodeId": "a",
+              "toNodeId": "b",
+              "label": "next",
+              "gatewayId": null
+            }
+          ],
+          "gateways": []
+        }
+      ]
+    }
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "LOOP-PKG-005",
+        "severity": "ERROR",
+        "path": "",
+        "nonDismissible": false,
+        "class": "partial-import-refused"
+      },
+      {
+        "code": "LOOP-PKG-001",
+        "severity": "ERROR",
+        "path": "/loops/1/objective",
+        "nonDismissible": false,
+        "class": "github-token"
+      }
+    ]
+  },
+  "notes": "LOOP-PKG-005: one loop of a two-loop bundle fails, so the clean one is not imported on its own either (all-or-nothing).",
+  "findings": [
+    "consumers-07"
+  ]
+}

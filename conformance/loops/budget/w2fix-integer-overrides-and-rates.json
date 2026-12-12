@@ -1,0 +1,442 @@
+[
+  {
+    "id": "budget/w2fix-fractional-rate-priced-exactly",
+    "kind": "budget",
+    "input": {
+      "op": "price",
+      "isCloud": true,
+      "usage": {
+        "tokensIn": 1000,
+        "tokensOut": 1000
+      },
+      "tokenizerId": "cloud:m",
+      "book": {
+        "entries": {
+          "cloud:m": {
+            "centsPer1kInput": 1.5,
+            "centsPer1kOutput": 7.5
+          }
+        },
+        "currency": "USD"
+      }
+    },
+    "expected": {
+      "state": "priced",
+      "minor": 9,
+      "micro": 9000000,
+      "source": "explicit-price"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "A fractional rate is priced exactly on every surface (D2 rounding ruling, w2fix-a): 1000 x 1.5/1000 + 1000 x 7.5/1000 = 9 minor units exactly. It used to price as 10 minor units on JS and 9 on the JVM (rates truncated). Integration of w2fix-a and w2fix-b: this vector was added by w2fix-b as 'w2fix-fractional-rate-refused' (expected LOOP-PRICING-RATE); the rounding ruling supersedes that rule, so the id and expected were changed at merge, before any release."
+  },
+  {
+    "id": "budget/w2fix-negative-rate-refused",
+    "kind": "budget",
+    "input": {
+      "op": "price",
+      "isCloud": true,
+      "usage": {
+        "tokensIn": 1000,
+        "tokensOut": 0
+      },
+      "tokenizerId": "cloud:m",
+      "book": {
+        "entries": {
+          "cloud:m": {
+            "centsPer1kInput": -1,
+            "centsPer1kOutput": 0
+          }
+        },
+        "currency": "USD"
+      }
+    },
+    "expected": {
+      "error": true,
+      "code": "LOOP-PRICING-RATE"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "A negative rate is refused."
+  },
+  {
+    "id": "budget/w2fix-integer-rate-prices",
+    "kind": "budget",
+    "input": {
+      "op": "price",
+      "isCloud": true,
+      "usage": {
+        "tokensIn": 1000,
+        "tokensOut": 1000
+      },
+      "tokenizerId": "cloud:m",
+      "book": {
+        "entries": {
+          "cloud:m": {
+            "centsPer1kInput": 2,
+            "centsPer1kOutput": 8
+          }
+        },
+        "currency": "USD"
+      }
+    },
+    "expected": {
+      "state": "priced",
+      "minor": 10,
+      "source": "explicit-price"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "Whole rates price as before."
+  },
+  {
+    "id": "budget/w2fix-fractional-rate-in-resolveCost",
+    "kind": "budget",
+    "input": {
+      "op": "resolveCost",
+      "usage": {
+        "tokensIn": 10,
+        "tokensOut": 10,
+        "tier": "cloud",
+        "model": "cloud:m",
+        "measured": true
+      },
+      "category": "MODEL_INFERENCE",
+      "book": {
+        "entries": {
+          "cloud:m": {
+            "centsPer1kInput": 0.5,
+            "centsPer1kOutput": 1
+          }
+        },
+        "currency": "USD"
+      },
+      "currency": "USD"
+    },
+    "expected": {
+      "tier": "cloud",
+      "cost": {
+        "state": "priced",
+        "minor": 1,
+        "micro": 15000,
+        "source": "explicit-price"
+      }
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "The same rule on the runner path: 10 x 0.5/1000 + 10 x 1/1000 = 0.015 minor units exactly (micro 15000), charged as the ceiling, 1. Integration of w2fix-a and w2fix-b: w2fix-b added this vector expecting LOOP-PRICING-RATE; the D2 rounding ruling supersedes that, so the expected was changed at merge, before any release."
+  },
+  {
+    "id": "budget/w2fix-override-maxSteps-fractional",
+    "kind": "budget",
+    "input": {
+      "op": "limits",
+      "definition": {
+        "budgets": {
+          "steps": 10,
+          "wallClockSeconds": 60,
+          "tokens": 1000,
+          "cost": {
+            "amountMinor": 500,
+            "currency": "USD"
+          },
+          "toolCalls": 5
+        }
+      },
+      "budget": {
+        "maxSteps": 2.5
+      }
+    },
+    "expected": {
+      "error": true,
+      "code": "LOOP-BUDGET-OVERRIDE"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "A host budget override is a whole number on every surface: maxSteps 2.5 used to be kept on JS and truncated (or ignored) on the JVM; now both refuse it."
+  },
+  {
+    "id": "budget/w2fix-override-maxWallMs-fractional",
+    "kind": "budget",
+    "input": {
+      "op": "limits",
+      "definition": {
+        "budgets": {
+          "steps": 10,
+          "wallClockSeconds": 60,
+          "tokens": 1000,
+          "cost": {
+            "amountMinor": 500,
+            "currency": "USD"
+          },
+          "toolCalls": 5
+        }
+      },
+      "budget": {
+        "maxWallMs": 100.5
+      }
+    },
+    "expected": {
+      "error": true,
+      "code": "LOOP-BUDGET-OVERRIDE"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "A host budget override is a whole number on every surface: maxWallMs 100.5 used to be kept on JS and truncated (or ignored) on the JVM; now both refuse it."
+  },
+  {
+    "id": "budget/w2fix-override-maxToolCalls-fractional",
+    "kind": "budget",
+    "input": {
+      "op": "limits",
+      "definition": {
+        "budgets": {
+          "steps": 10,
+          "wallClockSeconds": 60,
+          "tokens": 1000,
+          "cost": {
+            "amountMinor": 500,
+            "currency": "USD"
+          },
+          "toolCalls": 5
+        }
+      },
+      "budget": {
+        "maxToolCalls": 1.5
+      }
+    },
+    "expected": {
+      "error": true,
+      "code": "LOOP-BUDGET-OVERRIDE"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "A host budget override is a whole number on every surface: maxToolCalls 1.5 used to be kept on JS and truncated (or ignored) on the JVM; now both refuse it."
+  },
+  {
+    "id": "budget/w2fix-override-maxTokensTotal-fractional",
+    "kind": "budget",
+    "input": {
+      "op": "limits",
+      "definition": {
+        "budgets": {
+          "steps": 10,
+          "wallClockSeconds": 60,
+          "tokens": 1000,
+          "cost": {
+            "amountMinor": 500,
+            "currency": "USD"
+          },
+          "toolCalls": 5
+        }
+      },
+      "budget": {
+        "maxTokensTotal": 99.9
+      }
+    },
+    "expected": {
+      "error": true,
+      "code": "LOOP-BUDGET-OVERRIDE"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "A host budget override is a whole number on every surface: maxTokensTotal 99.9 used to be kept on JS and truncated (or ignored) on the JVM; now both refuse it."
+  },
+  {
+    "id": "budget/w2fix-override-maxCostMinor-fractional",
+    "kind": "budget",
+    "input": {
+      "op": "limits",
+      "definition": {
+        "budgets": {
+          "steps": 10,
+          "wallClockSeconds": 60,
+          "tokens": 1000,
+          "cost": {
+            "amountMinor": 500,
+            "currency": "USD"
+          },
+          "toolCalls": 5
+        }
+      },
+      "budget": {
+        "maxCostMinor": 10.5
+      }
+    },
+    "expected": {
+      "error": true,
+      "code": "LOOP-BUDGET-OVERRIDE"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "A host budget override is a whole number on every surface: maxCostMinor 10.5 used to be kept on JS and truncated (or ignored) on the JVM; now both refuse it."
+  },
+  {
+    "id": "budget/w2fix-override-maxRounds-fractional",
+    "kind": "budget",
+    "input": {
+      "op": "limits",
+      "definition": {
+        "budgets": {
+          "steps": 10,
+          "wallClockSeconds": 60,
+          "tokens": 1000,
+          "cost": {
+            "amountMinor": 500,
+            "currency": "USD"
+          },
+          "toolCalls": 5
+        }
+      },
+      "budget": {
+        "maxRounds": 2.5
+      }
+    },
+    "expected": {
+      "error": true,
+      "code": "LOOP-BUDGET-OVERRIDE"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "A host budget override is a whole number on every surface: maxRounds 2.5 used to be kept on JS and truncated (or ignored) on the JVM; now both refuse it."
+  },
+  {
+    "id": "budget/w2fix-override-maxSteps-string",
+    "kind": "budget",
+    "input": {
+      "op": "limits",
+      "definition": {
+        "budgets": {
+          "steps": 10,
+          "wallClockSeconds": 60,
+          "tokens": 1000,
+          "cost": {
+            "amountMinor": 500,
+            "currency": "USD"
+          },
+          "toolCalls": 5
+        }
+      },
+      "budget": {
+        "maxSteps": "3"
+      }
+    },
+    "expected": {
+      "error": true,
+      "code": "LOOP-BUDGET-OVERRIDE"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "A host budget override is a whole number on every surface: maxSteps \"3\" used to be kept on JS and truncated (or ignored) on the JVM; now both refuse it."
+  },
+  {
+    "id": "budget/w2fix-override-integers-kept",
+    "kind": "budget",
+    "input": {
+      "op": "limits",
+      "definition": {
+        "budgets": {
+          "steps": 10,
+          "wallClockSeconds": 60,
+          "tokens": 1000,
+          "cost": {
+            "amountMinor": 500,
+            "currency": "USD"
+          },
+          "toolCalls": 5
+        }
+      },
+      "budget": {
+        "maxSteps": 3,
+        "maxWallMs": 1500,
+        "maxToolCalls": 2,
+        "maxTokensTotal": 100,
+        "maxCostMinor": 50,
+        "maxRounds": 2
+      }
+    },
+    "expected": {
+      "steps": 3,
+      "wallMs": 1500,
+      "toolCalls": 2,
+      "tokens": 100,
+      "cost": 50,
+      "currency": "USD"
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 minor 3 (w2fix-b)",
+    "findings": [
+      "verify:parity minor 3"
+    ],
+    "notes": "Whole overrides tighten the definition limits as before."
+  }
+]

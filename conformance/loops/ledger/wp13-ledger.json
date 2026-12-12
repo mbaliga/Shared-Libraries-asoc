@@ -1,0 +1,749 @@
+[
+  {
+    "id": "ledger/tier-is-never-inferred-from-estimated",
+    "kind": "ledger",
+    "source": "WP-13",
+    "findings": [
+      "analytics-07",
+      "consumers-04"
+    ],
+    "notes": "analytics-07 / consumers-04: a cloud step that reported nothing used to become ON_DEVICE and free because estimated defaulted to true. The tier comes only from the step (executor or host binding).",
+    "input": {
+      "result": {
+        "steps": [
+          {
+            "index": 1,
+            "nodeId": "crit",
+            "role": "critic",
+            "category": "MODEL_INFERENCE",
+            "model": "claude",
+            "output": "APPROVE",
+            "tokensIn": 22,
+            "tokensOut": 6,
+            "durationMs": 340,
+            "estimated": true,
+            "tier": null,
+            "costState": "unknown",
+            "costMinor": null
+          }
+        ],
+        "stoppedBecause": "reached end",
+        "reachedEnd": true,
+        "currency": "USD",
+        "totalCostMinor": 0,
+        "attemptCharges": []
+      }
+    },
+    "expected": {
+      "rows": [
+        {
+          "tier": "UNKNOWN",
+          "estCostMinor": 0,
+          "measuredCostMinor": 0,
+          "costSource": "unknown"
+        }
+      ]
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "ledger/explicit-price-is-an-estimate-not-measured",
+    "kind": "ledger",
+    "source": "WP-13",
+    "findings": [
+      "analytics-06"
+    ],
+    "notes": "The ledger prices a cloud step the runner could not price (an estimate) but never counts it as measured spend. Expected estCostMinor changed from 15 to 16 by the orchestrator's D2 rounding ruling (2026-12-09): money is never under-counted, so an estimate is the CEILING of the exact price, 22*300/1000 + 6*1500/1000 = 6.6 + 9 = 15.6 -> 16 (the old per-direction floor gave 6 + 9 = 15).",
+    "input": {
+      "result": {
+        "steps": [
+          {
+            "index": 0,
+            "nodeId": "prop",
+            "role": "proposer",
+            "category": "MODEL_INFERENCE",
+            "model": "qwen",
+            "output": "draft",
+            "tokensIn": 40,
+            "tokensOut": 10,
+            "durationMs": 120,
+            "estimated": true,
+            "tier": "on-device",
+            "costState": "free",
+            "costMinor": 0
+          },
+          {
+            "index": 1,
+            "nodeId": "crit",
+            "role": "critic",
+            "category": "MODEL_INFERENCE",
+            "model": "claude",
+            "output": "APPROVE",
+            "tokensIn": 22,
+            "tokensOut": 6,
+            "durationMs": 340,
+            "estimated": false,
+            "tier": "cloud",
+            "costState": "unknown",
+            "costMinor": null
+          }
+        ],
+        "stoppedBecause": "reached end",
+        "reachedEnd": true,
+        "currency": "USD",
+        "totalCostMinor": 0,
+        "attemptCharges": []
+      },
+      "pricingBook": {
+        "entries": {
+          "cloud:claude-x": {
+            "centsPer1kInput": 300,
+            "centsPer1kOutput": 1500
+          }
+        }
+      },
+      "tokenizerIds": {
+        "claude": "cloud:claude-x"
+      }
+    },
+    "expected": {
+      "rows": [
+        {
+          "tier": "ON_DEVICE",
+          "estCostMinor": 0,
+          "costSource": "free"
+        },
+        {
+          "tier": "CLOUD",
+          "estCostMinor": 16,
+          "measuredCostMinor": 0,
+          "costSource": "explicit"
+        }
+      ],
+      "measuredTotalMinor": 0
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "ledger/placeholder-price-is-flagged-and-never-measured",
+    "kind": "ledger",
+    "source": "WP-13",
+    "findings": [
+      "analytics-06"
+    ],
+    "notes": "analytics-06: the PricingBook fallback is a labelled placeholder, not a quote. Expected estCostMinor changed from 15 to 16 by the D2 rounding ruling (2026-12-09): the ceiling of the exact 15.6, not the per-direction floor.",
+    "input": {
+      "result": {
+        "steps": [
+          {
+            "index": 1,
+            "nodeId": "crit",
+            "role": "critic",
+            "category": "MODEL_INFERENCE",
+            "model": "claude",
+            "output": "APPROVE",
+            "tokensIn": 22,
+            "tokensOut": 6,
+            "durationMs": 340,
+            "estimated": false,
+            "tier": "cloud",
+            "costState": "unknown",
+            "costMinor": null
+          }
+        ],
+        "stoppedBecause": "reached end",
+        "reachedEnd": true,
+        "currency": "USD",
+        "totalCostMinor": 0,
+        "attemptCharges": []
+      },
+      "pricingBook": {
+        "entries": {},
+        "fallback": {
+          "centsPer1kInput": 300,
+          "centsPer1kOutput": 1500
+        }
+      },
+      "tokenizerIds": {
+        "claude": "cloud:claude-x"
+      }
+    },
+    "expected": {
+      "rows": [
+        {
+          "tier": "CLOUD",
+          "estCostMinor": 16,
+          "measuredCostMinor": 0,
+          "costSource": "placeholder"
+        }
+      ],
+      "measuredTotalMinor": 0
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "ledger/measured-step-cost-is-the-runner-cost",
+    "kind": "ledger",
+    "source": "WP-13",
+    "findings": [
+      "analytics-06"
+    ],
+    "notes": "One cost per step: the ledger uses the cost the runner charged (and enforced), not a second pricing of the same tokens.",
+    "input": {
+      "result": {
+        "steps": [
+          {
+            "index": 1,
+            "nodeId": "crit",
+            "role": "critic",
+            "category": "MODEL_INFERENCE",
+            "model": "claude",
+            "output": "APPROVE",
+            "tokensIn": 22,
+            "tokensOut": 6,
+            "durationMs": 340,
+            "estimated": false,
+            "tier": "cloud",
+            "costState": "priced",
+            "costMinor": 42,
+            "costSource": "measured"
+          }
+        ],
+        "stoppedBecause": "reached end",
+        "reachedEnd": true,
+        "currency": "USD",
+        "totalCostMinor": 42,
+        "attemptCharges": []
+      },
+      "pricingBook": {
+        "entries": {
+          "cloud:claude-x": {
+            "centsPer1kInput": 300,
+            "centsPer1kOutput": 1500
+          }
+        }
+      },
+      "tokenizerIds": {
+        "claude": "cloud:claude-x"
+      }
+    },
+    "expected": {
+      "rows": [
+        {
+          "estCostMinor": 42,
+          "measuredCostMinor": 42,
+          "costSource": "measured"
+        }
+      ],
+      "measuredTotalMinor": 42
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "ledger/tool-row-records-egress",
+    "kind": "ledger",
+    "source": "Kotlin GraphRunLedger.toolEntry / MoneyBudgetTest \"the summary lists hosts contacted\"",
+    "findings": [
+      "analytics-07"
+    ],
+    "notes": "Kotlin GraphRunLedger.toolEntry: a tool step is a zero-token, zero-money row with provider network and model tool:<id>@<hosts>, so egress is auditable from the ledger.",
+    "input": {
+      "result": {
+        "steps": [
+          {
+            "index": 0,
+            "nodeId": "fetch",
+            "role": "fetch",
+            "category": "TYPED_TOOL",
+            "toolId": "http_request",
+            "hosts": [
+              "a.example",
+              "b.example"
+            ],
+            "output": "r",
+            "durationMs": 5,
+            "estimated": true,
+            "costState": "free",
+            "costMinor": 0
+          }
+        ],
+        "stoppedBecause": "reached end",
+        "reachedEnd": true,
+        "currency": "USD",
+        "totalCostMinor": 0,
+        "attemptCharges": []
+      }
+    },
+    "expected": {
+      "rows": [
+        {
+          "model": "tool:http_request@a.example,b.example",
+          "provider": "network",
+          "tier": "ON_DEVICE",
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "estCostMinor": 0
+        }
+      ]
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "ledger/failed-attempt-rows",
+    "kind": "ledger",
+    "source": "WP-13",
+    "findings": [
+      "runtime-06"
+    ],
+    "notes": "runtime-06: spend from attempts that never became a step is in the ledger too.",
+    "input": {
+      "result": {
+        "steps": [],
+        "stoppedBecause": "reached end",
+        "reachedEnd": true,
+        "currency": "USD",
+        "totalCostMinor": 200,
+        "attemptCharges": [
+          {
+            "nodeId": "t1",
+            "attemptNumber": 1,
+            "category": "MODEL_INFERENCE",
+            "tokensIn": 100,
+            "tokensOut": 100,
+            "tier": "cloud",
+            "provider": "p",
+            "model": "m",
+            "cost": {
+              "state": "priced",
+              "minor": 100,
+              "source": "measured"
+            },
+            "outcome": "RETRIED",
+            "stepIndex": null
+          },
+          {
+            "nodeId": "t1",
+            "attemptNumber": 2,
+            "category": "MODEL_INFERENCE",
+            "tokensIn": 100,
+            "tokensOut": 100,
+            "tier": "cloud",
+            "provider": "p",
+            "model": "m",
+            "cost": {
+              "state": "priced",
+              "minor": 100,
+              "source": "measured"
+            },
+            "outcome": "FAILED",
+            "stepIndex": null
+          }
+        ]
+      }
+    },
+    "expected": {
+      "rows": [
+        {
+          "status": "RETRIED",
+          "measuredCostMinor": 100,
+          "attempt": 1
+        },
+        {
+          "status": "FAILED",
+          "measuredCostMinor": 100,
+          "attempt": 2
+        }
+      ],
+      "measuredTotalMinor": 200
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "ledger/run-total-equals-ledger-measured-sum",
+    "kind": "ledger",
+    "source": "WP-13",
+    "notes": "WP-13 acceptance: the runner total equals the sum of the ledger measured cost (the kind handlers also check this for every scripted vector).",
+    "input": {
+      "definition": {
+        "loopId": "seq",
+        "semanticVersion": "1.0.0",
+        "objective": "test objective",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object"
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "start-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node start.",
+            "config": {
+              "passthrough": true
+            }
+          },
+          {
+            "nodeId": "t1",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t1-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 1,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t1.",
+            "config": {
+              "name": "t1"
+            }
+          },
+          {
+            "nodeId": "t2",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "t2-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node t2.",
+            "config": {
+              "name": "t2"
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "end-slot"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Node end.",
+            "config": {
+              "passthrough": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e0",
+            "fromNodeId": "start",
+            "toNodeId": "t1",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e1",
+            "fromNodeId": "t1",
+            "toNodeId": "t2",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e2",
+            "fromNodeId": "t2",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 20,
+          "wallClockSeconds": 0,
+          "tokens": 1000000,
+          "cost": {
+            "amount": 1000,
+            "currency": "USD"
+          },
+          "toolCalls": 10
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": false,
+          "verifiers": []
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": true,
+          "nodeFailureEscalations": []
+        },
+        "provenance": {
+          "sourceLocation": "test",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:test"
+        },
+        "licenseRef": {
+          "spdxId": "MIT"
+        }
+      },
+      "executors": {
+        "t1": [
+          {
+            "usage": {
+              "cost": {
+                "amountMinor": 7,
+                "currency": "USD"
+              },
+              "tier": "cloud"
+            },
+            "throw": {
+              "message": "flaky"
+            }
+          },
+          {
+            "usage": {
+              "cost": {
+                "amountMinor": 11,
+                "currency": "USD"
+              },
+              "tier": "cloud"
+            },
+            "return": "a"
+          }
+        ],
+        "t2": [
+          {
+            "usage": {
+              "tier": "on-device",
+              "tokensIn": 3,
+              "tokensOut": 4
+            },
+            "return": "b"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "settled": true,
+      "runState": "SUCCEEDED_UNVERIFIED",
+      "totalCostMinor": 18,
+      "ledgerMeasuredMinor": 18,
+      "ledgerAgrees": true,
+      "ledger": [
+        {
+          "tier": "CLOUD",
+          "measuredCostMinor": 11,
+          "status": "COMPLETE"
+        },
+        {
+          "tier": "ON_DEVICE",
+          "measuredCostMinor": 0,
+          "costSource": "free",
+          "status": "COMPLETE"
+        },
+        {
+          "tier": "CLOUD",
+          "measuredCostMinor": 7,
+          "status": "RETRIED"
+        }
+      ]
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "ledger/d3-emit-nodeId",
+    "kind": "ledger",
+    "source": "WP-13",
+    "notes": "Owner decision D3: the run-log tag key emitted is nodeId.",
+    "input": {
+      "op": "treeTags",
+      "result": {
+        "steps": [
+          {
+            "index": 0,
+            "nodeId": "prop",
+            "role": "proposer",
+            "category": "MODEL_INFERENCE",
+            "model": "qwen",
+            "output": "draft",
+            "tokensIn": 40,
+            "tokensOut": 10,
+            "durationMs": 120,
+            "estimated": true,
+            "tier": "on-device",
+            "costState": "free",
+            "costMinor": 0
+          }
+        ],
+        "stoppedBecause": "reached end",
+        "reachedEnd": true,
+        "currency": "USD",
+        "totalCostMinor": 0,
+        "attemptCharges": []
+      }
+    },
+    "expected": {
+      "keys": [
+        "loopRunId",
+        "nodeId",
+        "nodeRole",
+        "stepIndex"
+      ]
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "ledger/d3-read-bpmnNodeId",
+    "kind": "ledger",
+    "source": "WP-13",
+    "notes": "Owner decision D3: Kotlin run logs tag bpmnNodeId; readers accept it as nodeId.",
+    "input": {
+      "op": "readTag",
+      "metadata": {
+        "loopRunId": "r",
+        "bpmnNodeId": "n7"
+      },
+      "tag": "nodeId"
+    },
+    "expected": {
+      "value": "n7"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "ledger/d3-read-prefers-nodeId",
+    "kind": "ledger",
+    "source": "WP-13",
+    "notes": "Owner decision D3: the emitted key wins when both are present.",
+    "input": {
+      "op": "readTag",
+      "metadata": {
+        "nodeId": "a",
+        "bpmnNodeId": "b"
+      },
+      "tag": "nodeId"
+    },
+    "expected": {
+      "value": "a"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  }
+]

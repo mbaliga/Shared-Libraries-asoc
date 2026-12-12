@@ -1,0 +1,17 @@
+{
+  "id": "canonicalize/wp02-fonebrew-03-nfc-normalization",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\n  \"title\": \"Café\"\n}\n"
+  },
+  "expected": {
+    "canonical": "{\"title\":\"Café\"}",
+    "digest": "sha256:97abf59ac9ce42d34f62d32f6b75eb18a16cedc16ef9de9c818e902a93c51e5f"
+  },
+  "notes": "Fonebrew golden vector schemas/loops/fixtures/canonicalization/03-nfc-normalization (android-ide-core a7e64b1), copied verbatim. Input string uses combining acute accent (NFD: e + U+0301); canonical form MUST be NFC-composed (é)."
+}

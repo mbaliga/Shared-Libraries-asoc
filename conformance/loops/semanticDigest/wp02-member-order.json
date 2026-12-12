@@ -1,0 +1,85 @@
+{
+  "id": "semanticDigest/wp02-member-order",
+  "kind": "semanticDigest",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "definition": {
+      "presentation": {
+        "zoom": 1
+      },
+      "inputSchema": {
+        "location": "INLINE",
+        "inlineSchema": {
+          "type": "object",
+          "properties": {
+            "threshold": {
+              "type": "number",
+              "default": 7
+            }
+          }
+        }
+      },
+      "budgets": {
+        "steps": 10,
+        "wallClockSeconds": 60,
+        "tokens": 1000,
+        "cost": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "toolCalls": 0
+      },
+      "gateways": [],
+      "edges": [
+        {
+          "edgeId": "e1",
+          "fromNodeId": "a",
+          "toNodeId": "b",
+          "label": null,
+          "gatewayId": null
+        }
+      ],
+      "nodes": [
+        {
+          "nodeId": "a",
+          "category": "MODEL_INFERENCE",
+          "explanation": "first",
+          "config": {
+            "name": "A",
+            "systemPrompt": "Do ${task}"
+          },
+          "presentation": {
+            "x": 10,
+            "y": 20
+          }
+        },
+        {
+          "nodeId": "b",
+          "category": "TERMINAL",
+          "explanation": "end",
+          "notes": "authoring note",
+          "presentation": {
+            "x": 200,
+            "y": 20
+          }
+        }
+      ],
+      "terminalNodeIds": [
+        "b"
+      ],
+      "startNodeId": "a",
+      "objective": "Café objective",
+      "semanticVersion": "1.0.0",
+      "loopId": "wp02.digest"
+    }
+  },
+  "expected": {
+    "digest": "sha256:40a7a1c8e00fed2daf6bb366a0404bf12a1f556d5ad57b4cd4a5f777325e2e6c",
+    "version": "fb-semantic-digest-1"
+  },
+  "notes": "Same members as base in reverse order: same digest."
+}

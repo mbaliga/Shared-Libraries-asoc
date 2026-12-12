@@ -1,0 +1,31 @@
+{
+  "id": "packageScan/wp05-size-limit",
+  "kind": "packageScan",
+  "status": {
+    "js": "pass",
+    "jvm": "pass"
+  },
+  "input": {
+    "mode": "package",
+    "text": "{\"loopId\": \"loop.scan\", \"semanticVersion\": \"1.0.0\", \"objective\": \"Scan test.\", \"nodes\": [{\"nodeId\": \"a\", \"category\": \"MODEL_INFERENCE\", \"explanation\": \"A step.\", \"config\": {\"name\": \"A\", \"systemPrompt\": \"Write a haiku.\"}}], \"edges\": [{\"edgeId\": \"e1\", \"fromNodeId\": \"a\", \"toNodeId\": \"b\", \"label\": \"next\", \"gatewayId\": null}], \"gateways\": []}",
+    "limits": {
+      "maxDocumentBytes": 64
+    }
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "",
+        "nonDismissible": false,
+        "class": "size-limit"
+      }
+    ]
+  },
+  "notes": "The document is over the (here lowered) size limit and is refused before parsing. The default is 8 MiB (Kotlin MAX_DOCUMENT_BYTES).",
+  "findings": [
+    "parity-08"
+  ]
+}

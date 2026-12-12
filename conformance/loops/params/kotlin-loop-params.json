@@ -1,0 +1,152 @@
+[
+  {
+    "id": "params/placeholders-first-seen-order",
+    "kind": "params",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/LoopParamsTest.kt",
+    "input": {
+      "op": "placeholdersIn",
+      "text": "Improve ${feature} per ${reviewer}, then re-check ${feature}."
+    },
+    "expected": {
+      "result": [
+        "feature",
+        "reviewer"
+      ]
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "params/placeholders-none",
+    "kind": "params",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/LoopParamsTest.kt",
+    "input": {
+      "op": "placeholdersIn",
+      "text": "no templating here"
+    },
+    "expected": {
+      "result": []
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "params/scan-objective-then-prompts",
+    "kind": "params",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/LoopParamsTest.kt",
+    "input": {
+      "op": "scan",
+      "objective": "Do ${thing} now.",
+      "definition": {
+        "nodes": [
+          {
+            "nodeId": "t1",
+            "config": {
+              "systemPrompt": "Focus on ${aspect}."
+            }
+          },
+          {
+            "nodeId": "t2",
+            "config": {
+              "systemPrompt": "Address ${aspect} and ${tone}."
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "result": [
+        "thing",
+        "aspect",
+        "tone"
+      ]
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "params/missing-only-unsupplied",
+    "kind": "params",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/LoopParamsTest.kt",
+    "input": {
+      "op": "missing",
+      "objective": "${a}",
+      "definition": {
+        "nodes": [
+          {
+            "nodeId": "t1",
+            "config": {
+              "systemPrompt": "Use ${a} and ${b}."
+            }
+          }
+        ]
+      },
+      "params": {
+        "a": "x"
+      }
+    },
+    "expected": {
+      "result": [
+        "b"
+      ]
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "params/missing-empty-when-all-bound",
+    "kind": "params",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/LoopParamsTest.kt",
+    "input": {
+      "op": "missing",
+      "objective": "${a}",
+      "definition": {
+        "nodes": [
+          {
+            "nodeId": "t1",
+            "config": {
+              "systemPrompt": "Use ${a} and ${b}."
+            }
+          }
+        ]
+      },
+      "params": {
+        "a": "x",
+        "b": "y"
+      }
+    },
+    "expected": {
+      "result": []
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "params/substitute-every-occurrence",
+    "kind": "params",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/LoopParamsTest.kt",
+    "input": {
+      "op": "substitute",
+      "text": "Improve ${feature} per ${reviewer}, then re-check ${feature}.",
+      "params": {
+        "feature": "login",
+        "reviewer": "Alice"
+      }
+    },
+    "expected": {
+      "result": "Improve login per Alice, then re-check login."
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "params/substitute-leaves-unbound-untouched",
+    "kind": "params",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/LoopParamsTest.kt",
+    "input": {
+      "op": "substitute",
+      "text": "Use ${a} and ${b}.",
+      "params": {
+        "a": "x"
+      }
+    },
+    "expected": {
+      "result": "Use x and ${b}."
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  }
+]

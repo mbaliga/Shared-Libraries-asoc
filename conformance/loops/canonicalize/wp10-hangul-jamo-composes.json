@@ -1,0 +1,20 @@
+{
+  "id": "canonicalize/wp10-hangul-jamo-composes",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "k": "\u1100\u1161\u11a8"
+    }
+  },
+  "expected": {
+    "canonical": "{\"k\":\"\uac01\"}",
+    "digest": "sha256:6ce089aedf6059347e3cce6d8a73509b031198c90630c1349056beef2bd09eea"
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "NFC composes conjoining jamo (U+1100 U+1161 U+11A8) into the syllable U+AC01 algorithmically; java.text.Normalizer and ICU must agree."
+}

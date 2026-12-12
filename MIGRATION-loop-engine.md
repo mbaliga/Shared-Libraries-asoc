@@ -1,6 +1,14 @@
 # Moving Fonebrew's `domain/loop` into a pure-JVM `:loop-engine` module here
 
-Status: plan only. Nothing in `mbaliga/android-ide-core` was touched; the web port in `web/loop-engine/` is the
+> **Superseded.** This plan is replaced by the loop-engine completion plan (work packages WP-01 to WP-20), which skips
+> the mechanical BpmnGraph move (step 1-5 below) and builds `:loop-engine` on LoopDefinition v2 directly, against the
+> shared conformance corpus in [`conformance/loops/`](conformance/loops/README.md) (the retarget-first order is owner
+> decision D10, still open). This file is kept for its dependency analysis; three claims made here and in the web README
+> were wrong and are corrected where they stand: the web tests are not a line-for-line port of the Kotlin tests, Kotlin's `LoopBudget` does carry money
+> (`maxSpendMinor`, with `StepCost` failing closed on an unknown price), and `conditions.js` does not correspond to
+> Kotlin's `ConditionGatewayPolicy` (the grammars differ).
+
+Status: plan only (superseded, see above). Nothing in `mbaliga/android-ide-core` was touched; the web port in `web/loop-engine/` is the
 reference for the shape. Source: `core-engine/src/main/java/dev/fonebrew/domain/loop/` at commit
 `f23f6e491f449fc8acf3ee77adc0d44916dde945`.
 
@@ -9,7 +17,8 @@ reference for the shape. Source: `core-engine/src/main/java/dev/fonebrew/domain/
 `:loop-engine` (`com.asystemofcells:loop-engine`), plain `kotlin("jvm")` like `:search-core`: no Android, no org.json, no
 storage; `kotlinx-coroutines-core` is the one allowed dependency (the runner is `suspend`). Consumers include it with
 `includeBuild("shared-libraries")` as for every other module here. Its tests are the existing Kotlin tests, unchanged
-in meaning (the web port's tests are a line-for-line port of them).
+in meaning. (Correction: the web engine's tests are not a port of them. They test a different model, LoopDefinition
+v2; the shared conformance corpus, not either test suite, is what both engines must pass.)
 
 ## What moves, what stays
 
@@ -96,5 +105,7 @@ These are deliberate in the web port and should be adopted on the Kotlin side wh
   `SUCCEEDED_UNVERIFIED`, flagged in its own comments).
 * `WAITING_USER`, `SUSPENDED` and `TARGET_STATE_UNKNOWN`-on-unconfirmed-cancel are driven live; the Kotlin driver
   reconstructs the state log after the run.
-* Budgets include cost and tool calls; `LoopBudget` has only tokens, steps and wall-clock.
+* Budgets include tool calls. (Correction: Kotlin `LoopBudget` has tokens, steps, wall clock and money,
+  `maxSpendMinor`, and it is the stricter one on money: `StepCost.Unknown`/`NotMeasured` stops a capped run, while the
+  JS engine counts an unreported cost as 0. Corpus vector `budget/r2-unmeasured-cost-under-a-cap-stops`.)
 * Gateways are first-class with priorities, typed conditions and an explicit default path.

@@ -1,0 +1,39 @@
+{
+  "id": "packageContentDigest/wp02-nfc-path",
+  "kind": "packageContentDigest",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "files": [
+      {
+        "path": "definition.json",
+        "text": "{\"budgets\":{\"cost\":{\"amount\":2,\"currency\":\"USD\"},\"steps\":10,\"tokens\":1000,\"toolCalls\":0,\"wallClockSeconds\":60},\"edges\":[{\"edgeId\":\"e1\",\"fromNodeId\":\"a\",\"gatewayId\":null,\"label\":null,\"toNodeId\":\"b\"}],\"gateways\":[],\"inputSchema\":{\"inlineSchema\":{\"properties\":{\"threshold\":{\"default\":7,\"type\":\"number\"}},\"type\":\"object\"},\"location\":\"INLINE\"},\"loopId\":\"wp02.digest\",\"nodes\":[{\"category\":\"MODEL_INFERENCE\",\"config\":{\"name\":\"A\",\"systemPrompt\":\"Do ${task}\"},\"explanation\":\"first\",\"nodeId\":\"a\",\"presentation\":{\"x\":10,\"y\":20}},{\"category\":\"TERMINAL\",\"explanation\":\"end\",\"nodeId\":\"b\",\"notes\":\"authoring note\",\"presentation\":{\"x\":200,\"y\":20}}],\"objective\":\"Café objective\",\"presentation\":{\"zoom\":1},\"semanticVersion\":\"1.0.0\",\"startNodeId\":\"a\",\"terminalNodeIds\":[\"b\"]}"
+      },
+      {
+        "path": "docs/Résumé.md",
+        "text": "x"
+      }
+    ]
+  },
+  "expected": {
+    "algorithm": "SHA-256",
+    "digestHex": "55c6a5b43ee0596b0f2ebddb7d8702c783a80e516631116457d0a8bc85f152b7",
+    "byteLength": 182,
+    "fileList": [
+      [
+        "definition.json",
+        757,
+        "e118052baabc25c55cc9ea19e4846b86c40d907503538342413057f12fd44eae"
+      ],
+      [
+        "docs/Résumé.md",
+        1,
+        "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+      ]
+    ]
+  },
+  "notes": "An NFD path is NFC-normalized before it is listed and sorted. Interpretation pending ratification: each semanticFile contributes the JSON array [normalizedPath, byteLength, sha256Hex] (floop-container-format.v1 says \"(normalizedPath, byteLength, sha256OfFileBytes) tuples ... JCS-canonicalized as a JSON array\"); manifest.json is left out because it carries the digest. byteLength in expected is the length of the canonical list, as loop-package-manifest.schema IntegrityRef describes."
+}

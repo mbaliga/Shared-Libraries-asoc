@@ -1,0 +1,920 @@
+[
+  {
+    "id": "editScript/w2fix-rename-and-failure-state",
+    "kind": "editScript",
+    "input": {
+      "kinds": [
+        {
+          "id": "start",
+          "slotId": "n-start",
+          "category": "DETERMINISTIC_TRANSFORMATION",
+          "label": "Start",
+          "single": true,
+          "required": true,
+          "fixed": true
+        },
+        {
+          "id": "write",
+          "slotId": "n-write",
+          "category": "MODEL_INFERENCE",
+          "label": "Writer",
+          "single": true,
+          "required": true,
+          "prompt": true,
+          "escalates": true
+        },
+        {
+          "id": "check",
+          "slotId": "n-check",
+          "category": "VERIFIER",
+          "label": "Check",
+          "single": true,
+          "verifier": true,
+          "escalates": true,
+          "conditions": [
+            [
+              "passed",
+              "it passes"
+            ],
+            [
+              "!passed",
+              "it fails"
+            ]
+          ]
+        },
+        {
+          "id": "review",
+          "slotId": "n-review",
+          "category": "MODEL_INFERENCE",
+          "label": "Reviewer",
+          "prompt": true,
+          "conditions": [
+            [
+              "ok",
+              "ok"
+            ],
+            [
+              "!ok",
+              "notes"
+            ]
+          ]
+        },
+        {
+          "id": "polish",
+          "slotId": "n-polish",
+          "category": "MODEL_INFERENCE",
+          "label": "Polish",
+          "prompt": true
+        },
+        {
+          "id": "end",
+          "slotId": "n-end",
+          "category": "DETERMINISTIC_TRANSFORMATION",
+          "label": "End",
+          "single": true,
+          "required": true,
+          "fixed": true
+        }
+      ],
+      "definition": {
+        "loopId": "conformance.designer",
+        "semanticVersion": "1.0.0",
+        "objective": "Write a note about ${goal} and check it.",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object",
+            "properties": {
+              "goal": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "n-start"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Start",
+            "config": {
+              "name": "Start",
+              "passthrough": true
+            },
+            "presentation": {
+              "x": 40,
+              "y": 150
+            }
+          },
+          {
+            "nodeId": "write",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "n-write"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Writer",
+            "config": {
+              "name": "Writer",
+              "systemPrompt": "Write about ${goal}."
+            },
+            "presentation": {
+              "x": 150,
+              "y": 120
+            }
+          },
+          {
+            "nodeId": "check",
+            "category": "VERIFIER",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "n-check"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": true,
+              "verifierIds": [
+                "v-custom"
+              ]
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "CANCELLED",
+            "explanation": "Check",
+            "config": {
+              "name": "Check"
+            },
+            "presentation": {
+              "x": 330,
+              "y": 120
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "n-end"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "End",
+            "config": {
+              "name": "End",
+              "passthrough": true
+            },
+            "presentation": {
+              "x": 520,
+              "y": 150
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e1",
+            "fromNodeId": "start",
+            "toNodeId": "write",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e2",
+            "fromNodeId": "write",
+            "toNodeId": "check",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e3",
+            "fromNodeId": "check",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 60,
+          "wallClockSeconds": 600,
+          "tokens": 100000,
+          "cost": {
+            "amount": 2,
+            "currency": "USD"
+          },
+          "toolCalls": 10
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": true,
+          "verifiers": [
+            {
+              "verifierId": "v-custom",
+              "appliesToNodeIds": [
+                "check"
+              ],
+              "requiredForSuccess": true,
+              "description": "The note passes the house checks."
+            }
+          ]
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": false,
+          "nodeFailureEscalations": [
+            {
+              "nodeId": "write",
+              "onFailure": "FAILED_SAFE"
+            },
+            {
+              "nodeId": "check",
+              "onFailure": "CANCELLED"
+            }
+          ]
+        },
+        "provenance": {
+          "sourceLocation": "conformance",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:conformance"
+        },
+        "licenseRef": {
+          "spdxId": "Apache-2.0"
+        }
+      },
+      "ops": [
+        {
+          "op": "renameStep",
+          "args": [
+            "write",
+            "draft"
+          ]
+        },
+        {
+          "op": "setOnFailure",
+          "args": [
+            "draft",
+            "FAILED_SIDE_EFFECTS_POSSIBLE"
+          ]
+        },
+        {
+          "op": "setCategory",
+          "args": [
+            "start",
+            "NOT_A_CATEGORY"
+          ]
+        },
+        {
+          "op": "setEnd",
+          "args": [
+            "end",
+            false
+          ]
+        },
+        {
+          "op": "setStart",
+          "args": [
+            "nope"
+          ]
+        },
+        {
+          "op": "renameStep",
+          "args": [
+            "check",
+            "end"
+          ]
+        },
+        {
+          "op": "setOnFailure",
+          "args": [
+            "draft",
+            "SUCCEEDED_VERIFIED"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "refused": [
+        {
+          "index": 2,
+          "code": "invalid"
+        },
+        {
+          "index": 3,
+          "code": "refused"
+        },
+        {
+          "index": 4,
+          "code": "noSuchStep"
+        },
+        {
+          "index": 5,
+          "code": "duplicateId"
+        },
+        {
+          "index": 6,
+          "code": "invalid"
+        }
+      ],
+      "equals": {
+        "/definition/nodes/1/nodeId": "draft",
+        "/definition/edges/0/toNodeId": "draft",
+        "/definition/edges/1/fromNodeId": "draft",
+        "/definition/nodes/1/onFailureTerminalState": "FAILED_SIDE_EFFECTS_POSSIBLE",
+        "/definition/terminalStateMapping/nodeFailureEscalations/0": {
+          "nodeId": "draft",
+          "onFailure": "FAILED_SIDE_EFFECTS_POSSIBLE"
+        },
+        "/definition/nodes/0/category": "DETERMINISTIC_TRANSFORMATION"
+      },
+      "historyUndoToInput": true
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "xfail:WP-20",
+      "forge": "xfail:WP-19"
+    },
+    "source": "verify:io / integrator problem 8 (WP-18 regressions), w2fix-b",
+    "findings": [
+      "designer-12"
+    ],
+    "notes": "renameStep rewrites every reference to the step id; setOnFailure keeps the escalation index in step; a category, end-step or failure state the rules reject is refused."
+  },
+  {
+    "id": "editScript/w2fix-retarget-start-end-category",
+    "kind": "editScript",
+    "input": {
+      "kinds": [
+        {
+          "id": "start",
+          "slotId": "n-start",
+          "category": "DETERMINISTIC_TRANSFORMATION",
+          "label": "Start",
+          "single": true,
+          "required": true,
+          "fixed": true
+        },
+        {
+          "id": "write",
+          "slotId": "n-write",
+          "category": "MODEL_INFERENCE",
+          "label": "Writer",
+          "single": true,
+          "required": true,
+          "prompt": true,
+          "escalates": true
+        },
+        {
+          "id": "check",
+          "slotId": "n-check",
+          "category": "VERIFIER",
+          "label": "Check",
+          "single": true,
+          "verifier": true,
+          "escalates": true,
+          "conditions": [
+            [
+              "passed",
+              "it passes"
+            ],
+            [
+              "!passed",
+              "it fails"
+            ]
+          ]
+        },
+        {
+          "id": "review",
+          "slotId": "n-review",
+          "category": "MODEL_INFERENCE",
+          "label": "Reviewer",
+          "prompt": true,
+          "conditions": [
+            [
+              "ok",
+              "ok"
+            ],
+            [
+              "!ok",
+              "notes"
+            ]
+          ]
+        },
+        {
+          "id": "polish",
+          "slotId": "n-polish",
+          "category": "MODEL_INFERENCE",
+          "label": "Polish",
+          "prompt": true
+        },
+        {
+          "id": "end",
+          "slotId": "n-end",
+          "category": "DETERMINISTIC_TRANSFORMATION",
+          "label": "End",
+          "single": true,
+          "required": true,
+          "fixed": true
+        }
+      ],
+      "definition": {
+        "loopId": "conformance.designer",
+        "semanticVersion": "1.0.0",
+        "objective": "Write a note about ${goal} and check it.",
+        "documentationRef": null,
+        "inputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "object",
+            "properties": {
+              "goal": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "outputSchema": {
+          "location": "INLINE",
+          "inlineSchema": {
+            "type": "string"
+          }
+        },
+        "startNodeId": "start",
+        "terminalNodeIds": [
+          "end"
+        ],
+        "nodes": [
+          {
+            "nodeId": "start",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "n-start"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Start",
+            "config": {
+              "name": "Start",
+              "passthrough": true
+            },
+            "presentation": {
+              "x": 40,
+              "y": 150
+            }
+          },
+          {
+            "nodeId": "write",
+            "category": "MODEL_INFERENCE",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "n-write"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "Writer",
+            "config": {
+              "name": "Writer",
+              "systemPrompt": "Write about ${goal}."
+            },
+            "presentation": {
+              "x": 150,
+              "y": 120
+            }
+          },
+          {
+            "nodeId": "check",
+            "category": "VERIFIER",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "n-check"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": true,
+              "verifierIds": [
+                "v-custom"
+              ]
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "CANCELLED",
+            "explanation": "Check",
+            "config": {
+              "name": "Check"
+            },
+            "presentation": {
+              "x": 330,
+              "y": 120
+            }
+          },
+          {
+            "nodeId": "end",
+            "category": "DETERMINISTIC_TRANSFORMATION",
+            "inputPorts": [],
+            "outputPorts": [],
+            "implementation": {
+              "kind": "TYPED_SLOT",
+              "slotId": "n-end"
+            },
+            "requestedCapabilities": [],
+            "authorityClass": "PROPOSE",
+            "preferredExecutionTargets": [],
+            "permittedExecutionTargets": [
+              "LOCAL_ANDROID"
+            ],
+            "timeoutPolicy": {
+              "timeoutSeconds": null,
+              "onTimeout": "FAIL_SAFE"
+            },
+            "retryPolicy": {
+              "maxRetries": 0,
+              "backoff": "NONE"
+            },
+            "idempotencyMode": "PURE",
+            "compensation": {
+              "compensable": false,
+              "nonCompensabilityAcknowledged": true
+            },
+            "verificationRequirements": {
+              "requiredForSuccess": false,
+              "verifierIds": []
+            },
+            "sideEffectClass": "NONE",
+            "onFailureTerminalState": "FAILED_SAFE",
+            "explanation": "End",
+            "config": {
+              "name": "End",
+              "passthrough": true
+            },
+            "presentation": {
+              "x": 520,
+              "y": 150
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "e1",
+            "fromNodeId": "start",
+            "toNodeId": "write",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e2",
+            "fromNodeId": "write",
+            "toNodeId": "check",
+            "label": null,
+            "gatewayId": null
+          },
+          {
+            "edgeId": "e3",
+            "fromNodeId": "check",
+            "toNodeId": "end",
+            "label": null,
+            "gatewayId": null
+          }
+        ],
+        "gateways": [],
+        "budgets": {
+          "steps": 60,
+          "wallClockSeconds": 600,
+          "tokens": 100000,
+          "cost": {
+            "amount": 2,
+            "currency": "USD"
+          },
+          "toolCalls": 10
+        },
+        "bindingSlots": [],
+        "requiredCapabilities": [],
+        "executionTargetConstraints": {
+          "permittedTargetTypes": [
+            "LOCAL_ANDROID"
+          ]
+        },
+        "distributionConstraints": {},
+        "minEngineVersion": "1.0.0",
+        "maxEngineVersion": null,
+        "verificationPolicy": {
+          "requireVerificationForSuccess": true,
+          "verifiers": [
+            {
+              "verifierId": "v-custom",
+              "appliesToNodeIds": [
+                "check"
+              ],
+              "requiredForSuccess": true,
+              "description": "The note passes the house checks."
+            }
+          ]
+        },
+        "terminalStateMapping": {
+          "unverifiedSuccessAllowed": false,
+          "nodeFailureEscalations": [
+            {
+              "nodeId": "write",
+              "onFailure": "FAILED_SAFE"
+            },
+            {
+              "nodeId": "check",
+              "onFailure": "CANCELLED"
+            }
+          ]
+        },
+        "provenance": {
+          "sourceLocation": "conformance",
+          "projectRevision": "n/a",
+          "initiatingPrincipal": "user:conformance"
+        },
+        "licenseRef": {
+          "spdxId": "Apache-2.0"
+        }
+      },
+      "ops": [
+        {
+          "op": "addStep",
+          "args": [
+            "polish"
+          ]
+        },
+        {
+          "op": "connect",
+          "args": [
+            "polish",
+            "end"
+          ]
+        },
+        {
+          "op": "connect",
+          "args": [
+            "check",
+            "write",
+            {
+              "cond": "!passed"
+            }
+          ]
+        },
+        {
+          "op": "retarget",
+          "args": [
+            {
+              "from": "check",
+              "to": "write"
+            },
+            "polish"
+          ]
+        },
+        {
+          "op": "setEnd",
+          "args": [
+            "polish",
+            true
+          ]
+        },
+        {
+          "op": "setEnd",
+          "args": [
+            "polish",
+            false
+          ]
+        },
+        {
+          "op": "setCategory",
+          "args": [
+            "polish",
+            "TYPED_TOOL"
+          ]
+        },
+        {
+          "op": "retarget",
+          "args": [
+            {
+              "from": "check",
+              "to": "end"
+            },
+            "polish"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "refused": [
+        {
+          "index": 7,
+          "code": "refused"
+        }
+      ],
+      "equals": {
+        "/definition/gateways/0/outcomes/0/targetNodeId": "polish",
+        "/definition/gateways/0/outcomes/0/conditionExpression": "!passed",
+        "/definition/edges/4/toNodeId": "polish",
+        "/definition/terminalNodeIds": [
+          "end"
+        ],
+        "/definition/nodes/4/category": "TYPED_TOOL"
+      },
+      "historyUndoToInput": true
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "xfail:WP-20",
+      "forge": "xfail:WP-19"
+    },
+    "source": "verify:io / integrator problem 8 (WP-18 regressions), w2fix-b",
+    "findings": [
+      "designer-12"
+    ],
+    "notes": "retarget moves a wire and the gateway outcome on it (test and label kept); setEnd marks and unmarks an end step; setCategory changes a node category; a retarget onto a step the source already leads to is refused."
+  }
+]

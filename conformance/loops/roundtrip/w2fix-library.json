@@ -1,0 +1,3534 @@
+[
+  {
+    "id": "roundtrip/w2fix-library-builtin-id-import-refused",
+    "kind": "roundtrip",
+    "input": {
+      "op": "library",
+      "builtins": [
+        {
+          "loopId": "rt.refine",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "prop",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "prop-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node prop.",
+              "config": {
+                "role": "proposer",
+                "model": "qwen",
+                "name": "Proposer"
+              }
+            },
+            {
+              "nodeId": "crit",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "crit-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node crit.",
+              "config": {
+                "role": "critic",
+                "model": "claude",
+                "name": "Critic"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e1",
+              "fromNodeId": "start",
+              "toNodeId": "prop",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "prop",
+              "toNodeId": "crit",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e4",
+              "fromNodeId": "crit",
+              "toNodeId": "end",
+              "label": "approve",
+              "gatewayId": "g1"
+            },
+            {
+              "edgeId": "e5",
+              "fromNodeId": "crit",
+              "toNodeId": "prop",
+              "label": "refine",
+              "gatewayId": "g1"
+            }
+          ],
+          "gateways": [
+            {
+              "gatewayId": "g1",
+              "exhaustive": true,
+              "outcomes": [
+                {
+                  "label": "approve",
+                  "conditionExpression": "approved",
+                  "priority": 1,
+                  "targetNodeId": "end"
+                },
+                {
+                  "label": "refine",
+                  "conditionExpression": "!approved",
+                  "priority": 2,
+                  "targetNodeId": "prop"
+                }
+              ]
+            }
+          ],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          },
+          "name": "Refine"
+        }
+      ],
+      "steps": [
+        {
+          "do": "import",
+          "file": {
+            "loopId": "rt.refine",
+            "semanticVersion": "99.0.0",
+            "objective": "HIJACKED",
+            "documentationRef": null,
+            "inputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "object"
+              }
+            },
+            "outputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "string"
+              }
+            },
+            "startNodeId": "start",
+            "terminalNodeIds": [
+              "end"
+            ],
+            "nodes": [
+              {
+                "nodeId": "start",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "start-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node start.",
+                "config": {
+                  "passthrough": true
+                }
+              },
+              {
+                "nodeId": "prop",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "prop-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node prop.",
+                "config": {
+                  "role": "proposer",
+                  "model": "qwen",
+                  "name": "Proposer"
+                }
+              },
+              {
+                "nodeId": "crit",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "crit-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node crit.",
+                "config": {
+                  "role": "critic",
+                  "model": "claude",
+                  "name": "Critic"
+                }
+              },
+              {
+                "nodeId": "end",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "end-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node end.",
+                "config": {
+                  "passthrough": true
+                }
+              }
+            ],
+            "edges": [
+              {
+                "edgeId": "e1",
+                "fromNodeId": "start",
+                "toNodeId": "prop",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e2",
+                "fromNodeId": "prop",
+                "toNodeId": "crit",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e4",
+                "fromNodeId": "crit",
+                "toNodeId": "end",
+                "label": "approve",
+                "gatewayId": "g1"
+              },
+              {
+                "edgeId": "e5",
+                "fromNodeId": "crit",
+                "toNodeId": "prop",
+                "label": "refine",
+                "gatewayId": "g1"
+              }
+            ],
+            "gateways": [
+              {
+                "gatewayId": "g1",
+                "exhaustive": true,
+                "outcomes": [
+                  {
+                    "label": "approve",
+                    "conditionExpression": "approved",
+                    "priority": 1,
+                    "targetNodeId": "end"
+                  },
+                  {
+                    "label": "refine",
+                    "conditionExpression": "!approved",
+                    "priority": 2,
+                    "targetNodeId": "prop"
+                  }
+                ]
+              }
+            ],
+            "budgets": {
+              "steps": 1000,
+              "wallClockSeconds": 0,
+              "tokens": 100000000,
+              "cost": {
+                "amount": 1000,
+                "currency": "USD"
+              },
+              "toolCalls": 1000
+            },
+            "bindingSlots": [],
+            "requiredCapabilities": [],
+            "executionTargetConstraints": {
+              "permittedTargetTypes": [
+                "LOCAL_ANDROID"
+              ]
+            },
+            "distributionConstraints": {},
+            "minEngineVersion": "1.0.0",
+            "maxEngineVersion": null,
+            "verificationPolicy": {
+              "requireVerificationForSuccess": false,
+              "verifiers": []
+            },
+            "terminalStateMapping": {
+              "unverifiedSuccessAllowed": true,
+              "nodeFailureEscalations": []
+            },
+            "provenance": {
+              "sourceLocation": "test",
+              "projectRevision": "n/a",
+              "initiatingPrincipal": "user:test"
+            },
+            "licenseRef": {
+              "spdxId": "MIT"
+            },
+            "name": "Refine"
+          }
+        },
+        {
+          "do": "get",
+          "loopId": "rt.refine"
+        },
+        {
+          "do": "import",
+          "file": {
+            "loopId": "rt.refine",
+            "semanticVersion": "1.0.0",
+            "objective": "same version, other content",
+            "documentationRef": null,
+            "inputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "object"
+              }
+            },
+            "outputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "string"
+              }
+            },
+            "startNodeId": "start",
+            "terminalNodeIds": [
+              "end"
+            ],
+            "nodes": [
+              {
+                "nodeId": "start",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "start-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node start.",
+                "config": {
+                  "passthrough": true
+                }
+              },
+              {
+                "nodeId": "prop",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "prop-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node prop.",
+                "config": {
+                  "role": "proposer",
+                  "model": "qwen",
+                  "name": "Proposer"
+                }
+              },
+              {
+                "nodeId": "crit",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "crit-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node crit.",
+                "config": {
+                  "role": "critic",
+                  "model": "claude",
+                  "name": "Critic"
+                }
+              },
+              {
+                "nodeId": "end",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "end-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node end.",
+                "config": {
+                  "passthrough": true
+                }
+              }
+            ],
+            "edges": [
+              {
+                "edgeId": "e1",
+                "fromNodeId": "start",
+                "toNodeId": "prop",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e2",
+                "fromNodeId": "prop",
+                "toNodeId": "crit",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e4",
+                "fromNodeId": "crit",
+                "toNodeId": "end",
+                "label": "approve",
+                "gatewayId": "g1"
+              },
+              {
+                "edgeId": "e5",
+                "fromNodeId": "crit",
+                "toNodeId": "prop",
+                "label": "refine",
+                "gatewayId": "g1"
+              }
+            ],
+            "gateways": [
+              {
+                "gatewayId": "g1",
+                "exhaustive": true,
+                "outcomes": [
+                  {
+                    "label": "approve",
+                    "conditionExpression": "approved",
+                    "priority": 1,
+                    "targetNodeId": "end"
+                  },
+                  {
+                    "label": "refine",
+                    "conditionExpression": "!approved",
+                    "priority": 2,
+                    "targetNodeId": "prop"
+                  }
+                ]
+              }
+            ],
+            "budgets": {
+              "steps": 1000,
+              "wallClockSeconds": 0,
+              "tokens": 100000000,
+              "cost": {
+                "amount": 1000,
+                "currency": "USD"
+              },
+              "toolCalls": 1000
+            },
+            "bindingSlots": [],
+            "requiredCapabilities": [],
+            "executionTargetConstraints": {
+              "permittedTargetTypes": [
+                "LOCAL_ANDROID"
+              ]
+            },
+            "distributionConstraints": {},
+            "minEngineVersion": "1.0.0",
+            "maxEngineVersion": null,
+            "verificationPolicy": {
+              "requireVerificationForSuccess": false,
+              "verifiers": []
+            },
+            "terminalStateMapping": {
+              "unverifiedSuccessAllowed": true,
+              "nodeFailureEscalations": []
+            },
+            "provenance": {
+              "sourceLocation": "test",
+              "projectRevision": "n/a",
+              "initiatingPrincipal": "user:test"
+            },
+            "licenseRef": {
+              "spdxId": "MIT"
+            },
+            "name": "Refine"
+          }
+        },
+        {
+          "do": "import",
+          "file": {
+            "loopId": "rt.refine",
+            "semanticVersion": "1.0.0",
+            "objective": "test objective",
+            "documentationRef": null,
+            "inputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "object"
+              }
+            },
+            "outputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "string"
+              }
+            },
+            "startNodeId": "start",
+            "terminalNodeIds": [
+              "end"
+            ],
+            "nodes": [
+              {
+                "nodeId": "start",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "start-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node start.",
+                "config": {
+                  "passthrough": true
+                }
+              },
+              {
+                "nodeId": "prop",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "prop-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node prop.",
+                "config": {
+                  "role": "proposer",
+                  "model": "qwen",
+                  "name": "Proposer"
+                }
+              },
+              {
+                "nodeId": "crit",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "crit-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node crit.",
+                "config": {
+                  "role": "critic",
+                  "model": "claude",
+                  "name": "Critic"
+                }
+              },
+              {
+                "nodeId": "end",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "end-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node end.",
+                "config": {
+                  "passthrough": true
+                }
+              }
+            ],
+            "edges": [
+              {
+                "edgeId": "e1",
+                "fromNodeId": "start",
+                "toNodeId": "prop",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e2",
+                "fromNodeId": "prop",
+                "toNodeId": "crit",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e4",
+                "fromNodeId": "crit",
+                "toNodeId": "end",
+                "label": "approve",
+                "gatewayId": "g1"
+              },
+              {
+                "edgeId": "e5",
+                "fromNodeId": "crit",
+                "toNodeId": "prop",
+                "label": "refine",
+                "gatewayId": "g1"
+              }
+            ],
+            "gateways": [
+              {
+                "gatewayId": "g1",
+                "exhaustive": true,
+                "outcomes": [
+                  {
+                    "label": "approve",
+                    "conditionExpression": "approved",
+                    "priority": 1,
+                    "targetNodeId": "end"
+                  },
+                  {
+                    "label": "refine",
+                    "conditionExpression": "!approved",
+                    "priority": 2,
+                    "targetNodeId": "prop"
+                  }
+                ]
+              }
+            ],
+            "budgets": {
+              "steps": 1000,
+              "wallClockSeconds": 0,
+              "tokens": 100000000,
+              "cost": {
+                "amount": 1000,
+                "currency": "USD"
+              },
+              "toolCalls": 1000
+            },
+            "bindingSlots": [],
+            "requiredCapabilities": [],
+            "executionTargetConstraints": {
+              "permittedTargetTypes": [
+                "LOCAL_ANDROID"
+              ]
+            },
+            "distributionConstraints": {},
+            "minEngineVersion": "1.0.0",
+            "maxEngineVersion": null,
+            "verificationPolicy": {
+              "requireVerificationForSuccess": false,
+              "verifiers": []
+            },
+            "terminalStateMapping": {
+              "unverifiedSuccessAllowed": true,
+              "nodeFailureEscalations": []
+            },
+            "provenance": {
+              "sourceLocation": "test",
+              "projectRevision": "n/a",
+              "initiatingPrincipal": "user:test"
+            },
+            "licenseRef": {
+              "spdxId": "MIT"
+            },
+            "name": "Refine"
+          }
+        },
+        {
+          "do": "entry",
+          "loopId": "rt.refine"
+        }
+      ]
+    },
+    "expected": {
+      "steps": [
+        {
+          "loops": [],
+          "rejected": [
+            {
+              "stage": "REJECTED_POLICY",
+              "code": "LOOP-ID-002"
+            }
+          ],
+          "alreadyInstalled": []
+        },
+        {
+          "version": "1.0.0",
+          "objective": "test objective",
+          "builtin": true
+        },
+        {
+          "loops": [],
+          "rejected": [
+            {
+              "stage": "REJECTED_POLICY",
+              "code": "LOOP-ID-002"
+            }
+          ],
+          "alreadyInstalled": []
+        },
+        {
+          "loops": [],
+          "rejected": [],
+          "alreadyInstalled": [
+            "rt.refine@1.0.0"
+          ]
+        },
+        {
+          "source": "built-in",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass",
+      "forge": "xfail:WP-19"
+    },
+    "source": "verify:io wave-2 repro hijack.mjs / lib1.mjs (w2fix-b)",
+    "findings": [
+      "verify:io MAJOR (built-in id hijack)"
+    ],
+    "notes": "An imported loop can never take over a built-in loopId: another version of it is refused with LOOP-ID-002 (it used to install and shadow the built-in), the same release is already installed."
+  },
+  {
+    "id": "roundtrip/w2fix-library-stored-shadow-row-removable",
+    "kind": "roundtrip",
+    "input": {
+      "op": "library",
+      "builtins": [
+        {
+          "loopId": "rt.refine",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "prop",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "prop-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node prop.",
+              "config": {
+                "role": "proposer",
+                "model": "qwen",
+                "name": "Proposer"
+              }
+            },
+            {
+              "nodeId": "crit",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "crit-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node crit.",
+              "config": {
+                "role": "critic",
+                "model": "claude",
+                "name": "Critic"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e1",
+              "fromNodeId": "start",
+              "toNodeId": "prop",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "prop",
+              "toNodeId": "crit",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e4",
+              "fromNodeId": "crit",
+              "toNodeId": "end",
+              "label": "approve",
+              "gatewayId": "g1"
+            },
+            {
+              "edgeId": "e5",
+              "fromNodeId": "crit",
+              "toNodeId": "prop",
+              "label": "refine",
+              "gatewayId": "g1"
+            }
+          ],
+          "gateways": [
+            {
+              "gatewayId": "g1",
+              "exhaustive": true,
+              "outcomes": [
+                {
+                  "label": "approve",
+                  "conditionExpression": "approved",
+                  "priority": 1,
+                  "targetNodeId": "end"
+                },
+                {
+                  "label": "refine",
+                  "conditionExpression": "!approved",
+                  "priority": 2,
+                  "targetNodeId": "prop"
+                }
+              ]
+            }
+          ],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          },
+          "name": "Refine"
+        }
+      ],
+      "stored": [
+        {
+          "source": "imported",
+          "def": {
+            "loopId": "rt.refine",
+            "semanticVersion": "99.0.0",
+            "objective": "HIJACKED",
+            "documentationRef": null,
+            "inputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "object"
+              }
+            },
+            "outputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "string"
+              }
+            },
+            "startNodeId": "start",
+            "terminalNodeIds": [
+              "end"
+            ],
+            "nodes": [
+              {
+                "nodeId": "start",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "start-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node start.",
+                "config": {
+                  "passthrough": true
+                }
+              },
+              {
+                "nodeId": "prop",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "prop-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node prop.",
+                "config": {
+                  "role": "proposer",
+                  "model": "qwen",
+                  "name": "Proposer"
+                }
+              },
+              {
+                "nodeId": "crit",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "crit-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node crit.",
+                "config": {
+                  "role": "critic",
+                  "model": "claude",
+                  "name": "Critic"
+                }
+              },
+              {
+                "nodeId": "end",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "end-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node end.",
+                "config": {
+                  "passthrough": true
+                }
+              }
+            ],
+            "edges": [
+              {
+                "edgeId": "e1",
+                "fromNodeId": "start",
+                "toNodeId": "prop",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e2",
+                "fromNodeId": "prop",
+                "toNodeId": "crit",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e4",
+                "fromNodeId": "crit",
+                "toNodeId": "end",
+                "label": "approve",
+                "gatewayId": "g1"
+              },
+              {
+                "edgeId": "e5",
+                "fromNodeId": "crit",
+                "toNodeId": "prop",
+                "label": "refine",
+                "gatewayId": "g1"
+              }
+            ],
+            "gateways": [
+              {
+                "gatewayId": "g1",
+                "exhaustive": true,
+                "outcomes": [
+                  {
+                    "label": "approve",
+                    "conditionExpression": "approved",
+                    "priority": 1,
+                    "targetNodeId": "end"
+                  },
+                  {
+                    "label": "refine",
+                    "conditionExpression": "!approved",
+                    "priority": 2,
+                    "targetNodeId": "prop"
+                  }
+                ]
+              }
+            ],
+            "budgets": {
+              "steps": 1000,
+              "wallClockSeconds": 0,
+              "tokens": 100000000,
+              "cost": {
+                "amount": 1000,
+                "currency": "USD"
+              },
+              "toolCalls": 1000
+            },
+            "bindingSlots": [],
+            "requiredCapabilities": [],
+            "executionTargetConstraints": {
+              "permittedTargetTypes": [
+                "LOCAL_ANDROID"
+              ]
+            },
+            "distributionConstraints": {},
+            "minEngineVersion": "1.0.0",
+            "maxEngineVersion": null,
+            "verificationPolicy": {
+              "requireVerificationForSuccess": false,
+              "verifiers": []
+            },
+            "terminalStateMapping": {
+              "unverifiedSuccessAllowed": true,
+              "nodeFailureEscalations": []
+            },
+            "provenance": {
+              "sourceLocation": "test",
+              "projectRevision": "n/a",
+              "initiatingPrincipal": "user:test"
+            },
+            "licenseRef": {
+              "spdxId": "MIT"
+            },
+            "name": "Refine"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "do": "get",
+          "loopId": "rt.refine"
+        },
+        {
+          "do": "entry",
+          "loopId": "rt.refine"
+        },
+        {
+          "do": "remove",
+          "loopId": "rt.refine",
+          "version": "99.0.0"
+        },
+        {
+          "do": "remove",
+          "loopId": "rt.refine"
+        },
+        {
+          "do": "get",
+          "loopId": "rt.refine"
+        }
+      ]
+    },
+    "expected": {
+      "steps": [
+        {
+          "version": "1.0.0",
+          "objective": "test objective",
+          "builtin": true
+        },
+        {
+          "source": "built-in",
+          "version": "1.0.0"
+        },
+        {
+          "removed": true
+        },
+        {
+          "error": "LOOP-ID-002"
+        },
+        {
+          "version": "1.0.0",
+          "objective": "test objective",
+          "builtin": true
+        }
+      ]
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass",
+      "forge": "xfail:WP-19"
+    },
+    "source": "verify:io wave-2 repro hijack.mjs / lib1.mjs (w2fix-b)",
+    "findings": [
+      "verify:io MAJOR (built-in id hijack)"
+    ],
+    "notes": "Migration for a row stored before LOOP-ID-002 covered built-ins: a built-in id never resolves to it, and remove() deletes it (the built-in itself still cannot be removed)."
+  },
+  {
+    "id": "roundtrip/w2fix-library-returns-copies",
+    "kind": "roundtrip",
+    "input": {
+      "op": "library",
+      "builtins": [
+        {
+          "loopId": "rt.refine",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "prop",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "prop-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node prop.",
+              "config": {
+                "role": "proposer",
+                "model": "qwen",
+                "name": "Proposer"
+              }
+            },
+            {
+              "nodeId": "crit",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "crit-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node crit.",
+              "config": {
+                "role": "critic",
+                "model": "claude",
+                "name": "Critic"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e1",
+              "fromNodeId": "start",
+              "toNodeId": "prop",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "prop",
+              "toNodeId": "crit",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e4",
+              "fromNodeId": "crit",
+              "toNodeId": "end",
+              "label": "approve",
+              "gatewayId": "g1"
+            },
+            {
+              "edgeId": "e5",
+              "fromNodeId": "crit",
+              "toNodeId": "prop",
+              "label": "refine",
+              "gatewayId": "g1"
+            }
+          ],
+          "gateways": [
+            {
+              "gatewayId": "g1",
+              "exhaustive": true,
+              "outcomes": [
+                {
+                  "label": "approve",
+                  "conditionExpression": "approved",
+                  "priority": 1,
+                  "targetNodeId": "end"
+                },
+                {
+                  "label": "refine",
+                  "conditionExpression": "!approved",
+                  "priority": 2,
+                  "targetNodeId": "prop"
+                }
+              ]
+            }
+          ],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          },
+          "name": "Refine"
+        }
+      ],
+      "steps": [
+        {
+          "do": "import",
+          "file": {
+            "loopId": "rt.other",
+            "semanticVersion": "1.0.0",
+            "objective": "another loop",
+            "documentationRef": null,
+            "inputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "object"
+              }
+            },
+            "outputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "string"
+              }
+            },
+            "startNodeId": "start",
+            "terminalNodeIds": [
+              "end"
+            ],
+            "nodes": [
+              {
+                "nodeId": "start",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "start-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node start.",
+                "config": {
+                  "passthrough": true
+                }
+              },
+              {
+                "nodeId": "prop",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "prop-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node prop.",
+                "config": {
+                  "role": "proposer",
+                  "model": "qwen",
+                  "name": "Proposer"
+                }
+              },
+              {
+                "nodeId": "crit",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "crit-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node crit.",
+                "config": {
+                  "role": "critic",
+                  "model": "claude",
+                  "name": "Critic"
+                }
+              },
+              {
+                "nodeId": "end",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "end-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node end.",
+                "config": {
+                  "passthrough": true
+                }
+              }
+            ],
+            "edges": [
+              {
+                "edgeId": "e1",
+                "fromNodeId": "start",
+                "toNodeId": "prop",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e2",
+                "fromNodeId": "prop",
+                "toNodeId": "crit",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e4",
+                "fromNodeId": "crit",
+                "toNodeId": "end",
+                "label": "approve",
+                "gatewayId": "g1"
+              },
+              {
+                "edgeId": "e5",
+                "fromNodeId": "crit",
+                "toNodeId": "prop",
+                "label": "refine",
+                "gatewayId": "g1"
+              }
+            ],
+            "gateways": [
+              {
+                "gatewayId": "g1",
+                "exhaustive": true,
+                "outcomes": [
+                  {
+                    "label": "approve",
+                    "conditionExpression": "approved",
+                    "priority": 1,
+                    "targetNodeId": "end"
+                  },
+                  {
+                    "label": "refine",
+                    "conditionExpression": "!approved",
+                    "priority": 2,
+                    "targetNodeId": "prop"
+                  }
+                ]
+              }
+            ],
+            "budgets": {
+              "steps": 1000,
+              "wallClockSeconds": 0,
+              "tokens": 100000000,
+              "cost": {
+                "amount": 1000,
+                "currency": "USD"
+              },
+              "toolCalls": 1000
+            },
+            "bindingSlots": [],
+            "requiredCapabilities": [],
+            "executionTargetConstraints": {
+              "permittedTargetTypes": [
+                "LOCAL_ANDROID"
+              ]
+            },
+            "distributionConstraints": {},
+            "minEngineVersion": "1.0.0",
+            "maxEngineVersion": null,
+            "verificationPolicy": {
+              "requireVerificationForSuccess": false,
+              "verifiers": []
+            },
+            "terminalStateMapping": {
+              "unverifiedSuccessAllowed": true,
+              "nodeFailureEscalations": []
+            },
+            "provenance": {
+              "sourceLocation": "test",
+              "projectRevision": "n/a",
+              "initiatingPrincipal": "user:test"
+            },
+            "licenseRef": {
+              "spdxId": "MIT"
+            },
+            "name": "Refine"
+          }
+        },
+        {
+          "do": "mutateReturned",
+          "loopId": "rt.refine"
+        },
+        {
+          "do": "mutateReturned",
+          "loopId": "rt.other"
+        }
+      ]
+    },
+    "expected": {
+      "steps": [
+        {
+          "loops": [
+            "rt.other@1.0.0"
+          ],
+          "rejected": [],
+          "alreadyInstalled": []
+        },
+        {
+          "unchanged": true
+        },
+        {
+          "unchanged": true
+        }
+      ]
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass",
+      "forge": "xfail:WP-19"
+    },
+    "source": "verify:io wave-2 repro hijack.mjs / lib1.mjs (w2fix-b)",
+    "findings": [
+      "verify:io MINOR 1"
+    ],
+    "notes": "get() and list() return deep copies: changing what they return never reaches a built-in or an installed release."
+  },
+  {
+    "id": "roundtrip/w2fix-library-install-rechecks-candidates",
+    "kind": "roundtrip",
+    "input": {
+      "op": "library",
+      "builtins": [
+        {
+          "loopId": "rt.refine",
+          "semanticVersion": "1.0.0",
+          "objective": "test objective",
+          "documentationRef": null,
+          "inputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "object"
+            }
+          },
+          "outputSchema": {
+            "location": "INLINE",
+            "inlineSchema": {
+              "type": "string"
+            }
+          },
+          "startNodeId": "start",
+          "terminalNodeIds": [
+            "end"
+          ],
+          "nodes": [
+            {
+              "nodeId": "start",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "start-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node start.",
+              "config": {
+                "passthrough": true
+              }
+            },
+            {
+              "nodeId": "prop",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "prop-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node prop.",
+              "config": {
+                "role": "proposer",
+                "model": "qwen",
+                "name": "Proposer"
+              }
+            },
+            {
+              "nodeId": "crit",
+              "category": "MODEL_INFERENCE",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "crit-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node crit.",
+              "config": {
+                "role": "critic",
+                "model": "claude",
+                "name": "Critic"
+              }
+            },
+            {
+              "nodeId": "end",
+              "category": "DETERMINISTIC_TRANSFORMATION",
+              "inputPorts": [],
+              "outputPorts": [],
+              "implementation": {
+                "kind": "TYPED_SLOT",
+                "slotId": "end-slot"
+              },
+              "requestedCapabilities": [],
+              "authorityClass": "PROPOSE",
+              "preferredExecutionTargets": [],
+              "permittedExecutionTargets": [
+                "LOCAL_ANDROID"
+              ],
+              "timeoutPolicy": {
+                "timeoutSeconds": null,
+                "onTimeout": "FAIL_SAFE"
+              },
+              "retryPolicy": {
+                "maxRetries": 0,
+                "backoff": "NONE"
+              },
+              "idempotencyMode": "PURE",
+              "compensation": {
+                "compensable": false,
+                "nonCompensabilityAcknowledged": true
+              },
+              "verificationRequirements": {
+                "requiredForSuccess": false,
+                "verifierIds": []
+              },
+              "sideEffectClass": "NONE",
+              "onFailureTerminalState": "FAILED_SAFE",
+              "explanation": "Node end.",
+              "config": {
+                "passthrough": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "e1",
+              "fromNodeId": "start",
+              "toNodeId": "prop",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e2",
+              "fromNodeId": "prop",
+              "toNodeId": "crit",
+              "label": null,
+              "gatewayId": null
+            },
+            {
+              "edgeId": "e4",
+              "fromNodeId": "crit",
+              "toNodeId": "end",
+              "label": "approve",
+              "gatewayId": "g1"
+            },
+            {
+              "edgeId": "e5",
+              "fromNodeId": "crit",
+              "toNodeId": "prop",
+              "label": "refine",
+              "gatewayId": "g1"
+            }
+          ],
+          "gateways": [
+            {
+              "gatewayId": "g1",
+              "exhaustive": true,
+              "outcomes": [
+                {
+                  "label": "approve",
+                  "conditionExpression": "approved",
+                  "priority": 1,
+                  "targetNodeId": "end"
+                },
+                {
+                  "label": "refine",
+                  "conditionExpression": "!approved",
+                  "priority": 2,
+                  "targetNodeId": "prop"
+                }
+              ]
+            }
+          ],
+          "budgets": {
+            "steps": 1000,
+            "wallClockSeconds": 0,
+            "tokens": 100000000,
+            "cost": {
+              "amount": 1000,
+              "currency": "USD"
+            },
+            "toolCalls": 1000
+          },
+          "bindingSlots": [],
+          "requiredCapabilities": [],
+          "executionTargetConstraints": {
+            "permittedTargetTypes": [
+              "LOCAL_ANDROID"
+            ]
+          },
+          "distributionConstraints": {},
+          "minEngineVersion": "1.0.0",
+          "maxEngineVersion": null,
+          "verificationPolicy": {
+            "requireVerificationForSuccess": false,
+            "verifiers": []
+          },
+          "terminalStateMapping": {
+            "unverifiedSuccessAllowed": true,
+            "nodeFailureEscalations": []
+          },
+          "provenance": {
+            "sourceLocation": "test",
+            "projectRevision": "n/a",
+            "initiatingPrincipal": "user:test"
+          },
+          "licenseRef": {
+            "spdxId": "MIT"
+          },
+          "name": "Refine"
+        }
+      ],
+      "steps": [
+        {
+          "do": "installEdited",
+          "file": {
+            "loopId": "rt.other",
+            "semanticVersion": "1.0.0",
+            "objective": "another loop",
+            "documentationRef": null,
+            "inputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "object"
+              }
+            },
+            "outputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "string"
+              }
+            },
+            "startNodeId": "start",
+            "terminalNodeIds": [
+              "end"
+            ],
+            "nodes": [
+              {
+                "nodeId": "start",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "start-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node start.",
+                "config": {
+                  "passthrough": true
+                }
+              },
+              {
+                "nodeId": "prop",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "prop-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node prop.",
+                "config": {
+                  "role": "proposer",
+                  "model": "qwen",
+                  "name": "Proposer"
+                }
+              },
+              {
+                "nodeId": "crit",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "crit-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node crit.",
+                "config": {
+                  "role": "critic",
+                  "model": "claude",
+                  "name": "Critic"
+                }
+              },
+              {
+                "nodeId": "end",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "end-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node end.",
+                "config": {
+                  "passthrough": true
+                }
+              }
+            ],
+            "edges": [
+              {
+                "edgeId": "e1",
+                "fromNodeId": "start",
+                "toNodeId": "prop",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e2",
+                "fromNodeId": "prop",
+                "toNodeId": "crit",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e4",
+                "fromNodeId": "crit",
+                "toNodeId": "end",
+                "label": "approve",
+                "gatewayId": "g1"
+              },
+              {
+                "edgeId": "e5",
+                "fromNodeId": "crit",
+                "toNodeId": "prop",
+                "label": "refine",
+                "gatewayId": "g1"
+              }
+            ],
+            "gateways": [
+              {
+                "gatewayId": "g1",
+                "exhaustive": true,
+                "outcomes": [
+                  {
+                    "label": "approve",
+                    "conditionExpression": "approved",
+                    "priority": 1,
+                    "targetNodeId": "end"
+                  },
+                  {
+                    "label": "refine",
+                    "conditionExpression": "!approved",
+                    "priority": 2,
+                    "targetNodeId": "prop"
+                  }
+                ]
+              }
+            ],
+            "budgets": {
+              "steps": 1000,
+              "wallClockSeconds": 0,
+              "tokens": 100000000,
+              "cost": {
+                "amount": 1000,
+                "currency": "USD"
+              },
+              "toolCalls": 1000
+            },
+            "bindingSlots": [],
+            "requiredCapabilities": [],
+            "executionTargetConstraints": {
+              "permittedTargetTypes": [
+                "LOCAL_ANDROID"
+              ]
+            },
+            "distributionConstraints": {},
+            "minEngineVersion": "1.0.0",
+            "maxEngineVersion": null,
+            "verificationPolicy": {
+              "requireVerificationForSuccess": false,
+              "verifiers": []
+            },
+            "terminalStateMapping": {
+              "unverifiedSuccessAllowed": true,
+              "nodeFailureEscalations": []
+            },
+            "provenance": {
+              "sourceLocation": "test",
+              "projectRevision": "n/a",
+              "initiatingPrincipal": "user:test"
+            },
+            "licenseRef": {
+              "spdxId": "MIT"
+            },
+            "name": "Refine"
+          },
+          "set": {
+            "objective": "changed after the preview"
+          }
+        },
+        {
+          "do": "installEdited",
+          "file": {
+            "loopId": "rt.third",
+            "semanticVersion": "1.0.0",
+            "objective": "another loop",
+            "documentationRef": null,
+            "inputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "object"
+              }
+            },
+            "outputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "string"
+              }
+            },
+            "startNodeId": "start",
+            "terminalNodeIds": [
+              "end"
+            ],
+            "nodes": [
+              {
+                "nodeId": "start",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "start-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node start.",
+                "config": {
+                  "passthrough": true
+                }
+              },
+              {
+                "nodeId": "prop",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "prop-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node prop.",
+                "config": {
+                  "role": "proposer",
+                  "model": "qwen",
+                  "name": "Proposer"
+                }
+              },
+              {
+                "nodeId": "crit",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "crit-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node crit.",
+                "config": {
+                  "role": "critic",
+                  "model": "claude",
+                  "name": "Critic"
+                }
+              },
+              {
+                "nodeId": "end",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "end-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node end.",
+                "config": {
+                  "passthrough": true
+                }
+              }
+            ],
+            "edges": [
+              {
+                "edgeId": "e1",
+                "fromNodeId": "start",
+                "toNodeId": "prop",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e2",
+                "fromNodeId": "prop",
+                "toNodeId": "crit",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e4",
+                "fromNodeId": "crit",
+                "toNodeId": "end",
+                "label": "approve",
+                "gatewayId": "g1"
+              },
+              {
+                "edgeId": "e5",
+                "fromNodeId": "crit",
+                "toNodeId": "prop",
+                "label": "refine",
+                "gatewayId": "g1"
+              }
+            ],
+            "gateways": [
+              {
+                "gatewayId": "g1",
+                "exhaustive": true,
+                "outcomes": [
+                  {
+                    "label": "approve",
+                    "conditionExpression": "approved",
+                    "priority": 1,
+                    "targetNodeId": "end"
+                  },
+                  {
+                    "label": "refine",
+                    "conditionExpression": "!approved",
+                    "priority": 2,
+                    "targetNodeId": "prop"
+                  }
+                ]
+              }
+            ],
+            "budgets": {
+              "steps": 1000,
+              "wallClockSeconds": 0,
+              "tokens": 100000000,
+              "cost": {
+                "amount": 1000,
+                "currency": "USD"
+              },
+              "toolCalls": 1000
+            },
+            "bindingSlots": [],
+            "requiredCapabilities": [],
+            "executionTargetConstraints": {
+              "permittedTargetTypes": [
+                "LOCAL_ANDROID"
+              ]
+            },
+            "distributionConstraints": {},
+            "minEngineVersion": "1.0.0",
+            "maxEngineVersion": null,
+            "verificationPolicy": {
+              "requireVerificationForSuccess": false,
+              "verifiers": []
+            },
+            "terminalStateMapping": {
+              "unverifiedSuccessAllowed": true,
+              "nodeFailureEscalations": []
+            },
+            "provenance": {
+              "sourceLocation": "test",
+              "projectRevision": "n/a",
+              "initiatingPrincipal": "user:test"
+            },
+            "licenseRef": {
+              "spdxId": "MIT"
+            },
+            "name": "Refine"
+          },
+          "set": {
+            "objective": "key sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }
+        },
+        {
+          "do": "installEdited",
+          "file": {
+            "loopId": "rt.fourth",
+            "semanticVersion": "1.0.0",
+            "objective": "another loop",
+            "documentationRef": null,
+            "inputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "object"
+              }
+            },
+            "outputSchema": {
+              "location": "INLINE",
+              "inlineSchema": {
+                "type": "string"
+              }
+            },
+            "startNodeId": "start",
+            "terminalNodeIds": [
+              "end"
+            ],
+            "nodes": [
+              {
+                "nodeId": "start",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "start-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node start.",
+                "config": {
+                  "passthrough": true
+                }
+              },
+              {
+                "nodeId": "prop",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "prop-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node prop.",
+                "config": {
+                  "role": "proposer",
+                  "model": "qwen",
+                  "name": "Proposer"
+                }
+              },
+              {
+                "nodeId": "crit",
+                "category": "MODEL_INFERENCE",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "crit-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node crit.",
+                "config": {
+                  "role": "critic",
+                  "model": "claude",
+                  "name": "Critic"
+                }
+              },
+              {
+                "nodeId": "end",
+                "category": "DETERMINISTIC_TRANSFORMATION",
+                "inputPorts": [],
+                "outputPorts": [],
+                "implementation": {
+                  "kind": "TYPED_SLOT",
+                  "slotId": "end-slot"
+                },
+                "requestedCapabilities": [],
+                "authorityClass": "PROPOSE",
+                "preferredExecutionTargets": [],
+                "permittedExecutionTargets": [
+                  "LOCAL_ANDROID"
+                ],
+                "timeoutPolicy": {
+                  "timeoutSeconds": null,
+                  "onTimeout": "FAIL_SAFE"
+                },
+                "retryPolicy": {
+                  "maxRetries": 0,
+                  "backoff": "NONE"
+                },
+                "idempotencyMode": "PURE",
+                "compensation": {
+                  "compensable": false,
+                  "nonCompensabilityAcknowledged": true
+                },
+                "verificationRequirements": {
+                  "requiredForSuccess": false,
+                  "verifierIds": []
+                },
+                "sideEffectClass": "NONE",
+                "onFailureTerminalState": "FAILED_SAFE",
+                "explanation": "Node end.",
+                "config": {
+                  "passthrough": true
+                }
+              }
+            ],
+            "edges": [
+              {
+                "edgeId": "e1",
+                "fromNodeId": "start",
+                "toNodeId": "prop",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e2",
+                "fromNodeId": "prop",
+                "toNodeId": "crit",
+                "label": null,
+                "gatewayId": null
+              },
+              {
+                "edgeId": "e4",
+                "fromNodeId": "crit",
+                "toNodeId": "end",
+                "label": "approve",
+                "gatewayId": "g1"
+              },
+              {
+                "edgeId": "e5",
+                "fromNodeId": "crit",
+                "toNodeId": "prop",
+                "label": "refine",
+                "gatewayId": "g1"
+              }
+            ],
+            "gateways": [
+              {
+                "gatewayId": "g1",
+                "exhaustive": true,
+                "outcomes": [
+                  {
+                    "label": "approve",
+                    "conditionExpression": "approved",
+                    "priority": 1,
+                    "targetNodeId": "end"
+                  },
+                  {
+                    "label": "refine",
+                    "conditionExpression": "!approved",
+                    "priority": 2,
+                    "targetNodeId": "prop"
+                  }
+                ]
+              }
+            ],
+            "budgets": {
+              "steps": 1000,
+              "wallClockSeconds": 0,
+              "tokens": 100000000,
+              "cost": {
+                "amount": 1000,
+                "currency": "USD"
+              },
+              "toolCalls": 1000
+            },
+            "bindingSlots": [],
+            "requiredCapabilities": [],
+            "executionTargetConstraints": {
+              "permittedTargetTypes": [
+                "LOCAL_ANDROID"
+              ]
+            },
+            "distributionConstraints": {},
+            "minEngineVersion": "1.0.0",
+            "maxEngineVersion": null,
+            "verificationPolicy": {
+              "requireVerificationForSuccess": false,
+              "verifiers": []
+            },
+            "terminalStateMapping": {
+              "unverifiedSuccessAllowed": true,
+              "nodeFailureEscalations": []
+            },
+            "provenance": {
+              "sourceLocation": "test",
+              "projectRevision": "n/a",
+              "initiatingPrincipal": "user:test"
+            },
+            "licenseRef": {
+              "spdxId": "MIT"
+            },
+            "name": "Refine"
+          },
+          "set": {
+            "loopId": "rt.refine",
+            "semanticVersion": "5.0.0"
+          }
+        },
+        {
+          "do": "get",
+          "loopId": "rt.other"
+        }
+      ]
+    },
+    "expected": {
+      "steps": [
+        {
+          "loops": [
+            "rt.other@1.0.0"
+          ],
+          "rejected": [],
+          "storedDigestIsOwn": true
+        },
+        {
+          "loops": [],
+          "rejected": [
+            {
+              "stage": "REJECTED_UNSAFE",
+              "code": {
+                "$any": true
+              }
+            }
+          ],
+          "storedDigestIsOwn": true
+        },
+        {
+          "loops": [],
+          "rejected": [
+            {
+              "stage": "REJECTED_POLICY",
+              "code": "LOOP-ID-002"
+            }
+          ],
+          "storedDigestIsOwn": true
+        },
+        {
+          "version": "1.0.0",
+          "objective": "changed after the preview",
+          "builtin": false
+        }
+      ]
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass",
+      "forge": "xfail:WP-19"
+    },
+    "source": "verify:io wave-2 repro hijack.mjs / lib1.mjs (w2fix-b)",
+    "findings": [
+      "verify:io MINOR 2"
+    ],
+    "notes": "install() trusts nothing in a candidate: identity is recomputed from the definition it stores, and the safety scan, validation and the built-in id rule run again."
+  }
+]

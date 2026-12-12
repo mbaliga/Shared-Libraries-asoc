@@ -1,0 +1,1163 @@
+[
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmngraph-kotlin-refine",
+    "input": {
+      "op": "bpmngraph",
+      "graph": {
+        "id": "refine",
+        "name": "Refine",
+        "objective": "Improve ${draft}.",
+        "nodes": [
+          {
+            "id": "start",
+            "kind": "START_EVENT",
+            "name": "Start",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "proposer",
+            "kind": "TASK",
+            "name": "Writer",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {
+              "role": "proposer",
+              "prompt": "Rewrite ${draft}."
+            }
+          },
+          {
+            "id": "critic",
+            "kind": "TASK",
+            "name": "Critic",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {
+              "role": "critic",
+              "systemPrompt": "APPROVE or say why not."
+            }
+          },
+          {
+            "id": "end",
+            "kind": "END_EVENT",
+            "name": "End",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "sourceId": "start",
+            "targetId": "proposer",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e2",
+            "sourceId": "proposer",
+            "targetId": "critic",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e3",
+            "sourceId": "critic",
+            "targetId": "proposer",
+            "name": "refine",
+            "condition": null
+          },
+          {
+            "id": "e4",
+            "sourceId": "critic",
+            "targetId": "end",
+            "name": "approve",
+            "condition": null
+          }
+        ]
+      },
+      "routes": [
+        {
+          "nodeId": "critic",
+          "output": "APPROVE"
+        },
+        {
+          "nodeId": "critic",
+          "output": "\n approved, ship it"
+        },
+        {
+          "nodeId": "critic",
+          "output": "Not yet: APPROVE later"
+        }
+      ]
+    },
+    "expected": {
+      "notes": [
+        "legacy-budgets-defaulted"
+      ],
+      "startNodeId": "start",
+      "terminalNodeIds": [
+        "end"
+      ],
+      "errorCodes": [],
+      "gateways": [
+        {
+          "gatewayId": "gw.critic",
+          "outcomes": [
+            {
+              "label": "approve",
+              "conditionExpression": "approved",
+              "priority": 1,
+              "targetNodeId": "end"
+            }
+          ],
+          "exhaustive": false,
+          "defaultOrTerminalFailurePath": {
+            "label": "refine",
+            "conditionExpression": null,
+            "priority": null,
+            "targetNodeId": "proposer"
+          }
+        }
+      ],
+      "routes": [
+        "end",
+        "end",
+        "proposer"
+      ]
+    },
+    "notes": "Label sugar: 'approve' becomes the condition `approved`; 'refine' (conditionless) is Kotlin's default branch and becomes the explicit default path. Same routes as Kotlin."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmngraph-no-first-edge-fallback",
+    "input": {
+      "op": "bpmngraph",
+      "graph": {
+        "id": "pick",
+        "name": "Pick",
+        "objective": "Pick.",
+        "nodes": [
+          {
+            "id": "s",
+            "kind": "START_EVENT",
+            "name": "s",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "a",
+            "kind": "TASK",
+            "name": "a",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "b",
+            "kind": "TASK",
+            "name": "b",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "c",
+            "kind": "TASK",
+            "name": "c",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "e",
+            "kind": "END_EVENT",
+            "name": "e",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "sourceId": "s",
+            "targetId": "a",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e1",
+            "sourceId": "a",
+            "targetId": "b",
+            "name": null,
+            "condition": "contains(red)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "a",
+            "targetId": "c",
+            "name": null,
+            "condition": "contains(blue)"
+          },
+          {
+            "id": "e3",
+            "sourceId": "b",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e4",
+            "sourceId": "c",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          }
+        ]
+      },
+      "routes": [
+        {
+          "nodeId": "a",
+          "output": "red"
+        },
+        {
+          "nodeId": "a",
+          "output": "blue"
+        },
+        {
+          "nodeId": "a",
+          "output": "green"
+        }
+      ]
+    },
+    "expected": {
+      "notes": [
+        "legacy-budgets-defaulted",
+        "legacy-first-edge-fallback"
+      ],
+      "errorCodes": [],
+      "routes": [
+        "b",
+        "c",
+        "a.no-route"
+      ],
+      "suggestions": [
+        {
+          "class": "legacy-first-edge-fallback",
+          "objectId": "a",
+          "defaultEdgeId": "e1",
+          "targetNodeId": "b"
+        }
+      ],
+      "gateways": [
+        {
+          "gatewayId": "gw.a",
+          "exhaustive": false,
+          "outcomes": [
+            {
+              "label": "when contains(red)",
+              "conditionExpression": "contains(red)",
+              "priority": 1,
+              "targetNodeId": "b"
+            },
+            {
+              "label": "when contains(blue)",
+              "conditionExpression": "contains(blue)",
+              "priority": 2,
+              "targetNodeId": "c"
+            }
+          ],
+          "defaultOrTerminalFailurePath": {
+            "label": "no route",
+            "conditionExpression": null,
+            "priority": null,
+            "targetNodeId": "a.no-route"
+          }
+        }
+      ]
+    },
+    "notes": "Every edge out of 'a' has a condition. On 'green' Kotlin silently took the first edge (to b); the mapped loop stops FAILED_SAFE at a dead-end node instead and the note suggests e1 as the default if that was intended (plan WP-12: never 'first edge')."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmngraph-condition-outside-closed-set",
+    "input": {
+      "op": "bpmngraph",
+      "graph": {
+        "id": "n",
+        "name": "N",
+        "objective": "N.",
+        "nodes": [
+          {
+            "id": "s",
+            "kind": "START_EVENT",
+            "name": "s",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "a",
+            "kind": "TASK",
+            "name": "a",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "b",
+            "kind": "TASK",
+            "name": "b",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "c",
+            "kind": "TASK",
+            "name": "c",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "e",
+            "kind": "END_EVENT",
+            "name": "e",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "sourceId": "s",
+            "targetId": "a",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e1",
+            "sourceId": "a",
+            "targetId": "b",
+            "name": null,
+            "condition": "x > 3"
+          },
+          {
+            "id": "e2",
+            "sourceId": "a",
+            "targetId": "c",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e3",
+            "sourceId": "b",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e4",
+            "sourceId": "c",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          }
+        ]
+      },
+      "routes": [
+        {
+          "nodeId": "a",
+          "output": "5"
+        },
+        {
+          "nodeId": "a",
+          "output": "{\"x\": 9}"
+        }
+      ]
+    },
+    "expected": {
+      "notes": [
+        "legacy-budgets-defaulted",
+        "legacy-condition-not-closed-set"
+      ],
+      "errorCodes": [],
+      "routes": [
+        "c",
+        "c"
+      ],
+      "gateways": [
+        {
+          "gatewayId": "gw.a",
+          "outcomes": [
+            {
+              "label": "never e1",
+              "conditionExpression": "false",
+              "priority": 1,
+              "targetNodeId": "b"
+            }
+          ],
+          "defaultOrTerminalFailurePath": {
+            "targetNodeId": "c"
+          }
+        }
+      ]
+    },
+    "notes": "'x > 3' is a typed expression in fb-cond-1 (D1), but Kotlin's closed set never parsed it, so Kotlin never took that edge by condition. The mapping keeps Kotlin's routing (always c) and says so, instead of silently giving the edge a meaning it never had."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmngraph-default-is-first-conditionless",
+    "input": {
+      "op": "bpmngraph",
+      "graph": {
+        "id": "d",
+        "name": "D",
+        "objective": "D.",
+        "nodes": [
+          {
+            "id": "s",
+            "kind": "START_EVENT",
+            "name": "s",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "a",
+            "kind": "TASK",
+            "name": "a",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "b",
+            "kind": "TASK",
+            "name": "b",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "c",
+            "kind": "TASK",
+            "name": "c",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "e",
+            "kind": "END_EVENT",
+            "name": "e",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "sourceId": "s",
+            "targetId": "a",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e1",
+            "sourceId": "a",
+            "targetId": "b",
+            "name": "approve",
+            "condition": null
+          },
+          {
+            "id": "e2",
+            "sourceId": "a",
+            "targetId": "c",
+            "name": "other",
+            "condition": null
+          },
+          {
+            "id": "e3",
+            "sourceId": "b",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e4",
+            "sourceId": "c",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          }
+        ]
+      },
+      "routes": [
+        {
+          "nodeId": "a",
+          "output": "APPROVE"
+        },
+        {
+          "nodeId": "a",
+          "output": "no"
+        }
+      ]
+    },
+    "expected": {
+      "notes": [
+        "legacy-budgets-defaulted",
+        "legacy-edge-never-taken"
+      ],
+      "errorCodes": [],
+      "routes": [
+        "b",
+        "b"
+      ],
+      "gateways": [
+        {
+          "gatewayId": "gw.a",
+          "outcomes": [
+            {
+              "label": "other",
+              "conditionExpression": "false",
+              "priority": 1,
+              "targetNodeId": "c"
+            }
+          ],
+          "defaultOrTerminalFailurePath": {
+            "label": "approve",
+            "targetNodeId": "b"
+          }
+        }
+      ]
+    },
+    "notes": "Kotlin's default was the first conditionless edge, even one labelled 'approve': on 'no' it still went to b, and c was unreachable. The mapping keeps that."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmngraph-closed-set-before-label",
+    "input": {
+      "op": "bpmngraph",
+      "graph": {
+        "id": "o",
+        "name": "O",
+        "objective": "O.",
+        "nodes": [
+          {
+            "id": "s",
+            "kind": "START_EVENT",
+            "name": "s",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "a",
+            "kind": "TASK",
+            "name": "a",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "b",
+            "kind": "TASK",
+            "name": "b",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "c",
+            "kind": "TASK",
+            "name": "c",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "d",
+            "kind": "TASK",
+            "name": "d",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "e",
+            "kind": "END_EVENT",
+            "name": "e",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "sourceId": "s",
+            "targetId": "a",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e1",
+            "sourceId": "a",
+            "targetId": "b",
+            "name": "yes",
+            "condition": null
+          },
+          {
+            "id": "e2",
+            "sourceId": "a",
+            "targetId": "c",
+            "name": null,
+            "condition": "contains(urgent)"
+          },
+          {
+            "id": "e3",
+            "sourceId": "a",
+            "targetId": "d",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e4",
+            "sourceId": "b",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e5",
+            "sourceId": "c",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e6",
+            "sourceId": "d",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          }
+        ]
+      },
+      "routes": [
+        {
+          "nodeId": "a",
+          "output": "APPROVE, urgent"
+        },
+        {
+          "nodeId": "a",
+          "output": "Approve"
+        },
+        {
+          "nodeId": "a",
+          "output": "meh"
+        }
+      ]
+    },
+    "expected": {
+      "notes": [
+        "legacy-budgets-defaulted",
+        "legacy-edge-never-taken"
+      ],
+      "errorCodes": [],
+      "routes": [
+        "c",
+        "b",
+        "b"
+      ],
+      "gateways": [
+        {
+          "outcomes": [
+            {
+              "conditionExpression": "contains(urgent)",
+              "priority": 1,
+              "targetNodeId": "c"
+            },
+            {
+              "label": "never e3",
+              "conditionExpression": "false",
+              "priority": 2,
+              "targetNodeId": "d"
+            }
+          ],
+          "defaultOrTerminalFailurePath": {
+            "label": "yes",
+            "targetNodeId": "b"
+          }
+        }
+      ]
+    },
+    "notes": "Kotlin tried every closed-set condition before any label, so contains(urgent) wins over the yes label on an approving output. Its default was the first edge with no condition, which is the 'yes' edge itself, so 'meh' also went to b and d was never reached."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmngraph-parallel-gateway",
+    "input": {
+      "op": "bpmngraph",
+      "graph": {
+        "id": "p",
+        "name": "P",
+        "objective": "P.",
+        "nodes": [
+          {
+            "id": "s",
+            "kind": "START_EVENT",
+            "name": "s",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "a",
+            "kind": "TASK",
+            "name": "a",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "fork",
+            "kind": "PARALLEL_GATEWAY",
+            "name": "fork",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "b",
+            "kind": "TASK",
+            "name": "b",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "c",
+            "kind": "TASK",
+            "name": "c",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "e",
+            "kind": "END_EVENT",
+            "name": "e",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "sourceId": "s",
+            "targetId": "a",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e1",
+            "sourceId": "a",
+            "targetId": "fork",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e2",
+            "sourceId": "fork",
+            "targetId": "b",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e3",
+            "sourceId": "fork",
+            "targetId": "c",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e4",
+            "sourceId": "b",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e5",
+            "sourceId": "c",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          }
+        ]
+      },
+      "routes": [
+        {
+          "nodeId": "fork",
+          "output": "x"
+        }
+      ]
+    },
+    "expected": {
+      "notes": [
+        "legacy-budgets-defaulted",
+        "legacy-edge-never-taken",
+        "legacy-parallel-as-exclusive"
+      ],
+      "errorCodes": [],
+      "routes": [
+        "b"
+      ]
+    },
+    "findings": [
+      "runtime-07"
+    ],
+    "notes": "Kotlin ran exactly one branch of a parallel gateway (the first conditionless edge). Until token fork/join (WP-14, D7) the mapping keeps that one-branch behaviour and says so."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmngraph-tool-node",
+    "input": {
+      "op": "bpmngraph",
+      "graph": {
+        "id": "t",
+        "name": "T",
+        "objective": "Fetch ${path}.",
+        "nodes": [
+          {
+            "id": "s",
+            "kind": "START_EVENT",
+            "name": "s",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "fetch",
+            "kind": "SERVICE_TASK",
+            "name": "Fetch",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {
+              "tool": "http_request",
+              "arg.url": "https://docs.example.dev/${path}",
+              "arg.method": "GET"
+            }
+          },
+          {
+            "id": "e",
+            "kind": "END_EVENT",
+            "name": "e",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "sourceId": "s",
+            "targetId": "fetch",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e1",
+            "sourceId": "fetch",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          }
+        ]
+      }
+    },
+    "expected": {
+      "notes": [
+        "legacy-budgets-defaulted",
+        "legacy-tool-side-effect-assumed"
+      ],
+      "errorCodes": [],
+      "nodes": [
+        {
+          "nodeId": "s"
+        },
+        {
+          "nodeId": "fetch",
+          "category": "TYPED_TOOL",
+          "config": {
+            "$exact": {
+              "name": "Fetch",
+              "tool": "http_request",
+              "args": {
+                "url": "https://docs.example.dev/${path}",
+                "method": "GET"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "e"
+        }
+      ]
+    },
+    "notes": "A Fonebrew tool node (serviceTask with ext.tool) becomes TYPED_TOOL with its arg.* as config.args; its side-effect class is not in the graph, so it is assumed external and never retried."
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmngraph-condition-on-only-edge",
+    "input": {
+      "op": "bpmngraph",
+      "graph": {
+        "id": "one",
+        "name": "One",
+        "objective": "One.",
+        "nodes": [
+          {
+            "id": "s",
+            "kind": "START_EVENT",
+            "name": "s",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "a",
+            "kind": "TASK",
+            "name": "a",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "e",
+            "kind": "END_EVENT",
+            "name": "e",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "sourceId": "s",
+            "targetId": "a",
+            "name": null,
+            "condition": null
+          },
+          {
+            "id": "e1",
+            "sourceId": "a",
+            "targetId": "e",
+            "name": null,
+            "condition": "approved"
+          }
+        ]
+      },
+      "routes": [
+        {
+          "nodeId": "a",
+          "output": "no"
+        }
+      ]
+    },
+    "expected": {
+      "notes": [
+        "legacy-budgets-defaulted",
+        "legacy-condition-on-single-edge"
+      ],
+      "errorCodes": [],
+      "routes": [
+        "e"
+      ],
+      "gateways": []
+    }
+  },
+  {
+    "kind": "roundtrip",
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "WP-12 (review findings library-01, designer-02, designer-03, designer-09, parity-01, consumers-01)",
+    "id": "roundtrip/wp12-bpmngraph-no-start-event",
+    "input": {
+      "op": "bpmngraph",
+      "graph": {
+        "id": "x",
+        "name": "X",
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "TASK",
+            "name": "a",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          },
+          {
+            "id": "e",
+            "kind": "END_EVENT",
+            "name": "e",
+            "x": 0,
+            "y": 0,
+            "width": 130,
+            "height": 64,
+            "ext": {}
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "sourceId": "a",
+            "targetId": "e",
+            "name": null,
+            "condition": null
+          }
+        ]
+      }
+    },
+    "expected": {
+      "notes": [
+        "legacy-budgets-defaulted",
+        "legacy-no-start-event"
+      ],
+      "errorCodes": {
+        "$contains": "SCHEMA"
+      }
+    },
+    "notes": "Kotlin refused to run a graph with no start event; the mapped definition has no start node and does not validate, so it is never installed."
+  }
+]

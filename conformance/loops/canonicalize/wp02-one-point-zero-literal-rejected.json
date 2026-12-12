@@ -1,0 +1,19 @@
+{
+  "id": "canonicalize/wp02-one-point-zero-literal-rejected",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\"n\":1.0}"
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/n"
+    }
+  },
+  "notes": "Text-level rule: 1.0 is rejected; a JSON reader that turns it into the integer 1 must not hide it."
+}

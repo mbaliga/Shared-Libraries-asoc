@@ -1,0 +1,282 @@
+[
+  {
+    "id": "condition/w2fix-ci-dotted-I-contains",
+    "kind": "condition",
+    "input": {
+      "expression": "contains-ci(İ)",
+      "output": "pipeline is ready"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. U+0130 has only Turkic/full foldings: simple folding leaves it alone, so it does not match i (JS said false, the JVM said true)."
+  },
+  {
+    "id": "condition/w2fix-ci-dotted-I-equals-i",
+    "kind": "condition",
+    "input": {
+      "expression": "equals-ci(İ)",
+      "output": "i"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. U+0130 does not fold to i."
+  },
+  {
+    "id": "condition/w2fix-ci-dotted-I-equals-itself",
+    "kind": "condition",
+    "input": {
+      "expression": "equals-ci(İ)",
+      "output": "İ"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. A character always matches itself."
+  },
+  {
+    "id": "condition/w2fix-ci-dotted-I-startsWith",
+    "kind": "condition",
+    "input": {
+      "expression": "startsWith-ci(İstanbul)",
+      "output": "istanbul office"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. U+0130 does not fold to i."
+  },
+  {
+    "id": "condition/w2fix-ci-dotless-i-equals-I",
+    "kind": "condition",
+    "input": {
+      "expression": "equals-ci(ı)",
+      "output": "I"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. U+0131 has only a Turkic folding: it matches neither I nor i (both surfaces said true before)."
+  },
+  {
+    "id": "condition/w2fix-ci-dotless-i-equals-i",
+    "kind": "condition",
+    "input": {
+      "expression": "equals-ci(ı)",
+      "output": "i"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. U+0131 does not fold to i."
+  },
+  {
+    "id": "condition/w2fix-ci-sharp-s-not-ss",
+    "kind": "condition",
+    "input": {
+      "expression": "contains-ci(ß)",
+      "output": "STRASSE"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. Simple folding is one unit to one unit: ß never matches SS."
+  },
+  {
+    "id": "condition/w2fix-ci-long-s",
+    "kind": "condition",
+    "input": {
+      "expression": "equals-ci(ſ)",
+      "output": "S"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. U+017F long s folds to s (status C)."
+  },
+  {
+    "id": "condition/w2fix-ci-kelvin",
+    "kind": "condition",
+    "input": {
+      "expression": "equals-ci(K)",
+      "output": "k"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. U+212A KELVIN SIGN folds to k (status C)."
+  },
+  {
+    "id": "condition/w2fix-ci-final-sigma",
+    "kind": "condition",
+    "input": {
+      "expression": "equals-ci(Σ)",
+      "output": "ς"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. Final sigma folds to sigma, as capital sigma does."
+  },
+  {
+    "id": "condition/w2fix-ci-greek-ypogegrammeni",
+    "kind": "condition",
+    "input": {
+      "expression": "equals-ci(ᾳ)",
+      "output": "ᾼ"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. U+1FB3 and U+1FBC share a simple folding (status S), although their full uppercase is two units."
+  },
+  {
+    "id": "condition/w2fix-ci-titlecase-dz",
+    "kind": "condition",
+    "input": {
+      "expression": "equals-ci(ǅ)",
+      "output": "ǆ"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 1"
+    ],
+    "notes": "fb-cond-1 -ci forms use Unicode simple case folding per UTF-16 unit on every surface. Titlecase U+01C5 folds with U+01C6."
+  },
+  {
+    "id": "condition/w2fix-null-output-compare",
+    "kind": "condition",
+    "input": {
+      "expression": "'A' >= output",
+      "output": null
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 4"
+    ],
+    "notes": "output null stays null (it is not the empty string) in both corpus harnesses; a string compared with null is false."
+  },
+  {
+    "id": "condition/w2fix-null-output-startswith",
+    "kind": "condition",
+    "input": {
+      "expression": "\"APPROVE\" startsWith output",
+      "output": null
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {
+      "js": "pass",
+      "jvm": "pass"
+    },
+    "source": "verify:parity wave-2 repro-parity.json (w2fix-b)",
+    "findings": [
+      "verify:parity minor 4"
+    ],
+    "notes": "output null stays null in both corpus harnesses (the JVM harness turned it into \"\")."
+  }
+]

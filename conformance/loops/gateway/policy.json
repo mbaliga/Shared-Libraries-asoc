@@ -1,0 +1,458 @@
+[
+  {
+    "id": "gateway/priority-orders-outcomes",
+    "kind": "gateway",
+    "source": "LOOP_ENGINEERING_SPEC_V2.1 §5; gateway.js orderedOutcomes",
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": true,
+        "outcomes": [
+          {
+            "label": "late",
+            "conditionExpression": "true",
+            "priority": 2,
+            "targetNodeId": "y"
+          },
+          {
+            "label": "early",
+            "conditionExpression": "true",
+            "priority": 1,
+            "targetNodeId": "x"
+          }
+        ]
+      },
+      "outgoing": [
+        {
+          "edgeId": "ey",
+          "fromNodeId": "src",
+          "toNodeId": "y",
+          "label": "late",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "ex",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "early",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "z"
+    },
+    "expected": {
+      "edgeId": "ex",
+      "targetNodeId": "x"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/declaration-order-breaks-priority-ties",
+    "kind": "gateway",
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": true,
+        "outcomes": [
+          {
+            "label": "first",
+            "conditionExpression": "true",
+            "priority": 1,
+            "targetNodeId": "x"
+          },
+          {
+            "label": "second",
+            "conditionExpression": "true",
+            "priority": 1,
+            "targetNodeId": "y"
+          }
+        ]
+      },
+      "outgoing": [
+        {
+          "edgeId": "ex",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "first",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "ey",
+          "fromNodeId": "src",
+          "toNodeId": "y",
+          "label": "second",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "z"
+    },
+    "expected": {
+      "edgeId": "ex",
+      "targetNodeId": "x"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/default-path-when-nothing-matches",
+    "kind": "gateway",
+    "source": "ConditionEvaluatorTest \"an unmatched gateway takes the default branch\", in v2 form (declared default)",
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": false,
+        "outcomes": [
+          {
+            "label": "a",
+            "conditionExpression": "text contains \"alpha\"",
+            "priority": 1,
+            "targetNodeId": "x"
+          }
+        ],
+        "defaultOrTerminalFailurePath": {
+          "label": "fallback",
+          "conditionExpression": null,
+          "priority": null,
+          "targetNodeId": "z"
+        }
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "a",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "c",
+          "fromNodeId": "src",
+          "toNodeId": "z",
+          "label": "fallback",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "nothing relevant"
+    },
+    "expected": {
+      "edgeId": "c",
+      "targetNodeId": "z"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/no-first-edge-fallback",
+    "kind": "gateway",
+    "source": "PLAN WP-03 (no first-edge fallback)",
+    "findings": [
+      "runtime-08",
+      "parity-06"
+    ],
+    "notes": "Exhaustive, nothing matches, no default: no way on. Kotlin BpmnGraph takes the first edge here; v2 never does.",
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": true,
+        "outcomes": [
+          {
+            "label": "a",
+            "conditionExpression": "text contains \"alpha\"",
+            "priority": 1,
+            "targetNodeId": "x"
+          },
+          {
+            "label": "b",
+            "conditionExpression": "text contains \"beta\"",
+            "priority": 2,
+            "targetNodeId": "y"
+          }
+        ]
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "a",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "b",
+          "fromNodeId": "src",
+          "toNodeId": "y",
+          "label": "b",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "anything"
+    },
+    "expected": {
+      "noRoute": true
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/approved-sugar",
+    "kind": "gateway",
+    "source": "ConditionEvaluatorTest \"approved and not approved behave exactly as before\"",
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": true,
+        "outcomes": [
+          {
+            "label": "approve",
+            "conditionExpression": "approved",
+            "priority": 1,
+            "targetNodeId": "x"
+          },
+          {
+            "label": "refine",
+            "conditionExpression": "!approved",
+            "priority": 2,
+            "targetNodeId": "y"
+          }
+        ]
+      },
+      "outgoing": [
+        {
+          "edgeId": "ok",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "approve",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "no",
+          "fromNodeId": "src",
+          "toNodeId": "y",
+          "label": "refine",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "APPROVE fine"
+    },
+    "expected": {
+      "edgeId": "ok",
+      "targetNodeId": "x"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/not-approved-sugar",
+    "kind": "gateway",
+    "source": "ConditionEvaluatorTest \"approved and not approved behave exactly as before\"",
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": true,
+        "outcomes": [
+          {
+            "label": "approve",
+            "conditionExpression": "approved",
+            "priority": 1,
+            "targetNodeId": "x"
+          },
+          {
+            "label": "refine",
+            "conditionExpression": "!approved",
+            "priority": 2,
+            "targetNodeId": "y"
+          }
+        ]
+      },
+      "outgoing": [
+        {
+          "edgeId": "ok",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "approve",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "no",
+          "fromNodeId": "src",
+          "toNodeId": "y",
+          "label": "refine",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "needs work"
+    },
+    "expected": {
+      "edgeId": "no",
+      "targetNodeId": "y"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/closed-set-first-match",
+    "kind": "gateway",
+    "source": "ConditionEvaluatorTest \"the policy takes the first edge whose condition holds\"",
+    "findings": [
+      "parity-02"
+    ],
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": false,
+        "outcomes": [
+          {
+            "label": "a",
+            "conditionExpression": "contains(alpha)",
+            "priority": 1,
+            "targetNodeId": "x"
+          },
+          {
+            "label": "b",
+            "conditionExpression": "contains(beta)",
+            "priority": 2,
+            "targetNodeId": "y"
+          }
+        ],
+        "defaultOrTerminalFailurePath": {
+          "label": "c",
+          "conditionExpression": null,
+          "priority": null,
+          "targetNodeId": "z"
+        }
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "a",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "b",
+          "fromNodeId": "src",
+          "toNodeId": "y",
+          "label": "b",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "c",
+          "fromNodeId": "src",
+          "toNodeId": "z",
+          "label": "c",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "has beta in it"
+    },
+    "expected": {
+      "edgeId": "b",
+      "targetNodeId": "y"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/closed-set-unmatched-default",
+    "kind": "gateway",
+    "source": "ConditionEvaluatorTest \"an unmatched gateway takes the default branch\"",
+    "findings": [
+      "parity-02"
+    ],
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": false,
+        "outcomes": [
+          {
+            "label": "a",
+            "conditionExpression": "contains(alpha)",
+            "priority": 1,
+            "targetNodeId": "x"
+          }
+        ],
+        "defaultOrTerminalFailurePath": {
+          "label": "c",
+          "conditionExpression": null,
+          "priority": null,
+          "targetNodeId": "z"
+        }
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "a",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "c",
+          "fromNodeId": "src",
+          "toNodeId": "z",
+          "label": "c",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "nothing relevant"
+    },
+    "expected": {
+      "edgeId": "c",
+      "targetNodeId": "z"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/params-spoof-routes-by-real-params",
+    "kind": "gateway",
+    "source": "loop review repro r4.mjs S2",
+    "findings": [
+      "runtime-13"
+    ],
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": true,
+        "outcomes": [
+          {
+            "label": "approve",
+            "conditionExpression": "params.mode == \"ship\"",
+            "priority": 1,
+            "targetNodeId": "end"
+          },
+          {
+            "label": "refine",
+            "conditionExpression": "params.mode != \"ship\"",
+            "priority": 2,
+            "targetNodeId": "prop"
+          }
+        ]
+      },
+      "outgoing": [
+        {
+          "edgeId": "e4",
+          "fromNodeId": "src",
+          "toNodeId": "end",
+          "label": "approve",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "e5",
+          "fromNodeId": "src",
+          "toNodeId": "prop",
+          "label": "refine",
+          "gatewayId": "g"
+        }
+      ],
+      "output": {
+        "params": {
+          "mode": "ship"
+        },
+        "note": "injected"
+      },
+      "params": {
+        "mode": "draft"
+      }
+    },
+    "expected": {
+      "edgeId": "e5",
+      "targetNodeId": "prop"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  }
+]

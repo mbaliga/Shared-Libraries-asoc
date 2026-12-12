@@ -1,0 +1,364 @@
+[
+  {
+    "id": "gateway/wp03-reason-on-condition",
+    "kind": "gateway",
+    "source": "PLAN WP-03 (gateway policy with reasons)",
+    "findings": [
+      "parity-06"
+    ],
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": false,
+        "outcomes": [
+          {
+            "label": "ok",
+            "conditionExpression": "contains-ci(lgtm)",
+            "priority": 1,
+            "targetNodeId": "x"
+          }
+        ],
+        "defaultOrTerminalFailurePath": {
+          "label": "else",
+          "conditionExpression": null,
+          "priority": null,
+          "targetNodeId": "z"
+        }
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "ok",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "c",
+          "fromNodeId": "src",
+          "toNodeId": "z",
+          "label": "else",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "LGTM"
+    },
+    "expected": {
+      "edgeId": "a",
+      "targetNodeId": "x",
+      "via": "condition",
+      "reason": {
+        "$contains": "ok"
+      }
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/wp03-reason-on-default",
+    "kind": "gateway",
+    "source": "PLAN WP-03 (gateway policy with reasons)",
+    "findings": [
+      "parity-06"
+    ],
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": false,
+        "outcomes": [
+          {
+            "label": "ok",
+            "conditionExpression": "contains-ci(lgtm)",
+            "priority": 1,
+            "targetNodeId": "x"
+          }
+        ],
+        "defaultOrTerminalFailurePath": {
+          "label": "else",
+          "conditionExpression": null,
+          "priority": null,
+          "targetNodeId": "z"
+        }
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "ok",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "c",
+          "fromNodeId": "src",
+          "toNodeId": "z",
+          "label": "else",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "no"
+    },
+    "expected": {
+      "edgeId": "c",
+      "targetNodeId": "z",
+      "via": "default",
+      "reason": {
+        "$contains": "else"
+      }
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/wp03-parallel-never-one-branch",
+    "kind": "gateway",
+    "source": "PLAN WP-03 (gateway policy with reasons)",
+    "findings": [
+      "runtime-07"
+    ],
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": false,
+        "outcomes": [
+          {
+            "label": "ok",
+            "conditionExpression": "text contains \"LGTM\"",
+            "priority": 1,
+            "targetNodeId": "x"
+          }
+        ],
+        "defaultOrTerminalFailurePath": {
+          "label": "else",
+          "conditionExpression": null,
+          "priority": null,
+          "targetNodeId": "z"
+        },
+        "gatewayType": "PARALLEL"
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "ok",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "c",
+          "fromNodeId": "src",
+          "toNodeId": "z",
+          "label": "else",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "LGTM"
+    },
+    "expected": {
+      "evaluationError": true
+    },
+    "status": {"js": "pass", "jvm": "pass"},
+    "notes": "A PARALLEL gateway is never run as an exclusive choice (Kotlin runs 1 of N): choose() throws; the runner forks through chooseAll (WP-14, owner decision D7)."
+  },
+  {
+    "id": "gateway/wp03-inclusive-never-one-branch",
+    "kind": "gateway",
+    "source": "PLAN WP-03 (gateway policy with reasons)",
+    "findings": [
+      "runtime-07"
+    ],
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": false,
+        "outcomes": [
+          {
+            "label": "ok",
+            "conditionExpression": "text contains \"LGTM\"",
+            "priority": 1,
+            "targetNodeId": "x"
+          }
+        ],
+        "defaultOrTerminalFailurePath": {
+          "label": "else",
+          "conditionExpression": null,
+          "priority": null,
+          "targetNodeId": "z"
+        },
+        "gatewayType": "INCLUSIVE"
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "ok",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "c",
+          "fromNodeId": "src",
+          "toNodeId": "z",
+          "label": "else",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "LGTM"
+    },
+    "expected": {
+      "evaluationError": true
+    },
+    "status": {"js": "pass", "jvm": "pass"},
+    "notes": "An INCLUSIVE gateway is never run as an exclusive choice: choose() throws; the runner forks through chooseAll (WP-14, owner decision D7)."
+  },
+  {
+    "id": "gateway/wp03-explicit-exclusive",
+    "kind": "gateway",
+    "source": "PLAN WP-03 (gateway policy with reasons)",
+    "findings": [
+      "runtime-07"
+    ],
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": false,
+        "outcomes": [
+          {
+            "label": "ok",
+            "conditionExpression": "contains-ci(lgtm)",
+            "priority": 1,
+            "targetNodeId": "x"
+          }
+        ],
+        "defaultOrTerminalFailurePath": {
+          "label": "else",
+          "conditionExpression": null,
+          "priority": null,
+          "targetNodeId": "z"
+        },
+        "gatewayType": "EXCLUSIVE"
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "ok",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "c",
+          "fromNodeId": "src",
+          "toNodeId": "z",
+          "label": "else",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "LGTM"
+    },
+    "expected": {
+      "edgeId": "a",
+      "targetNodeId": "x",
+      "via": "condition"
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/wp03-unknown-language",
+    "kind": "gateway",
+    "source": "PLAN WP-03 (gateway policy with reasons)",
+    "findings": [
+      "parity-02"
+    ],
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": false,
+        "outcomes": [
+          {
+            "label": "ok",
+            "conditionExpression": "text contains \"LGTM\"",
+            "priority": 1,
+            "targetNodeId": "x"
+          }
+        ],
+        "defaultOrTerminalFailurePath": {
+          "label": "else",
+          "conditionExpression": null,
+          "priority": null,
+          "targetNodeId": "z"
+        }
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "ok",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "c",
+          "fromNodeId": "src",
+          "toNodeId": "z",
+          "label": "else",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "LGTM",
+      "language": "fb-cond-9"
+    },
+    "expected": {
+      "evaluationError": true
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "gateway/wp03-no-label-sugar",
+    "kind": "gateway",
+    "source": "PLAN WP-03 (gateway policy with reasons)",
+    "findings": [
+      "parity-06"
+    ],
+    "input": {
+      "gateway": {
+        "gatewayId": "g",
+        "exhaustive": true,
+        "outcomes": [
+          {
+            "label": "approve",
+            "conditionExpression": "contains(PASS)",
+            "priority": 1,
+            "targetNodeId": "x"
+          },
+          {
+            "label": "refine",
+            "conditionExpression": "contains(FAIL)",
+            "priority": 2,
+            "targetNodeId": "y"
+          }
+        ]
+      },
+      "outgoing": [
+        {
+          "edgeId": "a",
+          "fromNodeId": "src",
+          "toNodeId": "x",
+          "label": "approve",
+          "gatewayId": "g"
+        },
+        {
+          "edgeId": "b",
+          "fromNodeId": "src",
+          "toNodeId": "y",
+          "label": "refine",
+          "gatewayId": "g"
+        }
+      ],
+      "output": "APPROVE"
+    },
+    "expected": {
+      "noRoute": true
+    },
+    "status": {"js": "pass", "jvm": "pass"},
+    "notes": "Kotlin's BpmnGraph policy would take the edge named 'approve' on an APPROVE output; v2 has no label sugar."
+  }
+]

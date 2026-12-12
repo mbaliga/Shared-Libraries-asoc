@@ -1,0 +1,19 @@
+{
+  "id": "canonicalize/wp02-zero-point-zero-literal-rejected",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\"budgets\":{\"cost\":{\"amount\":0.00}}}"
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/budgets/cost/amount"
+    }
+  },
+  "notes": "Text-level rule: 0.00 is a bare number with a \".\", so it is rejected although its value is 0. The upstream fixture loop-definition.v2/valid/02 has exactly this (owner decision D2)."
+}

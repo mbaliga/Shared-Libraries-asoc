@@ -2,11 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LoopRunDriver, checkEventSequence, isValidTransition, validateJsonSchema, loopRunSchema, PolicyBoundaryError, SideEffectsPossibleError } from '../index.js';
-import { seqDef, refineDef, refineExecutors, allMock, baseDef, node, edge, passthrough } from './helpers.js';
+import { seqDef, refineDef, refineExecutors, allMock, baseDef, node, edge, passthrough, allOnDevice } from './helpers.js';
 
 const sourceRef = { draftId: 'draft-1', draftRevisionNumber: 1 };
 const bindingProfileRef = { objectId: 'binding-1' };
-const driver = (executors = allMock('output')) => new LoopRunDriver({ executors });
+const driver = (executors = allMock('output')) => new LoopRunDriver({ tierOf: allOnDevice, executors });
 const states = (run) => run.eventLog.map((e) => e.toState);
 function assertLegal(run) { assert.deepEqual(checkEventSequence(run.eventLog), []); }
 function assertSchemaValid(run) { assert.deepEqual(validateJsonSchema(loopRunSchema, run).map((e) => `${e.path} ${e.message}`), []); }
@@ -58,7 +58,7 @@ test('a budget-exhausted run stops at STOPPED_BUDGET with the correct exhaustion
   assertLegal(run); assertSchemaValid(run);
   const wall = await driver().run(seqDef(5), 'objective', { sourceRef, bindingProfileRef, budget: { maxWallMs: -1 } });
   assert.equal(wall.terminalReason.category, 'BUDGET_WALL_CLOCK_EXHAUSTED');
-  const tok = await new LoopRunDriver({ executors: allMock(), tokenCounter: async () => ({ inputTokens: 5, outputTokens: 5, estimated: true }) })
+  const tok = await new LoopRunDriver({ tierOf: allOnDevice, executors: allMock(), tokenCounter: async () => ({ inputTokens: 5, outputTokens: 5, estimated: true }) })
     .run(seqDef(5), 'o', { budget: { maxTokensTotal: 10 } });
   assert.equal(tok.terminalReason.category, 'BUDGET_TOKENS_EXHAUSTED');
   const step = await driver().run(seqDef(10), 'o', { hardCap: 2 });
@@ -97,32 +97,32 @@ function verifiedDef(pass) {
 
 test('every required verifier passing yields SUCCEEDED_VERIFIED; failing yields FAILED_SAFE when unverified success is disallowed', async () => {
   const ok = verifiedDef(true);
-  const run = await new LoopRunDriver({ executors: ok.executors }).run(ok.def, 'o');
+  const run = await new LoopRunDriver({ tierOf: allOnDevice, executors: ok.executors }).run(ok.def, 'o');
   assert.equal(run.runState, 'SUCCEEDED_VERIFIED'); assert.equal(run.terminalReason.category, 'ALL_REQUIRED_VERIFIERS_PASSED'); assert.equal(run.sideEffectState, 'COMPLETED');
   assertSchemaValid(run);
   const bad = verifiedDef(false);
-  const run2 = await new LoopRunDriver({ executors: bad.executors }).run(bad.def, 'o');
+  const run2 = await new LoopRunDriver({ tierOf: allOnDevice, executors: bad.executors }).run(bad.def, 'o');
   assert.equal(run2.runState, 'FAILED_SAFE'); assert.equal(run2.terminalReason.category, 'REQUIRED_VERIFIER_INCOMPLETE');
   bad.def.terminalStateMapping.unverifiedSuccessAllowed = true;
-  const run3 = await new LoopRunDriver({ executors: bad.executors }).run(bad.def, 'o');
+  const run3 = await new LoopRunDriver({ tierOf: allOnDevice, executors: bad.executors }).run(bad.def, 'o');
   assert.equal(run3.runState, 'SUCCEEDED_UNVERIFIED');
 });
 
 test('an invalid definition fails preflight with its LOOP-* findings and never executes', async () => {
   const def = seqDef(2); def.nodes.push(passthrough('t1'));
   let called = false;
-  const run = await new LoopRunDriver({ executors: { MODEL_INFERENCE: async () => { called = true; return ''; } } }).run(def, 'o');
+  const run = await new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { called = true; return ''; } } }).run(def, 'o');
   assert.equal(run.runState, 'FAILED_SAFE'); assert.equal(called, false);
   assert.match(run.terminalReason.detail, /LOOP-ID-001/);
 });
 
 test('a node with no executor fails preflight naming the node', async () => {
-  const run = await new LoopRunDriver({ executors: {} }).run(seqDef(1), 'o');
+  const run = await new LoopRunDriver({ tierOf: allOnDevice, executors: {} }).run(seqDef(1), 'o');
   assert.equal(run.runState, 'FAILED_SAFE'); assert.match(run.terminalReason.detail, /No executor bound for node 't1'/);
 });
 
 test('node failure maps through onFailureTerminalState; executor-thrown policy and side-effect errors steer the state', async () => {
-  const mk = (err) => new LoopRunDriver({ executors: { MODEL_INFERENCE: async () => { throw err; } } });
+  const mk = (err) => new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { throw err; } } });
   const a = await mk(new Error('x')).run(seqDef(1), 'o');
   assert.equal(a.runState, 'FAILED_SAFE'); assert.equal(a.terminalReason.category, 'NODE_FAILURE_NO_SIDE_EFFECTS');
   const b = await mk(new PolicyBoundaryError('revoked')).run(seqDef(1), 'o');
@@ -149,7 +149,7 @@ function humanDef() {
 test('a human-decision node moves the run RUNNING > WAITING_USER > RUNNING and records the intervention', async () => {
   let release;
   const gate = new Promise((r) => { release = r; });
-  const drv = new LoopRunDriver({ executors: { HUMAN_DECISION: async () => { await gate; return { decision: 'approved' }; }, MODEL_INFERENCE: async () => 'done' } });
+  const drv = new LoopRunDriver({ tierOf: allOnDevice, executors: { HUMAN_DECISION: async () => { await gate; return { decision: 'approved' }; }, MODEL_INFERENCE: async () => 'done' } });
   const h = drv.start(humanDef(), 'o');
   const seen = []; h.on('state', (e) => seen.push(e.to));
   await new Promise((r) => setTimeout(r, 15));
@@ -162,7 +162,7 @@ test('a human-decision node moves the run RUNNING > WAITING_USER > RUNNING and r
 });
 
 test('cancelling while WAITING_USER goes CANCELLING > CANCELLED', async () => {
-  const drv = new LoopRunDriver({ executors: { HUMAN_DECISION: (_n, _i, ctx) => new Promise((_, rej) => ctx.signal.addEventListener('abort', () => { const e = new Error('a'); e.name = 'AbortError'; rej(e); })), MODEL_INFERENCE: async () => 'x' } });
+  const drv = new LoopRunDriver({ tierOf: allOnDevice, executors: { HUMAN_DECISION: (_n, _i, ctx) => new Promise((_, rej) => ctx.signal.addEventListener('abort', () => { const e = new Error('a'); e.name = 'AbortError'; rej(e); })), MODEL_INFERENCE: async () => 'x' } });
   const h = drv.start(humanDef(), 'o');
   await new Promise((r) => setTimeout(r, 10));
   h.cancel();
@@ -174,7 +174,7 @@ test('cancelling while WAITING_USER goes CANCELLING > CANCELLED', async () => {
 
 test('cancelling a non-cooperative external-effect node ends TARGET_STATE_UNKNOWN (§9: cannot confirm safely stopped)', async () => {
   const def = seqDef(1); def.nodes[1].sideEffectClass = 'EXTERNAL_VISIBLE'; def.nodes[1].compensation = { compensable: false, nonCompensabilityAcknowledged: true };
-  const drv = new LoopRunDriver({ executors: { MODEL_INFERENCE: () => new Promise((r) => setTimeout(() => r('late'), 200)) }, cancelGraceMs: 10 });
+  const drv = new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: () => new Promise((r) => setTimeout(() => r('late'), 200)) }, cancelGraceMs: 10 });
   const h = drv.start(def, 'o');
   await new Promise((r) => setTimeout(r, 10));
   h.cancel();
@@ -184,9 +184,11 @@ test('cancelling a non-cooperative external-effect node ends TARGET_STATE_UNKNOW
 });
 
 test('suspend pauses at the next step boundary (SUSPENDED) and resume continues; cancel while suspended works', async () => {
-  const drv = new LoopRunDriver({ executors: { MODEL_INFERENCE: async () => { await new Promise((r) => setTimeout(r, 5)); return 'x'; } } });
+  const drv = new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { await new Promise((r) => setTimeout(r, 5)); return 'x'; } } });
   const h = drv.start(seqDef(4), 'o');
-  await new Promise((r) => setTimeout(r, 8));
+  // suspend is honoured only while RUNNING: wait for it instead of guessing how long preflight takes under load
+  const running = (x) => new Promise((r) => { if (x.state === 'RUNNING') r(); else x.on('state', (e) => { if (e.to === 'RUNNING') r(); }); });
+  await running(h); await new Promise((r) => setTimeout(r, 2));
   h.suspend();
   await new Promise((r) => setTimeout(r, 30));
   assert.equal(h.state, 'SUSPENDED');
@@ -196,7 +198,7 @@ test('suspend pauses at the next step boundary (SUSPENDED) and resume continues;
   assert.ok(states(run).includes('SUSPENDED'));
   assertLegal(run);
   const h2 = drv.start(seqDef(4), 'o');
-  await new Promise((r) => setTimeout(r, 8)); h2.suspend(); await new Promise((r) => setTimeout(r, 30));
+  await running(h2); await new Promise((r) => setTimeout(r, 2)); h2.suspend(); await new Promise((r) => setTimeout(r, 30));
   h2.cancel();
   const r2 = (await h2.promise).run;
   assert.equal(r2.runState, 'CANCELLED'); assert.deepEqual(r2.eventLog.map((e) => e.toState).slice(-3), ['SUSPENDED', 'CANCELLING', 'CANCELLED']);
@@ -205,12 +207,12 @@ test('suspend pauses at the next step boundary (SUSPENDED) and resume continues;
 
 test('an external AbortSignal cancels the run', async () => {
   const ac = new AbortController();
-  const run = await new LoopRunDriver({ executors: { MODEL_INFERENCE: async () => { ac.abort(); return 'x'; } } }).run(seqDef(3), 'o', { signal: ac.signal });
+  const run = await new LoopRunDriver({ tierOf: allOnDevice, executors: { MODEL_INFERENCE: async () => { ac.abort(); return 'x'; } } }).run(seqDef(3), 'o', { signal: ac.signal });
   assert.equal(run.runState, 'CANCELLED');
 });
 
 test('events for UIs: node started/finished, gateway taken, budget update, state change, in order', async () => {
-  const drv = new LoopRunDriver({ executors: refineExecutors() });
+  const drv = new LoopRunDriver({ tierOf: allOnDevice, executors: refineExecutors() });
   const h = drv.start(refineDef(), 'o');
   const types = []; h.on('*', (e) => types.push(e.type));
   const gateways = []; h.on('gateway', (e) => gateways.push(e.label));

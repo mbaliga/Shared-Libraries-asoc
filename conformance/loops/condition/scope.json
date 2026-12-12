@@ -1,0 +1,104 @@
+[
+  {
+    "id": "condition/output-field-cannot-spoof-params",
+    "kind": "condition",
+    "source": "loop review repro r4.mjs S2",
+    "findings": [
+      "runtime-13"
+    ],
+    "notes": "params is a reserved root: it resolves to the run parameters, never to an output field of the same name.",
+    "input": {
+      "expression": "params.mode == \"ship\"",
+      "output": {
+        "params": {
+          "mode": "ship"
+        },
+        "note": "injected"
+      },
+      "params": {
+        "mode": "draft"
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "condition/output-field-cannot-spoof-round",
+    "kind": "condition",
+    "findings": [
+      "runtime-13"
+    ],
+    "input": {
+      "expression": "round > 3",
+      "output": {
+        "round": 9
+      },
+      "round": 1
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "condition/output-field-cannot-spoof-usage",
+    "kind": "condition",
+    "findings": [
+      "runtime-13"
+    ],
+    "input": {
+      "expression": "usage.cost < 1",
+      "output": {
+        "usage": {
+          "cost": 0
+        }
+      },
+      "usage": {
+        "cost": 5
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "condition/output-fields-reachable-as-output-x",
+    "kind": "condition",
+    "findings": [
+      "runtime-13"
+    ],
+    "input": {
+      "expression": "output.params.mode == \"ship\"",
+      "output": {
+        "params": {
+          "mode": "ship"
+        }
+      },
+      "params": {
+        "mode": "draft"
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  },
+  {
+    "id": "condition/real-params-route",
+    "kind": "condition",
+    "input": {
+      "expression": "params.mode == \"ship\"",
+      "output": "anything",
+      "params": {
+        "mode": "ship"
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": {"js": "pass", "jvm": "pass"}
+  }
+]
