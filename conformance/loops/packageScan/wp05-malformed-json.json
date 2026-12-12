@@ -1,0 +1,25 @@
+{
+  "id": "packageScan/wp05-malformed-json",
+  "kind": "packageScan",
+  "status": {
+    "js": "pass",
+    "jvm": "xfail:WP-17"
+  },
+  "input": {
+    "mode": "package",
+    "text": "{\"loopId\": \"x\", "
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "",
+        "nonDismissible": false,
+        "class": "malformed-json"
+      }
+    ]
+  },
+  "notes": "Text that is not JSON is refused as a whole (Kotlin scan() maps a parse failure to LOOP-PKG-003 at the document)."
+}

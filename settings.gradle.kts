@@ -104,3 +104,9 @@ include(":evidence-schema")
 // Platform-neutral cell-shell maths, extracted so non-Android hosts can reuse it. Pure JVM, no
 // android.* imports; :cell-shell does not depend on it yet (see cell-shell-core/MIGRATION.md).
 include(":cell-shell-core")
+
+// The loop engine's JVM implementation (loop-engine completion plan, WP-10). Plain `kotlin("jvm")`,
+// coroutines its only dependency. web/loop-engine (JS) is the reference implementation; both run the
+// shared golden vectors in conformance/loops/ (LOOP_DUAL_SURFACE_ARCHITECTURE §10). This first cut
+// holds the contracts and the fb-loop-canon-1 canonicalizer and semantic digest; WP-17 ports the rest.
+include(":loop-engine")

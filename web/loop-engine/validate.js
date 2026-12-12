@@ -16,13 +16,24 @@
      LOOP-VERIFY-001  destructive node with no compensation and no non-compensability acknowledgement
      LOOP-VERIFY-002  verified success required, but no verifier can produce it
      LOOP-COMPAT-001  node permitted targets disjoint from the definition's permitted target types
-   Package-level rules (PKG, TEST, LINEAGE, ID-002, COMPAT-002) concern packages, installs and updates, not a bare
-   definition, and are out of scope here. Findings are sorted deterministically (§19). */
+     LOOP-PKG-003     a value anywhere in the definition that fb-loop-canon-1 forbids (a fractional, non-finite or
+                      out-of-range number, a lone surrogate, keys equal after NFC); objectId is its JSON Pointer
+   Schema-layer additions the copied schema (additionalProperties: true on TimeoutPolicy) does not state, reported as
+   code SCHEMA (no new registry code is invented; owner decision D4 governs code names):
+     timeoutPolicy.graceSeconds   optional number of whole seconds, 0..MAX_GRACE_SECONDS (60); ERROR otherwise
+     idempotencyMode PURE on a node whose sideEffectClass is EXTERNAL (PERSISTENT_LOCAL, EXTERNAL_VISIBLE, DESTRUCTIVE):
+                                  WARNING (a PURE node is retried freely, so its external effect may be repeated)
+   The other package-level rules (PKG, TEST, LINEAGE, ID-002, COMPAT-002) concern packages, installs and updates, not
+   a bare definition, and are out of scope here. Findings are sorted deterministically (§19). */
 
 import { loopDefinitionSchema, validationRules } from './schemas.js';
 import { validate as validateSchema } from './jsonschema.js';
 import { check as checkCondition } from './conditions.js';
 import { placeholdersIn } from './params.js';
+import { canonicalizationIssues } from './digest.js';
+
+/** Upper bound on timeoutPolicy.graceSeconds (the runner clamps to the same value; graph-runner.js MAX_GRACE_SECONDS). */
+export const MAX_GRACE_SECONDS = 60;
 
 export const RULESET_VERSION = validationRules.rulesetVersion;
 const RULES = Object.fromEntries(validationRules.rules.map((r) => [r.code, r]));
@@ -74,6 +85,41 @@ function cyclicComponents(nodeIds, succ) {
   return out;
 }
 
+/** LOOP-GRAPH-004 (runtime-01): a cycle made only of passthrough nodes executes no step, so no step budget or step cap
+ *  bounds it; the runtime visit cap would stop it, but the definition is rejected statically. Gateways are attached to
+ *  edges in v2, so "gateway hops" are the edges between passthrough nodes and are covered here. Own function so the
+ *  gateway rules (WP-03) and this rule do not touch the same code. */
+function passthroughOnlyCycles(def, succ, out) {
+  const pass = new Set((def.nodes || []).filter((n) => n?.config?.passthrough).map((n) => n.nodeId));
+  if (!pass.size) return;
+  const sub = new Map();
+  for (const [a, bs] of succ) if (pass.has(a)) sub.set(a, new Set([...bs].filter((b) => pass.has(b))));
+  for (const comp of cyclicComponents([...pass], sub)) {
+    const path = [...comp, comp[0]].join(' -> ');
+    out.push(finding('LOOP-GRAPH-004', `Cycle ${path} is made only of passthrough nodes: it executes no step, so no step budget bounds it.`, { objectType: 'edge', objectId: comp[0] }));
+  }
+}
+
+/** The schema-layer additions listed in the header (graceSeconds bound, PURE on an EXTERNAL node). */
+function schemaExtras(def, out) {
+  def.nodes.forEach((n, i) => {
+    if (!n || typeof n !== 'object') return;
+    const tp = n.timeoutPolicy;
+    if (tp && typeof tp === 'object' && 'graceSeconds' in tp && tp.graceSeconds !== null) {
+      const g = tp.graceSeconds; const path = `/nodes/${i}/timeoutPolicy/graceSeconds`;
+      if (typeof g !== 'number' || !Number.isFinite(g) || g < 0 || g > MAX_GRACE_SECONDS) {
+        out.push({ code: 'SCHEMA', layer: 'schema', severity: 'ERROR', path, objectType: 'node', objectId: n.nodeId,
+          message: `${path}: graceSeconds must be a number from 0 to ${MAX_GRACE_SECONDS} (got ${JSON.stringify(g)}); a long grace window delays a timed-out attempt's retry or stop.` });
+      }
+    }
+    if (n.idempotencyMode === 'PURE' && EXTERNAL_EFFECTS.has(n.sideEffectClass)) {
+      const path = `/nodes/${i}/idempotencyMode`;
+      out.push({ code: 'SCHEMA', layer: 'schema', severity: 'WARNING', path, objectType: 'node', objectId: n.nodeId,
+        message: `${path}: node '${n.nodeId}' declares idempotencyMode PURE but sideEffectClass ${n.sideEffectClass}; a PURE node is retried freely, so its external effect may be repeated. Use IDEMPOTENT_WITH_KEY or NOT_IDEMPOTENT.` });
+    }
+  });
+}
+
 function plausibleSchema(s, path, out) {
   if (s === true || s === false) return;
   if (!s || typeof s !== 'object' || Array.isArray(s)) { out.push(`${path}: not an object`); return; }
@@ -102,7 +148,9 @@ export function validateDefinition(def, options = {}) {
     findings.push({ code: 'SCHEMA', layer: 'schema', severity: 'ERROR', message: `${e.path}: ${e.message}`, path: e.path });
   }
   const structurallyUsable = def && typeof def === 'object' && Array.isArray(def.nodes) && Array.isArray(def.edges ?? []);
+  if (structurallyUsable) schemaExtras(def, findings);
   if (structurallyUsable && !options.schemaOnly) semantic(def, options, findings);
+  if (!options.schemaOnly) numberPolicy(def, findings);
 
   findings.sort((a, b) =>
     (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) || String(a.code).localeCompare(String(b.code)) ||
@@ -205,6 +253,7 @@ function semantic(def, options, out) {
     if (!stepsBound) out.push(finding('LOOP-GRAPH-004', `Cycle ${path} has no statically visible bound (budgets.steps is missing or invalid).`, { objectType: 'edge', objectId: comp[0] }));
     else if (!comp.some(toTerminal)) out.push(finding('LOOP-GRAPH-004', `Cycle ${path} has no way out: no node on it can reach a terminal node.`, { objectType: 'edge', objectId: comp[0] }));
   }
+  passthroughOnlyCycles(def, succ, out);
 
   // ---- LOOP-SCHEMA-001 / 002
   const declared = def.inputSchema?.location === 'INLINE' && def.inputSchema.inlineSchema && typeof def.inputSchema.inlineSchema.properties === 'object'
@@ -270,6 +319,15 @@ function semantic(def, options, out) {
     if (nt.length && !nt.some((t) => permitted.has(t))) out.push(finding('LOOP-COMPAT-001', `Target constraint at node '${n.nodeId}' cannot be satisfied by any declared execution target class.`, { objectType: 'node', objectId: n.nodeId }));
   }
   void byId;
+}
+
+/** LOOP-PKG-003 over the whole definition (canonicalization.v1.json numberPolicy: "a validator encountering a bare
+ *  JSON number with a '.', 'e', or 'E' in it anywhere under definition.json MUST reject"). Excluded presentation keys
+ *  are checked too: packageContentDigest canonicalizes definition.json whole. */
+function numberPolicy(def, out) {
+  for (const i of canonicalizationIssues(def)) {
+    out.push(finding('LOOP-PKG-003', `Path or canonicalization error at '${i.path || '/'}': ${i.detail}.`, { objectType: 'definition', objectId: i.path || '/', path: i.path || '/' }));
+  }
 }
 
 /** A VERIFIER node N can satisfy verifier reference V when N.nodeId == V.verifierId, N.nodeId ∈ V.appliesToNodeIds,

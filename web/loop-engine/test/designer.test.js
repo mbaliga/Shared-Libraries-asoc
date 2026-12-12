@@ -18,6 +18,9 @@ const mk = () => {
   d.nodes = [kinds.make('start', 'start', 40, 150), kinds.make('write', 'write', 150, 120, { prompt: 'Write about ${goal}.' }), kinds.make('check', 'check', 330, 120), kinds.make('end', 'end', 520, 150)];
   d.edges = [edge('e1', 'start', 'write'), edge('e2', 'write', 'check'), edge('e3', 'check', 'end')];
   d.inputSchema = { location: 'INLINE', inlineSchema: { type: 'object', properties: { goal: { type: 'string' } } } };
+  // The loop declares its own verification (the designer never derives it from the kinds: designer-01).
+  d.verificationPolicy = { requireVerificationForSuccess: true, verifiers: [{ verifierId: 'v-hard-checks', appliesToNodeIds: ['check'], requiredForSuccess: true }] };
+  d.terminalStateMapping = { unverifiedSuccessAllowed: false, nodeFailureEscalations: [{ nodeId: 'check', onFailure: 'FAILED_SAFE' }] };
   dr = openDraft(d, kinds); return { d, dr };
 };
 
@@ -33,6 +36,7 @@ test('a draft round-trips: steps and wires out of a definition and back give the
   const back = toDefinition(dr); assert.deepEqual(back.nodes.map((n) => n.nodeId), d.nodes.map((n) => n.nodeId)); assert.deepEqual(back.edges.map((e) => [e.fromNodeId, e.toNodeId]), d.edges.map((e) => [e.fromNodeId, e.toNodeId]));
   assert.equal(back.verificationPolicy.requireVerificationForSuccess, true); assert.equal(back.verificationPolicy.verifiers[0].appliesToNodeIds[0], 'check');
   assert.equal(back.terminalStateMapping.unverifiedSuccessAllowed, false);
+  assert.deepEqual(back, d, 'an open and a write-back with no edit give the same definition');
   assert.ok(validateLoop(back, kinds).ok, validateLoop(back, kinds).errors.join('; '));
 });
 

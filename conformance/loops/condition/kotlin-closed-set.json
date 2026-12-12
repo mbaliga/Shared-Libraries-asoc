@@ -1,0 +1,939 @@
+[
+  {
+    "id": "condition/kotlin-table-01-approved",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 1",
+    "input": {
+      "expression": "approved",
+      "output": "APPROVE ok"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-table-02-approved",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 2",
+    "input": {
+      "expression": "approved",
+      "output": "  approve ok"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-table-03-approved",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 3",
+    "input": {
+      "expression": "approved",
+      "output": "not yet"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-table-04-approved",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 4",
+    "input": {
+      "expression": "!approved",
+      "output": "not yet"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-table-05-approved",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 5",
+    "input": {
+      "expression": "!approved",
+      "output": "APPROVE"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-table-06-not-approved",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 6",
+    "input": {
+      "expression": "not approved",
+      "output": "x"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-07-contains-cat",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 7",
+    "input": {
+      "expression": "contains(cat)",
+      "output": "a cat sat"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-08-contains-cat",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 8",
+    "input": {
+      "expression": "contains(cat)",
+      "output": "a CAT sat"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-09-contains-ci-cat",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 9",
+    "input": {
+      "expression": "contains-ci(cat)",
+      "output": "a CAT sat"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-10-contains-cat",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 10",
+    "input": {
+      "expression": "contains(cat)",
+      "output": ""
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-11-contains-cat",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 11",
+    "input": {
+      "expression": "!contains(cat)",
+      "output": "dog"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-12-contains-cat",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 12",
+    "input": {
+      "expression": "!contains(cat)",
+      "output": "cat"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-13-contains-ci-cat",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 13",
+    "input": {
+      "expression": "!contains-ci(cat)",
+      "output": "CAT"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-14-contains-ci-cat",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 14",
+    "input": {
+      "expression": "!contains-ci(cat)",
+      "output": "dog"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-15-contains-a-b",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 15",
+    "input": {
+      "expression": "contains(a.*b)",
+      "output": "a.*b"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-16-contains-a-b",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 16",
+    "input": {
+      "expression": "contains(a.*b)",
+      "output": "axxb"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-17-contains-a-b",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 17",
+    "input": {
+      "expression": "contains(a(b))",
+      "output": "xa(b)x"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-18-equals-done",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 18",
+    "input": {
+      "expression": "equals(done)",
+      "output": "done"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-19-equals-done",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 19",
+    "input": {
+      "expression": "equals(done)",
+      "output": "  done \n"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-20-equals-done",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 20",
+    "input": {
+      "expression": "equals(done)",
+      "output": "Done"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-21-equals-ci-done",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 21",
+    "input": {
+      "expression": "equals-ci(done)",
+      "output": "DONE"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-22-equals-done",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 22",
+    "input": {
+      "expression": "equals(done)",
+      "output": "done!"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-23-startsWith-Yes",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 23",
+    "input": {
+      "expression": "startsWith(Yes)",
+      "output": "Yes, sure"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-24-startsWith-Yes",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 24",
+    "input": {
+      "expression": "startsWith(Yes)",
+      "output": "  Yes"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-25-startsWith-Yes",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 25",
+    "input": {
+      "expression": "startsWith(Yes)",
+      "output": "yes"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-26-startsWith-ci-Yes",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 26",
+    "input": {
+      "expression": "startsWith-ci(Yes)",
+      "output": "yes"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-27-startsWith-Yes",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 27",
+    "input": {
+      "expression": "startsWith(Yes)",
+      "output": "No. Yes"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-28-length-3",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 28",
+    "input": {
+      "expression": "length>3",
+      "output": "abcd"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-29-length-3",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 29",
+    "input": {
+      "expression": "length>3",
+      "output": "abc"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-table-30-length-3",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 30",
+    "input": {
+      "expression": "length<3",
+      "output": "ab"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-31-length-3",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 31",
+    "input": {
+      "expression": "length<3",
+      "output": "abc"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-table-32-length-0",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 32",
+    "input": {
+      "expression": "length>0",
+      "output": ""
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-table-33-length-1",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 33",
+    "input": {
+      "expression": "length<1",
+      "output": ""
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-34-length-2",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 34",
+    "input": {
+      "expression": "length>2",
+      "output": "😀😀😀"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-35-length-3",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 35",
+    "input": {
+      "expression": "length>3",
+      "output": "😀😀😀"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-table-36-is-empty",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 36",
+    "input": {
+      "expression": "is-empty",
+      "output": ""
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-37-is-empty",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 37",
+    "input": {
+      "expression": "is-empty",
+      "output": "  \n"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-38-is-empty",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 38",
+    "input": {
+      "expression": "is-empty",
+      "output": "x"
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-39-is-not-empty",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 39",
+    "input": {
+      "expression": "is-not-empty",
+      "output": "x"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-40-is-not-empty",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 40",
+    "input": {
+      "expression": "is-not-empty",
+      "output": ""
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-41-contains",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 41",
+    "input": {
+      "expression": "contains(é)",
+      "output": "café"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-42-contains-ci",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 42",
+    "input": {
+      "expression": "contains-ci(É)",
+      "output": "café"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-table-43-equals",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt table row 43",
+    "input": {
+      "expression": "equals(日本語)",
+      "output": "日本語"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-cap-needle-beyond-cap-invisible",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt oversize input is bounded",
+    "input": {
+      "expression": "contains(NEEDLE)",
+      "output": {
+        "$concat": [
+          {
+            "$repeat": [
+              "a",
+              115536
+            ]
+          },
+          "NEEDLE"
+        ]
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-cap-length-at-cap-never-true",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt oversize input is bounded",
+    "input": {
+      "expression": "length>65536",
+      "output": {
+        "$concat": [
+          {
+            "$repeat": [
+              "a",
+              115536
+            ]
+          },
+          "NEEDLE"
+        ]
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-cap-length-below-cap-true",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt oversize input is bounded",
+    "input": {
+      "expression": "length>65535",
+      "output": {
+        "$concat": [
+          {
+            "$repeat": [
+              "a",
+              115536
+            ]
+          },
+          "NEEDLE"
+        ]
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-cap-needle-inside-cap-found",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt oversize input is bounded",
+    "input": {
+      "expression": "contains(NEEDLE)",
+      "output": {
+        "$concat": [
+          {
+            "$repeat": [
+              "a",
+              1000
+            ]
+          },
+          "NEEDLE",
+          {
+            "$repeat": [
+              "b",
+              65536
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-no-backtracking-contains",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt no regex is ever compiled",
+    "input": {
+      "expression": "contains((a+)+$)",
+      "output": {
+        "$concat": [
+          {
+            "$repeat": [
+              "a",
+              60000
+            ]
+          },
+          "!"
+        ]
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-no-backtracking-equals",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt no regex is ever compiled",
+    "input": {
+      "expression": "equals((a+)+$)",
+      "output": {
+        "$concat": [
+          {
+            "$repeat": [
+              "a",
+              60000
+            ]
+          },
+          "!"
+        ]
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-cap-text-200-parses",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt text at the cap parses",
+    "input": {
+      "expression": "contains(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)",
+      "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-rejected-01-x",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-02-x",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "  ",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-03-contains",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "contains()",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-04-contains",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "contains(",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-05-contains",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "contains)",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-06-contain-x",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "contain(x)",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-07-length",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "length>",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-08-length-abc",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "length>abc",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-rejected-09-length-1",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "length>-1",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-rejected-10-length-99999999999999999999",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "length>99999999999999999999",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-rejected-11-length-65537",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "length>65537",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-rejected-12-regex",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "regex(.*)",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-13-matches-a",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "matches(a+)",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-14-contains-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "contains(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-15-length-3",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "length=3",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/kotlin-rejected-16-equals",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "equals",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "xfail:WP-03"
+  },
+  {
+    "id": "condition/kotlin-rejected-17-is-empty-x",
+    "kind": "condition",
+    "source": "android-ide-core@a7e64b1 core-engine/src/test/java/dev/fonebrew/domain/loop/ConditionEvaluatorTest.kt unparseable conditions",
+    "input": {
+      "expression": "is-empty(x)",
+      "output": "x"
+    },
+    "expected": {
+      "rejected": true
+    },
+    "status": "pass"
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "id": "packageScan/wp05-v2-gateway-outcome-tags",
+  "kind": "packageScan",
+  "status": {
+    "js": "pass",
+    "jvm": "xfail:WP-17"
+  },
+  "input": {
+    "mode": "definition",
+    "document": {
+      "loopId": "loop.scan",
+      "semanticVersion": "1.0.0",
+      "objective": "Scan test.",
+      "nodes": [
+        {
+          "nodeId": "a",
+          "category": "MODEL_INFERENCE",
+          "explanation": "A step.",
+          "config": {
+            "name": "A",
+            "systemPrompt": "Write a haiku."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edgeId": "e1",
+          "fromNodeId": "a",
+          "toNodeId": "b",
+          "label": "next",
+          "gatewayId": null
+        }
+      ],
+      "gateways": [
+        {
+          "gatewayId": "g1",
+          "outcomes": [
+            {
+              "label": "ok\udb40\udc41\udb40\udc42",
+              "condition": "score >= 7",
+              "edgeId": "e1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "LOOP-PKG-006",
+        "severity": "ERROR",
+        "path": "/gateways/0/outcomes/0/label",
+        "nonDismissible": true,
+        "class": "unicode-tags"
+      }
+    ]
+  },
+  "notes": "Unicode Tags (U+E0041 U+E0042) in a gateway outcome label.",
+  "findings": [
+    "designer-10"
+  ]
+}

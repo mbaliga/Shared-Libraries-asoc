@@ -1,0 +1,20 @@
+{
+  "id": "canonicalize/wp02-sort-on-nfc-key",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "é": 2,
+      "f": 1
+    }
+  },
+  "expected": {
+    "canonical": "{\"f\":1,\"é\":2}",
+    "digest": "sha256:bb2970614359e70264baedb818fbf63463de062ebaafab1049a8827c0c871ba4"
+  },
+  "notes": "Step 4: sort by the NFC-normalized key. The NFD key \"e\\u0301\" sorts before \"f\" raw, but its NFC form \"\\u00e9\" (0xE9) sorts after \"f\" (0x66). Before WP-02 the JS canonicalizer sorted the raw keys."
+}

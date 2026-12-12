@@ -1,0 +1,26 @@
+{
+  "id": "canonicalize/wp02-arrays-and-literals",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": [
+      null,
+      true,
+      false,
+      [],
+      {},
+      "",
+      0,
+      -1
+    ]
+  },
+  "expected": {
+    "canonical": "[null,true,false,[],{},\"\",0,-1]",
+    "digest": "sha256:256f5d2904921756247cfda86fe2e2b63a7ef9fb9bb3627b2b7572d36848f14f"
+  },
+  "notes": "Top-level arrays, empty containers and literals."
+}

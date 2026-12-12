@@ -1,0 +1,26 @@
+{
+  "id": "canonicalize/wp02-fraction-rejected",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "a": {
+        "b": [
+          1,
+          0.5
+        ]
+      }
+    }
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/a/b/1"
+    }
+  },
+  "notes": "numberPolicy: a bare fractional number is LOOP-PKG-003 with its JSON Pointer (library-09, consumers-12)."
+}

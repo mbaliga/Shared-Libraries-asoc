@@ -1,0 +1,19 @@
+{
+  "id": "canonicalize/wp02-exponent-literal-rejected",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\"a\":1e3}"
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/a"
+    }
+  },
+  "notes": "Text-level rule: a number literal with e or E is rejected even when its value is an integer."
+}

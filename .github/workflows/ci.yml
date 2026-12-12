@@ -52,6 +52,12 @@ jobs:
       - name: Evidence schema tests (:evidence-schema:test)
         run: ./gradlew --no-daemon :evidence-schema:test
 
+      # The loop engine's JVM side. Its tests include the shared conformance corpus
+      # (conformance/loops/), which web/loop-engine runs too: both surfaces must give the same
+      # canonical bytes and digests. Pure JVM, so it fails fast like :search-core.
+      - name: Loop engine tests (:loop-engine:test)
+        run: ./gradlew --no-daemon :loop-engine:test
+
       - name: Crash-recovery tests (:crash-recovery:test)
         run: ./gradlew --no-daemon :crash-recovery:test
       # The Regular/asoc mode module's policy + store tests (2026-09-15 gap fix: the module

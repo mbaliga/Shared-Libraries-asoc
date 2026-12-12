@@ -1,0 +1,44 @@
+name: web loop-engine
+
+# The dependency-free JS loop engine and the shared loop conformance corpus. Node only: no Android SDK, no JDK.
+on:
+  push:
+    paths:
+      - "web/loop-engine/**"
+      - "web/loop-studio/**"
+      - "conformance/loops/**"
+      - ".github/workflows/web-loop-engine.yml"
+  pull_request:
+    paths:
+      - "web/loop-engine/**"
+      - "web/loop-studio/**"
+      - "conformance/loops/**"
+      - ".github/workflows/web-loop-engine.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: web-loop-engine-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Node 22: `node --test "test/*.test.js"` relies on the test runner's own glob expansion (Node 21+).
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Engine tests and conformance corpus (npm test)
+        working-directory: web/loop-engine
+        run: npm test
+
+      - name: Studio tests (if any)
+        run: |
+          shopt -s nullglob
+          files=(web/loop-studio/*.test.js)
+          if [ ${#files[@]} -gt 0 ]; then node --test "${files[@]}"; else echo "no web/loop-studio tests"; fi

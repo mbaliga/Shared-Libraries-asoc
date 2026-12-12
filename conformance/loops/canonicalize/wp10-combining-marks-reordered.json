@@ -1,0 +1,20 @@
+{
+  "id": "canonicalize/wp10-combining-marks-reordered",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "s": "q\u0307\u0323"
+    }
+  },
+  "expected": {
+    "canonical": "{\"s\":\"q\u0323\u0307\"}",
+    "digest": "sha256:30393dd3ec65588f2b16368ddb3bd08f7d0cf15507ec543970d96cb0b14f1a32"
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "NFC puts combining marks in canonical order: dot below (ccc 220) before dot above (ccc 230); q has no precomposed form, so the marks stay separate."
+}

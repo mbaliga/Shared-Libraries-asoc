@@ -1,0 +1,17 @@
+{
+  "id": "canonicalize/wp02-fonebrew-04-array-order-preserved",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\n  \"steps\": [\n    \"third\",\n    \"first\",\n    \"second\"\n  ]\n}\n"
+  },
+  "expected": {
+    "canonical": "{\"steps\":[\"third\",\"first\",\"second\"]}",
+    "digest": "sha256:0f34f8857f56f0bdda6b1e78d662679a3f3a11c0fd3dce50ca7fc6c30f841098"
+  },
+  "notes": "Fonebrew golden vector schemas/loops/fixtures/canonicalization/04-array-order-preserved (android-ide-core a7e64b1), copied verbatim. Array element order is source order; only OBJECT keys are sorted, never array elements."
+}

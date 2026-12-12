@@ -1,0 +1,69 @@
+{
+  "id": "packageScan/wp05-fixture-inventory-path-traversal",
+  "kind": "packageScan",
+  "status": {
+    "js": "pass",
+    "jvm": "xfail:WP-17"
+  },
+  "input": {
+    "mode": "package",
+    "document": {
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "packageIdentity": {
+          "loopId": "loop-fb-notes-sync",
+          "semanticVersion": "1.0.0"
+        },
+        "capabilityRequests": [],
+        "compatibilityDeclaration": {
+          "engineVersionRange": ">=1.0.0 <2.0.0"
+        },
+        "packageInventory": [
+          {
+            "path": "definition.json",
+            "byteLength": 2048,
+            "sha256": "9c1a5e3f9c1a5e3f9c1a5e3f9c1a5e3f9c1a5e3f9c1a5e3f9c1a5e3f9c1a5e3f",
+            "classification": "semanticFile"
+          },
+          {
+            "path": "../../etc/passwd",
+            "byteLength": 1200,
+            "sha256": "3f5e1a9c3f5e1a9c3f5e1a9c3f5e1a9c3f5e1a9c3f5e1a9c3f5e1a9c3f5e1a9c",
+            "classification": "semanticFile"
+          }
+        ],
+        "packageContentDigest": {
+          "algorithm": "SHA-256",
+          "digestHex": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+          "byteLength": 90
+        }
+      }
+    }
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "LOOP-PKG-003",
+        "severity": "ERROR",
+        "path": "/manifest/packageInventory/1/path",
+        "nonDismissible": false,
+        "class": "path-traversal"
+      },
+      {
+        "code": "LOOP-PKG-008",
+        "severity": "WARNING",
+        "path": "/manifest/packageInventory/1/path",
+        "nonDismissible": false,
+        "class": "sensitive-path reference"
+      }
+    ]
+  },
+  "notes": "Upstream expected.txt: LOOP-PKG-003 path traversal. The path also names /etc/passwd, so the prompt-risk heuristic adds a LOOP-PKG-008 sensitive-path WARNING (it never decides acceptance).",
+  "source": "android-ide-core fixtures/loops/loop-package-manifest/adversarial/inventory-path-traversal (a7e64b1)",
+  "findings": [
+    "parity-08",
+    "designer-10",
+    "consumers-07"
+  ]
+}

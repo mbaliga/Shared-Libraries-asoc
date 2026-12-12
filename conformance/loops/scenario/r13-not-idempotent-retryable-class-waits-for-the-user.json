@@ -1,0 +1,270 @@
+{
+  "id": "scenario/r13-not-idempotent-retryable-class-waits-for-the-user",
+  "kind": "scenario",
+  "status": {
+    "js": "pass",
+    "jvm": "xfail:WP-17",
+    "forge": "xfail:WP-09"
+  },
+  "source": "wave-1 integration (verify:corpus R13 pair)",
+  "findings": [
+    "runtime-03"
+  ],
+  "notes": "Spec decision (wave-1 integration, orchestrator ruling recorded in CHANGELOG 1.1.0; a deliberate decision, not a loosened test): R13 when the class IS retryable: a NOT_IDEMPOTENT node asks before retrying. One invocation, then WAITING_USER (decision RETRY_NOT_IDEMPOTENT); with no decision listener the run keeps waiting until it is cancelled 1 s later, and no retry is dispatched.",
+  "input": {
+    "format": "loop-scenario/1",
+    "surface": "driver",
+    "objective": "go",
+    "definition": {
+      "loopId": "seq",
+      "semanticVersion": "1.0.0",
+      "objective": "test objective",
+      "documentationRef": null,
+      "inputSchema": {
+        "location": "INLINE",
+        "inlineSchema": {
+          "type": "object"
+        }
+      },
+      "outputSchema": {
+        "location": "INLINE",
+        "inlineSchema": {
+          "type": "string"
+        }
+      },
+      "startNodeId": "start",
+      "terminalNodeIds": [
+        "end"
+      ],
+      "nodes": [
+        {
+          "nodeId": "start",
+          "category": "DETERMINISTIC_TRANSFORMATION",
+          "inputPorts": [],
+          "outputPorts": [],
+          "implementation": {
+            "kind": "TYPED_SLOT",
+            "slotId": "start-slot"
+          },
+          "requestedCapabilities": [],
+          "authorityClass": "PROPOSE",
+          "preferredExecutionTargets": [],
+          "permittedExecutionTargets": [
+            "LOCAL_ANDROID"
+          ],
+          "timeoutPolicy": {
+            "timeoutSeconds": null,
+            "onTimeout": "FAIL_SAFE"
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "backoff": "NONE"
+          },
+          "idempotencyMode": "PURE",
+          "compensation": {
+            "compensable": false,
+            "nonCompensabilityAcknowledged": true
+          },
+          "verificationRequirements": {
+            "requiredForSuccess": false,
+            "verifierIds": []
+          },
+          "sideEffectClass": "NONE",
+          "onFailureTerminalState": "FAILED_SAFE",
+          "explanation": "Node start.",
+          "config": {
+            "passthrough": true
+          }
+        },
+        {
+          "nodeId": "t1",
+          "category": "MODEL_INFERENCE",
+          "inputPorts": [],
+          "outputPorts": [],
+          "implementation": {
+            "kind": "TYPED_SLOT",
+            "slotId": "t1-slot"
+          },
+          "requestedCapabilities": [],
+          "authorityClass": "PROPOSE",
+          "preferredExecutionTargets": [],
+          "permittedExecutionTargets": [
+            "LOCAL_ANDROID"
+          ],
+          "timeoutPolicy": {
+            "timeoutSeconds": null,
+            "onTimeout": "FAIL_SAFE"
+          },
+          "retryPolicy": {
+            "maxRetries": 3,
+            "backoff": "NONE",
+            "retryableFailureClasses": [
+              "RATE_LIMITED"
+            ]
+          },
+          "idempotencyMode": "NOT_IDEMPOTENT",
+          "compensation": {
+            "compensable": false,
+            "nonCompensabilityAcknowledged": true
+          },
+          "verificationRequirements": {
+            "requiredForSuccess": false,
+            "verifierIds": []
+          },
+          "sideEffectClass": "DESTRUCTIVE",
+          "onFailureTerminalState": "FAILED_SAFE",
+          "explanation": "Node t1.",
+          "config": {
+            "name": "Task 1"
+          }
+        },
+        {
+          "nodeId": "end",
+          "category": "DETERMINISTIC_TRANSFORMATION",
+          "inputPorts": [],
+          "outputPorts": [],
+          "implementation": {
+            "kind": "TYPED_SLOT",
+            "slotId": "end-slot"
+          },
+          "requestedCapabilities": [],
+          "authorityClass": "PROPOSE",
+          "preferredExecutionTargets": [],
+          "permittedExecutionTargets": [
+            "LOCAL_ANDROID"
+          ],
+          "timeoutPolicy": {
+            "timeoutSeconds": null,
+            "onTimeout": "FAIL_SAFE"
+          },
+          "retryPolicy": {
+            "maxRetries": 0,
+            "backoff": "NONE"
+          },
+          "idempotencyMode": "PURE",
+          "compensation": {
+            "compensable": false,
+            "nonCompensabilityAcknowledged": true
+          },
+          "verificationRequirements": {
+            "requiredForSuccess": false,
+            "verifierIds": []
+          },
+          "sideEffectClass": "NONE",
+          "onFailureTerminalState": "FAILED_SAFE",
+          "explanation": "Node end.",
+          "config": {
+            "passthrough": true
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edgeId": "e0",
+          "fromNodeId": "start",
+          "toNodeId": "t1",
+          "label": null,
+          "gatewayId": null
+        },
+        {
+          "edgeId": "e1",
+          "fromNodeId": "t1",
+          "toNodeId": "end",
+          "label": null,
+          "gatewayId": null
+        }
+      ],
+      "gateways": [],
+      "budgets": {
+        "steps": 1000,
+        "wallClockSeconds": 0,
+        "tokens": 100000000,
+        "cost": {
+          "amount": 1000,
+          "currency": "USD"
+        },
+        "toolCalls": 1000
+      },
+      "bindingSlots": [],
+      "requiredCapabilities": [],
+      "executionTargetConstraints": {
+        "permittedTargetTypes": [
+          "LOCAL_ANDROID"
+        ]
+      },
+      "distributionConstraints": {},
+      "minEngineVersion": "1.0.0",
+      "maxEngineVersion": null,
+      "verificationPolicy": {
+        "requireVerificationForSuccess": false,
+        "verifiers": []
+      },
+      "terminalStateMapping": {
+        "unverifiedSuccessAllowed": true,
+        "nodeFailureEscalations": []
+      },
+      "provenance": {
+        "sourceLocation": "test",
+        "projectRevision": "n/a",
+        "initiatingPrincipal": "user:test"
+      },
+      "licenseRef": {
+        "spdxId": "MIT"
+      }
+    },
+    "executors": {
+      "MODEL_INFERENCE": [
+        {
+          "throw": {
+            "message": "slow down",
+            "failureClass": "RATE_LIMITED"
+          }
+        },
+        {
+          "return": "deleted"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "afterMs": 1000,
+        "do": "cancel"
+      }
+    ]
+  },
+  "expected": {
+    "runState": "CANCELLED",
+    "category": "CANCELLATION_REQUESTED",
+    "calls": {
+      "MODEL_INFERENCE": 1
+    },
+    "callsAfterCancel": 0,
+    "interventions": [
+      "AUTHORITY_GRANT_APPROVED",
+      "CANCELLATION_REQUESTED"
+    ],
+    "eventStates": [
+      "CREATED",
+      "PREFLIGHT",
+      "WAITING_BINDING",
+      "WAITING_AUTHORITY",
+      "READY",
+      "RUNNING",
+      "WAITING_USER",
+      "CANCELLING",
+      "CANCELLED"
+    ],
+    "eventMetadata": [
+      {
+        "toState": "WAITING_USER",
+        "metadata": {
+          "decisionKind": "RETRY_NOT_IDEMPOTENT"
+        }
+      }
+    ],
+    "ledgerHas": [
+      "decision"
+    ],
+    "maxElapsedMs": 2000
+  }
+}

@@ -1,0 +1,63 @@
+// :loop-engine — the JVM implementation of the shared loop engine (com.asystemofcells:loop-engine).
+//
+// Plain `kotlin("jvm")`, like :search-core, so it builds and tests on a normal JVM with no Android SDK.
+// The only runtime dependency is kotlinx-coroutines-core (loop-engine completion plan §2.2); JSON is read
+// with the in-module MiniJson so the main code carries no JSON library (org.json is Android-only).
+//
+// The conformance corpus lives at the repository root (conformance/loops/), shared with the JS reference
+// implementation in web/loop-engine. ConformanceTest reads it from there; point it elsewhere with
+// `-Ploop.conformance.dir=<dir>` (used to try a corpus from another branch before it lands).
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    `maven-publish`
+}
+
+val loopEngineGroup = "com.asystemofcells"
+val loopEngineArtifact = "loop-engine"
+// Kept equal to web/loop-engine's package.json version once WP-01 gives it one (plan §2.3).
+val loopEngineVersion = "0.1.0"
+
+group = loopEngineGroup
+version = loopEngineVersion
+
+kotlin {
+    jvmToolchain(17)
+}
+
+java {
+    withSourcesJar()
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+            groupId = loopEngineGroup
+            artifactId = loopEngineArtifact
+            version = loopEngineVersion
+        }
+    }
+}
+
+dependencies {
+    implementation(libs.kotlinx.coroutines.core)
+    testImplementation(libs.junit)
+}
+
+val conformanceDir: File = (findProperty("loop.conformance.dir") as String?)
+    ?.let { file(it) }
+    ?: rootProject.file("conformance/loops")
+
+tasks.test {
+    systemProperty("loop.conformance.dir", conformanceDir.absolutePath)
+    // Re-run when a vector changes, not only when Kotlin changes.
+    if (conformanceDir.isDirectory) inputs.dir(conformanceDir).withPathSensitivity(PathSensitivity.RELATIVE)
+    // DigestTest compares the exclusion list with the registry copies in the repository
+    // (contracts/loops/registries once WP-01 moves them, web/loop-engine/schemas/registries today).
+    systemProperty("loop.repo.root", rootDir.absolutePath)
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showStandardStreams = true
+    }
+}

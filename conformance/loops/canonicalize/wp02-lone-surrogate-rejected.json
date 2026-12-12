@@ -1,0 +1,19 @@
+{
+  "id": "canonicalize/wp02-lone-surrogate-rejected",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\"s\":\"\\ud800\"}"
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/s"
+    }
+  },
+  "notes": "A lone surrogate is not I-JSON (RFC 8785 §3.1) and has no UTF-8 encoding."
+}

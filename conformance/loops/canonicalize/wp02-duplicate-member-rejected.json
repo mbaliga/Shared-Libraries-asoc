@@ -1,0 +1,19 @@
+{
+  "id": "canonicalize/wp02-duplicate-member-rejected",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\"a\":1,\"a\":2}"
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/a"
+    }
+  },
+  "notes": "A duplicate member name is not I-JSON; a last-wins reader would hide it."
+}

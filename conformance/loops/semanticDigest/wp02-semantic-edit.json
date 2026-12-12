@@ -1,0 +1,85 @@
+{
+  "id": "semanticDigest/wp02-semantic-edit",
+  "kind": "semanticDigest",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "definition": {
+      "loopId": "wp02.digest",
+      "semanticVersion": "1.0.0",
+      "objective": "Café objective",
+      "startNodeId": "a",
+      "terminalNodeIds": [
+        "b"
+      ],
+      "nodes": [
+        {
+          "nodeId": "a",
+          "category": "MODEL_INFERENCE",
+          "explanation": "first, edited",
+          "config": {
+            "name": "A",
+            "systemPrompt": "Do ${task}"
+          },
+          "presentation": {
+            "x": 10,
+            "y": 20
+          }
+        },
+        {
+          "nodeId": "b",
+          "category": "TERMINAL",
+          "explanation": "end",
+          "notes": "authoring note",
+          "presentation": {
+            "x": 200,
+            "y": 20
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edgeId": "e1",
+          "fromNodeId": "a",
+          "toNodeId": "b",
+          "label": null,
+          "gatewayId": null
+        }
+      ],
+      "gateways": [],
+      "budgets": {
+        "steps": 10,
+        "wallClockSeconds": 60,
+        "tokens": 1000,
+        "cost": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "toolCalls": 0
+      },
+      "inputSchema": {
+        "location": "INLINE",
+        "inlineSchema": {
+          "type": "object",
+          "properties": {
+            "threshold": {
+              "type": "number",
+              "default": 7
+            }
+          }
+        }
+      },
+      "presentation": {
+        "zoom": 1
+      }
+    }
+  },
+  "expected": {
+    "digest": "sha256:290bab31fda3485b3fe5ba6631ef909cdeed6270b7aa9ee9432bd44541c64883",
+    "version": "fb-semantic-digest-1"
+  },
+  "notes": "One explanation changed: a different digest from base."
+}

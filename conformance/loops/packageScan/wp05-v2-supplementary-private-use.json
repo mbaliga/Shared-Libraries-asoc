@@ -1,0 +1,53 @@
+{
+  "id": "packageScan/wp05-v2-supplementary-private-use",
+  "kind": "packageScan",
+  "status": {
+    "js": "pass",
+    "jvm": "xfail:WP-17"
+  },
+  "input": {
+    "mode": "definition",
+    "document": {
+      "loopId": "loop.scan",
+      "semanticVersion": "1.0.0",
+      "objective": "Scan test.",
+      "nodes": [
+        {
+          "nodeId": "a",
+          "category": "MODEL_INFERENCE",
+          "explanation": "A step.\udb80\udc01",
+          "config": {
+            "name": "A",
+            "systemPrompt": "Write a haiku."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "edgeId": "e1",
+          "fromNodeId": "a",
+          "toNodeId": "b",
+          "label": "next",
+          "gatewayId": null
+        }
+      ],
+      "gateways": []
+    }
+  },
+  "expected": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "LOOP-PKG-006",
+        "severity": "ERROR",
+        "path": "/nodes/0/explanation",
+        "nonDismissible": true,
+        "class": "private-use"
+      }
+    ]
+  },
+  "notes": "Supplementary Private Use Area (U+F0001): LOOP-PKG-006 names Private Use Areas without limiting them to the BMP (Kotlin's documented gap).",
+  "findings": [
+    "designer-10"
+  ]
+}

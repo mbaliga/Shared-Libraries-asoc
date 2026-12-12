@@ -1,0 +1,194 @@
+[
+  {
+    "id": "condition/forge-gate-score-above",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "hardPassed && reviewsOk && (skipped || score >= threshold)",
+      "output": {
+        "hardPassed": true,
+        "reviewsOk": true,
+        "skipped": false,
+        "score": 8,
+        "threshold": 7
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/forge-gate-score-equal",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "hardPassed && reviewsOk && (skipped || score >= threshold)",
+      "output": {
+        "hardPassed": true,
+        "reviewsOk": true,
+        "skipped": false,
+        "score": 7,
+        "threshold": 7
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/forge-gate-score-below",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "hardPassed && reviewsOk && (skipped || score >= threshold)",
+      "output": {
+        "hardPassed": true,
+        "reviewsOk": true,
+        "skipped": false,
+        "score": 6,
+        "threshold": 7
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/forge-gate-skipped",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "hardPassed && reviewsOk && (skipped || score >= threshold)",
+      "output": {
+        "hardPassed": true,
+        "reviewsOk": true,
+        "skipped": true,
+        "score": 0,
+        "threshold": 7
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/forge-gate-hard-failed",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "hardPassed && reviewsOk && (skipped || score >= threshold)",
+      "output": {
+        "hardPassed": false,
+        "reviewsOk": true,
+        "skipped": true,
+        "score": 9,
+        "threshold": 7
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/forge-gate-reviews-failed",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "hardPassed && reviewsOk && (skipped || score >= threshold)",
+      "output": {
+        "hardPassed": true,
+        "reviewsOk": false,
+        "skipped": true,
+        "score": 9,
+        "threshold": 7
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/forge-gate-no-reviews",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "hardPassed && (skipped || score >= threshold)",
+      "output": {
+        "hardPassed": true,
+        "skipped": false,
+        "score": 9,
+        "threshold": 7
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/forge-decision-approved",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "decision == \"approved\"",
+      "output": {
+        "decision": "approved"
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/forge-decision-rejected",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "decision == \"approved\"",
+      "output": {
+        "decision": "rejected"
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/forge-passed-true",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "passed",
+      "output": {
+        "passed": true
+      }
+    },
+    "expected": {
+      "value": true
+    },
+    "status": "pass"
+  },
+  {
+    "id": "condition/forge-passed-false",
+    "kind": "condition",
+    "source": "Alloy forge/loops/*.loop.json gateway expressions (meaning must not change)",
+    "input": {
+      "expression": "passed",
+      "output": {
+        "passed": false
+      }
+    },
+    "expected": {
+      "value": false
+    },
+    "status": "pass"
+  }
+]

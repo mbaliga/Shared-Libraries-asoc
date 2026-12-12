@@ -1,0 +1,22 @@
+{
+  "id": "canonicalize/wp02-nfc-key-collision",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "é": 1,
+      "é": 2
+    }
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/é"
+    }
+  },
+  "notes": "Two keys that are equal after NFC normalization cannot be canonicalized (the profile cannot say which wins)."
+}

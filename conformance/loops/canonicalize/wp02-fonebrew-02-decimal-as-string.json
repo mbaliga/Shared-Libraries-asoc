@@ -1,0 +1,17 @@
+{
+  "id": "canonicalize/wp02-fonebrew-02-decimal-as-string",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\n  \"budgetWeight\": \"0.750\",\n  \"stepCount\": 12,\n  \"negativeAllowed\": \"-3.5\"\n}\n"
+  },
+  "expected": {
+    "canonical": "{\"budgetWeight\":\"0.750\",\"negativeAllowed\":\"-3.5\",\"stepCount\":12}",
+    "digest": "sha256:b65f357ecfff077de2e542331e37b7b077f33831712a24093d33c355666e825a"
+  },
+  "notes": "Fonebrew golden vector schemas/loops/fixtures/canonicalization/02-decimal-as-string (android-ide-core a7e64b1), copied verbatim. Decimal quantities are JSON strings matching ^-?[0-9]+\\.[0-9]+$, never bare JSON floats. stepCount stays a plain integer."
+}

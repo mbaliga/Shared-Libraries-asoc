@@ -1,0 +1,22 @@
+{
+  "id": "canonicalize/wp10-singleton-decomposition-keys",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "value": {
+      "\u212a": 1,
+      "a": 2,
+      "\u212b": 3
+    }
+  },
+  "expected": {
+    "canonical": "{\"K\":1,\"a\":2,\"\u00c5\":3}",
+    "digest": "sha256:3b8c9924a82c3ddcd744aaeaeec9a7765078b89cde5837ec3b25ab121f68ca7b"
+  },
+  "source": "WP-10 (loop-engine plan \u00a73): JVM hazards of fb-loop-canon-1; expected values from an independent Python reference (unicodedata NFC, UTF-16-BE key sort, hashlib), not from either engine.",
+  "notes": "U+212A KELVIN SIGN and U+212B ANGSTROM SIGN are singleton decompositions: NFC maps them to K and U+00C5. Keys sort after normalization: K (0x4B) < a < U+00C5."
+}

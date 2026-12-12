@@ -1,0 +1,19 @@
+{
+  "id": "canonicalize/wp02-unsafe-integer-rejected",
+  "kind": "canonicalize",
+  "status": {
+    "js": "pass",
+    "jvm": "pass",
+    "forge": "pass"
+  },
+  "input": {
+    "json": "{\"n\":9007199254740993}"
+  },
+  "expected": {
+    "error": {
+      "code": "LOOP-PKG-003",
+      "path": "/n"
+    }
+  },
+  "notes": "numberPolicy: integers must lie within ±(2^53-1)."
+}
