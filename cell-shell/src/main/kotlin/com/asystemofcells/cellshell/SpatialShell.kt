@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.systemGestures
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
@@ -56,6 +58,12 @@ private val EXCLUSION_SPAN = 200.dp
 
 /** Inset of the grip pill from the parked card's exposed edge, in dp — centred in the band. */
 private const val GRIP_INSET_DP = 34f
+
+/** Width of the strip on a live parked card's leading edge that still returns it home. */
+const val PARK_HANDLE_DP = 28f
+
+/** How far open the left room must be before a live parked card hands its touches to its content. */
+private const val LIVE_CARD_PROGRESS = 0.98f
 
 /** Alpha of the grip pill at full open; it fades in with the lift so it never blinks on. */
 private const val GRIP_ALPHA = 0.9f
@@ -161,6 +169,13 @@ internal fun parkVeil(lift: Float): Float {
  *   with [OpenPark.keepFraction] of the window still showing it, no scrim, no veil, no ring and no
  *   grip, and the room narrowed to the part of the window the card leaves. Null (the default) keeps
  *   the contract park for the left room too. The other three rooms are never affected.
+ * @param leftParkInteractive keeps the card [leftPark] parks LIVE once the left room has settled
+ *   open: its content scrolls, swipes and takes taps exactly as it does at home, instead of the
+ *   whole card being one "return" target. The way back is then the card's leading edge (a
+ *   [PARK_HANDLE_DP] strip that still taps or drags the card home), plus Back and whatever close
+ *   control the room itself offers. Only applies with [leftPark] set and only once the room is
+ *   fully open: while it is opening or being dragged the card still follows the finger, so a drag
+ *   in flight is never lost. False (the default) keeps the card a pure return affordance.
  * @param topReserve a strip below the status bar that the HOST owns, which the top-edge gesture
  *   must start beneath. Zero by default. The case it exists for: a host that reveals its own
  *   pull-down surface at the top of the pane — a status band, a notification layer — would
@@ -208,6 +223,7 @@ fun SpatialShell(
     bottom: (@Composable () -> Unit)? = null,
     parkStyle: ParkStyle = ParkStyle.SLIDE,
     leftPark: OpenPark? = null,
+    leftParkInteractive: Boolean = false,
     topReserve: Dp = 0.dp,
     bottomPeek: Dp? = null,
     bottomReserve: Dp = 0.dp,
@@ -456,7 +472,25 @@ fun SpatialShell(
             // home's content so the exposed band reads as the edge of a card rather than as a
             // strip of the previous screen. The grip pill then marks that band as the thing to
             // grab — which is also why it has to be on the edge that is actually on screen.
-            if (anyRoom) {
+            // An open-parked left room can leave the card live (see leftParkInteractive): once it
+            // has settled, only a thin strip on the card's leading edge is a return affordance.
+            val liveCard = leftParkInteractive && openLeft && hProgress >= LIVE_CARD_PROGRESS && abs(vProgress) < 0.01f
+            if (anyRoom && liveCard) {
+                Box(
+                    Modifier
+                        .align(Alignment.CenterStart)
+                        .fillMaxHeight()
+                        .width(PARK_HANDLE_DP.dp)
+                        .zIndex(10f)
+                        .returnDrag(
+                            controller = controller,
+                            hasLeft = left != null,
+                            hasRight = right != null,
+                            hasTop = top != null,
+                            hasBottom = bottom != null,
+                        ),
+                )
+            } else if (anyRoom) {
                 Box(
                     Modifier
                         .fillMaxSize()
