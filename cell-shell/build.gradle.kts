@@ -19,7 +19,8 @@ plugins {
 
 val cellShellGroup = "com.asystemofcells"
 val cellShellArtifact = "cell-shell"
-val cellShellVersion = "0.1.0"
+// 0.2.0: adds PinchLadderGestures (the shared two-finger pinch detector over :zoom-ladder).
+val cellShellVersion = "0.2.0"
 
 group = cellShellGroup
 version = cellShellVersion
@@ -70,6 +71,11 @@ dependencies {
     // holds an accelerometer listener and has to drop it when the host is backgrounded, which
     // means it needs a LifecycleOwner. Nothing else in the module touches lifecycle.
     implementation(libs.androidx.lifecycle.runtime.compose)
+    // The pinch ladder's pure maths (thresholds, ZoomCursor, PinchStepper). `api` because
+    // PinchLadderGestures' public helpers take those types, so a host that adopts the detector
+    // gets the ladder on its compile classpath without naming a second coordinate. Pure JVM, so
+    // it adds no Android or design-system weight.
+    api(project(":zoom-ladder"))
 
     testImplementation(libs.junit)
 }
