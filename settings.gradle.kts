@@ -104,3 +104,9 @@ include(":evidence-schema")
 // Platform-neutral cell-shell maths, extracted so non-Android hosts can reuse it. Pure JVM, no
 // android.* imports; :cell-shell does not depend on it yet (see cell-shell-core/MIGRATION.md).
 include(":cell-shell-core")
+
+// The one pinch-zoom model (owner, 2026-12-20): bespoke view <-> grid <-> list, detail at the
+// zoomed-in end, shared by Fylz and Fotoz instead of each keeping a copy. Pure JVM like
+// :cell-shell-core; its Compose two-finger detector lives in :cell-shell, and a dependency-free
+// twin in web/zoom-ladder/. See MIGRATION-zoom-ladder.md.
+include(":zoom-ladder")
