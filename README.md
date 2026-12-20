@@ -11,7 +11,7 @@ Cross-app libraries for the constellation. Each module is an independent Maven c
 | `:search-core` | `com.asystemofcells:search-core` | pure JVM | On-device search: query language, facet evaluation, ranking. No Android, no storage engine, no coroutines. |
 | `:search-testkit` | `com.asystemofcells:search-testkit` | pure JVM | Conformance fixtures and golden-corpus helpers for anything implementing the search contracts. |
 | `:crash-recovery` | `com.asystemofcells:crash-recovery` | Android library | Capture an uncaught crash to a file; show a recovery screen on the next launch instead of bricking. Zero Hyle dependency. |
-| `:cell-shell` | `com.asystemofcells:cell-shell` | Android library (Compose) | The constellation's shared navigation and motion shell — spatial layout (nav-bar-aware edge zones, optional two-stage bottom room), edge timeline scrubber, shake-to-refresh. |
+| `:cell-shell` | `com.asystemofcells:cell-shell` | Android library (Compose) | The constellation's shared navigation and motion shell — spatial layout (nav-bar-aware edge zones, optional two-stage bottom room), edge timeline scrubber, shake-to-refresh, and the two-finger pinch detector over `:zoom-ladder` (`Modifier.pinchLadderGestures`, 0.2.0). |
 | `:feedback` | `com.asystemofcells:feedback` | Android library | Opt-in feedback for experimental features: a fully user-readable draft, delivered only by a share/mail chooser the user launches. No telemetry, no network, ever. |
 | `:evidence-schema` | `com.asystemofcells:evidence-schema` | pure JVM/resources | Versioned portable JSON schemas for evidence/event exchange across Baseline, Crocodyl, and Ebbflow. |
 | `:diagnostics-core` | `com.asystemofcells:diagnostics-core` | pure JVM | On-device evidence: percentiles, verdicts, invariants, redaction, and Markdown report rendering — the source-agnostic engine every app-type profile shares. |
@@ -22,6 +22,7 @@ Cross-app libraries for the constellation. Each module is an independent Maven c
 | `:modelbench` | `com.asystemofcells:modelbench` | pure JVM | Local-model benchmarking domain: TTFT, prompt/decode tok/s, RSS delta, thermal hooks, `modelbench-report.v1` schema. No native code (engine adapters live with the engines). |
 | `:modelbench-ui` | `com.asystemofcells:modelbench-ui` | Android library | Two host-agnostic Compose screens (run list, run detail) over `:modelbench` reports. No material3, no navigation, no mode-reading — the embedding host owns all chrome. No consumer is wired yet. |
 | `:cell-shell-core` | `com.asystemofcells:cell-shell-core` | pure JVM | The platform-neutral maths and state behind `:cell-shell`, for hosts that are not Android. `:cell-shell` does not use it yet. |
+| `:zoom-ladder` | `com.asystemofcells:zoom-ladder` | pure JVM | The one pinch-zoom model: host-defined rungs from detail through a bespoke view and grids to a list, clamped stepping, ln-scale pinch accumulation (0.22 threshold, residual carry, closed ends). Replaces Fylz's and Fotoz's own copies; see [MIGRATION-zoom-ladder.md](MIGRATION-zoom-ladder.md). |
 | `kmp-conventions/` | n/a | data + harness | The two ruled Kotlin/Compose pin catalogs and a standalone harness. Nothing applies them yet; see its README. |
 | `packaging/` | n/a | templates | Per-OS packaging templates (Linux, Windows, macOS, iOS/iPadOS, Ubuntu Touch) with a lint script (`python3 -I packaging/lint.py`). Templates only: none is known to build an installer. |
 
@@ -44,6 +45,9 @@ machine, budgets, an append-only ledger and deterministic replay. [`web/loop-stu
 minimal browser editor that runs on it. [`MIGRATION-loop-engine.md`](MIGRATION-loop-engine.md) describes how the Kotlin
 original would later move into a pure-JVM `:loop-engine` module here.
 
+[`web/zoom-ladder/`](web/zoom-ladder/README.md) is the dependency-free twin of `:zoom-ladder` and of `:cell-shell`'s pinch
+detector, so a web surface zooms bespoke ↔ grid ↔ list exactly as the Android apps do.
+
 `local-session-core` is the reserved home for Bocal's local multiplayer/session transport. It is
 not scaffolded here: the concurrent Bocal session remains authoritative, and its implementation
 should land once rather than be duplicated by a placeholder.
@@ -54,6 +58,7 @@ should land once rather than be duplicated by a placeholder.
 | viz-kit | [`web/viz-kit/`](web/viz-kit/README.md) | `ASOC.viz`: thirty-five charts in one ink. |
 | loop-engine | [`web/loop-engine/`](web/loop-engine/README.md) | ES modules, no dependencies: loop definition validation, runner, run state machine, ledger, replay, and the **designer core** (step kinds, drafts, edits with undo, library, one loop file format, compatibility against an app profile; [DESIGNER.md](web/loop-engine/DESIGNER.md)). `npm test` (143 tests). |
 | loop-studio | [`web/loop-studio/`](web/loop-studio/README.md) | ES module + demo: graph editor, inspector, validation and a mock-run panel over loop-engine. |
+| zoom-ladder | [`web/zoom-ladder/`](web/zoom-ladder/README.md) | ES modules, no dependencies: the `:zoom-ladder` twin (ladder, cursor, accumulator) plus `attachPinchLadder(el, { onStep })`, a pointer-events pinch detector with ctrl+wheel as the desktop pinch. `npm test` (30 tests). |
 
 One shared unit here is **not** a Gradle module and has no coordinate:
 
@@ -140,6 +145,7 @@ debugImplementation("com.asystemofcells:diagnostics-overlay:0.2.0")
 releaseImplementation("com.asystemofcells:diagnostics-noop:0.2.0")
 apply(from = "$rootDir/gradle/release-safety.gradle.kts")
 implementation("com.asystemofcells:interaction-mode:0.1.0")
+implementation("com.asystemofcells:cell-shell:0.2.0")   // brings com.asystemofcells:zoom-ladder via api
 ```
 
 Gradle substitutes any `com.asystemofcells:<name>` dependency with the matching project in the included

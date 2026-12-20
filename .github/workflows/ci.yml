@@ -82,6 +82,15 @@ jobs:
       - name: Modelbench tests (:modelbench:test)
         run: ./gradlew --no-daemon :modelbench:test
 
+      # The shared pinch-zoom ladder (Fylz + Fotoz): threshold, residual carry, closed ends,
+      # direction. Pure JVM; the same "drift changes how every app feels" reasoning as cell-shell.
+      - name: Zoom-ladder tests (:zoom-ladder:test)
+        run: ./gradlew --no-daemon :zoom-ladder:test
+
+      # Its dependency-free web twin. Node ships with ubuntu-latest; nothing is installed.
+      - name: Web zoom-ladder tests (node --test)
+        run: node --test web/zoom-ladder/test/*.test.js
+
       # Guards the composite-build contract every consumer relies on: the release variant
       # must actually assemble, not just compile under test.
       - name: Assemble crash-recovery release (:crash-recovery:assembleRelease)
