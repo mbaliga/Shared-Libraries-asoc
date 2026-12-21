@@ -6,6 +6,7 @@ Pure JVM and resources: no Android, no network, no telemetry.
 | Schema | File | What it is |
 |---|---|---|
 | Evidence record, provenance | `evidence/v1/evidence-record.schema.json`, `provenance.schema.json` | Baseline / Crocodyl / Ebbflow evidence and event exchange. |
+| **`baseline/1`** | `evidence/v1/baseline.schema.json` | The Baseline file: what "normal" is for one person, per signal they chose, over a dated window. Written by Ebbflow's open engine; any app may read it. Format reference: mbaliga/Ebbflow `docs/BASELINE_FORMAT.md`. |
 | **`platform-evidence/1`** | `evidence/v1/platform-evidence.schema.json` | One row of a per-platform device checklist, or one piece of build/test evidence about a platform claim (porting program foundation item F11). |
 
 ## platform-evidence/1
@@ -24,10 +25,19 @@ rejected) or `NOT-APPLICABLE (<reason>)` with a `note`. `item` is a checklist ro
 That reading of `pass`/`fail` is this schema's rule, derived from directive I-4 (environment honesty); section 2 does not define a
 "verified" label and none is invented here. Additional properties are rejected, so a record cannot grow a telemetry endpoint.
 
+## baseline/1
+
+A Baseline file is computed, never typed (`auth` must be `machine`), dated by its `window`, and kept: a newer
+file names the one it replaces in `supersedes`. Extra fields are allowed at the top level and per signal, so an
+engine (Baseline Advanced, for one) can add `x_` fields that every other reader ignores. Per signal, `hourly`,
+when present, has exactly 24 values from local midnight. `BaselineValidator.validate(json)` checks a file;
+`src/test/resources/fixtures/baseline/valid.json` is the reference example.
+
 ## Validator
 
-`com.asystemofcells.evidence.PlatformEvidenceValidator.validate(json): List<String>` returns violations (empty means valid). It implements
-only the JSON Schema keywords this schema uses and throws on an unsupported keyword in the schema, rather than ignoring it.
+`com.asystemofcells.evidence.PlatformEvidenceValidator.validate(json): List<String>` and `BaselineValidator.validate(json)` return
+violations (empty means valid). Both run on `SchemaValidator`, which implements only the JSON Schema keywords these schemas use
+(now also `maxItems` and `maximum`) and throws on an unsupported keyword in a schema, rather than ignoring it.
 It checks data shape only; it cannot tell whether any claim is true.
 
 ```bash

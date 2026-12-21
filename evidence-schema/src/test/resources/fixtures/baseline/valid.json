@@ -1,0 +1,28 @@
+{
+  "schema": "baseline/1",
+  "id": "2026-12-20-baseline-3fa91c",
+  "at": "2026-12-21T07:00:00+05:30",
+  "subject": "me",
+  "src": "ebbflow",
+  "auth": "machine",
+  "class": "private",
+  "ver": { "app": "0.2.0-beta", "algo": "baseline-community/1" },
+  "window": { "from": "2026-11-23", "until": "2026-12-20", "days": 28 },
+  "min_days": 14,
+  "supersedes": "2026-12-13-baseline-81c0d2",
+  "x_advanced": { "note": "an engine may add fields; readers ignore them" },
+  "signals": [
+    {
+      "key": "steps", "label": "Steps", "unit": "count", "category": "activity", "rollup": "sum",
+      "status": "ok", "n": 27, "coverage": 0.9643, "center": 8120.0, "low": 5410.0, "high": 10950.0,
+      "spread": 1630.5, "weekday": { "mon": 8800.0, "sat": 11200.0, "sun": 5300.0 },
+      "hourly": [0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.04, 0.09, 0.12, 0.11, 0.07, 0.05,
+                 0.06, 0.06, 0.05, 0.05, 0.06, 0.08, 0.07, 0.04, 0.02, 0.01, 0.01, null]
+    },
+    {
+      "key": "app.minutes:com.example.reader", "label": "Reader", "unit": "min", "category": "device",
+      "rollup": "sum", "status": "too_few_days", "n": 9, "coverage": 0.3214, "center": 42.0,
+      "low": 12.0, "high": 80.0, "spread": 22.2
+    }
+  ]
+}
