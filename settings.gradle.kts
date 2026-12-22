@@ -50,6 +50,11 @@ include(":cell-shell")
 // carry the entire Hyle submodule to get a utility that has zero Hyle dependency by design.
 include(":crash-recovery")
 
+// The rhythm feed (rhythm-feed/1): an app shares its own activity with Ebbflow on the phone, as rows
+// of the personal-data-repo envelope, behind a permission the person grants per reading app. Plain
+// Java, no Hyle, no network. See docs/RHYTHM_FEED.md.
+include(":rhythm-feed")
+
 // On-device evidence collection across all seven app types in the constellation (ui / ime /
 // wallpaper / audio / vision-pipeline / stream / service) — timing, memory, thermal, start-up,
 // environment facts, and structural invariants, exported to one shareable Markdown report. Same
