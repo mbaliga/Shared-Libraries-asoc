@@ -54,6 +54,8 @@ jobs:
 
       - name: Crash-recovery tests (:crash-recovery:test)
         run: ./gradlew --no-daemon :crash-recovery:test
+      - name: Rhythm feed tests (:rhythm-feed:test)
+        run: ./gradlew --no-daemon :rhythm-feed:testDebugUnitTest
       # The Regular/asoc mode module's policy + store tests (2026-09-15 gap fix: the module
       # landed with tests that were never wired into this step list).
       - name: Interaction-mode tests (:interaction-mode:test)
@@ -86,6 +88,8 @@ jobs:
       # must actually assemble, not just compile under test.
       - name: Assemble crash-recovery release (:crash-recovery:assembleRelease)
         run: ./gradlew --no-daemon :crash-recovery:assembleRelease
+      - name: Assemble rhythm-feed release (:rhythm-feed:assembleRelease)
+        run: ./gradlew --no-daemon :rhythm-feed:assembleRelease
 
       - name: Assemble cell-shell release (:cell-shell:assembleRelease)
         run: ./gradlew --no-daemon :cell-shell:assembleRelease
