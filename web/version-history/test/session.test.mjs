@@ -31,6 +31,12 @@ test('a clone shares the past, takes almost no room and goes its own way; removi
   const store = memoryStore(), h = open(store), { s } = h; await s.open(); for (let i = 0; i < 30; i++) { h.put({ id: 'n' + i, at: i }); await s.save(); } const one = s.rec.id, before = await store.size(); await s.clone('Sketch for the other site'); assert.ok(await store.size() < before * 1.1); assert.equal(h.doc.title, 'Sketch for the other site'); assert.equal((await s.versions()).length, 32);
   h.put({ id: 'n1', at: 99 }); await s.visit(one); assert.equal(h.doc.notes.find((n) => n.id === 'n1').at, 1); assert.equal((await s.designs()).length, 2); const other = (await s.designs()).find((d) => !d.here).id; await assert.rejects(s.discard(one)); const n = await store.size(); await s.discard(other); assert.ok(await store.size() < n); assert.equal((await s.versions()).length, 31); assert.equal((await s.design(s.tip)).notes.length, 30);
 });
+test('work from before there was a history stays when something else is opened, and only an untouched sample leaves no trace', async () => {
+  const old = { title: 'Work of a year', scale: 1, notes: [{ id: 'n1', at: 1 }] }, sample = { title: 'Sample', scale: 1, notes: [] }, titles = async (s) => (await s.designs()).map((d) => d.title).sort(); for (const id of [undefined, 'an id whose history is gone']) {
+    const h = open(memoryStore(), old), { s } = h, one = await s.open(id), begin = (d) => { const before = h.doc; h.doc = d; return s.begin(before); }; await begin(sample); assert.deepEqual(await titles(s), ['Sample', 'Work of a year']); await begin({ ...sample, title: 'Another' }); assert.deepEqual(await titles(s), ['Another', 'Work of a year']); await s.visit(one); assert.deepEqual(h.doc, old);
+  }
+  const h = open(memoryStore(), sample), { s } = h; await s.open(null, false); h.doc = old; await s.begin(sample); assert.deepEqual(await titles(s), ['Work of a year']);
+});
 test('two windows on one design never write over each other', async () => {
   const store = memoryStore(), a = open(store), id = await a.s.open(); a.put({ id: 'n1', at: 1 }); await a.s.save('A'); const b = open(store, structuredClone(a.doc)); await b.s.open(id); a.put({ id: 'n2', at: 2 }); await a.s.save('From A'); b.put({ id: 'n3', at: 3 }); await b.s.save('From B');
   const refs = (await store.repo(id)).refs; assert.equal(Object.keys(refs).length, 2); assert.equal(b.said.length, 1); assert.deepEqual(await names(a.s), ['From A', 'A', 'Start']); assert.deepEqual(await names(b.s), ['From B', 'A', 'Start']);

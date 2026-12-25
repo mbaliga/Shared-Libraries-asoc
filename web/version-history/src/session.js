@@ -26,12 +26,13 @@ export class Session {
   get steps() { return this.rec?.steps || []; }
 
   // ── opening
-  /** Picks up the design the app has just brought back, or starts a history for it. */
-  open(id) { return this.turn(async () => { this.rec = id ? await this.store.repo(id) : null; if (this.rec?.app !== this.app.id) this.rec = null; if (!this.rec) await this.fresh(); this.last = Date.now(); this.host.changed(); return this.rec.id; }); }
+  /** Picks up the design the app has just brought back, or starts a history for it. brought: false when the app opened something of its own, such as
+   *  a sample. Work from before there was a history is one version with no past, and this is its only other copy, so it is never taken for untouched. */
+  open(id, brought = true) { return this.turn(async () => { this.rec = id ? await this.store.repo(id) : null; if (this.rec?.app !== this.app.id) this.rec = null; if (!this.rec) await this.fresh(brought); this.last = Date.now(); this.host.changed(); return this.rec.id; }); }
   /** The app has opened something else (a new design, a file, a sample): it gets a history of its own. Steps not yet in a version of the old one go in first. */
-  begin(before) { return this.turn(async () => { const old = this.rec; if (old && before) await this.write({ design: before }); const idle = old && !old.remote && Object.keys(old.refs).length === 1 && !(await this.g.commit(this.tip)).parents.length; await this.fresh(); if (idle) await this.store.forget(old.id); // a design nothing was done to leaves no trace
+  begin(before) { return this.turn(async () => { const old = this.rec; if (old && before) await this.write({ design: before }); const idle = old && !old.brought && !old.remote && Object.keys(old.refs).length === 1 && !(await this.g.commit(this.tip)).parents.length; await this.fresh(); if (idle) await this.store.forget(old.id); // a design nothing was done to leaves no trace
     this.host.changed(); return this.rec.id; }); }
-  async fresh() { this.looking = null; const t = Date.now(); this.rec = { id: uid(), app: this.app.id, title: this.app.titleOf(this.host.get()), made: t, used: t, head: HEAD + 'main', refs: {}, steps: [], remote: null, seen: {} }; await this.write({ subject: 'Start', kind: 'start', force: true }); }
+  async fresh(brought = false) { this.looking = null; const t = Date.now(); this.rec = { id: uid(), app: this.app.id, title: this.app.titleOf(this.host.get()), made: t, used: t, head: HEAD + 'main', refs: {}, steps: [], remote: null, seen: {}, ...(brought ? { brought } : {}) }; await this.write({ subject: 'Start', kind: 'start', force: true }); }
 
   // ── steps, as the app makes them
   /** One change was made. text: what it did, in the app's words. by: 'you' or 'ai'. over: it goes on from the last one, as a slider does, and takes its place. */

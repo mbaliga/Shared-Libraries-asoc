@@ -145,6 +145,6 @@ export async function createHistory(o) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden && !document.querySelector('dialog[open]')) { e.stopPropagation(); if (st.page === 'main') toggle(false); else box.querySelector('.ah-h .ai')?.click(); } }, true); setInterval(() => session.tick()?.catch((e) => o.say(e.message, true)), 5000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) session.turn(() => session.keep()); });
   const quiet = (p) => p.catch((e) => { console.warn(e); o.say(e.message, true); });
-  return { session, toggle, step: (t, by, over) => session.step(t, by, over), back: () => session.back(), again: () => session.again(), begin: (before) => quiet(session.begin(before)), open: (same = true) => quiet(session.open(same ? mem.get(o.app.id, null) : null)), before: () => quiet(session.before()), asked: (t) => quiet(session.asked(t)), get looking() { return !!session.looking || !!st.trial; }, get keeps() { return !!session.rec && store.kind === 'browser'; } };
+  return { session, toggle, step: (t, by, over) => session.step(t, by, over), back: () => session.back(), again: () => session.again(), begin: (before) => quiet(session.begin(before)), open: (same = true) => quiet(session.open(same ? mem.get(o.app.id, null) : null, same)), before: () => quiet(session.before()), asked: (t) => quiet(session.asked(t)), get looking() { return !!session.looking || !!st.trial; }, get keeps() { return !!session.rec && store.kind === 'browser'; } };
 }
 export { slug };
