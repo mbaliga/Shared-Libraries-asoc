@@ -83,6 +83,10 @@ include(":interaction-mode")
 // renders its own prompt.
 include(":feedback")
 
+// Keeps AI keys and other small secrets, sealed under an Android Keystore key. Nothing but the
+// Android SDK, so Clackpad can take it as a subproject like :crash-recovery.
+include(":key-safe")
+
 // Portable JSON schemas shared by Baseline, Crocodyl and Ebbflow. Pure JVM/resources;
 // implementations remain in their owning products.
 include(":evidence-schema")
