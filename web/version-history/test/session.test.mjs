@@ -22,6 +22,11 @@ test('branches go their own way, come together, and a thing added on both under 
   const p = await s.weigh('refs/heads/courtyard-scheme'); assert.deepEqual(p.clashes, []); await s.bring(p); assert.deepEqual(h.doc.notes, [{ at: 4, id: 'n1', text: 'y' }, { at: 8, id: 'n2' }, { at: 7, id: 'n3' }]); assert.equal((await s.versions())[0].parents.length, 2); assert.deepEqual((await s.weigh('refs/heads/courtyard-scheme')).nothing, true);
   await s.go('refs/heads/courtyard-scheme'); const f = await s.weigh('refs/heads/main'); assert.ok(f.follow); await s.bring(f); assert.equal(s.tip, s.rec.refs['refs/heads/main']); assert.equal(await s.safe('refs/heads/main'), true);
 });
+test('what was undone past the last version stays undone when a branch comes in, and is kept by itself', async () => {
+  const h = open(), { s } = h; await s.open(); h.put({ id: 'n1', at: 1 }); await s.save('Base'); await s.start('b'); h.put({ id: 'n5', at: 5 }); await s.go('refs/heads/main'); const was = h.doc; h.put({ id: 'n2', at: 2 }); await s.save('With n2'); assert.equal(await s.settled(), true); h.doc = was; s.back(); assert.equal(s.steps.length, 0); assert.equal(await s.settled(), false);
+  const p = await s.weigh('refs/heads/b'); assert.deepEqual(p.design.notes.map((n) => n.id), ['n1', 'n5']); assert.equal((await s.versions())[0].name, 'Steps taken back'); h.doc = { ...h.doc, notes: [] }; await assert.rejects(s.bring(p), /changed meanwhile/); await s.bring(await s.weigh('refs/heads/b')); assert.deepEqual(h.doc.notes.map((n) => n.id), ['n5']);
+  const last = h.doc; h.put({ id: 'n7', at: 7 }); await s.save(); h.doc = last; s.back(); s.last -= 11 * 60e3; s.touched -= 60e3; assert.ok(await s.tick()); assert.equal((await s.design(s.tip)).notes.length, 1);
+});
 test('one thing changed two ways is asked about, either answer holds, and a result that cannot stand is refused', async () => {
   const h = open(), { s } = h; await s.open(); h.put({ id: 'n1', at: 1 }); h.put({ id: 'n2', at: 1 }); await s.save('Base'); await s.start('b'); h.put({ id: 'n1', at: 2 }); h.drop('n2'); await s.go('refs/heads/main'); h.put({ id: 'n1', at: 3 }); h.put({ id: 'n2', at: 9 });
   let p = await s.weigh('refs/heads/b'); assert.deepEqual(p.clashes.map((c) => c.key), ['notes/n1/at', 'notes/n2']); assert.deepEqual(p.design.notes.map((n) => n.at), [3, 9]); p = await s.weigh('refs/heads/b', { 'notes/n1/at': 'theirs', 'notes/n2': 'theirs' }); assert.deepEqual(p.design.notes, [{ at: 2, id: 'n1' }]);
@@ -41,6 +46,14 @@ test('two windows on one design never write over each other', async () => {
   const store = memoryStore(), a = open(store), id = await a.s.open(); a.put({ id: 'n1', at: 1 }); await a.s.save('A'); const b = open(store, structuredClone(a.doc)); await b.s.open(id); a.put({ id: 'n2', at: 2 }); await a.s.save('From A'); b.put({ id: 'n3', at: 3 }); await b.s.save('From B');
   const refs = (await store.repo(id)).refs; assert.equal(Object.keys(refs).length, 2); assert.equal(b.said.length, 1); assert.deepEqual(await names(a.s), ['From A', 'A', 'Start']); assert.deepEqual(await names(b.s), ['From B', 'A', 'Start']);
 });
+test('a window left open does not undo what the other one keeps: versions, branches, names, or the whole design', async () => {
+  const store = memoryStore(), a = open(store), id = await a.s.open(); a.put({ id: 'n1', at: 1 }); await a.s.save('A'); const b = open(store, structuredClone(a.doc)); await b.s.open(id); const rec = () => store.repo(id);
+  a.put({ id: 'n2', at: 2 }); const tip = await a.s.save('From A'); b.s.step('Moved n1'); await b.s.keep(); assert.equal((await rec()).refs['refs/heads/main'], tip); assert.equal(b.said.length, 0); // no branch for a window that only sits there
+  await a.s.start('Side'); a.put({ id: 'n4', at: 4 }); const side = await a.s.save('On the side'); await b.s.start('Mine'); const refs = (await rec()).refs; assert.equal(refs['refs/heads/side'], side); assert.equal(refs['refs/heads/main'], tip); assert.ok(refs['refs/heads/mine']);
+  await a.s.name(tip, 'Sent'); assert.ok((await rec()).refs['refs/heads/mine']); await b.s.save(); assert.ok((await rec()).refs['refs/tags/sent']); assert.deepEqual(await names(a.s), ['On the side', 'From A', 'A', 'Start']);
+  await a.s.begin(a.doc); await a.s.discard(id); b.put({ id: 'n5', at: 5 }); await b.s.save('Still here'); assert.ok((await store.repo(id))); assert.equal((await b.s.design(b.s.tip)).notes.find((n) => n.id === 'n5').at, 5);
+});
+test('a design set aside for another is never taken for an untouched one', async () => { const h = open(), { s } = h; await s.open(null, false); const before = h.doc; await s.park(); h.doc = { title: 'Another', scale: 1, notes: [] }; await s.begin(before); assert.deepEqual((await s.designs()).map((d) => d.title).sort(), ['Another', 'Sketch']); });
 test('a version is kept by itself after a quiet while or many steps, and steps outlive a reload', async () => {
   const store = memoryStore(), h = open(store), id = await h.s.open(); h.put({ id: 'n1', at: 1 }); assert.equal(h.s.tick(), undefined); h.s.last -= 11 * 60e3; assert.equal(h.s.tick(), undefined); h.s.touched -= 60e3; await h.s.tick(); assert.equal((await h.s.versions())[0].kind, 'auto'); for (let i = 0; i < 80; i++) h.put({ id: 'n2', at: i }); assert.ok(await h.s.tick()); assert.match((await h.s.versions())[0].name, /and 79 more/);
   h.put({ id: 'n9', at: 9 }); await h.s.turn(() => h.s.keep()); const again = open(store, h.doc); await again.s.open(id); assert.equal(again.s.steps.length, 1); await again.s.save('After'); assert.equal((await again.s.versions())[0].steps[0].text, 'Put n9');
@@ -73,3 +86,27 @@ test('a history of another app, or of a newer one, is turned away by name, with 
 });
 test('an app hands in its own words', async () => { const s = new Session({ app: { ...toy, words: { one: 'image', many: 'images', a: 'an image' } }, store: memoryStore(), host: { get: () => ({ title: 'x', scale: 1, notes: [] }), set() {}, show() {}, changed() {} } }); await s.open(); await assert.rejects(s.visit('nothing'), /That image is no longer here/); assert.equal(open().s.words.a, 'a design'); });
 test('the package stands alone: nothing outside it is imported', () => { const src = new URL('../src/', import.meta.url); for (const f of fs.readdirSync(src)) { const t = fs.readFileSync(new URL(f, src), 'utf8'); for (const [, from] of t.matchAll(/from '([^']+)'/g)) assert.match(from, /^\.\/[\w-]+\.js$/, f); } });
+test('an app puts one question about several things, and one about a thing of which there can be only one', async () => {
+  const { merge } = await import('../src/doc.js'), S = (o) => ({ notes: new Map(Object.entries(o).map(([k, v]) => [k, { id: k, ...v }])) }), base = S({ a: { at: 1 }, b: { at: 1 } }), ours = S({ a: { at: 2 }, b: { at: 2 }, n1: { top: true, text: 'red' } }), theirs = S({ a: { at: 3 }, b: { at: 3 }, n1: { text: 'x' }, n2: { top: true, text: 'blue' } });
+  const rename = (T, set, id, to = 'n9') => { const x = T.notes.get(id); T.notes.delete(id); T.notes.set(to, { ...x, id: to }); return to; }, app = { sets: { notes: { fields: { at: ({ ask }) => ask({ key: 'moved' }) } } }, rename, twin(T, set, id, o, b, renamed) { if (!T.notes.get(id).top) return null; if (T.notes.has('n1')) renamed.push([set, 'n1', rename(T, set, 'n1')]); return rename(T, set, id, 'n1'); } };
+  const r = merge(base, ours, theirs, app, { moved: 'theirs' }); assert.deepEqual(r.clashes.map((c) => [c.key, c.id, c.also, c.twin]), [['moved', 'a', ['b'], undefined], ['notes/n1', 'n1', undefined, true]]); assert.deepEqual([...r.model.notes.values()].map((x) => [x.id, x.at ?? x.text]), [['a', 3], ['b', 3], ['n1', 'red'], ['n9', 'x']]); assert.deepEqual(r.renamed, [['notes', 'n1', 'n9'], ['notes', 'n2', 'n1']]);
+  assert.equal(merge(base, ours, theirs, app, { 'notes/n1': 'theirs' }).model.notes.get('n1').text, 'blue'); assert.deepEqual([...theirs.notes.keys()], ['a', 'b', 'n1', 'n2'], 'and changes none of its inputs');
+});
+/** One design open in two windows, a and b, with a version in it. */
+async function two() { const store = memoryStore(), a = open(store), id = await a.s.open(); a.put({ id: 'n1', at: 1 }); await a.s.save('A'); const b = open(store, structuredClone(a.doc)); await b.s.open(id); return { store, a, b, id, rec: () => store.repo(id), hide: (w) => w.s.turn(() => w.s.keep()) }; }
+test('a window left open does not undo the connection to Git, the open branch or the steps of the other one', async () => {
+  const { a, b, id, rec, hide } = await two(), git = { kind: 'github', label: 'me/repo' }; await a.s.connect(git); await hide(b); assert.deepEqual((await rec()).remote, git); b.put({ id: 'n2', at: 2 }); await b.s.save('B'); assert.deepEqual((await rec()).remote, git); assert.deepEqual(b.s.rec.remote, git);
+  await a.s.open(id); await a.s.disconnect(); await hide(b); assert.equal((await rec()).remote, null); await b.s.name(b.s.tip, 'Sent'); assert.equal((await rec()).remote, null);
+  await a.s.open(id); await a.s.start('Side'); await b.s.open(id); await a.s.go('refs/heads/main'); a.s.step('Moved n1'); await hide(a); await hide(b); assert.equal((await rec()).head, 'refs/heads/main'); assert.equal((await rec()).steps.length, 1);
+});
+test('what a sync saw in one window is still there after the other one keeps something', async () => {
+  const { a, b, rec } = await two(); await a.s.connect({ kind: 'github', label: 'me/repo' }); await b.s.open(a.s.rec.id); const there = { 'refs/heads/main': a.s.tip }; await a.s.sync({ list: async () => ({ refs: there }) }); b.put({ id: 'n2', at: 2 }); await b.s.save('B'); assert.deepEqual((await rec()).seen, there); assert.equal(b.s.there, there['refs/heads/main']);
+});
+test('opening something else in a window where nothing was done leaves the design the other window works on', async () => {
+  const store = memoryStore(), a = open(store), id = await a.s.open(null, false), b = open(store, structuredClone(a.doc)); await b.s.open(id); b.put({ id: 'n1', at: 1 }); const tip = await b.s.save('An hour of work');
+  const before = a.doc; a.doc = { title: 'Another', scale: 1, notes: [] }; await a.s.begin(before); assert.equal((await store.repo(id)).refs['refs/heads/main'], tip);
+  const c = open(store), idle = await c.s.open(null, false); const was = c.doc; c.doc = { title: 'Third', scale: 1, notes: [] }; await c.s.begin(was); assert.equal(await store.repo(idle), null); // and one nobody touched still leaves no trace
+});
+test('one name given in two windows to two versions stays on both', async () => {
+  const { a, b, rec } = await two(), all = await a.s.versions(); await a.s.name(all[0].sha, 'Sent'); await b.s.name(all[1].sha, 'Sent'); assert.equal(Object.keys((await rec()).refs).filter((r) => r.startsWith('refs/tags/')).length, 2); assert.deepEqual((await b.s.versions()).map((v) => v.names), [['Sent'], ['Sent']]);
+});

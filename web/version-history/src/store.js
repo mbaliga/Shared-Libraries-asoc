@@ -2,8 +2,11 @@
 // not yet in a version). Objects are shared by every design in the browser, so a clone takes no room. Two stores with the same methods:
 // the browser's database, and memory for tests and private windows.
 //   get(sha) bytes or null / has(shas) a Set of those present / write({ objects: [[sha, bytes]], repo, expect }) all or nothing: `expect` is
-//   { ref: sha } as the caller last saw them, and false comes back when another tab moved one / repos() / repo(id) / forget(id) / tidy(keep)
-const moved = (was, expect) => !!expect && Object.entries(expect).some(([r, s]) => (was?.refs?.[r] ?? null) !== (s ?? null));
+//   held(record) as the caller last saw it, and false comes back when another tab moved, added or removed a branch, a name or the connection since / repos() / repo(id) / forget(id) / tidy(keep)
+import { lines } from './doc.js';
+/** What more than one window may have changed in a record: its branches and names, and the connection to Git. */
+export const held = (r) => lines({ refs: r.refs || {}, remote: r.remote || {}, seen: r.seen || {} });
+const moved = (was, expect) => expect !== undefined && (!was || held(was) !== expect);
 
 export function memoryStore() {
   const o = new Map(), r = new Map();
