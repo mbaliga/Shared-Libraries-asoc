@@ -42,6 +42,10 @@ test('work from before there was a history stays when something else is opened, 
   }
   const h = open(memoryStore(), sample), { s } = h; await s.open(null, false); h.doc = old; await s.begin(sample); assert.deepEqual(await titles(s), ['Work of a year']);
 });
+test('a change made the moment a design is opened, before its history is ready, is a change to it and not where it started', async () => {
+  const h = open(), { s } = h; await s.open(null, false); const before = h.doc; h.doc = { title: 'Site A', scale: 1, notes: [] }; const ready = s.begin(before); h.put({ id: 'n1', at: 1 }); await ready; assert.equal((await s.design(s.tip)).notes.length, 0);
+  const a = h.doc; h.doc = { title: 'Site B', scale: 1, notes: [] }; await s.begin(a); assert.deepEqual((await s.designs()).map((d) => d.title).sort(), ['Site A', 'Site B']);
+});
 test('two windows on one design never write over each other', async () => {
   const store = memoryStore(), a = open(store), id = await a.s.open(); a.put({ id: 'n1', at: 1 }); await a.s.save('A'); const b = open(store, structuredClone(a.doc)); await b.s.open(id); a.put({ id: 'n2', at: 2 }); await a.s.save('From A'); b.put({ id: 'n3', at: 3 }); await b.s.save('From B');
   const refs = (await store.repo(id)).refs; assert.equal(Object.keys(refs).length, 2); assert.equal(b.said.length, 1); assert.deepEqual(await names(a.s), ['From A', 'A', 'Start']); assert.deepEqual(await names(b.s), ['From B', 'A', 'Start']);
