@@ -64,6 +64,10 @@ jobs:
       - name: Feedback tests (:feedback:test)
         run: ./gradlew --no-daemon :feedback:test
 
+      # Sealing and storage run against an ordinary AES key; only a phone has the real Keystore.
+      - name: Key safe tests and release build (:key-safe)
+        run: ./gradlew --no-daemon :key-safe:testReleaseUnitTest :key-safe:assembleRelease
+
       # The navigation shell. Its unit tests are the pure motion/mapping maths — the settle
       # curve, the rail's focus falloff, the scrubber's index mapping — which is exactly the
       # part that quietly changes how every app in the constellation feels if it drifts.
