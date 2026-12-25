@@ -1,0 +1,330 @@
+[
+ {
+  "case": "Pond, as the theme maker saves it",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "name": "Pond",
+  "hardToRead": false,
+  "argb": {
+   "light.primary": "#FF2F6B4F",
+   "light.background": "#FFF5F8F4",
+   "dark.surfaceVariant": "#FF1C2A25",
+   "dark.onSurface": "#FFE6F2EB"
+  }
+ },
+ {
+  "case": "spread over lines, with a byte order mark",
+  "text": "﻿{\r\n  \"version\": 1,\r\n  \"name\": \"Pond\",\r\n  \"colors\": {\r\n    \"light\": {\r\n      \"primary\": \"#2F6B4F\",\r\n      \"secondary\": \"#4F7A8C\",\r\n      \"tertiary\": \"#8A6D1F\",\r\n      \"background\": \"#F5F8F4\",\r\n      \"surface\": \"#FFFFFF\",\r\n      \"surfaceVariant\": \"#E6EDE6\",\r\n      \"onBackground\": \"#16201B\",\r\n      \"onSurface\": \"#16201B\"\r\n    },\r\n    \"dark\": {\r\n      \"primary\": \"#8FD9B0\",\r\n      \"secondary\": \"#8FC1D6\",\r\n      \"tertiary\": \"#E3C36B\",\r\n      \"background\": \"#0A1210\",\r\n      \"surface\": \"#111C18\",\r\n      \"surfaceVariant\": \"#1C2A25\",\r\n      \"onBackground\": \"#E6F2EB\",\r\n      \"onSurface\": \"#E6F2EB\"\r\n    }\r\n  }\r\n}",
+  "name": "Pond",
+  "hardToRead": false
+ },
+ {
+  "case": "fields it does not know are left alone",
+  "text": "{\"author\": \"Sam\", \"license\": \"CC0-1.0\", \"tags\": [1, -2500.0, true, null, {\"a\": []}], \"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "name": "Pond",
+  "hardToRead": false
+ },
+ {
+  "case": "alpha is kept on text and accents, never on a ground",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#002F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#00F5F8F4\", \"surface\": \"#80FFFFFF\", \"surfaceVariant\": \"#7fE6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#8016201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "name": "Pond",
+  "hardToRead": false,
+  "argb": {
+   "light.onSurface": "#8016201B",
+   "light.primary": "#002F6B4F",
+   "light.background": "#FFF5F8F4",
+   "light.surface": "#FFFFFFFF",
+   "light.surfaceVariant": "#FFE6EDE6"
+  }
+ },
+ {
+  "case": "small hex letters",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2f6b4f\", \"secondary\": \"#4f7a8c\", \"tertiary\": \"#8a6d1f\", \"background\": \"#f5f8f4\", \"surface\": \"#ffffff\", \"surfaceVariant\": \"#e6ede6\", \"onBackground\": \"#16201b\", \"onSurface\": \"#16201b\"}, \"dark\": {\"primary\": \"#8fd9b0\", \"secondary\": \"#8fc1d6\", \"tertiary\": \"#e3c36b\", \"background\": \"#0a1210\", \"surface\": \"#111c18\", \"surfaceVariant\": \"#1c2a25\", \"onBackground\": \"#e6f2eb\", \"onSurface\": \"#e6f2eb\"}}}",
+  "name": "Pond",
+  "hardToRead": false,
+  "argb": {
+   "light.primary": "#FF2F6B4F"
+  }
+ },
+ {
+  "case": "version written 1.0",
+  "text": "{\"version\": 1.0, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "name": "Pond",
+  "hardToRead": false
+ },
+ {
+  "case": "escapes in the name",
+  "text": "{\"version\": 1, \"name\": \"  P\\u006fnd \\\"\\ud83c\\udf3f\\\" \\/ \", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "name": "Pond \"🌿\" /",
+  "hardToRead": false
+ },
+ {
+  "case": "a name of 80 letters at most",
+  "text": "{\"version\": 1, \"name\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "hardToRead": false
+ },
+ {
+  "case": "a long name is not cut through an emoji",
+  "text": "{\"version\": 1, \"name\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa🌿🌿\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "hardToRead": false
+ },
+ {
+  "case": "when a key appears twice the last one wins",
+  "text": "{\"version\": 1, \"name\": \"First\", \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "name": "Pond",
+  "hardToRead": false
+ },
+ {
+  "case": "text that is hard to read is noticed",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#24332D\"}}}",
+  "name": "Pond",
+  "hardToRead": true
+ },
+ {
+  "case": "not JSON: plain words",
+  "text": "not a theme",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: nothing",
+  "text": "",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: only spaces",
+  "text": "  \n",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: cut short",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: something after the end",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}} x",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: single quotes",
+  "text": "{'version': 1, 'name': 'Pond', 'colors': {'light': {'primary': '#2F6B4F', 'secondary': '#4F7A8C', 'tertiary': '#8A6D1F', 'background': '#F5F8F4', 'surface': '#FFFFFF', 'surfaceVariant': '#E6EDE6', 'onBackground': '#16201B', 'onSurface': '#16201B'}, 'dark': {'primary': '#8FD9B0', 'secondary': '#8FC1D6', 'tertiary': '#E3C36B', 'background': '#0A1210', 'surface': '#111C18', 'surfaceVariant': '#1C2A25', 'onBackground': '#E6F2EB', 'onSurface': '#E6F2EB'}}}",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: a comma too many",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}},}",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: a comment",
+  "text": "/* mine */ {\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: bare keys",
+  "text": "{version: 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: a number with a leading zero",
+  "text": "{\"version\": 01, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: a line break inside text",
+  "text": "{\"version\": 1, \"name\": \"Po\nnd\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "not JSON: a bad escape",
+  "text": "{\"version\": 1, \"name\": \"Po\\xnd\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": null,
+  "reason": "This isn't a theme file. It should be JSON."
+ },
+ {
+  "case": "JSON, but not an object: []",
+  "text": "[]",
+  "field": null,
+  "reason": "This isn't a theme file. It should be one JSON object."
+ },
+ {
+  "case": "JSON, but not an object: null",
+  "text": "null",
+  "field": null,
+  "reason": "This isn't a theme file. It should be one JSON object."
+ },
+ {
+  "case": "JSON, but not an object: 1",
+  "text": "1",
+  "field": null,
+  "reason": "This isn't a theme file. It should be one JSON object."
+ },
+ {
+  "case": "JSON, but not an object: \"Pond\"",
+  "text": "\"Pond\"",
+  "field": null,
+  "reason": "This isn't a theme file. It should be one JSON object."
+ },
+ {
+  "case": "JSON, but not an object: [{\"versi",
+  "text": "[{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}]",
+  "field": null,
+  "reason": "This isn't a theme file. It should be one JSON object."
+ },
+ {
+  "case": "an empty object",
+  "text": "{}",
+  "field": "version",
+  "reason": "\"version\" is missing."
+ },
+ {
+  "case": "version 2",
+  "text": "{\"version\": 2, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "version",
+  "reason": "This file is version 2. This app reads version 1."
+ },
+ {
+  "case": "version written as \"1\"",
+  "text": "{\"version\": \"1\", \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "version",
+  "reason": "\"version\" should be the number 1."
+ },
+ {
+  "case": "version written as 1.5",
+  "text": "{\"version\": 1.5, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "version",
+  "reason": "\"version\" should be the number 1."
+ },
+ {
+  "case": "version written as null",
+  "text": "{\"version\": null, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "version",
+  "reason": "\"version\" should be the number 1."
+ },
+ {
+  "case": "version written as true",
+  "text": "{\"version\": true, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "version",
+  "reason": "\"version\" should be the number 1."
+ },
+ {
+  "case": "no name",
+  "text": "{\"version\": 1, \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "name",
+  "reason": "\"name\" is missing."
+ },
+ {
+  "case": "a blank name",
+  "text": "{\"version\": 1, \"name\": \"  \", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "name",
+  "reason": "\"name\" is missing."
+ },
+ {
+  "case": "a name that is a number",
+  "text": "{\"version\": 1, \"name\": 7, \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "name",
+  "reason": "\"name\" is missing."
+ },
+ {
+  "case": "no colours",
+  "text": "{\"version\": 1, \"name\": \"Pond\"}",
+  "field": "colors",
+  "reason": "\"colors\" is missing."
+ },
+ {
+  "case": "colours as a list",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": []}",
+  "field": "colors",
+  "reason": "\"colors\" is missing."
+ },
+ {
+  "case": "no dark half",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}}}",
+  "field": "colors.dark",
+  "reason": "\"colors.dark\" is missing."
+ },
+ {
+  "case": "one colour missing",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.light.tertiary",
+  "reason": "\"colors.light.tertiary\" is missing."
+ },
+ {
+  "case": "a colour that is null",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": null}}}",
+  "field": "colors.dark.onSurface",
+  "reason": "\"colors.dark.onSurface\" is missing."
+ },
+ {
+  "case": "a colour that is a number",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": 12, \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.dark.surface",
+  "reason": "\"colors.dark.surface\" should be text like \"#2F6B4F\"."
+ },
+ {
+  "case": "a colour written \"#123\"",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#123\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.light.tertiary",
+  "reason": "\"colors.light.tertiary\" is \"#123\". Write it as #RRGGBB."
+ },
+ {
+  "case": "a colour written \"8A6D1F\"",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.light.tertiary",
+  "reason": "\"colors.light.tertiary\" is \"8A6D1F\". Write it as #RRGGBB."
+ },
+ {
+  "case": "a colour written \"gold\"",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"gold\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.light.tertiary",
+  "reason": "\"colors.light.tertiary\" is \"gold\". Write it as #RRGGBB."
+ },
+ {
+  "case": "a colour written \"#8A6D1FF\"",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1FF\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.light.tertiary",
+  "reason": "\"colors.light.tertiary\" is \"#8A6D1FF\". Write it as #RRGGBB."
+ },
+ {
+  "case": "a colour written \"#8A6D1G\"",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1G\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.light.tertiary",
+  "reason": "\"colors.light.tertiary\" is \"#8A6D1G\". Write it as #RRGGBB."
+ },
+ {
+  "case": "a colour written \"\"",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.light.tertiary",
+  "reason": "\"colors.light.tertiary\" is \"\". Write it as #RRGGBB."
+ },
+ {
+  "case": "a colour written \" #8A6D1F\"",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \" #8A6D1F\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.light.tertiary",
+  "reason": "\"colors.light.tertiary\" is \" #8A6D1F\". Write it as #RRGGBB."
+ },
+ {
+  "case": "a colour written \"#8A6D1F\\n\"",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"#8A6D1F\\n\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.light.tertiary",
+  "reason": "\"colors.light.tertiary\" is \"#8A6D1F\n\". Write it as #RRGGBB."
+ },
+ {
+  "case": "a very long colour is not repeated whole",
+  "text": "{\"version\": 1, \"name\": \"Pond\", \"colors\": {\"light\": {\"primary\": \"#2F6B4F\", \"secondary\": \"#4F7A8C\", \"tertiary\": \"goldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgoldgold\", \"background\": \"#F5F8F4\", \"surface\": \"#FFFFFF\", \"surfaceVariant\": \"#E6EDE6\", \"onBackground\": \"#16201B\", \"onSurface\": \"#16201B\"}, \"dark\": {\"primary\": \"#8FD9B0\", \"secondary\": \"#8FC1D6\", \"tertiary\": \"#E3C36B\", \"background\": \"#0A1210\", \"surface\": \"#111C18\", \"surfaceVariant\": \"#1C2A25\", \"onBackground\": \"#E6F2EB\", \"onSurface\": \"#E6F2EB\"}}}",
+  "field": "colors.light.tertiary",
+  "reason": "\"colors.light.tertiary\" is \"goldgoldgoldgoldgold\". Write it as #RRGGBB."
+ }
+]

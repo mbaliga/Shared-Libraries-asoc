@@ -40,6 +40,10 @@ rootProject.name = "AsocSharedLibraries"
 include(":search-core")
 include(":search-testkit")
 
+// The colour file every app accepts, read the same way everywhere. Pure JVM with no dependencies;
+// web/theme-file is the browser twin and runs the same test cases.
+include(":theme-file")
+
 // The constellation's navigation + motion shell: the fonebrew spatial pattern, the
 // word-wheel rail and the edge scrubber, so every app moves the same way rather than each
 // re-deriving it (owner: "the navigation pattern of fonebrew ... followed everywhere").

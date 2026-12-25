@@ -49,6 +49,12 @@ jobs:
       - name: Search testkit tests (:search-testkit:test)
         run: ./gradlew --no-daemon :search-testkit:test
 
+      # One set of theme files, two readers: the Kotlin module and its browser twin must agree.
+      - name: Theme file tests (:theme-file:test and web/theme-file)
+        run: |
+          ./gradlew --no-daemon :theme-file:test
+          npm test --prefix web/theme-file
+
       - name: Evidence schema tests (:evidence-schema:test)
         run: ./gradlew --no-daemon :evidence-schema:test
 
