@@ -10,6 +10,7 @@ Cross-app libraries for the constellation. Each module is an independent Maven c
 |---|---|---|---|
 | `:search-core` | `com.asystemofcells:search-core` | pure JVM | On-device search: query language, facet evaluation, ranking. No Android, no storage engine, no coroutines. |
 | `:search-testkit` | `com.asystemofcells:search-testkit` | pure JVM | Conformance fixtures and golden-corpus helpers for anything implementing the search contracts. |
+| [`:theme-file`](theme-file/README.md) | `com.asystemofcells:theme-file` | pure JVM | Reads the theme colour file every app accepts, and says what is wrong with one that does not fit. No dependencies. Browser twin in `web/theme-file/`. |
 | `:crash-recovery` | `com.asystemofcells:crash-recovery` | Android library | Capture an uncaught crash to a file; show a recovery screen on the next launch instead of bricking. Zero Hyle dependency. |
 | `:cell-shell` | `com.asystemofcells:cell-shell` | Android library (Compose) | The constellation's shared navigation and motion shell — spatial layout (nav-bar-aware edge zones, optional two-stage bottom room), edge timeline scrubber, shake-to-refresh. |
 | `:feedback` | `com.asystemofcells:feedback` | Android library | Opt-in feedback for experimental features: a fully user-readable draft, delivered only by a share/mail chooser the user launches. No telemetry, no network, ever. |
@@ -50,6 +51,7 @@ should land once rather than be duplicated by a placeholder.
 
 | Web module | Where | What it is |
 |---|---|---|
+| theme-file | [`web/theme-file/`](web/theme-file/theme-file.js) | One ES module, no dependencies: the browser twin of `:theme-file`, held to the same test cases. |
 | orrery-kit | [`web/orrery-kit/`](web/orrery-kit/README.md) | `cells`, `sfx`, `rose`, `brands`, `Graph`, `gantt`, `ambience` — plain `<script>` files on `window.ASOC`. |
 | viz-kit | [`web/viz-kit/`](web/viz-kit/README.md) | `ASOC.viz`: thirty-five charts in one ink. |
 | loop-engine | [`web/loop-engine/`](web/loop-engine/README.md) | ES modules, no dependencies: loop definition validation, runner, run state machine, ledger, replay, and the **designer core** (step kinds, drafts, edits with undo, library, one loop file format, compatibility against an app profile; [DESIGNER.md](web/loop-engine/DESIGNER.md)). `npm test` (143 tests). |
