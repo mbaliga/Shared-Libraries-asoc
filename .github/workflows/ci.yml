@@ -108,6 +108,10 @@ jobs:
       - name: Assemble modelbench-ui release (:modelbench-ui:assembleRelease)
         run: ./gradlew --no-daemon :modelbench-ui:assembleRelease
 
+      # The check that keeps trackers out of the apps, run against small made-up apps.
+      - name: No-tracking check (scripts/test-no-tracking.py)
+        run: python3 scripts/test-no-tracking.py
+
       # scripts/check-noop-parity.py asserts diagnostics-noop mirrors diagnostics-android
       # function-for-function and parameter-for-parameter — signature drift must fail here, not
       # later in someone's release build.
