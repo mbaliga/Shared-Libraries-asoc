@@ -104,3 +104,12 @@ include(":evidence-schema")
 // Platform-neutral cell-shell maths, extracted so non-Android hosts can reuse it. Pure JVM, no
 // android.* imports; :cell-shell does not depend on it yet (see cell-shell-core/MIGRATION.md).
 include(":cell-shell-core")
+
+// Forms and dockets, for any app that fills forms for people: describe a form and fill it from saved
+// answers (:form-core), read answers off a page (:reading-core), take them by voice (:voice-fill), and
+// keep tenders or competitions with what each docket still lacks (:docket-core). Pure JVM. The text
+// recogniser and the microphone are the host's to plug in, so none of these can report usage anywhere.
+include(":form-core")
+include(":reading-core")
+include(":voice-fill")
+include(":docket-core")
