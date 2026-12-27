@@ -52,6 +52,9 @@ jobs:
       - name: Evidence schema tests (:evidence-schema:test)
         run: ./gradlew --no-daemon :evidence-schema:test
 
+      - name: Forms and dockets tests (:form-core, :reading-core, :voice-fill, :docket-core)
+        run: ./gradlew --no-daemon :form-core:test :reading-core:test :voice-fill:test :docket-core:test
+
       - name: Crash-recovery tests (:crash-recovery:test)
         run: ./gradlew --no-daemon :crash-recovery:test
       # The Regular/asoc mode module's policy + store tests (2026-09-15 gap fix: the module
