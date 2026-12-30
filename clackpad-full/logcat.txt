@@ -1,0 +1,400 @@
+12-30 11:55:38.367   559  1692 I AppWidgetServiceImpl: startListening() 0
+12-30 11:55:38.507   559  1692 I AppsFilter: interaction: PackageSetting{a4ea1ec xyz.mdhv.clackpad.debug/10210} -> PackageSetting{f6835f com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 11:55:38.529   559   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 11:55:38.529   559   852 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 11:55:38.620   559   576 I AppWidgetServiceImpl: deleteHost() 0
+12-30 11:55:38.621   559   576 I AppWidgetServiceImpl: startListening() 0
+12-30 11:55:38.629   559  1692 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 11:55:38.634  4249  4249 I WidgetBench: xyz.mdhv.clackpad.debug offers 5
+12-30 11:55:38.643   559   576 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 11:55:38.646   559  1692 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 11:55:39.441   559   576 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 11:55:39.441   559   576 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 11:55:39.442   559   576 I AppWidgetServiceImpl: Allocated widget id 7 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:55:39.443   559   576 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 11:55:39.447   559   576 I AppWidgetServiceImpl: Bound widget 7 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.ClackpadWidgetProvider}}
+12-30 11:55:39.448   559   576 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 11:55:39.449   559   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:55:39.452  4249  4249 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~9BwhALt0RcPQsOVfRzMWBQ==/xyz.mdhv.clackpad.debug-Q2O4HN9vW-O4NaE-a0vPHg==/lib/arm64:/data/app/~~9BwhALt0RcPQsOVfRzMWBQ==/xyz.mdhv.clackpad.debug-Q2O4HN9vW-O4NaE-a0vPHg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 11:55:39.478   559   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:55:39.481   559   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:55:39.487   559   576 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 11:55:39.494   559   852 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.clackpad.debug with widget id: 7
+12-30 11:55:39.495   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:55:40.200   559  1171 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 11:55:42.445   559   573 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~9BwhALt0RcPQsOVfRzMWBQ==/xyz.mdhv.clackpad.debug-Q2O4HN9vW-O4NaE-a0vPHg==/base.apk' with 1 weak references
+12-30 11:55:49.503   559   664 D ActivityManager: freezing 2865 xyz.mdhv.clackpad.debug
+12-30 11:55:54.495   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:55:55.296   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:55:55.297   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:55:55.314   559   593 D ActivityManager: sync unfroze 2865 xyz.mdhv.clackpad.debug for 3
+12-30 11:55:56.009   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:55:56.009   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:55:56.723   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:55:56.723   559   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:55:57.436   559   954 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:55:57.436   559   954 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:55:58.169   559   954 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:55:58.169   559   954 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:55:59.602   559   954 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 11:55:59.602   559   954 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.ClackpadWidgetProvider}}}}
+12-30 11:55:59.602   559   954 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.ClackpadWidgetProvider}}}}
+12-30 11:55:59.602   559   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 11:55:59.602   559   954 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.ClackpadWidgetProvider}}}
+12-30 11:55:59.602   559   954 I AppWidgetServiceImpl: Deleted widget id 7 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:55:59.603   559   954 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 11:55:59.603   559   954 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 11:55:59.603   559   954 I AppWidgetServiceImpl: Allocated widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:55:59.603   559   954 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 11:55:59.604   559   954 I AppWidgetServiceImpl: Bound widget 8 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.WordOfDayWidgetProvider}}
+12-30 11:55:59.605   559  1868 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 11:55:59.606   559   954 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:55:59.607   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:55:59.607   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:55:59.617   559  1868 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 11:55:59.617   559   852 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.clackpad.debug with widget id: 8
+12-30 11:55:59.617   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:55:59.617   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:55:59.620   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:55:59.620   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:04.614   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:05.337   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:05.338   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:06.046   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:06.046   559  1694 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:06.760   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:06.761   559  1694 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:07.473   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:07.474   559  1694 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:08.206   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:08.206   559  1694 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:09.638   559  1694 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 11:56:09.638   559  1694 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.WordOfDayWidgetProvider}}}}
+12-30 11:56:09.638   559  1694 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.WordOfDayWidgetProvider}}}}
+12-30 11:56:09.639   559   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 11:56:09.639   559  1694 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.WordOfDayWidgetProvider}}}
+12-30 11:56:09.639   559  1694 I AppWidgetServiceImpl: Deleted widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:56:09.640   559  1868 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 11:56:09.640   559  1868 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 11:56:09.640   559  1868 I AppWidgetServiceImpl: Allocated widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:56:09.640   559  1694 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 11:56:09.641   559  1694 I AppWidgetServiceImpl: Bound widget 9 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.DueDeckWidgetProvider}}
+12-30 11:56:09.641   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:09.641   559  1868 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 11:56:09.641   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:09.641   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:09.642   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:09.644   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:09.644   559  1694 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:09.648   559   576 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 11:56:09.648   559   852 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.clackpad.debug with widget id: 9
+12-30 11:56:09.648   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:09.649   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:09.649   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:14.646   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:15.371   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:15.371   559   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:16.080   559   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:16.080   559   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:16.793   559   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:16.793   559   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:17.507   559   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:17.507   559  1694 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:18.240   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:18.241   559   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:19.674   559   576 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 11:56:19.674   559   576 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.DueDeckWidgetProvider}}}}
+12-30 11:56:19.674   559   576 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.DueDeckWidgetProvider}}}}
+12-30 11:56:19.674   559   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 11:56:19.675   559   576 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.DueDeckWidgetProvider}}}
+12-30 11:56:19.676   559   576 I AppWidgetServiceImpl: Deleted widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:56:19.677   559   576 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 11:56:19.677   559   576 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 11:56:19.677   559   576 I AppWidgetServiceImpl: Allocated widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:56:19.677   559   576 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 11:56:19.677   559   576 I AppWidgetServiceImpl: Bound widget 10 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LeitnerBoxesWidgetProvider}}
+12-30 11:56:19.678   559  1694 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 11:56:19.678   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:19.678   559  1694 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:19.678   559  1694 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:19.678   559  1694 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:19.679   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:19.681   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:19.681   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:19.683   559  1868 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 11:56:19.684   559   852 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.clackpad.debug with widget id: 10
+12-30 11:56:19.684   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:19.684   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:19.684   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:19.684   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:24.687   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:25.413   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:25.413   559  1694 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:26.122   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:26.122   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:26.835   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:26.835   559  1694 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:27.548   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:27.548   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:28.282   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:28.282   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:29.716   559  1868 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 11:56:29.716   559  1868 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LeitnerBoxesWidgetProvider}}}}
+12-30 11:56:29.716   559  1868 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LeitnerBoxesWidgetProvider}}}}
+12-30 11:56:29.716   559  1868 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LeitnerBoxesWidgetProvider}}}
+12-30 11:56:29.716   559  1868 I AppWidgetServiceImpl: Deleted widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:56:29.716   559   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 11:56:29.717   559  1868 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 11:56:29.718   559  1868 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 11:56:29.718   559  1868 I AppWidgetServiceImpl: Allocated widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:56:29.718   559  1868 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 11:56:29.718   559  1868 I AppWidgetServiceImpl: Bound widget 11 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LookupPadWidgetProvider}}
+12-30 11:56:29.719   559  1694 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 11:56:29.719   559  1694 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:29.720   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:29.722   559  1694 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:29.728   559  1868 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 11:56:29.728   559   852 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.clackpad.debug with widget id: 11
+12-30 11:56:29.728   559  1694 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:29.728   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:29.728   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:29.728   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:29.729   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:29.731   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:29.731   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:29.735   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:29.736   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:29.736   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:32.822  1332  1349 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~9BwhALt0RcPQsOVfRzMWBQ==/xyz.mdhv.clackpad.debug-Q2O4HN9vW-O4NaE-a0vPHg==/base.apk' with 1 weak references
+12-30 11:56:33.261   559   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 11:56:33.417   559   573 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~9BwhALt0RcPQsOVfRzMWBQ==/xyz.mdhv.clackpad.debug-Q2O4HN9vW-O4NaE-a0vPHg==/base.apk' with 1 weak references
+12-30 11:56:34.728   559   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:35.451   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:35.452   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:36.160   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:36.160   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:36.873   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:36.873   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:37.586   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:37.586   559   644 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:38.319   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:38.319   559   644 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:39.752   559   644 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 11:56:39.752   559   644 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LookupPadWidgetProvider}}}}
+12-30 11:56:39.752   559   644 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LookupPadWidgetProvider}}}}
+12-30 11:56:39.753   559   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 11:56:39.753   559   644 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LookupPadWidgetProvider}}}
+12-30 11:56:39.754   559   644 I AppWidgetServiceImpl: Deleted widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:56:39.757   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:39.757   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:39.757   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:39.757   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:39.757   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:39.759  4249  4249 I WidgetBench: done dark
+12-30 11:56:39.763   559   576 I AppWidgetServiceImpl: startListening() 0
+12-30 11:56:40.195   559  1868 I AppWidgetServiceImpl: stopListening() 0
+12-30 11:56:40.195   559  1868 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:56:42.386   559  1692 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 11:56:42.395   559  1171 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 11:56:42.470   559   576 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 11:56:42.470   559  1866 I AppWidgetServiceImpl: startListening() 0
+12-30 11:56:42.470   559   576 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 11:56:45.397   559  1692 I AppsFilter: interaction: PackageSetting{a4ea1ec xyz.mdhv.clackpad.debug/10210} -> PackageSetting{47639a8 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 11:56:45.398   559   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 11:56:45.398   559   852 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 11:56:45.434   559   646 I AppsFilter: interaction: PackageSetting{a4ea1ec xyz.mdhv.clackpad.debug/10210} -> PackageSetting{7330c69 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 11:56:45.444   559   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 11:56:45.444   559   852 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 11:56:45.774   559  1868 I AppWidgetServiceImpl: deleteHost() 0
+12-30 11:56:45.774   559  1868 I AppWidgetServiceImpl: startListening() 0
+12-30 11:56:45.775   559  1868 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 11:56:45.836  4501  4501 I WidgetBench: xyz.mdhv.clackpad.debug offers 5
+12-30 11:56:45.900   559  1868 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 11:56:45.901   559  1868 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 11:56:46.191   559   576 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 11:56:46.640   559  1868 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 11:56:46.640   559  1868 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 11:56:46.640   559  1868 I AppWidgetServiceImpl: Allocated widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:56:46.641   559  1868 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 11:56:46.642   559  1868 I AppWidgetServiceImpl: Bound widget 12 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.ClackpadWidgetProvider}}
+12-30 11:56:46.643   559  1868 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 11:56:46.644   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:46.648  4501  4501 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~9BwhALt0RcPQsOVfRzMWBQ==/xyz.mdhv.clackpad.debug-Q2O4HN9vW-O4NaE-a0vPHg==/lib/arm64:/data/app/~~9BwhALt0RcPQsOVfRzMWBQ==/xyz.mdhv.clackpad.debug-Q2O4HN9vW-O4NaE-a0vPHg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 11:56:46.655   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:56:46.655   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:56:46.657   559  1868 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 11:56:46.657   559   852 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.clackpad.debug with widget id: 12
+12-30 11:56:46.658   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:56:56.661   559   664 D ActivityManager: freezing 2865 xyz.mdhv.clackpad.debug
+12-30 11:57:01.670   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:02.438   559  1868 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:02.439   559  1868 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:02.439   559   593 D ActivityManager: sync unfroze 2865 xyz.mdhv.clackpad.debug for 3
+12-30 11:57:03.148   559   646 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:03.149   559   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:03.862   559   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:03.863   559   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:04.575   559   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:04.575   559   646 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:05.309   559   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:05.309   559   646 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:06.744   559   646 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 11:57:06.744   559   646 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.ClackpadWidgetProvider}}}}
+12-30 11:57:06.744   559   646 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.ClackpadWidgetProvider}}}}
+12-30 11:57:06.744   559   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 11:57:06.745   559   646 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.ClackpadWidgetProvider}}}
+12-30 11:57:06.746   559   646 I AppWidgetServiceImpl: Deleted widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:57:06.747   559   646 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 11:57:06.747   559   646 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 11:57:06.747   559   646 I AppWidgetServiceImpl: Allocated widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:57:06.747   559   646 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 11:57:06.748   559   646 I AppWidgetServiceImpl: Bound widget 13 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.WordOfDayWidgetProvider}}
+12-30 11:57:06.748   559   576 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 11:57:06.748   559  1692 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:06.749   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:06.749   559  1868 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:06.750   559   646 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:06.750   559   646 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:06.787   559   646 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 11:57:06.788   559   852 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.clackpad.debug with widget id: 13
+12-30 11:57:06.789   559   646 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:06.789   559   646 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:11.757   559   646 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:12.480   559   646 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:12.480   559   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:13.189   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:13.189   559   644 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:13.903   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:13.903   559   644 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:14.616   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:14.616   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:15.350   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:15.350   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:16.783   559  1866 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 11:57:16.783   559  1866 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.WordOfDayWidgetProvider}}}}
+12-30 11:57:16.783   559  1866 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.WordOfDayWidgetProvider}}}}
+12-30 11:57:16.783   559   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 11:57:16.784   559  1866 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.WordOfDayWidgetProvider}}}
+12-30 11:57:16.785   559  1866 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:57:16.785   559   644 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 11:57:16.785   559   644 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 11:57:16.785   559   644 I AppWidgetServiceImpl: Allocated widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:57:16.786   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:16.786   559  1866 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 11:57:16.786   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:16.786   559  1866 I AppWidgetServiceImpl: Bound widget 14 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.DueDeckWidgetProvider}}
+12-30 11:57:16.786   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:16.787   559  1866 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 11:57:16.788   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:16.789   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:16.789   559   644 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:16.792   559   644 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 11:57:16.792   559   852 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.clackpad.debug with widget id: 14
+12-30 11:57:16.792   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:16.792   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:16.792   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:21.796   559   646 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:22.519   559   646 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:22.520   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:23.229   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:23.229   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:23.941   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:23.942   559   646 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:24.655   559   646 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:24.655   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:25.390   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:25.390   559   646 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:26.824   559  1866 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 11:57:26.824   559  1866 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.DueDeckWidgetProvider}}}}
+12-30 11:57:26.824   559  1866 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.DueDeckWidgetProvider}}}}
+12-30 11:57:26.824   559  1866 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.DueDeckWidgetProvider}}}
+12-30 11:57:26.825   559   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 11:57:26.825   559  1866 I AppWidgetServiceImpl: Deleted widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:57:26.826   559  1866 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 11:57:26.826   559  1866 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 11:57:26.826   559  1866 I AppWidgetServiceImpl: Allocated widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:57:26.827   559  1866 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 11:57:26.827   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:26.827   559  1866 I AppWidgetServiceImpl: Bound widget 15 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LeitnerBoxesWidgetProvider}}
+12-30 11:57:26.827   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:26.828   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:26.828   559  1866 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 11:57:26.828   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:26.829   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:26.830   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:26.831   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:26.834   559  1866 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 11:57:26.834   559   852 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.clackpad.debug with widget id: 15
+12-30 11:57:26.835   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:26.835   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:26.835   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:26.835   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:31.837   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:32.563   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:32.563   559   644 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:33.272   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:33.272   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:33.984   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:33.985   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:34.697   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:34.697   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:35.430   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:35.431   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:36.863   559  1866 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 11:57:36.863   559  1866 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LeitnerBoxesWidgetProvider}}}}
+12-30 11:57:36.863   559  1866 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LeitnerBoxesWidgetProvider}}}}
+12-30 11:57:36.863   559   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 11:57:36.863   559  1866 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LeitnerBoxesWidgetProvider}}}
+12-30 11:57:36.864   559  1866 I AppWidgetServiceImpl: Deleted widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:57:36.865   559  1866 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 11:57:36.865   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:36.866   559  1866 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 11:57:36.866   559  1866 I AppWidgetServiceImpl: Allocated widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:57:36.866   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:36.866   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:36.866   559   646 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 11:57:36.866   559   646 I AppWidgetServiceImpl: Bound widget 16 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LookupPadWidgetProvider}}
+12-30 11:57:36.866   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:36.867   559   576 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:36.867   559  1866 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 11:57:36.867   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:36.869   559   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:36.869   559   646 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:36.875   559   644 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 11:57:36.875   559   852 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.clackpad.debug with widget id: 16
+12-30 11:57:36.876   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:36.876   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:36.876   559   644 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:36.876   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:36.876   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:41.873   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:42.596   559   644 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:42.596   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:43.305   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:43.305   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:44.018   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:44.019   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:44.731   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:44.732   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:45.465   559  1866 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 11:57:45.466   559  1866 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 11:57:46.898   559  1866 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 11:57:46.898   559  1866 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LookupPadWidgetProvider}}}}
+12-30 11:57:46.898   559  1866 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LookupPadWidgetProvider}}}}
+12-30 11:57:46.899   559   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 11:57:46.899   559  1866 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.clackpad.debug/xyz.mdhv.clackpad.LookupPadWidgetProvider}}}
+12-30 11:57:46.899   559  1866 I AppWidgetServiceImpl: Deleted widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:57:46.903   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:46.904   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:46.904   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:46.904   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:46.904   559  1866 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 11:57:46.910  4501  4501 I WidgetBench: done text150
+12-30 11:57:46.920   559   644 I AppWidgetServiceImpl: startListening() 0
+12-30 11:57:47.222   559  1866 I AppWidgetServiceImpl: stopListening() 0
+12-30 11:57:47.222   559  1866 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 11:57:49.771   559  2037 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 11:57:49.785   559  1923 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 11:57:49.868   559  1866 I AppWidgetServiceImpl: startListening() 0
+12-30 11:57:49.871   559  1866 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 11:57:49.876   559  1922 I AppWidgetServiceImpl: notifyProviderInheritance() 0

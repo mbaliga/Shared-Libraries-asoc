@@ -23,11 +23,11 @@ Daemon will be stopped at the end of the build
 > Task :crash-recovery:preDebugBuild UP-TO-DATE
 > Task :llama-native:preBuild UP-TO-DATE
 > Task :llama-native:preDebugBuild UP-TO-DATE
-> Task :crash-recovery:writeDebugAarMetadata
 > Task :llama-native:writeDebugAarMetadata
+> Task :crash-recovery:writeDebugAarMetadata
 > Task :crash-recovery:processDebugNavigationResources
-> Task :llama-native:processDebugNavigationResources
 > Task :app:checkDebugAarMetadata
+> Task :llama-native:processDebugNavigationResources
 > Task :app:processDebugNavigationResources
 > Task :app:generateDebugResValues
 > Task :app:compileDebugNavigationResources
@@ -37,9 +37,9 @@ Daemon will be stopped at the end of the build
 > Task :llama-native:generateDebugResValues FROM-CACHE
 > Task :llama-native:generateDebugResources
 > Task :llama-native:packageDebugResources
+> Task :app:compileDebugAidl
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
-> Task :app:compileDebugAidl
 > Task :app:packageDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
@@ -48,23 +48,23 @@ Daemon will be stopped at the end of the build
 > Task :crash-recovery:processDebugManifest
 > Task :llama-native:processDebugManifest
 > Task :crash-recovery:compileDebugLibraryResources
-> Task :app:parseDebugLocalResources
 > Task :app:mergeDebugResources
+> Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 > Task :llama-native:compileDebugLibraryResources
 > Task :crash-recovery:parseDebugLocalResources
+> Task :llama-native:parseDebugLocalResources
 > Task :app:processDebugManifestForPackage
 > Task :crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :llama-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :crash-recovery:javaPreCompileDebug
-> Task :llama-native:parseDebugLocalResources
 > Task :llama-native:javaPreCompileDebug
-> Task :app:javaPreCompileDebug FROM-CACHE
-> Task :crash-recovery:generateDebugRFile
 > Task :llama-native:generateDebugRFile
-> Task :app:mergeDebugShaders
+> Task :crash-recovery:generateDebugRFile
+> Task :app:javaPreCompileDebug FROM-CACHE
 > Task :app:processDebugResources
+> Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :crash-recovery:mergeDebugShaders
@@ -79,7 +79,6 @@ Daemon will be stopped at the end of the build
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
 > Task :app:compressDebugAssets
-
 > Task :crash-recovery:compileDebugKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecovery.kt:209:70 'val id: Long' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:965:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
@@ -89,9 +88,9 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shar
 > Task :app:mergeExtDexDebug
 > Task :crash-recovery:compileDebugJavaWithJavac NO-SOURCE
 > Task :llama-native:compileDebugJavaWithJavac NO-SOURCE
-> Task :crash-recovery:bundleLibRuntimeToJarDebug
-> Task :llama-native:bundleLibCompileToJarDebug
 > Task :crash-recovery:bundleLibCompileToJarDebug
+> Task :llama-native:bundleLibCompileToJarDebug
+> Task :crash-recovery:bundleLibRuntimeToJarDebug
 > Task :llama-native:bundleLibRuntimeToJarDebug
 > Task :crash-recovery:processDebugJavaRes
 > Task :llama-native:processDebugJavaRes
@@ -218,15 +217,170 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clac
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
 > Task :llama-native:mergeDebugNativeLibs
-> Task :llama-native:copyDebugJniLibsProjectOnly
 > Task :app:mergeDebugJavaResource
+> Task :llama-native:copyDebugJniLibsProjectOnly
 > Task :app:mergeProjectDexDebug
 > Task :app:mergeDebugNativeLibs
 > Task :app:stripDebugDebugSymbols
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798619418773.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798631231662.json
 
-BUILD SUCCESSFUL in 6m 29s
+BUILD SUCCESSFUL in 7m 46s
 84 actionable tasks: 80 executed, 4 from cache
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:copyVizKit UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:compileDebugAidl UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :crash-recovery:preBuild UP-TO-DATE
+> Task :crash-recovery:preDebugBuild UP-TO-DATE
+> Task :crash-recovery:writeDebugAarMetadata UP-TO-DATE
+> Task :llama-native:preBuild UP-TO-DATE
+> Task :llama-native:preDebugBuild UP-TO-DATE
+> Task :llama-native:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :crash-recovery:processDebugNavigationResources UP-TO-DATE
+> Task :llama-native:processDebugNavigationResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :crash-recovery:generateDebugResValues UP-TO-DATE
+> Task :crash-recovery:generateDebugResources UP-TO-DATE
+> Task :crash-recovery:packageDebugResources UP-TO-DATE
+> Task :llama-native:generateDebugResValues UP-TO-DATE
+> Task :llama-native:generateDebugResources UP-TO-DATE
+> Task :llama-native:packageDebugResources UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :crash-recovery:extractDeepLinksDebug UP-TO-DATE
+> Task :crash-recovery:processDebugManifest UP-TO-DATE
+> Task :llama-native:extractDeepLinksDebug UP-TO-DATE
+> Task :llama-native:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :crash-recovery:compileDebugLibraryResources UP-TO-DATE
+> Task :crash-recovery:parseDebugLocalResources UP-TO-DATE
+> Task :crash-recovery:generateDebugRFile UP-TO-DATE
+> Task :llama-native:compileDebugLibraryResources UP-TO-DATE
+> Task :llama-native:parseDebugLocalResources UP-TO-DATE
+> Task :llama-native:generateDebugRFile UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :crash-recovery:compileDebugKotlin UP-TO-DATE
+> Task :crash-recovery:javaPreCompileDebug UP-TO-DATE
+> Task :crash-recovery:compileDebugJavaWithJavac NO-SOURCE
+> Task :crash-recovery:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :llama-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :llama-native:compileDebugKotlin UP-TO-DATE
+> Task :llama-native:javaPreCompileDebug UP-TO-DATE
+> Task :llama-native:compileDebugJavaWithJavac NO-SOURCE
+> Task :llama-native:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :crash-recovery:mergeDebugShaders UP-TO-DATE
+> Task :crash-recovery:compileDebugShaders NO-SOURCE
+> Task :crash-recovery:generateDebugAssets UP-TO-DATE
+> Task :crash-recovery:mergeDebugAssets UP-TO-DATE
+> Task :llama-native:mergeDebugShaders UP-TO-DATE
+> Task :llama-native:compileDebugShaders NO-SOURCE
+> Task :llama-native:generateDebugAssets UP-TO-DATE
+> Task :llama-native:mergeDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:processDebugUnitTestManifest
+> Task :app:generateDebugUnitTestConfig
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :crash-recovery:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :crash-recovery:processDebugJavaRes UP-TO-DATE
+> Task :llama-native:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :llama-native:processDebugJavaRes UP-TO-DATE
+> Task :app:compileDebugUnitTestKotlin
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/AiCardGhostTest.kt:69:22 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/AnalyticsActivityTest.kt:424:28 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/AnalyticsActivityTest.kt:427:24 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/CrashHistoryActivityTest.kt:140:28 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/CrashHistoryActivityTest.kt:159:28 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/CrashRecoveryHardeningTest.kt:163:28 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/CrashScreensTest.kt:152:52 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/CtrlComboHighlightTest.kt:110:9 Name contains character(s) that can cause problems on Windows: %
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ExtensionRegistryTest.kt:47:71 'val id: Long' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ExtensionsActivityTest.kt:268:11 'fun onBackPressed(): Unit' is deprecated. handled by the platform back callback on API 33+.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ExtensionsActivityTest.kt:273:11 'fun onBackPressed(): Unit' is deprecated. handled by the platform back callback on API 33+.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ExtensionsActivityTest.kt:285:11 'fun onBackPressed(): Unit' is deprecated. handled by the platform back callback on API 33+.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ExtensionsActivityTest.kt:352:11 'fun onBackPressed(): Unit' is deprecated. handled by the platform back callback on API 33+.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ExtensionsActivityTest.kt:355:11 'fun onBackPressed(): Unit' is deprecated. handled by the platform back callback on API 33+.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/FretSurfaceViewTest.kt:145:71 'val id: Long' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/FretSurfaceViewTest.kt:415:57 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/HorizKeebServiceLandscapeToolsTest.kt:103:61 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/HorizKeebServiceLandscapeToolsTest.kt:255:53 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/InputFuzzExtensionsTest.kt:107:57 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.io.File?'.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeKeyboardViewA11yTest.kt:141:15 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeKeyboardViewCustomGridShiftTest.kt:405:56 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeKeyboardViewCustomGridShiftTest.kt:409:88 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeKeyboardViewRenderTest.kt:509:13 'val matrix: Matrix' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeKeyboardViewShiftLockTest.kt:488:41 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeKeyboardViewShiftLockTest.kt:492:40 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeKeyboardViewShiftLockTest.kt:498:27 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeKeyboardViewShiftLockTest.kt:514:14 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardViewA11yTest.kt:114:15 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardViewShiftTest.kt:550:42 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardViewShiftTest.kt:553:41 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardViewShiftTest.kt:558:27 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardViewShiftTest.kt:566:30 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeLandscapeQuickRowTest.kt:691:18 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeLandscapeQuickRowTest.kt:737:15 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeToolsPanelA11yTreeTest.kt:201:36 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeToolsPanelA11yTreeTest.kt:316:99 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeToolsPanelScrollTest.kt:280:22 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeTrackpadAccessibilityTest.kt:48:42 'static fun obtain(): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeTrackpadAccessibilityTest.kt:52:14 'fun recycle(): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeTrackpadAccessibilityTest.kt:87:42 'static fun obtain(): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NativeTrackpadAccessibilityTest.kt:91:14 'fun recycle(): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NoteEditorActivityTest.kt:170:28 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/NoteGraphTest.kt:226:20 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.io.File?'.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/SettingsCustomGridEditorRound22Test.kt:252:42 'static fun obtain(): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/SettingsLangTilesTest.kt:164:42 'static fun obtain(): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/SettingsLangTilesTest.kt:170:40 'static fun obtain(): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ShiftGlowTest.kt:127:9 Name contains character(s) that can cause problems on Windows: %
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/SmartActionAppsAvailableForTest.kt:42:22 'fun addResolveInfoForIntent(p0: Intent!, p1: ResolveInfo!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/SpaceBarFxSlideTest.kt:99:45 'fun getMatrix(p0: Matrix): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/SpaceBarFxSlideTest.kt:104:44 'fun getMatrix(p0: Matrix): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabDefineTest.kt:460:51 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabPwGenKindToggleTest.kt:359:61 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabPwGenKindToggleTest.kt:360:57 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabPwGenKindToggleTest.kt:366:12 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabPwGenKindToggleTest.kt:377:44 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabPwGenKindToggleTest.kt:378:43 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabRecoveryTest.kt:321:53 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabRecoveryTest.kt:361:35 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabRecoveryTest.kt:362:67 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabRecoveryTest.kt:365:73 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabRecoveryTest.kt:415:116 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/test/kotlin/xyz/mdhv/clackpad/ToolsTabRecoveryTest.kt:503:61 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798631693840.json
+
+BUILD SUCCESSFUL in 1m 55s
+67 actionable tasks: 8 executed, 1 from cache, 58 up-to-date
