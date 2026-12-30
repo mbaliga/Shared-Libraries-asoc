@@ -1,47 +1,55 @@
 {
- "count": 1,
+ "count": 6,
  "tag": "dark",
  "widgets": [
   {
    "widget": "LogWidget",
-   "label": "Ebbflow",
-   "description": "Today, and your habits to tap",
+   "label": "Log today",
+   "description": "Write a habit down with one press",
    "resizeMode": 3,
-   "category": 1,
+   "category": 9,
    "hasPreviewLayout": false,
-   "hasPreviewImage": false,
+   "hasPreviewImage": true,
    "updatePeriodMillis": 0,
-   "cells": "3x2",
+   "cells": "4x2",
    "shots": [
     {
      "size": "4x2",
      "file": "LogWidget-4x2-dark.png",
      "faults": [],
      "texts": [
-      "[says] Ebbflow",
-      "Nothing recorded yet"
+      "[says] Log today",
+      "[says] Log today. Hidden. Press to show",
+      "Log today",
+      "Hidden",
+      "[says] Show",
+      "Show",
+      "[says] Log",
+      "Log"
      ]
     },
     {
      "size": "2x1",
      "file": "LogWidget-2x1-dark.png",
-     "faults": [
-      "ellipsis: \"Nothing recorded yet\""
-     ],
+     "faults": [],
      "texts": [
-      "[says] Ebbflow",
-      "Nothing recorded yet"
+      "[says] Log today",
+      "[says] Log today. Hidden. Press to show",
+      "Log today",
+      "Hidden"
      ]
     },
     {
      "size": "2x2",
      "file": "LogWidget-2x2-dark.png",
-     "faults": [
-      "ellipsis: \"Nothing recorded yet\""
-     ],
+     "faults": [],
      "texts": [
-      "[says] Ebbflow",
-      "Nothing recorded yet"
+      "[says] Log today",
+      "[says] Log today. Hidden. Press to show",
+      "Log today",
+      "Hidden",
+      "[says] Show",
+      "Show"
      ]
     },
     {
@@ -49,8 +57,10 @@
      "file": "LogWidget-4x1-dark.png",
      "faults": [],
      "texts": [
-      "[says] Ebbflow",
-      "Nothing recorded yet"
+      "[says] Log today",
+      "[says] Log today. Hidden. Press to show",
+      "Log today",
+      "Hidden"
      ]
     },
     {
@@ -58,20 +68,460 @@
      "file": "LogWidget-4x3-dark.png",
      "faults": [],
      "texts": [
-      "[says] Ebbflow",
-      "Nothing recorded yet"
+      "[says] Log today",
+      "[says] Log today. Hidden. Press to show",
+      "Log today",
+      "Hidden",
+      "[says] Show",
+      "Show",
+      "[says] Log",
+      "Log"
      ]
     },
     {
      "size": "land1",
      "file": "LogWidget-land1-dark.png",
-     "faults": [
-      "cut: \"Nothing recorded yet\" needs 27dp, has 19dp",
-      "small target 237x19dp: headline"
-     ],
+     "faults": [],
      "texts": [
-      "[says] Ebbflow",
-      "Nothing recorded yet"
+      "[says] Log today",
+      "[says] Log today. Hidden. Press to show",
+      "Hidden"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "TodayWidget",
+   "label": "Today",
+   "description": "What your day came to so far",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "TodayWidget-4x2-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Today. Hidden. Press to show",
+      "Today",
+      "Hidden",
+      "[says] Show",
+      "Show",
+      "[says] Open",
+      "Open"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "TodayWidget-2x1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Today. Hidden. Press to show",
+      "Today",
+      "Hidden"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "TodayWidget-2x2-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Today. Hidden. Press to show",
+      "Today",
+      "Hidden",
+      "[says] Show",
+      "Show"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "TodayWidget-4x1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Today. Hidden. Press to show",
+      "Today",
+      "Hidden"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "TodayWidget-4x3-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Today. Hidden. Press to show",
+      "Today",
+      "Hidden",
+      "[says] Show",
+      "Show",
+      "[says] Open",
+      "Open"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "TodayWidget-land1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Today. Hidden. Press to show",
+      "Hidden"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "LastNightWidget",
+   "label": "Last night",
+   "description": "How long you slept, and the nights before",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LastNightWidget-4x2-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last night",
+      "[says] Last night. Hidden. Press to show",
+      "Last night",
+      "Hidden",
+      "[says] Show",
+      "Show",
+      "[says] Time",
+      "Time"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LastNightWidget-2x1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last night",
+      "[says] Last night. Hidden. Press to show",
+      "Last night",
+      "Hidden"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LastNightWidget-2x2-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last night",
+      "[says] Last night. Hidden. Press to show",
+      "Last night",
+      "Hidden",
+      "[says] Show",
+      "Show"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LastNightWidget-4x1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last night",
+      "[says] Last night. Hidden. Press to show",
+      "Last night",
+      "Hidden"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LastNightWidget-4x3-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last night",
+      "[says] Last night. Hidden. Press to show",
+      "Last night",
+      "Hidden",
+      "[says] Show",
+      "Show",
+      "[says] Time",
+      "Time"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LastNightWidget-land1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last night",
+      "[says] Last night. Hidden. Press to show",
+      "Hidden"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "HeadsetWidget",
+   "label": "EEG headset",
+   "description": "Whether it is linked, and its battery",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "HeadsetWidget-4x2-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] EEG headset",
+      "[says] EEG headset. Not linked. Battery 72% at Tue 7:00 PM",
+      "EEG headset",
+      "Not linked",
+      "Battery 72% at Tue 7:00 PM"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "HeadsetWidget-2x1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] EEG headset",
+      "[says] EEG headset. Not linked. Battery 72% at Tue 7:00 PM",
+      "EEG headset",
+      "Not linked"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "HeadsetWidget-2x2-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] EEG headset",
+      "[says] EEG headset. Not linked. Battery 72% at Tue 7:00 PM",
+      "EEG headset",
+      "Not linked"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "HeadsetWidget-4x1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] EEG headset",
+      "[says] EEG headset. Not linked. Battery 72% at Tue 7:00 PM",
+      "EEG headset",
+      "Not linked"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "HeadsetWidget-4x3-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] EEG headset",
+      "[says] EEG headset. Not linked. Battery 72% at Tue 7:00 PM",
+      "EEG headset",
+      "Not linked",
+      "Battery 72% at Tue 7:00 PM"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "HeadsetWidget-land1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] EEG headset",
+      "[says] EEG headset. Not linked. Battery 72% at Tue 7:00 PM",
+      "Not linked"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "LastRecordingWidget",
+   "label": "Last recording",
+   "description": "How long it was and how good the signal",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LastRecordingWidget-4x2-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last recording",
+      "[says] Last recording. Hidden. Press to show",
+      "Last recording",
+      "Hidden",
+      "[says] Show",
+      "Show",
+      "[says] Open",
+      "Open"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LastRecordingWidget-2x1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last recording",
+      "[says] Last recording. Hidden. Press to show",
+      "Last recording",
+      "Hidden"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LastRecordingWidget-2x2-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last recording",
+      "[says] Last recording. Hidden. Press to show",
+      "Last recording",
+      "Hidden",
+      "[says] Show",
+      "Show"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LastRecordingWidget-4x1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last recording",
+      "[says] Last recording. Hidden. Press to show",
+      "Last recording",
+      "Hidden"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LastRecordingWidget-4x3-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last recording",
+      "[says] Last recording. Hidden. Press to show",
+      "Last recording",
+      "Hidden",
+      "[says] Show",
+      "Show",
+      "[says] Open",
+      "Open"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LastRecordingWidget-land1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Last recording",
+      "[says] Last recording. Hidden. Press to show",
+      "Hidden"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "QuickStartWidget",
+   "label": "Quick start",
+   "description": "Log, Time and the headset, one press away",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "QuickStartWidget-4x2-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] Ebbflow. Today. Press to open today",
+      "Ebbflow",
+      "Today",
+      "[says] Log",
+      "Log",
+      "[says] Time",
+      "Time",
+      "[says] Headset",
+      "Headset"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "QuickStartWidget-2x1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] Ebbflow. Today. Press to open today",
+      "Ebbflow",
+      "Today"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "QuickStartWidget-2x2-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] Ebbflow. Today. Press to open today",
+      "Ebbflow",
+      "Today",
+      "[says] Log",
+      "Log"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "QuickStartWidget-4x1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] Ebbflow. Today. Press to open today",
+      "Ebbflow",
+      "Today"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "QuickStartWidget-4x3-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] Ebbflow. Today. Press to open today",
+      "Ebbflow",
+      "Today",
+      "[says] Log",
+      "Log",
+      "[says] Time",
+      "Time",
+      "[says] Headset",
+      "Headset"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "QuickStartWidget-land1-dark.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] Ebbflow. Today. Press to open today",
+      "Today"
      ]
     }
    ]
