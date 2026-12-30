@@ -1,0 +1,615 @@
+{
+ "count": 6,
+ "tag": "light",
+ "widgets": [
+  {
+   "widget": "WordDueWidget",
+   "label": "Word due",
+   "description": "The first word ready to return, in a line with the word gapped. Tap to recall it in Clavis.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "WordDueWidget-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Word due",
+      "[says] Word due · Spanish. Si solo eres valiente cuando puedes usar tus blank y hechizos, entonces no lo eres.. 12 words ready to return. do you remember?",
+      "Word due · Spanish",
+      "Si solo eres valiente cuando puedes usar tus ____ y hechizos, entonces no lo eres.",
+      "Recall it",
+      "[says] Recall it. start a session in Spanish",
+      "● 12 words ready to return"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "WordDueWidget-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Word due",
+      "[says] Word due · Spanish. 12 words ready to return",
+      "● Spanish · 12 ready"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "WordDueWidget-2x2-light.png",
+     "faults": [
+      "ellipsis: \"Word due · Spanish\"",
+      "ellipsis: \"Si solo eres valiente cuando puedes usar tus ____ y hechizos, entonces no lo eres.\""
+     ],
+     "texts": [
+      "[says] Word due",
+      "[says] Word due · Spanish. Si solo eres valiente cuando puedes usar tus blank y hechizos, entonces no lo eres.. 12 words ready to return. do you remember?",
+      "Word due · Spanish",
+      "Si solo eres valiente cuando puedes usar tus ____ y hechizos, entonces no lo eres.",
+      "● 12 words ready to return"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "WordDueWidget-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Word due",
+      "[says] Word due · Spanish. 12 words ready to return",
+      "● Spanish · 12 ready"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "WordDueWidget-4x3-light.png",
+     "faults": [
+      "ellipsis: \"Si solo eres valiente cuando puedes usar tus ____ y hechizos, entonces no lo eres.\""
+     ],
+     "texts": [
+      "[says] Word due",
+      "[says] Word due · Spanish. Si solo eres valiente cuando puedes usar tus blank y hechizos, entonces no lo eres.. 12 words ready to return. do you remember?. French ·  5 ready. Chinese (Simplified) ·  3 ready. Portuguese (Brazil) ·  1 ready",
+      "Word due · Spanish",
+      "Si solo eres valiente cuando puedes usar tus ____ y hechizos, entonces no lo eres.",
+      "do you remember?",
+      "● 12 words ready to return",
+      "French · ● 5 ready",
+      "Chinese (Simplified) · ● 3 ready",
+      "Portuguese (Brazil) · ● 1 ready",
+      "Open the pool",
+      "[says] Open the pool",
+      "Recall it",
+      "[says] Recall it. start a session in Spanish"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "WordDueWidget-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Word due",
+      "[says] Word due · Spanish. 12 words ready to return",
+      "● Spanish · 12 ready"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "WordDueWidget-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "PoolWidget",
+   "label": "The pool",
+   "description": "Whether words are ready to return or the pool is still, per language.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "PoolWidget-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] The pool",
+      "[says] The pool. 21 ready. Spanish,  12 ready. French,  5 ready. Chinese (Simplified),  3 ready",
+      "● 21 ready",
+      "The pool",
+      "● 12 ready",
+      "Spanish",
+      "● 5 ready",
+      "French",
+      "● 3 ready",
+      "Chinese (Simplified)"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "PoolWidget-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] The pool",
+      "[says] The pool. 21 words ready to return",
+      "● 21 words ready to return"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "PoolWidget-2x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] The pool",
+      "[says] The pool. 21 ready. across 4 languages",
+      "The pool",
+      "● 21 ready",
+      "across 4 languages"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "PoolWidget-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] The pool",
+      "[says] The pool. 21 words ready to return",
+      "● 21 words ready to return"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "PoolWidget-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] The pool",
+      "[says] The pool. 21 words ready to return across 4 languages. Spanish,  12 ready. French,  5 ready. Chinese (Simplified),  3 ready. Portuguese (Brazil),  1 ready. Japanese,  still. and 2 more languages",
+      "The pool",
+      "● 21 ready",
+      "21 words ready to return across 4 languages",
+      "● 12 ready",
+      "Spanish",
+      "● 5 ready",
+      "French",
+      "● 3 ready",
+      "Chinese (Simplified)",
+      "● 1 ready",
+      "Portuguese (Brazil)",
+      "○ still",
+      "Japanese",
+      "and 2 more languages"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "PoolWidget-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] The pool",
+      "[says] The pool. 21 words ready to return",
+      "● 21 words ready to return"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "PoolWidget-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "RecordWidget",
+   "label": "Your record",
+   "description": "Words held and bubbles readable per language, as of when you last left Clavis.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "RecordWidget-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Your record",
+      "[says] Your record. 1211 words held. Spanish, 486 held · 41% readable. French, 203 held · 27% readable. Japanese, 88 held · 9% readable. as of Dec 30, 11:40 AM",
+      "1211 words held",
+      "Your record",
+      "486 held · 41% readable",
+      "Spanish",
+      "203 held · 27% readable",
+      "French",
+      "88 held · 9% readable",
+      "Japanese",
+      "as of Dec 30, 11:40 AM"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "RecordWidget-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Your record",
+      "[says] Your record. 1211 words held. as of Dec 30, 11:40 AM",
+      "1211 words held\nas of Dec 30"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "RecordWidget-2x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Your record",
+      "[says] Your record. 1211 words held. as of Dec 30, 11:40 AM",
+      "Your record",
+      "1211",
+      "words held · as of Dec 30, 11:40 AM"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "RecordWidget-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Your record",
+      "[says] Your record. 1211 words held. as of Dec 30, 11:40 AM",
+      "1211 words held\nas of Dec 30"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "RecordWidget-4x3-light.png",
+     "faults": [
+      "ellipsis: \"Chinese (Simplified)\"",
+      "ellipsis: \"and 2 more languages · as of Dec 30, 11:40 AM\""
+     ],
+     "texts": [
+      "[says] Your record",
+      "[says] Your record. 1211 words held. Spanish, 486 held · 41% readable. French, 203 held · 27% readable. Japanese, 88 held · 9% readable. Chinese (Simplified), 41 held · 5% readable. Arabic, 17 held · 2% readable. readable: a bubble with at least 95% of its words held or presumed known. and 2 more languages · as of Dec 30, 11:40 AM",
+      "Your record",
+      "1211 words held",
+      "readable: a bubble with at least 95% of its words held or presumed known",
+      "486 held · 41% readable",
+      "Spanish",
+      "203 held · 27% readable",
+      "French",
+      "88 held · 9% readable",
+      "Japanese",
+      "41 held · 5% readable",
+      "Chinese (Simplified)",
+      "17 held · 2% readable",
+      "Arabic",
+      "and 2 more languages · as of Dec 30, 11:40 AM"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "RecordWidget-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Your record",
+      "[says] Your record. 1211 words held. as of Dec 30, 11:40 AM",
+      "1211 words held\nas of Dec 30"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "RecordWidget-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "LastDipWidget",
+   "label": "Last dip",
+   "description": "The numbers from your last session.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LastDipWidget-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last dip",
+      "[says] Last dip · Dec 29, 6:40 PM. 11\/12 understood or recalled. 3 new words met. 3 languages visited",
+      "Last dip · Dec 29, 6:40 PM",
+      "11\/12 understood or recalled",
+      "Another",
+      "[says] Another. Start a session",
+      "3 new words met · 3 languages visited"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LastDipWidget-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last dip",
+      "[says] Last dip. 11\/12 understood or recalled. Dec 29, 6:40 PM",
+      "11\/12 understood or recalled"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LastDipWidget-2x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last dip",
+      "[says] Last dip. 11\/12 understood or recalled. Dec 29, 6:40 PM",
+      "Last dip",
+      "11\/12",
+      "understood or recalled · Dec 29, 6:40 PM"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LastDipWidget-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last dip",
+      "[says] Last dip. 11\/12 understood or recalled. Dec 29, 6:40 PM",
+      "11\/12 understood or recalled"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LastDipWidget-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last dip",
+      "[says] Last dip · Dec 29, 6:40 PM. 11\/12 understood or recalled. 3 new words met. 3 languages visited. Spanish · French · Portuguese (Brazil)",
+      "Last dip · Dec 29, 6:40 PM",
+      "11\/12 understood or recalled",
+      "3 new words met",
+      "3 languages visited",
+      "Spanish · French · Portuguese (Brazil)",
+      "See the paths",
+      "[says] See the paths",
+      "Another",
+      "[says] Another. Start a session"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LastDipWidget-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last dip",
+      "[says] Last dip. 11\/12 understood or recalled. Dec 29, 6:40 PM",
+      "11\/12 understood or recalled"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "LastDipWidget-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "OriginsWidget",
+   "label": "Word origins",
+   "description": "One word a day and where it comes from, from Wiktionary and EtymDB.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "OriginsWidget-4x2-light.png",
+     "faults": [
+      "ellipsis: \"borrowed from Ecclesiastical Latin cathedrālis · Wiktionary\""
+     ],
+     "texts": [
+      "[says] Word origins",
+      "[says] French · a word you've met. cathédrale. borrowed from Ecclesiastical Latin cathedrālis. Wiktionary",
+      "French · a word you've met",
+      "cathédrale",
+      "See its web",
+      "[says] See its web. cathédrale",
+      "borrowed from Ecclesiastical Latin cathedrālis · Wiktionary"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "OriginsWidget-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Word origins",
+      "[says] French · a word you've met. cathédrale. borrowed from Ecclesiastical Latin cathedrālis",
+      "⁨cathédrale⁩ · French"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "OriginsWidget-2x2-light.png",
+     "faults": [
+      "ellipsis: \"French · a word you've met\""
+     ],
+     "texts": [
+      "[says] Word origins",
+      "[says] French · a word you've met. cathédrale. borrowed from Ecclesiastical Latin cathedrālis",
+      "French · a word you've met",
+      "cathédrale",
+      "borrowed from Ecclesiastical Latin cathedrālis"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "OriginsWidget-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Word origins",
+      "[says] French · a word you've met. cathédrale. borrowed from Ecclesiastical Latin cathedrālis",
+      "⁨cathédrale⁩ · French"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "OriginsWidget-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Word origins",
+      "[says] French · a word you've met. cathédrale. borrowed from Ecclesiastical Latin cathedrālis. ⁨cathedral⁩ · English · kin. ⁨catedral⁩ · Spanish · kin. ⁨cattedrale⁩ · Italian · kin. borrowed. Wiktionary",
+      "French · a word you've met",
+      "cathédrale",
+      "borrowed from Ecclesiastical Latin cathedrālis",
+      "⁨cathedral⁩ · English · kin",
+      "⁨catedral⁩ · Spanish · kin",
+      "⁨cattedrale⁩ · Italian · kin",
+      "borrowed · source: Wiktionary",
+      "See its web",
+      "[says] See its web. cathédrale"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "OriginsWidget-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Word origins",
+      "[says] French · a word you've met. cathédrale. borrowed from Ecclesiastical Latin cathedrālis",
+      "⁨cathédrale⁩ · French"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "OriginsWidget-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "LanguagesWidget",
+   "label": "Your languages",
+   "description": "One shortcut per language: tap one to start a session in it.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LanguagesWidget-4x2-light.png",
+     "faults": [
+      "ellipsis: \"and 4 more languages\""
+     ],
+     "texts": [
+      "[says] Your languages",
+      "[says] Your languages. 7 languages ·  21 ready",
+      "[says] Spanish. 12 ready. start a session in Spanish",
+      "Spanish",
+      "● 12 ready",
+      "[says] French. 5 ready. start a session in French",
+      "French",
+      "● 5 ready",
+      "[says] Japanese. still. start a session in Japanese",
+      "Japanese",
+      "○ still",
+      "[says] More…. and 4 more languages",
+      "More…",
+      "and 4 more languages"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LanguagesWidget-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Your languages",
+      "[says] Your languages. 7 languages ·  21 ready",
+      "7 languages · ● 21 ready"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LanguagesWidget-2x2-light.png",
+     "faults": [
+      "ellipsis: \"and 6 more languages\""
+     ],
+     "texts": [
+      "[says] Your languages",
+      "[says] Your languages. 7 languages ·  21 ready",
+      "[says] Spanish. 12 ready. start a session in Spanish",
+      "Spanish",
+      "● 12 ready",
+      "[says] More…. and 6 more languages",
+      "More…",
+      "and 6 more languages"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LanguagesWidget-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Your languages",
+      "[says] Your languages. 7 languages ·  21 ready",
+      "7 languages · ● 21 ready"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LanguagesWidget-4x3-light.png",
+     "faults": [
+      "ellipsis: \"Chinese (Simplified)\"",
+      "ellipsis: \"and 2 more languages\""
+     ],
+     "texts": [
+      "[says] Your languages",
+      "[says] Your languages. 7 languages ·  21 ready",
+      "[says] Spanish. 12 ready. start a session in Spanish",
+      "Spanish",
+      "● 12 ready",
+      "[says] French. 5 ready. start a session in French",
+      "French",
+      "● 5 ready",
+      "[says] Japanese. still. start a session in Japanese",
+      "Japanese",
+      "○ still",
+      "[says] Chinese (Simplified). 3 ready. start a session in Chinese (Simplified)",
+      "Chinese (Simplified)",
+      "● 3 ready",
+      "[says] Arabic. still. start a session in Arabic",
+      "Arabic",
+      "○ still",
+      "[says] More…. and 2 more languages",
+      "More…",
+      "and 2 more languages"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LanguagesWidget-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Your languages",
+      "[says] Your languages. 7 languages ·  21 ready",
+      "7 languages · ● 21 ready"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "LanguagesWidget-preview-light.png",
+     "faults": []
+    }
+   ]
+  }
+ ]
+}

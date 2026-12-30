@@ -1,0 +1,173 @@
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app-android:preBuild UP-TO-DATE
+> Task :app-android:preDebugBuild UP-TO-DATE
+> Task :app-android:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :engine:processResources NO-SOURCE
+> Task :archery-module:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-model:processResources NO-SOURCE
+> Task :core-pose:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-pose:processResources NO-SOURCE
+> Task :archery-module:processResources NO-SOURCE
+> Task :core-session:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-model:compileKotlin
+> Task :core-model:compileJava NO-SOURCE
+> Task :core-model:classes UP-TO-DATE
+> Task :core-model:jar
+> Task :core-session:processResources NO-SOURCE
+> Task :fencing-module:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :fencing-module:processResources NO-SOURCE
+> Task :muaythai-module:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :engine:compileKotlin
+> Task :engine:compileJava NO-SOURCE
+> Task :engine:classes UP-TO-DATE
+> Task :engine:jar
+> Task :core-session:compileKotlin
+> Task :core-pose:compileKotlin
+> Task :core-session:compileJava NO-SOURCE
+> Task :core-pose:compileJava NO-SOURCE
+> Task :core-pose:classes UP-TO-DATE
+> Task :core-pose:jar
+> Task :core-session:classes UP-TO-DATE
+> Task :core-session:jar
+> Task :muaythai-module:processResources NO-SOURCE
+> Task :bouldering-module:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :archery-module:compileKotlin
+> Task :archery-module:compileJava NO-SOURCE
+> Task :archery-module:classes UP-TO-DATE
+> Task :archery-module:jar
+> Task :bouldering-module:processResources NO-SOURCE
+> Task :core-equipment:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :muaythai-module:compileKotlin
+> Task :muaythai-module:compileJava NO-SOURCE
+> Task :muaythai-module:classes UP-TO-DATE
+> Task :muaythai-module:jar
+> Task :core-equipment:processResources NO-SOURCE
+> Task :core-wellness:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :fencing-module:compileKotlin
+> Task :fencing-module:compileJava NO-SOURCE
+> Task :fencing-module:classes UP-TO-DATE
+> Task :fencing-module:jar
+> Task :core-wellness:processResources NO-SOURCE
+> Task :core-body:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :bouldering-module:compileKotlin
+> Task :bouldering-module:compileJava NO-SOURCE
+> Task :bouldering-module:classes UP-TO-DATE
+> Task :bouldering-module:jar
+> Task :core-body:processResources NO-SOURCE
+> Task :core-coach:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-coach:processResources NO-SOURCE
+> Task :core-exchange:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-exchange:processResources NO-SOURCE
+> Task :core-scoring:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-equipment:compileKotlin
+> Task :core-equipment:compileJava NO-SOURCE
+> Task :core-equipment:classes UP-TO-DATE
+> Task :core-equipment:jar
+> Task :core-scoring:processResources NO-SOURCE
+> Task :core-athlete:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-body:compileKotlin
+> Task :core-body:compileJava NO-SOURCE
+> Task :core-body:classes UP-TO-DATE
+> Task :core-body:jar
+> Task :core-athlete:processResources NO-SOURCE
+> Task :app-android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app-android:generateDebugBuildConfig
+> Task :core-athlete:compileKotlin
+> Task :core-wellness:compileKotlin
+> Task :core-scoring:compileKotlin
+> Task :core-wellness:compileJava NO-SOURCE
+> Task :core-wellness:classes UP-TO-DATE
+> Task :app-android:checkDebugAarMetadata
+> Task :core-wellness:jar
+> Task :core-scoring:compileJava NO-SOURCE
+> Task :core-scoring:classes UP-TO-DATE
+> Task :core-scoring:jar
+> Task :core-athlete:compileJava NO-SOURCE
+> Task :core-athlete:classes UP-TO-DATE
+> Task :core-athlete:jar
+> Task :app-android:processDebugNavigationResources
+> Task :app-android:compileDebugNavigationResources
+> Task :app-android:generateDebugResValues
+> Task :app-android:mapDebugSourceSetPaths
+> Task :app-android:generateDebugResources
+> Task :app-android:packageDebugResources
+> Task :core-exchange:compileKotlin
+> Task :app-android:mergeDebugResources
+> Task :core-coach:compileKotlin
+> Task :core-coach:compileJava NO-SOURCE
+> Task :core-coach:classes UP-TO-DATE
+> Task :core-coach:jar
+> Task :core-exchange:compileJava NO-SOURCE
+> Task :core-exchange:classes UP-TO-DATE
+> Task :core-exchange:jar
+> Task :app-android:createDebugCompatibleScreenManifests
+> Task :app-android:extractDeepLinksDebug
+> Task :app-android:parseDebugLocalResources
+
+> Task :app-android:processDebugMainManifest
+/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app-android/src/main/AndroidManifest.xml:26:5-99 Warning:
+	uses-permission#android.permission.ACCESS_NETWORK_STATE was tagged at AndroidManifest.xml:26 to remove other declarations but no other declaration present
+
+> Task :app-android:processDebugManifest
+> Task :app-android:javaPreCompileDebug
+> Task :app-android:mergeDebugShaders
+> Task :app-android:compileDebugShaders NO-SOURCE
+> Task :app-android:generateDebugAssets UP-TO-DATE
+> Task :app-android:mergeDebugAssets
+> Task :app-android:processDebugManifestForPackage
+> Task :app-android:desugarDebugFileDependencies
+> Task :app-android:compressDebugAssets
+> Task :app-android:processDebugResources
+> Task :app-android:checkDebugDuplicateClasses
+> Task :app-android:kspDebugKotlin
+> Task :app-android:mergeExtDexDebug
+> Task :app-android:mergeDebugJniLibFolders
+> Task :app-android:mergeLibDexDebug
+> Task :app-android:validateSigningDebug
+> Task :app-android:writeDebugAppMetadata
+> Task :app-android:writeDebugSigningConfigVersions
+> Task :app-android:mergeDebugNativeLibs
+
+> Task :app-android:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libllm_inference_engine_jni.so, libmediapipe_tasks_vision_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :app-android:compileDebugKotlin
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app-android/src/main/kotlin/xyz/mdhv/formanalyser/app/ui/EndScanScreen.kt:496:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app-android/src/main/kotlin/xyz/mdhv/formanalyser/app/ui/InjuryPhysioScreens.kt:248:44 Condition is always 'true'.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app-android/src/main/kotlin/xyz/mdhv/formanalyser/app/ui/theme/Theme.kt:195:29 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app-android/src/main/kotlin/xyz/mdhv/formanalyser/app/ui/theme/Theme.kt:196:29 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+
+> Task :app-android:compileDebugJavaWithJavac
+Note: /home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app-android/src/main/java/com/google/android/datatransport/runtime/TransportRuntime.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app-android:dexBuilderDebug
+> Task :app-android:mergeDebugGlobalSynthetics
+> Task :app-android:processDebugJavaRes
+> Task :app-android:mergeProjectDexDebug
+> Task :app-android:mergeDebugJavaResource
+> Task :app-android:packageDebug
+> Task :app-android:createDebugApkListingFileRedirect
+> Task :app-android:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798635911104.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 46s
+70 actionable tasks: 70 executed
