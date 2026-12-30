@@ -1,29 +1,6 @@
-UNIT TESTS: fail
-WidgetLayoutFitTest > everyLayoutFitsTheHeightItIsChosenFor[31] FAILED
-* What went wrong:
-BUILD FAILED in 3m 8s
+UNIT TESTS: pass
 tests <testsuite name="xyz.mdhv.formanalyser.app.widget.WidgetBelowApi31Test" tests="3" skipped="0" failures="0" errors="0"
-tests <testsuite name="xyz.mdhv.formanalyser.app.widget.WidgetLayoutFitTest" tests="6" skipped="0" failures="1" errors="0"
-FAILED everyLayoutFitsTheHeightItIsChosenFor[31] java.lang.AssertionError: Layouts taller than their declared need:
-NEXT_PHYSIO/NextPhysio TALL @2.0x 110.0dp wide: measured 238.0 dp, need 235.6 dp
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at xyz.mdhv.formanalyser.app.widget.WidgetLayoutFitTest.everyLayoutFitsTheHeightItIsChosenFor(WidgetLayoutFitTest.kt:150)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:502)
-	at org.robolectric.internal.SandboxTestRunner$2.lambda$evaluate$2(SandboxTestRunner.java:285)
-	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThread$0(Sandbox.java:104)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-
+tests <testsuite name="xyz.mdhv.formanalyser.app.widget.WidgetLayoutFitTest" tests="6" skipped="0" failures="0" errors="0"
 tests <testsuite name="xyz.mdhv.formanalyser.app.widget.WidgetModelTest" tests="34" skipped="0" failures="0" errors="0"
 tests <testsuite name="xyz.mdhv.formanalyser.app.widget.WidgetRuntimeTest" tests="8" skipped="0" failures="0" errors="0"
 tests <testsuite name="xyz.mdhv.formanalyser.app.widget.WidgetSourceTest" tests="13" skipped="0" failures="0" errors="0"
@@ -155,8 +132,8 @@ Daemon will be stopped at the end of the build
 > Task :app-android:mergeDebugJniLibFolders
 > Task :app-android:checkDebugDuplicateClasses
 > Task :app-android:mergeDebugNativeLibs
-> Task :app-android:mergeLibDexDebug
 > Task :app-android:mergeDebugJavaResource
+> Task :app-android:mergeLibDexDebug
 > Task :app-android:validateSigningDebug
 > Task :app-android:writeDebugAppMetadata
 > Task :app-android:writeDebugSigningConfigVersions
@@ -169,7 +146,7 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app-android:packageDebug
 > Task :app-android:createDebugApkListingFileRedirect
 > Task :app-android:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798639173755.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798640204471.json
 
-BUILD SUCCESSFUL in 37s
+BUILD SUCCESSFUL in 44s
 70 actionable tasks: 17 executed, 53 up-to-date
