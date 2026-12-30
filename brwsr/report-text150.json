@@ -19,8 +19,8 @@
      "faults": [],
      "texts": [
       "[says] Search",
-      "[says] DuckDuckGo. Search. Words or an address.",
-      "DuckDuckGo",
+      "[says] brwsr. Search. DuckDuckGo",
+      "brwsr",
       "Search",
       "[says] Search",
       "[says] Pages",
@@ -33,20 +33,18 @@
      "faults": [],
      "texts": [
       "[says] Search",
-      "[says] DuckDuckGo. Search. Words or an address.",
+      "[says] brwsr. Search. DuckDuckGo",
       "Search"
      ]
     },
     {
      "size": "2x2",
      "file": "SearchWidget-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"DuckDuckGo\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Search",
-      "[says] DuckDuckGo. Search. Words or an address.",
-      "DuckDuckGo",
+      "[says] brwsr. Search. DuckDuckGo",
+      "brwsr",
       "Search",
       "[says] Search"
      ]
@@ -57,7 +55,7 @@
      "faults": [],
      "texts": [
       "[says] Search",
-      "[says] DuckDuckGo. Search. Words or an address.",
+      "[says] brwsr. Search. DuckDuckGo",
       "Search"
      ]
     },
@@ -67,10 +65,10 @@
      "faults": [],
      "texts": [
       "[says] Search",
-      "[says] DuckDuckGo. Search. Words or an address.",
-      "DuckDuckGo",
+      "[says] brwsr. Search. DuckDuckGo",
+      "brwsr",
       "Search",
-      "Words or an address.",
+      "DuckDuckGo",
       "[says] Search",
       "[says] Pages",
       "[says] Blocking"
@@ -82,7 +80,7 @@
      "faults": [],
      "texts": [
       "[says] Search",
-      "[says] DuckDuckGo. Search. Words or an address.",
+      "[says] brwsr. Search. DuckDuckGo",
       "Search"
      ]
     }
@@ -105,8 +103,8 @@
      "faults": [],
      "texts": [
       "[says] Open pages",
-      "[says] Open pages. 5 pages. Titles are hidden.",
-      "Open pages",
+      "[says] Open. 5 pages. Titles hidden.",
+      "Open",
       "5 pages",
       "[says] Show",
       "[says] Pages"
@@ -118,20 +116,18 @@
      "faults": [],
      "texts": [
       "[says] Open pages",
-      "[says] Open pages. 5 pages. Titles are hidden.",
+      "[says] Open. 5 pages. Titles hidden.",
       "5 pages"
      ]
     },
     {
      "size": "2x2",
      "file": "PagesWidget-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"Open pages\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Open pages",
-      "[says] Open pages. 5 pages. Titles are hidden.",
-      "Open pages",
+      "[says] Open. 5 pages. Titles hidden.",
+      "Open",
       "5 pages",
       "[says] Show"
      ]
@@ -142,7 +138,7 @@
      "faults": [],
      "texts": [
       "[says] Open pages",
-      "[says] Open pages. 5 pages. Titles are hidden.",
+      "[says] Open. 5 pages. Titles hidden.",
       "5 pages"
      ]
     },
@@ -152,10 +148,10 @@
      "faults": [],
      "texts": [
       "[says] Open pages",
-      "[says] Open pages. 5 pages. Titles are hidden.",
-      "Open pages",
+      "[says] Open. 5 pages. Titles hidden.",
+      "Open",
       "5 pages",
-      "Titles are hidden.",
+      "Titles hidden.",
       "[says] Show",
       "[says] Pages"
      ]
@@ -166,7 +162,7 @@
      "faults": [],
      "texts": [
       "[says] Open pages",
-      "[says] Open pages. 5 pages. Titles are hidden.",
+      "[says] Open. 5 pages. Titles hidden.",
       "5 pages"
      ]
     }
@@ -189,33 +185,37 @@
      "faults": [],
      "texts": [
       "[says] Your sites",
-      "[says] Your sites. 6 sites. Names are hidden.",
+      "[says] Your sites. Daryavadi Ferries",
       "Your sites",
-      "6 sites",
-      "[says] Show",
-      "[says] Search"
+      "Daryavadi Ferries",
+      "[says] Search",
+      "[says] Hide"
      ]
     },
     {
      "size": "2x1",
      "file": "SitesWidget-2x1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Daryavadi Ferries\""
+     ],
      "texts": [
       "[says] Your sites",
-      "[says] Your sites. 6 sites. Names are hidden.",
-      "6 sites"
+      "[says] Your sites. Daryavadi Ferries",
+      "Daryavadi Ferries"
      ]
     },
     {
      "size": "2x2",
      "file": "SitesWidget-2x2-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Daryavadi Ferries\""
+     ],
      "texts": [
       "[says] Your sites",
-      "[says] Your sites. 6 sites. Names are hidden.",
+      "[says] Your sites. Daryavadi Ferries",
       "Your sites",
-      "6 sites",
-      "[says] Show"
+      "Daryavadi Ferries",
+      "[says] Search"
      ]
     },
     {
@@ -224,8 +224,8 @@
      "faults": [],
      "texts": [
       "[says] Your sites",
-      "[says] Your sites. 6 sites. Names are hidden.",
-      "6 sites"
+      "[says] Your sites. Daryavadi Ferries",
+      "Daryavadi Ferries"
      ]
     },
     {
@@ -234,12 +234,17 @@
      "faults": [],
      "texts": [
       "[says] Your sites",
-      "[says] Your sites. 6 sites. Names are hidden.",
+      "[says] Your sites. Daryavadi Ferries",
       "Your sites",
-      "6 sites",
-      "Names are hidden.",
-      "[says] Show",
-      "[says] Search"
+      "Daryavadi Ferries",
+      "[says] Daryavadi Library, library.daryavadi.example",
+      "Daryavadi Library",
+      "library.daryavadi.example",
+      "[says] Harbour weather, weather.daryavadi.example",
+      "Harbour weather",
+      "weather.daryavadi.example",
+      "[says] Search",
+      "[says] Hide"
      ]
     },
     {
@@ -248,8 +253,8 @@
      "faults": [],
      "texts": [
       "[says] Your sites",
-      "[says] Your sites. 6 sites. Names are hidden.",
-      "6 sites"
+      "[says] Your sites. Daryavadi Ferries",
+      "Daryavadi Ferries"
      ]
     }
    ]
@@ -271,10 +276,10 @@
      "faults": [],
      "texts": [
       "[says] Blocking",
-      "[says] December 30. 1,284 blocked. Ads, trackers: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
-      "December 30",
+      "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
+      "Dec 30",
       "1,284 blocked",
-      "Ads, trackers",
+      "Ads",
       "Blocked"
      ]
     },
@@ -286,7 +291,7 @@
      ],
      "texts": [
       "[says] Blocking",
-      "[says] December 30. 1,284 blocked. Ads, trackers: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
+      "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
       "1,284 blocked"
      ]
     },
@@ -294,16 +299,14 @@
      "size": "2x2",
      "file": "BlockingWidget-2x2-text150.png",
      "faults": [
-      "ellipsis: \"December 30\"",
-      "ellipsis: \"1,284 blocked\"",
-      "ellipsis: \"Ads, trackers\""
+      "ellipsis: \"1,284 blocked\""
      ],
      "texts": [
       "[says] Blocking",
-      "[says] December 30. 1,284 blocked. Ads, trackers: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
-      "December 30",
+      "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
+      "Dec 30",
       "1,284 blocked",
-      "Ads, trackers",
+      "Ads",
       "Blocked"
      ]
     },
@@ -313,7 +316,7 @@
      "faults": [],
      "texts": [
       "[says] Blocking",
-      "[says] December 30. 1,284 blocked. Ads, trackers: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
+      "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
       "1,284 blocked"
      ]
     },
@@ -323,10 +326,10 @@
      "faults": [],
      "texts": [
       "[says] Blocking",
-      "[says] December 30. 1,284 blocked. Ads, trackers: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
-      "December 30",
+      "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
+      "Dec 30",
       "1,284 blocked",
-      "Ads, trackers",
+      "Ads",
       "Blocked",
       "Cookies",
       "2 sites allowed",
@@ -340,7 +343,7 @@
      "faults": [],
      "texts": [
       "[says] Blocking",
-      "[says] December 30. 1,284 blocked. Ads, trackers: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
+      "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
       "1,284 blocked"
      ]
     }
@@ -363,10 +366,10 @@
      "faults": [],
      "texts": [
       "[says] Kept on phone",
-      "[says] Kept on phone. 312 pages. Open pages: 5. Sites visited: 6. Sites allowed cookies: 2. Sites you changed: 2",
-      "Kept on phone",
+      "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
+      "Kept here",
       "312 pages",
-      "Open pages",
+      "Open",
       "5",
       "[says] Clear…"
      ]
@@ -379,7 +382,7 @@
      ],
      "texts": [
       "[says] Kept on phone",
-      "[says] Kept on phone. 312 pages. Open pages: 5. Sites visited: 6. Sites allowed cookies: 2. Sites you changed: 2",
+      "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
       "312 pages"
      ]
     },
@@ -387,16 +390,14 @@
      "size": "2x2",
      "file": "KeptWidget-2x2-text150.png",
      "faults": [
-      "ellipsis: \"Kept on phone\"",
-      "ellipsis: \"312 pages\"",
-      "ellipsis: \"Open pages\""
+      "ellipsis: \"312 pages\""
      ],
      "texts": [
       "[says] Kept on phone",
-      "[says] Kept on phone. 312 pages. Open pages: 5. Sites visited: 6. Sites allowed cookies: 2. Sites you changed: 2",
-      "Kept on phone",
+      "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
+      "Kept here",
       "312 pages",
-      "Open pages",
+      "Open",
       "5",
       "[says] Clear…"
      ]
@@ -407,7 +408,7 @@
      "faults": [],
      "texts": [
       "[says] Kept on phone",
-      "[says] Kept on phone. 312 pages. Open pages: 5. Sites visited: 6. Sites allowed cookies: 2. Sites you changed: 2",
+      "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
       "312 pages"
      ]
     },
@@ -417,12 +418,12 @@
      "faults": [],
      "texts": [
       "[says] Kept on phone",
-      "[says] Kept on phone. 312 pages. Open pages: 5. Sites visited: 6. Sites allowed cookies: 2. Sites you changed: 2",
-      "Kept on phone",
+      "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
+      "Kept here",
       "312 pages",
-      "Open pages",
+      "Open",
       "5",
-      "Sites visited",
+      "Sites",
       "6",
       "Sites allowed cookies",
       "2",
@@ -435,7 +436,7 @@
      "faults": [],
      "texts": [
       "[says] Kept on phone",
-      "[says] Kept on phone. 312 pages. Open pages: 5. Sites visited: 6. Sites allowed cookies: 2. Sites you changed: 2",
+      "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
       "312 pages"
      ]
     }

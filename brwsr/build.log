@@ -1,114 +1,95 @@
 Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
 .............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
-
-Welcome to Gradle 8.14.3!
-
-Here are the highlights of this release:
- - Java 24 support
- - GraalVM Native Image toolchain selection
- - Enhancements to test reporting
- - Build Authoring improvements
-
-For more details see https://docs.gradle.org/8.14.3/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :shared-libraries:widget-kit:preBuild UP-TO-DATE
-> Task :shared-libraries:widget-kit:preDebugBuild UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
+> Task :shared-libraries:widget-kit:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResValues FROM-CACHE
 > Task :shared-libraries:crash-recovery:preBuild UP-TO-DATE
+> Task :app:generateDebugResources
 > Task :shared-libraries:crash-recovery:preDebugBuild UP-TO-DATE
-> Task :app:generateDebugResValues
+> Task :shared-libraries:widget-kit:generateDebugResValues FROM-CACHE
 > Task :shared-libraries:widget-kit:writeDebugAarMetadata
 > Task :shared-libraries:crash-recovery:writeDebugAarMetadata
-> Task :shared-libraries:widget-kit:generateDebugResValues
-> Task :app:generateDebugResources
-> Task :shared-libraries:widget-kit:generateDebugResources
-> Task :shared-libraries:widget-kit:packageDebugResources
+> Task :shared-libraries:widget-kit:generateDebugResources FROM-CACHE
+> Task :shared-libraries:widget-kit:packageDebugResources FROM-CACHE
 > Task :shared-libraries:crash-recovery:generateDebugResValues FROM-CACHE
-> Task :shared-libraries:crash-recovery:generateDebugResources
-> Task :shared-libraries:crash-recovery:packageDebugResources
-> Task :shared-libraries:widget-kit:extractDeepLinksDebug
+> Task :shared-libraries:crash-recovery:generateDebugResources FROM-CACHE
+> Task :shared-libraries:crash-recovery:packageDebugResources FROM-CACHE
+> Task :shared-libraries:widget-kit:extractDeepLinksDebug FROM-CACHE
 > Task :shared-libraries:crash-recovery:extractDeepLinksDebug FROM-CACHE
-> Task :app:checkDebugAarMetadata
-> Task :shared-libraries:widget-kit:processDebugManifest
-> Task :shared-libraries:crash-recovery:processDebugManifest
-> Task :app:mapDebugSourceSetPaths
-> Task :shared-libraries:widget-kit:parseDebugLocalResources
-> Task :shared-libraries:crash-recovery:parseDebugLocalResources
+> Task :shared-libraries:widget-kit:processDebugManifest FROM-CACHE
+> Task :shared-libraries:crash-recovery:processDebugManifest FROM-CACHE
 > Task :app:packageDebugResources
-> Task :shared-libraries:widget-kit:generateDebugRFile
-> Task :shared-libraries:crash-recovery:generateDebugRFile
-> Task :shared-libraries:crash-recovery:compileDebugLibraryResources
-> Task :shared-libraries:widget-kit:javaPreCompileDebug
-> Task :shared-libraries:widget-kit:compileDebugLibraryResources
+> Task :shared-libraries:widget-kit:parseDebugLocalResources FROM-CACHE
+> Task :shared-libraries:widget-kit:generateDebugRFile FROM-CACHE
+> Task :shared-libraries:crash-recovery:parseDebugLocalResources FROM-CACHE
+> Task :shared-libraries:crash-recovery:generateDebugRFile FROM-CACHE
 > Task :app:createDebugCompatibleScreenManifests
-> Task :app:parseDebugLocalResources
-> Task :app:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-> Task :app:processDebugMainManifest
-> Task :app:processDebugManifest
+> Task :shared-libraries:widget-kit:compileDebugLibraryResources FROM-CACHE
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:javaPreCompileDebug
-> Task :app:javaPreCompileDebugUnitTest
+> Task :shared-libraries:crash-recovery:compileDebugLibraryResources FROM-CACHE
+> Task :shared-libraries:widget-kit:javaPreCompileDebug FROM-CACHE
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJniLibFolders
-> Task :app:processDebugManifestForPackage
-> Task :app:checkDebugDuplicateClasses
-> Task :app:validateSigningDebug
-
-> Task :shared-libraries:widget-kit:compileDebugJavaWithJavac
-Note: /home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/widget-kit/src/main/java/com/asystemofcells/widgetkit/WidgetKit.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:parseDebugLocalResources
+> Task :shared-libraries:widget-kit:compileDebugJavaWithJavac FROM-CACHE
 > Task :shared-libraries:crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :shared-libraries:widget-kit:bundleLibCompileToJarDebug
-> Task :app:mergeExtDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:processDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :shared-libraries:crash-recovery:compileDebugKotlin FROM-CACHE
 > Task :shared-libraries:crash-recovery:javaPreCompileDebug FROM-CACHE
+> Task :shared-libraries:crash-recovery:compileDebugJavaWithJavac NO-SOURCE
 > Task :shared-libraries:widget-kit:processDebugJavaRes NO-SOURCE
-> Task :shared-libraries:widget-kit:bundleLibRuntimeToJarDebug
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :shared-libraries:crash-recovery:bundleLibCompileToJarDebug
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :shared-libraries:crash-recovery:processDebugJavaRes
+> Task :app:mergeDebugResources
 > Task :shared-libraries:widget-kit:mergeDebugShaders
 > Task :shared-libraries:widget-kit:compileDebugShaders NO-SOURCE
 > Task :shared-libraries:widget-kit:generateDebugAssets UP-TO-DATE
 > Task :shared-libraries:widget-kit:mergeDebugAssets
+> Task :shared-libraries:crash-recovery:bundleLibRuntimeToJarDebug
 > Task :shared-libraries:crash-recovery:mergeDebugShaders
 > Task :shared-libraries:crash-recovery:compileDebugShaders NO-SOURCE
 > Task :shared-libraries:crash-recovery:generateDebugAssets UP-TO-DATE
+> Task :shared-libraries:widget-kit:bundleLibRuntimeToJarDebug
 > Task :shared-libraries:crash-recovery:mergeDebugAssets
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
+> Task :shared-libraries:crash-recovery:bundleLibRuntimeToDirDebug
 > Task :shared-libraries:widget-kit:bundleLibRuntimeToDirDebug
 > Task :shared-libraries:widget-kit:mergeDebugJniLibFolders
 > Task :shared-libraries:widget-kit:mergeDebugNativeLibs NO-SOURCE
-> Task :shared-libraries:widget-kit:copyDebugJniLibsProjectOnly
 > Task :shared-libraries:crash-recovery:mergeDebugJniLibFolders
 > Task :shared-libraries:crash-recovery:mergeDebugNativeLibs NO-SOURCE
+> Task :shared-libraries:widget-kit:copyDebugJniLibsProjectOnly
 > Task :shared-libraries:crash-recovery:copyDebugJniLibsProjectOnly
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :app:mergeLibDexDebug FROM-CACHE
+> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
 
-> Task :shared-libraries:crash-recovery:compileDebugKotlin
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecovery.kt:209:70 'val id: Long' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:965:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:967:136 'fun onBackPressed(): Unit' is deprecated. Deprecated in Java.
-
-> Task :shared-libraries:crash-recovery:compileDebugJavaWithJavac NO-SOURCE
-> Task :shared-libraries:crash-recovery:bundleLibCompileToJarDebug
-> Task :shared-libraries:crash-recovery:processDebugJavaRes
-> Task :shared-libraries:crash-recovery:bundleLibRuntimeToJarDebug
-> Task :shared-libraries:crash-recovery:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexDebug
+> Task :app:writeDebugSigningConfigVersions
 
 > Task :app:compileDebugKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/dev/aarso/brwsr/ui/Orb.kt:130:44 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
@@ -119,20 +100,20 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/
 
 > Task :app:compileDebugJavaWithJavac NO-SOURCE
 > Task :app:processDebugJavaRes
-> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
 > Task :app:mergeProjectDexDebug
-> Task :app:compileDebugUnitTestKotlin
-> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :app:processDebugUnitTestJavaRes
 > Task :app:mergeDebugJavaResource
-> Task :app:testDebugUnitTest
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798622377128.json
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798624790453.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -142,5 +123,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 32s
-78 actionable tasks: 75 executed, 3 from cache
+BUILD SUCCESSFUL in 1m 16s
+78 actionable tasks: 46 executed, 32 from cache
