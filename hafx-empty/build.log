@@ -1,0 +1,156 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :androidApp:preBuild UP-TO-DATE
+> Task :androidRuntime:preBuild UP-TO-DATE
+> Task :core:preBuild UP-TO-DATE
+> Task :ui:preBuild UP-TO-DATE
+> Task :ui:preDebugBuild UP-TO-DATE
+> Task :androidRuntime:preDebugBuild UP-TO-DATE
+> Task :core:preDebugBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
+> Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :androidApp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :androidApp:generateDebugResValues FROM-CACHE
+> Task :androidApp:generateDebugResources FROM-CACHE
+> Task :androidRuntime:generateDebugResValues FROM-CACHE
+> Task :androidRuntime:writeDebugAarMetadata
+> Task :core:writeDebugAarMetadata
+> Task :ui:writeDebugAarMetadata
+> Task :androidRuntime:generateDebugResources FROM-CACHE
+> Task :core:generateDebugResValues FROM-CACHE
+> Task :ui:generateDebugResValues FROM-CACHE
+> Task :core:generateDebugResources FROM-CACHE
+> Task :ui:generateDebugResources FROM-CACHE
+> Task :androidRuntime:packageDebugResources FROM-CACHE
+> Task :androidRuntime:extractDeepLinksDebug FROM-CACHE
+> Task :core:packageDebugResources FROM-CACHE
+> Task :androidApp:packageDebugResources FROM-CACHE
+> Task :core:extractDeepLinksDebug FROM-CACHE
+> Task :ui:packageDebugResources FROM-CACHE
+> Task :androidRuntime:processDebugManifest FROM-CACHE
+> Task :androidRuntime:compileDebugLibraryResources FROM-CACHE
+> Task :ui:extractDeepLinksDebug FROM-CACHE
+> Task :core:processDebugManifest FROM-CACHE
+> Task :ui:processDebugManifest FROM-CACHE
+> Task :core:compileDebugLibraryResources FROM-CACHE
+> Task :ui:compileDebugLibraryResources FROM-CACHE
+> Task :ui:parseDebugLocalResources FROM-CACHE
+> Task :core:parseDebugLocalResources FROM-CACHE
+> Task :core:generateDebugRFile FROM-CACHE
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui:generateDebugRFile FROM-CACHE
+> Task :ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :ui:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :ui:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :ui:generateResourceAccessorsForCommonMain SKIPPED
+> Task :ui:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :ui:generateComposeResClass SKIPPED
+> Task :ui:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :ui:convertXmlValueResourcesForAndroidDebug NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForAndroidDebug NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForAndroidDebug NO-SOURCE
+> Task :ui:generateResourceAccessorsForAndroidDebug SKIPPED
+> Task :ui:javaPreCompileDebug FROM-CACHE
+> Task :androidRuntime:parseDebugLocalResources FROM-CACHE
+> Task :androidRuntime:generateDebugRFile FROM-CACHE
+> Task :androidRuntime:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :androidRuntime:javaPreCompileDebug FROM-CACHE
+> Task :ui:mergeDebugShaders
+> Task :ui:compileDebugShaders NO-SOURCE
+> Task :ui:copyDebugComposeResourcesToAndroidAssets
+> Task :androidRuntime:mergeDebugShaders
+> Task :ui:debugAssetsCopyForAGP NO-SOURCE
+> Task :ui:generateDebugAssets UP-TO-DATE
+> Task :androidRuntime:compileDebugShaders NO-SOURCE
+> Task :androidRuntime:generateDebugAssets UP-TO-DATE
+> Task :ui:mergeDebugAssets
+> Task :androidRuntime:mergeDebugAssets
+> Task :ui:mergeDebugJniLibFolders
+> Task :androidRuntime:mergeDebugJniLibFolders
+> Task :androidRuntime:mergeDebugNativeLibs NO-SOURCE
+> Task :androidRuntime:copyDebugJniLibsProjectOnly
+> Task :androidApp:checkDebugAarMetadata
+> Task :ui:mergeDebugNativeLibs NO-SOURCE
+> Task :ui:copyDebugJniLibsProjectOnly
+> Task :androidApp:mapDebugSourceSetPaths
+> Task :core:compileDebugKotlinAndroid FROM-CACHE
+> Task :core:javaPreCompileDebug FROM-CACHE
+> Task :core:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:mergeDebugShaders
+> Task :core:compileDebugShaders NO-SOURCE
+> Task :core:debugAssetsCopyForAGP NO-SOURCE
+> Task :core:generateDebugAssets UP-TO-DATE
+> Task :core:mergeDebugAssets
+> Task :androidApp:mergeDebugResources FROM-CACHE
+> Task :androidApp:parseDebugLocalResources FROM-CACHE
+> Task :androidApp:createDebugCompatibleScreenManifests
+> Task :androidApp:extractDeepLinksDebug FROM-CACHE
+> Task :core:bundleLibRuntimeToJarDebug
+> Task :core:bundleLibCompileToJarDebug
+> Task :core:processDebugJavaRes
+> Task :androidApp:processDebugMainManifest FROM-CACHE
+> Task :androidApp:processDebugManifest FROM-CACHE
+> Task :androidApp:processDebugManifestForPackage FROM-CACHE
+> Task :androidRuntime:compileDebugKotlin FROM-CACHE
+> Task :androidRuntime:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:bundleLibRuntimeToDirDebug
+> Task :androidRuntime:bundleLibCompileToJarDebug
+> Task :androidRuntime:bundleLibRuntimeToJarDebug
+> Task :androidRuntime:processDebugJavaRes
+> Task :androidApp:processDebugResources FROM-CACHE
+> Task :androidRuntime:bundleLibRuntimeToDirDebug
+> Task :androidApp:javaPreCompileDebug FROM-CACHE
+> Task :androidApp:mergeDebugShaders
+> Task :androidApp:compileDebugShaders NO-SOURCE
+> Task :androidApp:generateDebugAssets UP-TO-DATE
+> Task :core:mergeDebugJniLibFolders
+> Task :core:mergeDebugNativeLibs NO-SOURCE
+> Task :core:copyDebugJniLibsProjectOnly
+> Task :androidApp:mergeDebugAssets
+> Task :androidApp:compressDebugAssets FROM-CACHE
+> Task :androidApp:desugarDebugFileDependencies FROM-CACHE
+> Task :ui:compileDebugKotlinAndroid FROM-CACHE
+> Task :ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui:bundleLibRuntimeToJarDebug
+> Task :ui:processDebugJavaRes
+> Task :ui:bundleLibCompileToJarDebug
+> Task :androidApp:mergeDebugJniLibFolders
+> Task :androidApp:checkDebugDuplicateClasses
+> Task :ui:bundleLibRuntimeToDirDebug
+> Task :androidApp:compileDebugKotlin FROM-CACHE
+> Task :androidApp:compileDebugJavaWithJavac NO-SOURCE
+> Task :androidApp:dexBuilderDebug FROM-CACHE
+> Task :androidApp:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :androidApp:processDebugJavaRes
+> Task :androidApp:mergeExtDexDebug FROM-CACHE
+> Task :androidApp:mergeLibDexDebug FROM-CACHE
+> Task :androidApp:mergeProjectDexDebug FROM-CACHE
+> Task :androidApp:mergeDebugNativeLibs
+> Task :androidApp:mergeDebugJavaResource
+> Task :androidApp:validateSigningDebug
+> Task :androidApp:writeDebugAppMetadata
+> Task :androidApp:writeDebugSigningConfigVersions
+
+> Task :androidApp:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :androidApp:packageDebug
+> Task :androidApp:createDebugApkListingFileRedirect
+> Task :androidApp:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798623446009.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 16s
+93 actionable tasks: 44 executed, 49 from cache
