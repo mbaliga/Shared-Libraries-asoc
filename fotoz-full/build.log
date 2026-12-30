@@ -1,6 +1,4 @@
-ibraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/DiscoverExperimentalCardTest.kt:33:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryCompositeSelectionTest.kt:54:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryMapModeTest.kt:37:19 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+ine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryQuickStripSelectionTest.kt:42:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryScrollAxisTest.kt:42:19 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryTimelineStripTest.kt:43:19 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
@@ -104,14 +102,31 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/wall/WallExportControlsTest.kt:68:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/wall/WallMoveButtonsTest.kt:31:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/wall/WallScaleStepTest.kt:42:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/widget/WidgetRenderTest.kt:314:27 'val isActivityIntent: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/widget/WidgetRenderTest.kt:337:27 'val isActivityIntent: Boolean' is deprecated. Deprecated in Java.
 
 > Task :app:compileOfflineDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processOfflineDebugUnitTestJavaRes
+
 > Task :app:testOfflineDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798636356795.json
+
+WidgetRenderTest > no words are cut in two or four columns up to a 1_5x font FAILED
+    java.lang.AssertionError at WidgetRenderTest.kt:304
+
+61 tests completed, 1 failed
+
+> Task :app:testOfflineDebugUnitTest FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798638273475.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testOfflineDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/build/reports/tests/testOfflineDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -119,11 +134,23 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 55s
+BUILD FAILED in 2m 5s
 108 actionable tasks: 8 executed, 100 up-to-date
+WIDGET TESTS FAILED
 TESTS com.fotoxplorr.app.widget.RefreshCoalescerTest 6 failed 0 errors 0
 TESTS com.fotoxplorr.app.widget.WidgetContentTest 19 failed 0 errors 0
 TESTS com.fotoxplorr.app.widget.WidgetPrivacyTest 7 failed 0 errors 0
 TESTS com.fotoxplorr.app.widget.WidgetRefreshJobTest 2 failed 0 errors 0
-TESTS com.fotoxplorr.app.widget.WidgetRenderTest 13 failed 0 errors 0
+TESTS com.fotoxplorr.app.widget.WidgetRenderTest 14 failed 1 errors 0
+FAILED no words are cut in two or four columns up to a 1_5x font 
+ java.lang.AssertionError: INDEXING LARGE at 1.0x: [◐ Held back, as of Nov 3, 2:00 PM: Not charging (rule: only while charging, and only at night)]
+INDEXING LARGE at 1.0x: [◐ Held back, as of Nov 3, 2:00 PM: Not charging (rule: only while charging, and only at night)]
+RECENT SMALL at 1.15x: [Latest · Jun 1, 2024
+As of Nov 3]
+INDEXING LARGE at 1.15x: [◐ Held back, as of Nov 3, 2:00 PM: Not charging (rule: only while charging, and only at night)]
+INDEXING LARGE at 1.15x: [◐ Held back, as of Nov 3, 2:00 PM: Not charging (rule: only while charging, and only at night)]
+INDEXING LARGE at 1.3x: [◐ Held back, as of Nov 3, 2:00 PM: Not charging (rule: only while charging, and only at night)]
+INDEXING LARGE at 1.3x: [◐ Held back, as of Nov 3, 2:00 PM: Not charging (rule: only while charging, and only at night)]
+INDEXING LARGE at 1.5x: [◐ Held back, as of Nov 3, 2:00 PM: Not charging (rule: only while charging, and only at night)]
+INDEXING LARGE at 1.5x: [◐ Held back, as of Nov 3, 2:00 PM: Not charging (rule: only while charging, and only at night)]
 TESTS com.fotoxplorr.app.widget.WidgetSizingTest 13 failed 0 errors 0

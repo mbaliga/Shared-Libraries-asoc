@@ -198,7 +198,7 @@
      "texts": [
       "[says] Recent photos",
       "Recent",
-      "As of 12:54 PM",
+      "As of 1:26 PM",
       "[says] Photo taken December 30, 2026",
       "[says] Video taken December 30, 2026",
       "▶",
@@ -209,45 +209,31 @@
     {
      "size": "2x1",
      "file": "RecentWidgetProvider-2x1-text150.png",
-     "faults": [
-      "ellipsis: \"Latest · Dec 30\nAs of 12:54 PM\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Recent photos",
       "[says] Photo taken December 30, 2026",
-      "Latest · Dec 30\nAs of 12:54 PM"
+      "Latest · As of 1:26 PM"
      ]
     },
     {
      "size": "2x2",
      "file": "RecentWidgetProvider-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"Latest · Dec 30\nAs of 12:54 PM\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Recent photos",
       "[says] Photo taken December 30, 2026",
-      "Latest · Dec 30\nAs of 12:54 PM"
+      "Latest · As of 1:26 PM"
      ]
     },
     {
      "size": "4x1",
      "file": "RecentWidgetProvider-4x1-text150.png",
-     "faults": [
-      "small target 59x44dp: widget_slot0_frame",
-      "small target 59x44dp: widget_slot1_frame",
-      "small target 59x44dp: widget_slot2_frame",
-      "small target 59x44dp: widget_slot3_frame"
-     ],
+     "faults": [],
      "texts": [
       "[says] Recent photos",
-      "Recent",
-      "As of 12:54 PM",
       "[says] Photo taken December 30, 2026",
-      "[says] Video taken December 30, 2026",
-      "▶",
-      "[says] Photo taken December 30, 2026",
-      "[says] Photo taken December 29, 2026"
+      "Latest · As of 1:26 PM"
      ]
     },
     {
@@ -257,7 +243,7 @@
      "texts": [
       "[says] Recent photos",
       "Recent",
-      "As of 12:54 PM",
+      "As of 1:26 PM",
       "[says] Photo taken December 30, 2026",
       "[says] Video taken December 30, 2026",
       "▶",
@@ -272,13 +258,11 @@
     {
      "size": "land1",
      "file": "RecentWidgetProvider-land1-text150.png",
-     "faults": [
-      "cut: \"Latest · Dec 30\nAs of 12:54 PM\" needs 45dp, has 29dp"
-     ],
+     "faults": [],
      "texts": [
       "[says] Recent photos",
       "[says] Photo taken December 30, 2026",
-      "Latest · Dec 30\nAs of 12:54 PM"
+      "Latest · As of 1:26 PM"
      ]
     },
     {
@@ -302,11 +286,15 @@
     {
      "size": "4x2",
      "file": "LibraryWidgetProvider-4x2-text150.png",
-     "faults": [],
+     "faults": [
+      "small text 10sp: \"Photos\"",
+      "small text 10sp: \"Videos\"",
+      "small text 10sp: \"Favourites\""
+     ],
      "texts": [
       "[says] Library at a glance",
       "Your library",
-      "As of 12:54 PM",
+      "As of 1:26 PM",
       "4,138",
       "Photos",
       "189",
@@ -349,8 +337,12 @@
      "size": "4x3",
      "file": "LibraryWidgetProvider-4x3-text150.png",
      "faults": [
-      "ellipsis: \"Screenshots\"",
-      "ellipsis: \"Collections\""
+      "small text 9sp: \"Photos\"",
+      "small text 9sp: \"Videos\"",
+      "small text 9sp: \"Favourites\"",
+      "small text 9sp: \"Screenshots\"",
+      "small text 9sp: \"Albums\"",
+      "small text 9sp: \"Collections\""
      ],
      "texts": [
       "[says] Library at a glance",
@@ -368,7 +360,7 @@
       "Albums",
       "6",
       "Collections",
-      "As of 12:54 PM · Archived, sensitive and protected items aren't counted."
+      "As of 1:26 PM · Archived, sensitive and protected items aren't counted."
      ]
     },
     {
@@ -402,52 +394,43 @@
     {
      "size": "4x2",
      "file": "CollectionsWidgetProvider-4x2-text150.png",
-     "faults": [
-      "ellipsis: \"Dec 2024 – Dec 2026\"",
-      "ellipsis: \"Dec 2025 – Nov 2026\"",
-      "ellipsis: \"Dec 2021 – Dec 2026\"",
-      "cut: \"2 items\" needs 24dp, has 23dp"
-     ],
+     "faults": [],
      "texts": [
       "[says] Collections",
       "Collections",
       "6 collections",
       "[says] Collection of photos from Dec 2024 – Dec 2026, 3 items",
       "[says] Photo taken December 30, 2026",
-      "Dec 2024 – Dec 2026",
+      "2024 – 2026",
       "3 items",
       "[says] Collection of photos from Dec 2025 – Nov 2026, 2 items",
       "[says] Photo taken November 20, 2026",
-      "Dec 2025 – Nov 2026",
+      "2025 – 2026",
       "2 items",
       "[says] Collection of photos from Dec 2021 – Dec 2026, 2 items",
       "[says] Photo taken December 21, 2026",
-      "Dec 2021 – Dec 2026",
+      "2021 – 2026",
       "2 items"
      ]
     },
     {
      "size": "2x1",
      "file": "CollectionsWidgetProvider-2x1-text150.png",
-     "faults": [
-      "ellipsis: \"Dec 2024 – Dec 2026 · 3 items\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Collections",
       "[says] Photo taken December 30, 2026",
-      "Dec 2024 – Dec 2026 · 3 items"
+      "2024 – 2026 · 3 items"
      ]
     },
     {
      "size": "2x2",
      "file": "CollectionsWidgetProvider-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"Dec 2024 – Dec 2026 · 3 items\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Collections",
       "[says] Photo taken December 30, 2026",
-      "Dec 2024 – Dec 2026 · 3 items"
+      "2024 – 2026 · 3 items"
      ]
     },
     {
@@ -457,33 +440,28 @@
      "texts": [
       "[says] Collections",
       "[says] Photo taken December 30, 2026",
-      "Dec 2024 – Dec 2026 · 3 items"
+      "2024 – 2026 · 3 items"
      ]
     },
     {
      "size": "4x3",
      "file": "CollectionsWidgetProvider-4x3-text150.png",
-     "faults": [
-      "ellipsis: \"Dec 2024 – Dec 2026\"",
-      "ellipsis: \"Dec 2025 – Nov 2026\"",
-      "ellipsis: \"Dec 2021 – Dec 2026\"",
-      "ellipsis: \"Dec 2023 – Dec 2026\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Collections",
       "Collections",
       "6 collections",
       "[says] Collection of photos from Dec 2024 – Dec 2026, 3 items",
       "[says] Photo taken December 30, 2026",
-      "Dec 2024 – Dec 2026",
+      "2024 – 2026",
       "3 items",
       "[says] Collection of photos from Dec 2025 – Nov 2026, 2 items",
       "[says] Photo taken November 20, 2026",
-      "Dec 2025 – Nov 2026",
+      "2025 – 2026",
       "2 items",
       "[says] Collection of photos from Dec 2021 – Dec 2026, 2 items",
       "[says] Photo taken December 21, 2026",
-      "Dec 2021 – Dec 2026",
+      "2021 – 2026",
       "2 items",
       "[says] Collection of photos from Oct 2026, 1 item",
       "[says] Photo taken October 16, 2026",
@@ -491,7 +469,7 @@
       "1 item",
       "[says] Collection of photos from Dec 2023 – Dec 2026, 2 items",
       "[says] Photo taken December 29, 2026",
-      "Dec 2023 – Dec 2026",
+      "2023 – 2026",
       "2 items"
      ]
     },
@@ -502,7 +480,7 @@
      "texts": [
       "[says] Collections",
       "[says] Photo taken December 30, 2026",
-      "Dec 2024 – Dec 2026 · 3 items"
+      "2024 – 2026 · 3 items"
      ]
     },
     {
@@ -526,27 +504,23 @@
     {
      "size": "4x2",
      "file": "IndexingWidgetProvider-4x2-text150.png",
-     "faults": [
-      "ellipsis: \"Indexed on this phone\"",
-      "ellipsis: \"Photos · People, Pets, text\"",
-      "ellipsis: \"Videos · key moments\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Indexing",
-      "Indexed on this phone",
-      "As of 12:54 PM",
-      "Photos · People, Pets, text",
+      "Indexing",
+      "As of 1:26 PM",
+      "Photos",
+      "[says] Photos · People, Pets, text",
       "3,107 of 4,138",
-      "Videos · key moments",
+      "Videos",
+      "[says] Videos · key moments",
       "142 of 189"
      ]
     },
     {
      "size": "2x1",
      "file": "IndexingWidgetProvider-2x1-text150.png",
-     "faults": [
-      "cut: \"75%\" needs 24dp, has 22dp"
-     ],
+     "faults": [],
      "texts": [
       "[says] Indexing",
       "75%",
@@ -576,18 +550,16 @@
     {
      "size": "4x3",
      "file": "IndexingWidgetProvider-4x3-text150.png",
-     "faults": [
-      "ellipsis: \"Indexed on this phone\"",
-      "ellipsis: \"Photos · People, Pets, text\"",
-      "ellipsis: \"Videos · key moments\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Indexing",
-      "Indexed on this phone",
-      "As of 12:54 PM",
-      "Photos · People, Pets, text",
+      "Indexing",
+      "As of 1:26 PM",
+      "Photos",
+      "[says] Photos · People, Pets, text",
       "3,107 of 4,138",
-      "Videos · key moments",
+      "Videos",
+      "[says] Videos · key moments",
       "142 of 189",
       "○ Scheduled, waiting for Android to give it a turn",
       "Counts leave out archived, sensitive and protected items."
