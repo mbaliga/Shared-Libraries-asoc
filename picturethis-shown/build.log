@@ -1,27 +1,27 @@
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :widget-kit:preBuild UP-TO-DATE
 > Task :app:preBuild UP-TO-DATE
+> Task :widget-kit:preBuild UP-TO-DATE
 > Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:preDebugBuild UP-TO-DATE
 > Task :widget-kit:preDebugBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:generateDebugBuildConfig FROM-CACHE
 > Task :app:generateDebugResValues FROM-CACHE
-> Task :app:generateDebugResources FROM-CACHE
 > Task :widget-kit:generateDebugResValues FROM-CACHE
 > Task :widget-kit:writeDebugAarMetadata
 > Task :widget-kit:generateDebugResources FROM-CACHE
-> Task :app:packageDebugResources FROM-CACHE
+> Task :app:generateDebugResources FROM-CACHE
 > Task :widget-kit:packageDebugResources FROM-CACHE
 > Task :widget-kit:extractDeepLinksDebug FROM-CACHE
-> Task :widget-kit:processDebugManifest FROM-CACHE
+> Task :app:packageDebugResources FROM-CACHE
 > Task :core:compileKotlin FROM-CACHE
-> Task :widget-kit:compileDebugLibraryResources FROM-CACHE
 > Task :core:compileJava NO-SOURCE
 > Task :core:processResources NO-SOURCE
 > Task :core:classes UP-TO-DATE
+> Task :widget-kit:processDebugManifest FROM-CACHE
+> Task :widget-kit:compileDebugLibraryResources FROM-CACHE
 > Task :core:jar
 > Task :widget-kit:parseDebugLocalResources FROM-CACHE
 > Task :widget-kit:generateDebugRFile FROM-CACHE
@@ -37,23 +37,24 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugManifestForPackage FROM-CACHE
 > Task :app:processDebugResources FROM-CACHE
 > Task :app:javaPreCompileDebug FROM-CACHE
-> Task :widget-kit:compileDebugJavaWithJavac FROM-CACHE
 > Task :app:mergeDebugShaders
+> Task :widget-kit:compileDebugJavaWithJavac FROM-CACHE
 > Task :app:compileDebugShaders NO-SOURCE
-> Task :widget-kit:mergeDebugShaders
 > Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :widget-kit:mergeDebugShaders
 > Task :widget-kit:compileDebugShaders NO-SOURCE
 > Task :widget-kit:generateDebugAssets UP-TO-DATE
-> Task :app:desugarDebugFileDependencies FROM-CACHE
 > Task :widget-kit:mergeDebugAssets
-> Task :widget-kit:bundleLibRuntimeToJarDebug
 > Task :widget-kit:bundleLibCompileToJarDebug
+> Task :widget-kit:bundleLibRuntimeToJarDebug
+> Task :app:mergeDebugJniLibFolders
 > Task :widget-kit:processDebugJavaRes NO-SOURCE
-> Task :widget-kit:mergeDebugJniLibFolders
 > Task :widget-kit:bundleLibRuntimeToDirDebug
+> Task :widget-kit:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
 > Task :widget-kit:mergeDebugNativeLibs NO-SOURCE
 > Task :widget-kit:copyDebugJniLibsProjectOnly
-> Task :app:checkDebugDuplicateClasses
 > Task :app:compileDebugKotlin FROM-CACHE
 > Task :app:compileDebugJavaWithJavac FROM-CACHE
 > Task :app:mergeDebugAssets
@@ -64,7 +65,6 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeExtDexDebug FROM-CACHE
 > Task :app:mergeLibDexDebug FROM-CACHE
 > Task :app:mergeProjectDexDebug FROM-CACHE
-> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeDebugNativeLibs
 > Task :app:mergeDebugJavaResource
 > Task :app:validateSigningDebug
@@ -77,7 +77,7 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798623072346.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798625187594.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -87,5 +87,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 18s
+BUILD SUCCESSFUL in 15s
 57 actionable tasks: 25 executed, 32 from cache
