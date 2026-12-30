@@ -5,7 +5,6 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import java.util.concurrent.ExecutorService;
@@ -62,7 +61,7 @@ public abstract class KitWidget extends AppWidgetProvider {
     }
 
     @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle options) {
-        if (Build.VERSION.SDK_INT < 31) onUpdate(c, m, new int[] {id});      // from 31 the launcher already holds every size
+        onUpdate(c, m, new int[] {id});      // a drawing that fills the widget takes the new shape; before Android 12 the words do too
     }
 
     @Override public void onDeleted(Context c, int[] ids) { WidgetSwitch.forget(c, ids); }

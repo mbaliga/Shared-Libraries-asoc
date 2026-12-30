@@ -28,6 +28,13 @@ final class Fit {
     /** Keys alone: how they are laid out. 0 columns when there is something else to say. */
     int gridCols, gridRows;
 
+    /** The largest step that fits in {@code room}, or the smallest step. */
+    static int under(int[] steps, float room) {
+        int best = steps[0];
+        for (int s : steps) if (s <= room + 1) best = s;
+        return best;
+    }
+
     static int min(int a, int b) { return Math.min(a, b); }
 
     static Fit of(int w, int h, float text, Has has) {

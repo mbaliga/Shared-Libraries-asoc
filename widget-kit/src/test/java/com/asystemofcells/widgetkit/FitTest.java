@@ -87,6 +87,12 @@ public class FitTest {
         for (float t : TEXT) { Fit f = Fit.of(100, 76, t, has); assertTrue((Fit.TITLE * f.titleLines + (f.lowSecond ? Fit.LINE : 0)) * t <= 76); }
     }
 
+    @Test public void aRealSizeFindsItsLayout() {
+        assertEquals(100, Fit.under(Fit.WIDTHS, 130), 0f);
+        assertEquals(258, Fit.under(Fit.WIDTHS, 257.4f), 0f);
+        assertEquals(40, Fit.under(Fit.HEIGHTS, 20), 0f);
+    }
+
     @Test public void theLauncherTakesAtMostSixteenSizes() {
         assertTrue(Fit.WIDTHS.length * Fit.HEIGHTS.length <= 16);
     }

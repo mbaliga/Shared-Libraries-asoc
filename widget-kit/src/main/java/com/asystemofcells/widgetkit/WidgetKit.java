@@ -37,6 +37,7 @@ public final class WidgetKit {
         if (Build.VERSION.SDK_INT >= 31) {
             Map<SizeF, RemoteViews> all = new HashMap<>();
             Paints paints = new Paints(c);
+            paints.real(options);
             for (int w : Fit.WIDTHS) for (int h : Fit.HEIGHTS) all.put(new SizeF(w, h), one(c, face, w, h, paints));
             return new RemoteViews(all);
         }
@@ -71,8 +72,9 @@ public final class WidgetKit {
         if (fit.artFills) {
             RemoteViews v = new RemoteViews(pkg, R.layout.wk_fill);
             boolean side = !f.pads.isEmpty() && h >= 130 && w >= 190;
-            // Drawn at this layout's own shape, then cropped a little by the launcher and never stretched.
-            paints.put(v, R.id.wk_art, f.art, w - (side ? SIDE_W : 0), h);
+            // Drawn at the shape the launcher really gives it, when it has said so. Otherwise cropped a little, never stretched.
+            int[] real = paints.shape(w, h);
+            paints.put(v, R.id.wk_art, f.art, real[0] - (side ? SIDE_W : 0), real[1]);
             finish(v, f);
             v.removeAllViews(R.id.wk_side);
             if (side) for (Face.Pad p : f.pads) v.addView(R.id.wk_side, pad(pkg, p, R.layout.wk_pad_side, false));
@@ -90,6 +92,7 @@ public final class WidgetKit {
             text(v, R.id.wk_text, fit.lowSecond ? second : "");
             if (f.glyph != 0 && w >= 190) v.setImageViewResource(R.id.wk_glyph, f.glyph); else v.setViewVisibility(R.id.wk_glyph, View.GONE);
             v.removeAllViews(R.id.wk_end);
+            v.setViewVisibility(R.id.wk_end, keys.length > 0 ? View.VISIBLE : View.GONE);
             for (int i : keys) v.addView(R.id.wk_end, pad(pkg, f.pads.get(i), R.layout.wk_pad_end, false));
             finish(v, f);
             return v;
@@ -212,6 +215,19 @@ public final class WidgetKit {
         private final float dp;
         private final Map<String, Bitmap> made = new HashMap<>();
         private final boolean nightNow;
+        private java.util.List<SizeF> sizes = java.util.Collections.emptyList();
+
+        /** The sizes the launcher holds this widget at: usually one upright and one held sideways. */
+        void real(Bundle options) {
+            java.util.List<SizeF> l = options == null ? null : options.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES);
+            if (l != null) sizes = l;
+        }
+
+        /** The real size that will use the layout made for {@code w} by {@code h}, or that size itself. */
+        int[] shape(int w, int h) {
+            for (SizeF s : sizes) if (Fit.under(Fit.WIDTHS, s.getWidth()) == w && Fit.under(Fit.HEIGHTS, s.getHeight()) == h) return new int[] {Math.round(s.getWidth()), Math.round(s.getHeight())};
+            return new int[] {w, h};
+        }
 
         Paints(Context c) {
             // Two pixels a dp is sharp enough for a widget and a third of the memory of a dense screen.
