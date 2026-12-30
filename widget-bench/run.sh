@@ -29,6 +29,7 @@ export PKG HOST OUT
 [ -f "$HOOKS/$NAME-before.sh" ] && bash "$HOOKS/$NAME-before.sh" >> "$OUT/run.log" 2>&1
 
 shoot() { # tag
+  [ -z "${SKIP_SHOTS:-}" ] || return 0
   adb shell "run-as $HOST rm -f files/shots/done-$1"
   adb shell am force-stop $HOST
   adb shell am start -W -n $HOST/.BenchActivity --es pkg "$PKG" --es tag "$1" ${BENCH_EXTRAS:-} >> "$OUT/run.log" 2>&1
