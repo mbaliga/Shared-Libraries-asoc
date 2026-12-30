@@ -152,6 +152,7 @@ class BenchActivity : Activity() {
     }
 
     private fun place(view: AppWidgetHostView, size: Size) {
+        view.setPadding(0, 0, 0, 0)      // the system puts its own margin back whenever the app updates its widget list
         view.layoutParams = FrameLayout.LayoutParams(px(size.w), px(size.h)).also { it.leftMargin = px(24); it.topMargin = px(48) }
         view.updateAppWidgetSize(options(size), listOf(SizeF(size.w.toFloat(), size.h.toFloat())))
     }

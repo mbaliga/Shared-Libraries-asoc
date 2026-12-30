@@ -26,9 +26,10 @@ public final class InboxWidget extends KitWidget {
 ## What the kit does
 
 - **Sizes:** fifteen layouts from one Face. The launcher swaps them itself, without waking the app (Android 12 and later).
+- **One row:** one line, with the main keys at its end. Keys alone fill the widget as a grid.
 - **Large text:** more height per line, so fewer lines and never cut ones. `followTextSize` redraws on a change.
 - **Order when room is short:** buttons, the figure, the title, the bar, rows, then the body.
-- **Presses:** rows and buttons are at least 48dp. Every press is explicit and can't be altered.
+- **Presses:** read the target with `WidgetKit.opened(intent)`, which ignores a reopening from recent apps. Rows and buttons are at least 48dp. Every press is explicit and can't be altered.
 - **Drawings:** `Art` is drawn for light and for dark, shared between sizes, and is never the only carrier of a fact.
 - **A private home screen:** `WidgetSwitch` keeps one off-until-pressed choice per widget, such as showing titles.
 - **Other processes:** `Snapshot` is a small file for apps whose data a broadcast can't reach.

@@ -16,6 +16,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.format.DateFormat;
 import android.util.SizeF;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.RemoteViews;
 import java.util.Calendar;
@@ -47,10 +48,18 @@ public final class WidgetKit {
 
     private static RemoteViews one(Context c, Face f, int w, int h, Paints paints) {
         float text = c.getResources().getConfiguration().fontScale;
-        boolean subs = false, taps = false;
-        for (Face.Row r : f.rows) { subs |= !r.sub.isEmpty(); taps |= r.tap != null; }
-        Fit fit = Fit.of(w, h, text, !f.value.isEmpty(), !f.title.isEmpty(), !f.body.isEmpty(), f.progress >= 0, !f.foot.isEmpty() || !f.moreFormat.isEmpty(),
-            f.rows.size(), subs, taps, f.pads.size(), f.art != null, f.artFills, f.art == null ? 1f : f.art.aspect());
+        // On a narrow widget "as of" has no place at the top, so it closes the widget instead.
+        String closing = f.foot.isEmpty() && w < 190 ? f.asOf : f.foot;
+        Fit.Has has = new Fit.Has();
+        has.value = !f.value.isEmpty(); has.title = !f.title.isEmpty(); has.body = !f.body.isEmpty(); has.bar = f.progress >= 0;
+        has.foot = !closing.isEmpty(); has.more = !f.moreFormat.isEmpty();
+        has.rows = f.rows.size(); has.rowsInAll = f.rowsInAll; has.pads = f.pads.size();
+        for (Face.Row r : f.rows) { has.rowSubs |= !r.sub.isEmpty(); has.rowTaps |= r.tap != null; }
+        has.art = f.art != null; has.artFills = f.artFills; has.artAspect = f.art == null ? 1f : f.art.aspect();
+        Fit fit = Fit.of(w, h, text, has);
+        int main = -1;
+        for (int i = 0; i < f.pads.size() && main < 0; i++) if (f.pads.get(i).main) main = i;
+        int[] keys = Fit.keep(f.pads.size(), main, fit.padCount);
         String pkg = c.getPackageName();
 
         if (fit.artFills) {
@@ -67,19 +76,42 @@ public final class WidgetKit {
         if (fit.low) {
             RemoteViews v = new RemoteViews(pkg, R.layout.wk_low);
             String first = firstOf((f.value + " " + f.unit).trim(), f.title, f.rows.isEmpty() ? "" : f.rows.get(0).title, f.label);
-            String second = first.equals(f.label) ? firstOf(f.body, f.asOf) : f.asOf.isEmpty() ? f.label : f.label + " · " + f.asOf;
+            int others = f.value.isEmpty() && f.title.isEmpty() && !f.rows.isEmpty() ? Math.max(f.rowsInAll, f.rows.size()) - 1 : 0;
+            String after = others > 0 && has.more ? String.format(f.moreFormat, others) : f.asOf;
+            String second = first.equals(f.label) ? firstOf(f.body, f.asOf) : after.isEmpty() || w < 190 ? f.label : f.label + " · " + after;
             v.setTextViewText(R.id.wk_title, first);
-            text(v, R.id.wk_text, fit.lowTwoLines ? second : "");
-            if (f.glyph != 0) v.setImageViewResource(R.id.wk_glyph, f.glyph); else v.setViewVisibility(R.id.wk_glyph, View.GONE);
+            v.setInt(R.id.wk_title, "setMaxLines", fit.titleLines);
+            text(v, R.id.wk_text, fit.lowSecond ? second : "");
+            if (f.glyph != 0 && w >= 190) v.setImageViewResource(R.id.wk_glyph, f.glyph); else v.setViewVisibility(R.id.wk_glyph, View.GONE);
+            v.removeAllViews(R.id.wk_end);
+            for (int i : keys) v.addView(R.id.wk_end, pad(pkg, f.pads.get(i), R.layout.wk_pad_end, false));
+            finish(v, f);
+            return v;
+        }
+        if (fit.gridCols > 0) {
+            RemoteViews v = new RemoteViews(pkg, R.layout.wk_keys);
+            text(v, R.id.wk_label, fit.head ? f.label : "");
+            v.removeAllViews(R.id.wk_grid);
+            for (int r = 0; r < fit.gridRows; r++) {
+                RemoteViews line = new RemoteViews(pkg, R.layout.wk_keys_row);
+                for (int k = r * fit.gridCols; k < Math.min(keys.length, (r + 1) * fit.gridCols); k++) {
+                    line.addView(R.id.wk_keys_row, pad(pkg, f.pads.get(keys[k]), (k + r) % 2 == 0 ? R.layout.wk_pad_a_tall : R.layout.wk_pad_b_tall, fit.padNames));
+                }
+                v.addView(R.id.wk_grid, line);
+            }
             finish(v, f);
             return v;
         }
 
         RemoteViews v = new RemoteViews(pkg, R.layout.wk_root);
+        int hidden = Math.max(f.rowsInAll, f.rows.size()) - fit.rows;
+        String more = hidden > 0 && fit.rows > 0 && has.more ? String.format(f.moreFormat, hidden) : "";
         v.setViewVisibility(R.id.wk_head, fit.head ? View.VISIBLE : View.GONE);
         v.setTextViewText(R.id.wk_label, f.label);
-        text(v, R.id.wk_asof, w >= 190 ? f.asOf : "");
+        text(v, R.id.wk_asof, w < 190 ? "" : !f.asOf.isEmpty() ? f.asOf : fit.moreInHead ? more : "");
         v.removeAllViews(R.id.wk_stack);
+        // A list starts at the top; anything else rests in the middle.
+        v.setInt(R.id.wk_stack, "setGravity", fit.rows > 0 ? Gravity.TOP : Gravity.CENTER_VERTICAL);
         if (fit.artBeside) paints.put(v, R.id.wk_art, f.art, fit.artW, fit.artH);
         else v.setViewVisibility(R.id.wk_art, View.GONE);
         if (fit.artAbove) {
@@ -104,7 +136,7 @@ public final class WidgetKit {
             p.setProgressBar(R.id.wk_bar, 100, f.progress, false);
             v.addView(R.id.wk_stack, p);
         }
-        for (int i = 0; i < fit.rows; i++) v.addView(R.id.wk_stack, row(pkg, f.rows.get(i), taps, subs));
+        for (int i = 0; i < fit.rows; i++) v.addView(R.id.wk_stack, row(pkg, f.rows.get(i), has.rowTaps, has.rowSubs, w < 190));
         if (fit.bodyLines > 0) {
             RemoteViews p = new RemoteViews(pkg, R.layout.wk_part_text);
             p.setTextViewText(R.id.wk_text, f.body);
@@ -113,19 +145,18 @@ public final class WidgetKit {
         }
         v.removeAllViews(R.id.wk_pads);
         v.setViewVisibility(R.id.wk_pads, fit.pads ? View.VISIBLE : View.GONE);
-        for (int i = 0; i < fit.padCount; i++) v.addView(R.id.wk_pads, pad(pkg, f.pads.get(i), i % 2 == 0 ? R.layout.wk_pad_a : R.layout.wk_pad_b, fit.padNames));
-        int hidden = Math.max(f.rowsInAll, f.rows.size()) - fit.rows;
-        String foot = hidden > 0 && fit.rows > 0 && !f.moreFormat.isEmpty() ? String.format(f.moreFormat, hidden) : f.foot;
-        text(v, R.id.wk_foot, fit.foot ? foot : "");
+        for (int i = 0; i < keys.length; i++) v.addView(R.id.wk_pads, pad(pkg, f.pads.get(keys[i]), i % 2 == 0 ? R.layout.wk_pad_a : R.layout.wk_pad_b, fit.padNames));
+        text(v, R.id.wk_foot, !fit.foot ? "" : firstOf(closing, more));
         finish(v, f);
         return v;
     }
 
-    private static RemoteViews row(String pkg, Face.Row r, boolean target, boolean subs) {
+    private static RemoteViews row(String pkg, Face.Row r, boolean target, boolean subs, boolean narrow) {
         RemoteViews v = new RemoteViews(pkg, target ? R.layout.wk_part_row_tap : R.layout.wk_part_row);
         v.setTextViewText(R.id.wk_row_title, r.title);
         text(v, R.id.wk_row_sub, subs ? r.sub : "");
-        text(v, R.id.wk_row_trail, r.trail);
+        // On a narrow list the name comes first; the ending is still spoken.
+        text(v, R.id.wk_row_trail, narrow && !r.sub.isEmpty() && r.title.length() + r.trail.length() > 10 ? "" : r.trail);
         if (r.glyph != 0) v.setImageViewResource(R.id.wk_row_glyph, r.glyph); else v.setViewVisibility(R.id.wk_row_glyph, View.GONE);
         if (r.tap != null) {
             v.setOnClickPendingIntent(R.id.wk_row, r.tap);
@@ -139,11 +170,14 @@ public final class WidgetKit {
         v.setImageViewResource(R.id.wk_pad_icon, p.icon);
         v.setContentDescription(R.id.wk_pad, p.name);
         // The round keys carry their disc on the picture; the box around it is only the 48dp a finger needs.
-        if (p.main) { if (layout == R.layout.wk_pad_side) v.setInt(R.id.wk_pad_icon, "setBackgroundResource", R.drawable.wk_round_main); else v.setInt(R.id.wk_pad, "setBackgroundResource", R.drawable.wk_pad_main); }
-        if (layout != R.layout.wk_pad_side) {
+        if (layout == R.layout.wk_pad_side) {
+            if (p.main) v.setInt(R.id.wk_pad_icon, "setBackgroundResource", R.drawable.wk_round_main);
+        } else if (layout == R.layout.wk_pad_end) {
+            if (p.main) { v.setInt(R.id.wk_pad_icon, "setBackgroundResource", R.drawable.wk_end_main); v.setInt(R.id.wk_pad_icon, "setColorFilter", 0xFF07070A); }
+        } else {
             text(v, R.id.wk_pad_name, named ? p.name : "");
             if (p.main) {
-                v.setImageViewResource(R.id.wk_pad_icon, p.icon);
+                v.setInt(R.id.wk_pad, "setBackgroundResource", R.drawable.wk_pad_main);
                 v.setTextColor(R.id.wk_pad_name, 0xFF07070A);
                 v.setInt(R.id.wk_pad_icon, "setColorFilter", 0xFF07070A);
             }
@@ -204,15 +238,13 @@ public final class WidgetKit {
         return (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
 
-    /** "14:05" today, "Tue 14:05" this week, "3 Nov" before that: true however late it is read. */
+    /** "Tue 14:05" this week, "3 Nov" before that. The day is always there: a widget can stand unchanged past midnight. */
     public static String when(Context c, long at) {
         if (at <= 0) return "";
-        Calendar now = Calendar.getInstance(), then = Calendar.getInstance();
+        Calendar then = Calendar.getInstance();
         then.setTimeInMillis(at);
-        String time = DateFormat.getTimeFormat(c).format(new Date(at));
-        long days = (now.getTimeInMillis() - at) / 86400000L;
-        if (days < 1 && now.get(Calendar.DAY_OF_YEAR) == then.get(Calendar.DAY_OF_YEAR)) return time;
-        if (days >= 0 && days < 6) return DateFormat.format("EEE", then) + " " + time;
+        long days = (System.currentTimeMillis() - at) / 86400000L;
+        if (days >= 0 && days < 6) return DateFormat.format("EEE", then) + " " + DateFormat.getTimeFormat(c).format(new Date(at));
         return DateFormat.format(DateFormat.getBestDateTimePattern(c.getResources().getConfiguration().getLocales().get(0), "dMMM"), then).toString();
     }
 
@@ -223,6 +255,12 @@ public final class WidgetKit {
         return PendingIntent.getActivity(c, what.hashCode(), i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
     public static final String EXTRA_OPEN = "widget_open";
+
+    /** What a widget press asked this screen for, or null. Reopening the app from the recent apps list repeats the old intent, so that is not a press. */
+    public static String opened(Intent i) {
+        if (i == null || !Intent.ACTION_VIEW.equals(i.getAction()) || (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return null;
+        return i.getStringExtra(EXTRA_OPEN);
+    }
 
     /** Redraw every placed widget of these kinds. Cheap when none is placed: nothing is read or drawn. */
     @SafeVarargs
