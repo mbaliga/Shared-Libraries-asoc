@@ -1,7 +1,7 @@
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
 > Task :hyle:hyle:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :hyle:hyle:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
@@ -9,10 +9,10 @@ Daemon will be stopped at the end of the build
 > Task :hyle:hyle:writeDebugAarMetadata
 > Task :hyle:hyle:generateDebugResValues FROM-CACHE
 > Task :core-eeg-community:compileKotlin FROM-CACHE
-> Task :hyle:hyle:generateDebugResources FROM-CACHE
 > Task :core-eeg-community:compileJava NO-SOURCE
 > Task :core-eeg-community:processResources NO-SOURCE
 > Task :core-eeg-community:classes UP-TO-DATE
+> Task :hyle:hyle:generateDebugResources FROM-CACHE
 > Task :core-eeg-community:jar
 > Task :core-rhythm:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :hyle:hyle:packageDebugResources FROM-CACHE
@@ -32,25 +32,25 @@ Daemon will be stopped at the end of the build
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :widget-kit:preBuild UP-TO-DATE
 > Task :widget-kit:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :widget-kit:writeDebugAarMetadata
+> Task :widget-kit:generateDebugResValues FROM-CACHE
+> Task :hyle:hyle:bundleLibCompileToJarDebug
 > Task :hyle:hyle:mergeDebugShaders
 > Task :hyle:hyle:compileDebugShaders NO-SOURCE
 > Task :hyle:hyle:generateDebugAssets UP-TO-DATE
-> Task :hyle:hyle:bundleLibCompileToJarDebug
-> Task :app:generateDebugResValues FROM-CACHE
-> Task :widget-kit:generateDebugResValues FROM-CACHE
-> Task :widget-kit:writeDebugAarMetadata
 > Task :hyle:hyle:mergeDebugAssets
-> Task :widget-kit:generateDebugResources FROM-CACHE
 > Task :hyle:hyle:bundleLibRuntimeToJarDebug
+> Task :widget-kit:generateDebugResources FROM-CACHE
 > Task :hyle:hyle:processDebugJavaRes
+> Task :app:checkDebugAarMetadata
+> Task :widget-kit:packageDebugResources FROM-CACHE
 > Task :hyle:hyle:mergeDebugJniLibFolders
 > Task :hyle:hyle:mergeDebugNativeLibs NO-SOURCE
 > Task :hyle:hyle:copyDebugJniLibsProjectOnly
-> Task :hyle:hyle:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :widget-kit:packageDebugResources FROM-CACHE
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
+> Task :hyle:hyle:bundleLibRuntimeToDirDebug
 > Task :app:packageDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug FROM-CACHE
@@ -65,11 +65,11 @@ Daemon will be stopped at the end of the build
 > Task :widget-kit:generateDebugRFile FROM-CACHE
 > Task :widget-kit:javaPreCompileDebug FROM-CACHE
 > Task :widget-kit:compileDebugJavaWithJavac FROM-CACHE
+> Task :app:processDebugManifestForPackage
+> Task :widget-kit:bundleLibCompileToJarDebug
 > Task :app:javaPreCompileDebug FROM-CACHE
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
-> Task :widget-kit:bundleLibCompileToJarDebug
-> Task :app:processDebugManifestForPackage
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :widget-kit:mergeDebugShaders
 > Task :widget-kit:compileDebugShaders NO-SOURCE
@@ -84,37 +84,31 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugJniLibFolders
 > Task :widget-kit:mergeDebugJniLibFolders
 > Task :widget-kit:mergeDebugNativeLibs NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
 > Task :widget-kit:copyDebugJniLibsProjectOnly
+> Task :app:checkDebugDuplicateClasses
 > Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:kspDebugKotlin FROM-CACHE
+> Task :app:compileDebugKotlin FROM-CACHE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderDebug FROM-CACHE
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :app:processDebugJavaRes
 > Task :app:mergeExtDexDebug FROM-CACHE
 > Task :app:mergeLibDexDebug FROM-CACHE
-> Task :app:mergeDebugNativeLibs
-> Task :app:validateSigningDebug
+> Task :app:mergeProjectDexDebug FROM-CACHE
 > Task :app:writeDebugAppMetadata
+> Task :app:mergeDebugNativeLibs
+> Task :app:writeDebugSigningConfigVersions
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
 
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:kspDebugKotlin
-
-> Task :app:compileDebugKotlin
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/kotlin/ai/ebbflow/baseline/app/data/AppDatabase.kt:40:18 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<AppDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/kotlin/ai/ebbflow/baseline/app/ingest/UsageSource.kt:37:24 'fun unsafeCheckOpNoThrow(p0: String, p1: Int, p2: String): Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/kotlin/ai/ebbflow/baseline/app/ui/kit/Ink.kt:37:11 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/kotlin/ai/ebbflow/baseline/app/ui/kit/RiverPlot.kt:117:190 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-
-> Task :app:compileDebugJavaWithJavac NO-SOURCE
-> Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
-> Task :app:processDebugJavaRes
-> Task :app:mergeProjectDexDebug
 > Task :app:mergeDebugJavaResource
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798626700199.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798627337414.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -124,5 +118,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 5s
-77 actionable tasks: 47 executed, 30 from cache
+BUILD SUCCESSFUL in 31s
+77 actionable tasks: 43 executed, 34 from cache
