@@ -1,400 +1,400 @@
-12-30 12:13:40.346   557  1931 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}}}
-12-30 12:13:40.346   557  1931 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}}}
-12-30 12:13:40.346   557   853 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 12:13:40.347   557  1931 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}}
-12-30 12:13:40.347   557  1931 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:13:40.354   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:13:40.355   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:13:40.355   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:13:40.355   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:13:40.355   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:13:40.355   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:13:40.360  4356  4356 I WidgetBench: done dark
-12-30 12:13:40.381   557  1931 I AppWidgetServiceImpl: startListening() 0
-12-30 12:13:40.985   557   984 I AppWidgetServiceImpl: stopListening() 0
-12-30 12:13:40.985   557   984 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:13:41.856   557  1950 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:13:41.867   557  1966 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:13:41.961   557  1966 I AppWidgetServiceImpl: startListening() 0
-12-30 12:13:41.979   557   984 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 12:13:41.982   557  1966 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 12:13:42.247   557   984 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:13:42.260   557   984 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:13:42.324   557  1950 I AppWidgetServiceImpl: startListening() 0
-12-30 12:13:42.324   557  1966 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 12:13:42.324   557  1966 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 12:13:44.883   557  1950 I AppsFilter: interaction: PackageSetting{4f2cf0e com.asoc.bocal/10210} -> PackageSetting{a3a11b9 com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 12:13:44.885   557   853 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
-12-30 12:13:44.885   557   853 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
-12-30 12:13:44.929   557  1950 I AppsFilter: interaction: PackageSetting{4f2cf0e com.asoc.bocal/10210} -> PackageSetting{93f37dc com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 12:13:44.952   557   853 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 12:13:44.952   557   853 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
-12-30 12:13:45.498   557   984 I AppWidgetServiceImpl: deleteHost() 0
-12-30 12:13:45.498   557   984 I AppWidgetServiceImpl: startListening() 0
-12-30 12:13:45.499   557   984 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 12:13:45.504   557   984 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 12:13:45.511   557  1474 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 12:13:45.518  4536  4536 I WidgetBench: com.asoc.bocal offers 6
-12-30 12:13:45.775   557  1931 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:13:46.326   557   984 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 12:13:46.326   557   984 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 12:13:46.326   557   984 I AppWidgetServiceImpl: Allocated widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:13:46.328   557   984 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 12:13:46.329   557   984 I AppWidgetServiceImpl: Bound widget 14 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.ThisWeekWidget}}
-12-30 12:13:46.331   557   984 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 12:13:46.332   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:13:46.335  4536  4536 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=37, uses_libraries=, library_path=/data/app/~~EDViUUwUt9BXzEZyrHaAzA==/com.asoc.bocal-e7EcPs-phgU9vr1VN2MMKw==/lib/x86_64:/data/app/~~EDViUUwUt9BXzEZyrHaAzA==/com.asoc.bocal-e7EcPs-phgU9vr1VN2MMKw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-30 12:13:46.338   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:13:46.340   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:13:46.354   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:13:46.355   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:13:46.382   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:13:46.386   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
-12-30 12:13:46.400   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:13:46.400   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:13:46.407   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:13:46.407   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
-12-30 12:13:56.412   557   656 D ActivityManager: freezing 2997 com.asoc.bocal
-12-30 12:14:01.356   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:02.142   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:02.143   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:02.143   557   589 D ActivityManager: sync unfroze 2997 com.asoc.bocal for 3
-12-30 12:14:02.158   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:02.159   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:02.165   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:02.166   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
-12-30 12:14:02.857   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:02.858   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:02.861   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:02.861   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:02.864   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:02.864   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
-12-30 12:14:03.575   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:03.576   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:03.579   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:03.579   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:03.582   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:03.582   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
-12-30 12:14:04.293   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:04.293   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:04.297   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:04.297   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:04.302   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:04.304   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
-12-30 12:14:05.036   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:05.037   557  1931 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:05.040   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:05.040   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:05.044   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:05.044   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
-12-30 12:14:06.482   557  1931 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 12:14:06.482   557  1931 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.ThisWeekWidget}}}}
-12-30 12:14:06.483   557  1931 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.ThisWeekWidget}}}}
-12-30 12:14:06.483   557   853 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 12:14:06.483   557  1931 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.ThisWeekWidget}}}
-12-30 12:14:06.483   557  1931 I AppWidgetServiceImpl: Deleted widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:06.484   557  1931 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 12:14:06.484   557  1931 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 12:14:06.484   557  1931 I AppWidgetServiceImpl: Allocated widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:06.484   557  1966 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 12:14:06.485   557  1966 I AppWidgetServiceImpl: Bound widget 15 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.TuneWidget}}
-12-30 12:14:06.487   557  1931 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 12:14:06.487   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:06.489   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:06.489   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:06.490   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:06.491   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:06.494   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:06.494   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
-12-30 12:14:06.497   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:06.497   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:06.500   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:06.500   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
-12-30 12:14:06.505   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:06.505   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:11.495   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:12.225   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:12.225   557  1931 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:12.229   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:12.229   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:12.231   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:12.231   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
-12-30 12:14:12.937   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:12.938   557  1931 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:12.942   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:12.942   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:12.945   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:12.945   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
-12-30 12:14:13.654   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:13.654   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:13.657   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:13.658   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:13.659   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:13.660   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
-12-30 12:14:14.370   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:14.370   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:14.373   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:14.373   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:14.375   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:14.376   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
-12-30 12:14:15.113   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:15.114   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:15.119   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:15.119   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:15.123   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:15.123   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
-12-30 12:14:16.544   557  1931 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 12:14:16.544   557  1931 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.TuneWidget}}}}
-12-30 12:14:16.544   557  1931 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.TuneWidget}}}}
-12-30 12:14:16.544   557  1931 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.TuneWidget}}}
-12-30 12:14:16.545   557   853 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 12:14:16.545   557  1931 I AppWidgetServiceImpl: Deleted widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:16.546   557  1474 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 12:14:16.546   557  1474 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 12:14:16.546   557  1474 I AppWidgetServiceImpl: Allocated widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:16.547   557  1474 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 12:14:16.547   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:16.547   557  1474 I AppWidgetServiceImpl: Bound widget 16 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.NowStudyingWidget}}
-12-30 12:14:16.547   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:16.547   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:16.547   557  1966 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 12:14:16.548   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:16.549   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:16.549   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:16.552   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:16.554   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:16.563   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:16.563   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
-12-30 12:14:16.580   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:16.584   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:16.596   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:16.597   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
-12-30 12:14:21.555   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:22.285   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:22.285   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:22.289   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:22.289   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:22.292   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:22.292   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
-12-30 12:14:22.997   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:22.997   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:23.005   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:23.005   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:23.013   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:23.014   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
-12-30 12:14:23.715   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:23.715   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:23.719   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:23.720   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:23.726   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:23.727   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
-12-30 12:14:24.431   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:24.431   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:24.436   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:24.437   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:24.441   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:24.441   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
-12-30 12:14:25.174   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:25.174   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:25.178   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:25.178   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:25.181   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:25.181   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
-12-30 12:14:26.615   557  1474 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 12:14:26.615   557  1474 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.NowStudyingWidget}}}}
-12-30 12:14:26.616   557  1474 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.NowStudyingWidget}}}}
-12-30 12:14:26.616   557   853 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 12:14:26.616   557  1474 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.NowStudyingWidget}}}
-12-30 12:14:26.617   557  1474 I AppWidgetServiceImpl: Deleted widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:26.618   557  1931 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 12:14:26.618   557  1931 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 12:14:26.618   557  1931 I AppWidgetServiceImpl: Allocated widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:26.618   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:26.619   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:26.619   557  1931 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 12:14:26.619   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:26.619   557  1931 I AppWidgetServiceImpl: Bound widget 17 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PracticeLogWidget}}
-12-30 12:14:26.619   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:26.619   557   984 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 12:14:26.620   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:26.621   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:26.622   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:26.623   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:26.623   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:26.628   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:26.629   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
-12-30 12:14:26.632   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:26.632   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:26.639   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:26.639   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
-12-30 12:14:31.628   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:32.359   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:32.359   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:32.362   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:32.363   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:32.368   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:32.368   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
-12-30 12:14:33.071   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:33.072   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:33.075   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:33.075   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:33.079   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:33.080   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
-12-30 12:14:33.790   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:33.791   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:33.794   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:33.795   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:33.799   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:33.799   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
-12-30 12:14:34.507   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:34.508   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:34.512   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:34.512   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:34.517   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:34.518   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
-12-30 12:14:35.252   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:35.253   557  1474 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:35.255   557  1474 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:35.256   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:35.259   557  1474 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:35.260   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
-12-30 12:14:36.707   557  1474 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 12:14:36.707   557  1474 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PracticeLogWidget}}}}
-12-30 12:14:36.707   557  1474 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PracticeLogWidget}}}}
-12-30 12:14:36.707   557   853 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 12:14:36.707   557  1474 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PracticeLogWidget}}}
-12-30 12:14:36.708   557  1474 I AppWidgetServiceImpl: Deleted widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:36.709   557  1474 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 12:14:36.709   557  1474 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 12:14:36.709   557  1474 I AppWidgetServiceImpl: Allocated widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:36.709   557  1931 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 12:14:36.709   557  1931 I AppWidgetServiceImpl: Bound widget 18 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PulseWidget}}
-12-30 12:14:36.710   557  1931 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 12:14:36.710   557  1474 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:36.711   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:36.711   557  1931 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:36.713   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:36.713   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:36.721   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:36.722   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
-12-30 12:14:36.730   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:36.730   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:36.740   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:36.741   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
-12-30 12:14:36.745   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:36.749   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:36.755   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:36.757   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:36.762   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:41.717   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:42.446   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:42.447   557  1931 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:42.452   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:42.452   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:42.458   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:42.458   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
-12-30 12:14:43.159   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:43.160   557  1931 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:43.163   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:43.164   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:43.174   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:43.175   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
-12-30 12:14:43.877   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:43.878   557  1931 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:43.881   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:43.881   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:43.896   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:43.896   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
-12-30 12:14:44.594   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:44.595   557  1931 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:44.598   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:44.598   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:44.602   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:44.602   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
-12-30 12:14:45.338   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:45.339   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:45.342   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:45.343   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:45.347   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:45.347   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
-12-30 12:14:46.779   557   984 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 12:14:46.779   557   984 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PulseWidget}}}}
-12-30 12:14:46.779   557   984 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PulseWidget}}}}
-12-30 12:14:46.780   557   984 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PulseWidget}}}
-12-30 12:14:46.780   557   984 I AppWidgetServiceImpl: Deleted widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:46.780   557   853 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 12:14:46.781   557   984 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 12:14:46.781   557   984 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 12:14:46.781   557   984 I AppWidgetServiceImpl: Allocated widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:46.781   557   984 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 12:14:46.781   557   984 I AppWidgetServiceImpl: Bound widget 19 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}
-12-30 12:14:46.782   557   984 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 12:14:46.782   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:46.783   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:46.783   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:46.785   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:46.786   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:46.788   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:46.788   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
-12-30 12:14:46.790   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:46.790   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:46.792   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:46.792   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
-12-30 12:14:46.793   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:46.793   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:46.793   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:46.793   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:46.793   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:46.793   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:51.788   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:52.518   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:52.519   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:52.523   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:52.523   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:52.526   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:52.526   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
-12-30 12:14:53.229   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:53.230   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:53.233   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:53.233   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:53.236   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:53.236   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
-12-30 12:14:53.946   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:53.947   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:53.950   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:53.950   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:53.953   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:53.953   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
-12-30 12:14:54.663   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:54.664   557   984 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:54.668   557   984 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:54.669   557   984 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:54.671   557   984 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:54.671   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
-12-30 12:14:55.408   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:55.409   557  1931 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 12:14:55.413   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:55.413   557  1931 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 12:14:55.415   557  1931 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 12:14:55.416   557   853 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
-12-30 12:14:56.850   557  1931 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 12:14:56.850   557  1931 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}}}
-12-30 12:14:56.851   557  1931 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}}}
-12-30 12:14:56.851   557   853 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 12:14:56.851   557  1931 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}}
-12-30 12:14:56.851   557  1931 I AppWidgetServiceImpl: Deleted widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:56.856   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:56.856   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:56.856   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:56.856   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:56.856   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:56.857   557  1931 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:14:56.860  4536  4536 I WidgetBench: done text150
-12-30 12:14:56.868   557  1931 I AppWidgetServiceImpl: startListening() 0
-12-30 12:14:57.255   557  1114 I AppWidgetServiceImpl: stopListening() 0
-12-30 12:14:57.255   557  1114 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 12:14:58.516   557  1959 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:14:58.528   557  1959 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:14:58.711   557  1966 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 12:14:58.711   557  1629 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 12:14:58.720   557  1959 I AppWidgetServiceImpl: startListening() 0
+12-30 12:31:13.740   551  1715 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:31:13.741   551   844 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 12:31:13.747  4384  4384 I WidgetBench: done dark
+12-30 12:31:13.747   551  1715 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:13.749   551   568 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:13.750   551   568 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:13.750   551   568 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:13.750   551   568 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:13.750   551   568 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:13.766   551  1715 I AppWidgetServiceImpl: startListening() 0
+12-30 12:31:14.283   551   632 I AppWidgetServiceImpl: stopListening() 0
+12-30 12:31:14.283   551   632 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:31:16.161   551  1184 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 12:31:16.172   551  1734 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 12:31:16.254   551  1725 I AppWidgetServiceImpl: startListening() 0
+12-30 12:31:16.254   551  1724 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 12:31:16.255   551  1724 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 12:31:16.461   551  1141 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 12:31:16.463   551  1141 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 12:31:16.518   551  1141 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 12:31:16.519   551  1141 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 12:31:16.519   551  1725 I AppWidgetServiceImpl: startListening() 0
+12-30 12:31:19.163   551  1715 I AppsFilter: interaction: PackageSetting{8563951 com.asoc.bocal/10210} -> PackageSetting{16960eb com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 12:31:19.164   551   844 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 12:31:19.164   551   844 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 12:31:19.224   551  1471 I AppsFilter: interaction: PackageSetting{8563951 com.asoc.bocal/10210} -> PackageSetting{b238089 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 12:31:19.226   551   844 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 12:31:19.226   551   844 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 12:31:19.791   551  1724 I AppWidgetServiceImpl: deleteHost() 0
+12-30 12:31:19.791   551  1724 I AppWidgetServiceImpl: startListening() 0
+12-30 12:31:19.792   551  1724 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 12:31:19.792   551  1471 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 12:31:19.795   551  1471 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 12:31:19.800  4600  4600 I WidgetBench: com.asoc.bocal offers 6
+12-30 12:31:20.095   551  1471 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 12:31:20.605   551  1471 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 12:31:20.605   551  1471 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 12:31:20.605   551  1471 I AppWidgetServiceImpl: Allocated widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:31:20.605   551  1471 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 12:31:20.606   551  1471 I AppWidgetServiceImpl: Bound widget 14 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.ThisWeekWidget}}
+12-30 12:31:20.607   551  1471 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 12:31:20.607   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:20.609   551  1471 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:20.610   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:20.611  4600  4600 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=37, uses_libraries=, library_path=/data/app/~~HoIUZG79PRCsRdcAzGCzug==/com.asoc.bocal-7LPxmHiFYoOkbvuU5Vqw0Q==/lib/x86_64:/data/app/~~HoIUZG79PRCsRdcAzGCzug==/com.asoc.bocal-7LPxmHiFYoOkbvuU5Vqw0Q==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 12:31:20.612   551  1725 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:20.613   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
+12-30 12:31:20.615   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:20.615   551  1725 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:20.617   551  1725 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:20.617   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:20.620   551  1725 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:20.621   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
+12-30 12:31:30.624   551   651 D ActivityManager: freezing 2510 com.asoc.bocal
+12-30 12:31:35.631   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:36.387   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:36.388   551  1141 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:36.389   551   584 D ActivityManager: sync unfroze 2510 com.asoc.bocal for 3
+12-30 12:31:36.395   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:36.396   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:36.398   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:36.399   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
+12-30 12:31:37.095   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:37.096   551  1141 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:37.098   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:37.098   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:37.100   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:37.100   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
+12-30 12:31:37.807   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:37.807   551  1141 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:37.809   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:37.810   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:37.812   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:37.812   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
+12-30 12:31:38.518   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:38.518   551  1141 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:38.520   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:38.521   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:38.526   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:38.528   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
+12-30 12:31:39.244   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:39.244   551  1141 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:39.247   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:39.247   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:39.250   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:39.250   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 14
+12-30 12:31:40.675   551  1725 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 12:31:40.676   551  1725 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.ThisWeekWidget}}}}
+12-30 12:31:40.676   551  1725 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.ThisWeekWidget}}}}
+12-30 12:31:40.676   551   844 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 12:31:40.676   551  1725 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.ThisWeekWidget}}}
+12-30 12:31:40.677   551  1725 I AppWidgetServiceImpl: Deleted widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:31:40.677   551  1725 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 12:31:40.678   551  1725 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 12:31:40.678   551  1725 I AppWidgetServiceImpl: Allocated widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:31:40.678   551  1725 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 12:31:40.678   551  1725 I AppWidgetServiceImpl: Bound widget 15 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.TuneWidget}}
+12-30 12:31:40.679   551  1141 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 12:31:40.679   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:40.680   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:40.680   551  1141 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:40.681   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:40.682   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:40.683   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:40.683   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
+12-30 12:31:40.685   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:40.685   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:40.689   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:40.689   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
+12-30 12:31:40.691   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:40.691   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:45.686   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:46.407   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:46.407   551  1141 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:46.410   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:46.410   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:46.412   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:46.412   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
+12-30 12:31:47.114   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:47.114   551  1725 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:47.117   551  1725 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:47.117   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:47.119   551  1725 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:47.119   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
+12-30 12:31:47.825   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:47.826   551  1725 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:47.828   551  1725 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:47.828   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:47.829   551  1725 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:47.829   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
+12-30 12:31:48.536   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:48.536   551  1725 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:48.539   551  1725 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:48.539   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:48.540   551  1725 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:48.540   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
+12-30 12:31:49.262   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:49.263   551  1725 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:49.265   551  1725 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:49.266   551  1725 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:49.267   551  1725 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:49.267   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 15
+12-30 12:31:50.681   551  1725 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 12:31:50.681   551  1725 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.TuneWidget}}}}
+12-30 12:31:50.682   551  1725 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.TuneWidget}}}}
+12-30 12:31:50.682   551   844 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 12:31:50.682   551  1725 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.TuneWidget}}}
+12-30 12:31:50.683   551  1725 I AppWidgetServiceImpl: Deleted widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:31:50.683   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:50.683   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:50.683   551  1725 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 12:31:50.683   551  1725 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 12:31:50.684   551  1725 I AppWidgetServiceImpl: Allocated widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:31:50.684   551  1725 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:50.684   551  1724 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 12:31:50.684   551  1724 I AppWidgetServiceImpl: Bound widget 16 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.NowStudyingWidget}}
+12-30 12:31:50.684   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:50.684   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:50.684   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:50.684   551  1141 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 12:31:50.684   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:50.686   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:50.686   551  1141 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:50.691   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:50.691   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:50.697   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:50.697   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
+12-30 12:31:50.702   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:50.702   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:50.728   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:50.729   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
+12-30 12:31:55.692   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:56.410   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:56.411   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:56.413   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:56.413   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:56.415   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:56.415   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
+12-30 12:31:57.118   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:57.118   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:57.121   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:57.121   551  1471 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:57.128   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:57.129   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
+12-30 12:31:57.827   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:57.828   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:57.830   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:57.830   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:57.832   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:57.832   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
+12-30 12:31:58.538   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:58.538   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:58.541   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:58.541   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:58.543   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:58.543   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
+12-30 12:31:59.263   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:59.264   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:31:59.266   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:31:59.267   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:31:59.268   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:31:59.268   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 16
+12-30 12:32:00.689   551  1471 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 12:32:00.689   551  1471 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.NowStudyingWidget}}}}
+12-30 12:32:00.689   551  1471 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.NowStudyingWidget}}}}
+12-30 12:32:00.689   551   844 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 12:32:00.689   551  1471 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.NowStudyingWidget}}}
+12-30 12:32:00.690   551  1471 I AppWidgetServiceImpl: Deleted widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:32:00.691   551  1471 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 12:32:00.691   551  1471 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 12:32:00.691   551  1471 I AppWidgetServiceImpl: Allocated widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:32:00.691   551  1471 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 12:32:00.691   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:00.691   551  1471 I AppWidgetServiceImpl: Bound widget 17 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PracticeLogWidget}}
+12-30 12:32:00.692   551  1724 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 12:32:00.692   551  1471 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:00.692   551  1471 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:00.692   551  1471 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:00.693   551  1471 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:00.695   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:00.695   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:00.695   551  1471 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:00.695   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:00.698   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:00.698   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
+12-30 12:32:00.699   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:00.699   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:00.701   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:00.701   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
+12-30 12:32:05.700   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:06.421   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:06.421   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:06.424   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:06.424   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:06.426   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:06.426   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
+12-30 12:32:07.128   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:07.128   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:07.131   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:07.131   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:07.133   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:07.134   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
+12-30 12:32:07.839   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:07.839   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:07.842   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:07.842   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:07.845   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:07.845   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
+12-30 12:32:08.549   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:08.549   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:08.552   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:08.552   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:08.554   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:08.555   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
+12-30 12:32:09.277   551  1471 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:09.277   551  1471 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:09.279   551  1471 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:09.280   551  1471 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:09.282   551  1471 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:09.282   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 17
+12-30 12:32:10.723   551  1471 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 12:32:10.723   551  1471 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PracticeLogWidget}}}}
+12-30 12:32:10.723   551  1471 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PracticeLogWidget}}}}
+12-30 12:32:10.724   551   844 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 12:32:10.724   551  1471 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PracticeLogWidget}}}
+12-30 12:32:10.724   551  1471 I AppWidgetServiceImpl: Deleted widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:32:10.725   551  1471 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 12:32:10.725   551  1471 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 12:32:10.726   551  1471 I AppWidgetServiceImpl: Allocated widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:32:10.726   551  1724 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 12:32:10.726   551  1724 I AppWidgetServiceImpl: Bound widget 18 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PulseWidget}}
+12-30 12:32:10.726   551  1471 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:10.727   551  1471 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 12:32:10.727   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:10.727   551  1471 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:10.727   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:10.727   551  1471 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:10.728   551  1471 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:10.729   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:10.729   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:10.731   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:10.731   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:10.734   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:10.734   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
+12-30 12:32:10.735   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:10.735   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:10.745   551  1725 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:10.745   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
+12-30 12:32:15.735   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:16.453   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:16.453   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:16.456   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:16.457   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:16.459   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:16.459   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
+12-30 12:32:17.161   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:17.161   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:17.164   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:17.164   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:17.166   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:17.166   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
+12-30 12:32:17.872   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:17.872   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:17.875   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:17.875   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:17.877   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:17.878   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
+12-30 12:32:18.582   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:18.582   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:18.585   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:18.585   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:18.588   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:18.589   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
+12-30 12:32:19.308   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:19.308   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:19.311   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:19.311   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:19.314   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:19.314   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 18
+12-30 12:32:20.736   551  1724 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 12:32:20.736   551  1724 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PulseWidget}}}}
+12-30 12:32:20.736   551  1724 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PulseWidget}}}}
+12-30 12:32:20.736   551   844 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 12:32:20.736   551  1724 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.PulseWidget}}}
+12-30 12:32:20.737   551  1724 I AppWidgetServiceImpl: Deleted widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:32:20.737   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:20.738   551  1724 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 12:32:20.738   551  1724 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 12:32:20.738   551  1724 I AppWidgetServiceImpl: Allocated widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:32:20.738   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:20.738   551  1141 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 12:32:20.738   551  1141 I AppWidgetServiceImpl: Bound widget 19 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}
+12-30 12:32:20.738   551  1725 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 12:32:20.739   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:20.739   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:20.739   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:20.739   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:20.740   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:20.740   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:20.740   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:20.741   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:20.741   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:20.743   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:20.743   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
+12-30 12:32:20.745   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:20.745   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:20.746   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:20.746   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
+12-30 12:32:25.745   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:26.466   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:26.466   551  1141 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:26.469   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:26.469   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:26.470   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:26.471   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
+12-30 12:32:27.173   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:27.174   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:27.176   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:27.176   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:27.177   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:27.177   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
+12-30 12:32:27.885   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:27.885   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:27.888   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:27.889   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:27.890   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:27.890   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
+12-30 12:32:28.596   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:28.596   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:28.599   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:28.599   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:28.600   551  1724 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:28.601   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
+12-30 12:32:29.323   551  1724 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:29.324   551  1724 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 12:32:29.327   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:29.327   551  1141 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 12:32:29.329   551  1141 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 12:32:29.329   551   844 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.bocal with widget id: 19
+12-30 12:32:30.755   551  1724 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 12:32:30.756   551  1724 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}}}
+12-30 12:32:30.756   551  1724 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}}}
+12-30 12:32:30.756   551   844 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 12:32:30.756   551  1724 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.bocal/com.bocal.music.widget.InstrumentWidget}}}
+12-30 12:32:30.756   551  1724 I AppWidgetServiceImpl: Deleted widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:32:30.759   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:30.759   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:30.759   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:30.759   551  1724 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:30.760   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:30.760   551  1141 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:32:30.762  4600  4600 I WidgetBench: done text150
+12-30 12:32:30.768   551  1141 I AppWidgetServiceImpl: startListening() 0
+12-30 12:32:31.591   551  1734 I AppWidgetServiceImpl: stopListening() 0
+12-30 12:32:31.591   551  1734 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 12:32:33.079   551  1734 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 12:32:33.084   551  1725 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 12:32:33.171   551  1725 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 12:32:33.171   551  1184 I AppWidgetServiceImpl: startListening() 0
+12-30 12:32:33.172   551  1725 I AppWidgetServiceImpl: notifyProviderInheritance() 0

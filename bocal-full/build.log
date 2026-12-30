@@ -1,6 +1,6 @@
 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
 
-added 561 packages in 21s
+added 561 packages in 14s
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 
@@ -42,7 +42,7 @@ rendering chunks...
 computing gzip size...
 preview-dist/index.html  1,763.56 kB │ gzip: 503.23 kB
 
-[32m✓ built in 1.49s[39m
+[32m✓ built in 980ms[39m
 inline-preview-assets: inlined 14 asset(s) into preview-dist/index.html
 check-bundle-syntax: 3 inline <script> block(s) are valid JS with no ES2020+ node shapes left unlowered.
 check-bundle-syntax: Promise.allSettled (Chrome 76) is present and shimmed/guarded (preview/index.html defines the standard Promise.allSettled in a classic <head> script when it is missing (React 19.3 calls it unguarded).)
@@ -63,14 +63,14 @@ check-bundle-syntax: PASSED.
 > Task :app:mergeDebugAssets
 > Task :app:parseDebugLocalResources
 > Task :app:compressDebugAssets FROM-CACHE
+> Task :app:generateDebugRFile FROM-CACHE
 > Task :app:generateDebugGlobalSynthetics FROM-CACHE
-> Task :app:generateDebugRFile
-> Task :app:checkDebugDuplicateClasses
 > Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:checkDebugAarMetadata
 > Task :app:mergeExtDexDebug FROM-CACHE
 > Task :app:mergeLibDexDebug FROM-CACHE
 > Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources FROM-CACHE
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug FROM-CACHE
@@ -86,7 +86,7 @@ check-bundle-syntax: PASSED.
 > Task :app:writeDebugSigningConfigVersions
 > Task :app:processDebugResources
 > Task :app:compileDebugKotlin
-> Task :app:compileDebugJavaWithJavac
+> Task :app:compileDebugJavaWithJavac FROM-CACHE
 > Task :app:processDebugJavaRes
 > Task :app:mergeDebugJavaResource
 > Task :app:dexBuilderDebug
@@ -94,8 +94,8 @@ check-bundle-syntax: PASSED.
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798632542899.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798633620847.json
 
-BUILD SUCCESSFUL in 40s
-40 actionable tasks: 28 executed, 12 from cache
+BUILD SUCCESSFUL in 26s
+40 actionable tasks: 26 executed, 14 from cache
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
