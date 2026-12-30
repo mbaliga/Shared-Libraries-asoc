@@ -1,0 +1,353 @@
+{
+ "count": 4,
+ "tag": "text150",
+ "widgets": [
+  {
+   "widget": "CameraWidget",
+   "label": "Camera",
+   "description": "Open the camera, with a timer if you want one, or import a photo.",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "CameraWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Camera",
+      "[says] Picture This. Camera. Timer off",
+      "Picture This",
+      "Camera",
+      "[says] Open camera",
+      "[says] Camera with a 3 second timer",
+      "[says] Camera with a 10 second timer",
+      "[says] Import"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "CameraWidget-2x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Camera",
+      "[says] Picture This. Camera. Timer off",
+      "Camera"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "CameraWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Picture This\""
+     ],
+     "texts": [
+      "[says] Camera",
+      "[says] Picture This. Camera. Timer off",
+      "Picture This",
+      "Camera",
+      "[says] Open camera"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "CameraWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Camera",
+      "[says] Picture This. Camera. Timer off",
+      "Camera"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "CameraWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Camera",
+      "[says] Picture This. Camera. Timer off",
+      "Picture This",
+      "Camera",
+      "Timer off",
+      "[says] Open camera",
+      "[says] Camera with a 3 second timer",
+      "[says] Camera with a 10 second timer",
+      "[says] Import"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "CameraWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Camera",
+      "[says] Picture This. Camera. Timer off",
+      "Camera"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "LastProjectWidget",
+   "label": "Last project",
+   "description": "The project you worked on last. Its picture is hidden until you press Show.",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LastProjectWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Last project",
+      "[says] Last project. No projects yet. Import a photo to start one.",
+      "Last project",
+      "No projects yet",
+      "[says] Import",
+      "[says] Camera"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LastProjectWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No projects yet\""
+     ],
+     "texts": [
+      "[says] Last project",
+      "[says] Last project. No projects yet. Import a photo to start one.",
+      "No projects yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LastProjectWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Last project\"",
+      "ellipsis: \"No projects yet\""
+     ],
+     "texts": [
+      "[says] Last project",
+      "[says] Last project. No projects yet. Import a photo to start one.",
+      "Last project",
+      "No projects yet",
+      "[says] Import"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LastProjectWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Last project",
+      "[says] Last project. No projects yet. Import a photo to start one.",
+      "No projects yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LastProjectWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Last project",
+      "[says] Last project. No projects yet. Import a photo to start one.",
+      "Last project",
+      "No projects yet",
+      "Import a photo to start one.",
+      "[says] Import",
+      "[says] Camera"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LastProjectWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Last project",
+      "[says] Last project. No projects yet. Import a photo to start one.",
+      "No projects yet"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "LensesWidget",
+   "label": "Lenses",
+   "description": "What each lens is set to in your last project. Press one to pick it up.",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x3",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LensesWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Lenses",
+      "[says] Lenses. No projects yet. Import a photo to start one.",
+      "Lenses",
+      "No projects yet",
+      "[says] Import",
+      "[says] Camera"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LensesWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No projects yet\""
+     ],
+     "texts": [
+      "[says] Lenses",
+      "[says] Lenses. No projects yet. Import a photo to start one.",
+      "No projects yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LensesWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"No projects yet\""
+     ],
+     "texts": [
+      "[says] Lenses",
+      "[says] Lenses. No projects yet. Import a photo to start one.",
+      "Lenses",
+      "No projects yet",
+      "[says] Import"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LensesWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Lenses",
+      "[says] Lenses. No projects yet. Import a photo to start one.",
+      "No projects yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LensesWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Lenses",
+      "[says] Lenses. No projects yet. Import a photo to start one.",
+      "Lenses",
+      "No projects yet",
+      "Import a photo to start one.",
+      "[says] Import",
+      "[says] Camera"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LensesWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Lenses",
+      "[says] Lenses. No projects yet. Import a photo to start one.",
+      "No projects yet"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "ProjectsWidget",
+   "label": "Projects",
+   "description": "Your latest projects, by date.",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x3",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "ProjectsWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Projects",
+      "[says] Projects. No projects yet. Import a photo to start one.",
+      "Projects",
+      "No projects yet",
+      "[says] Import",
+      "[says] Camera"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "ProjectsWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No projects yet\""
+     ],
+     "texts": [
+      "[says] Projects",
+      "[says] Projects. No projects yet. Import a photo to start one.",
+      "No projects yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "ProjectsWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"No projects yet\""
+     ],
+     "texts": [
+      "[says] Projects",
+      "[says] Projects. No projects yet. Import a photo to start one.",
+      "Projects",
+      "No projects yet",
+      "[says] Import"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "ProjectsWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Projects",
+      "[says] Projects. No projects yet. Import a photo to start one.",
+      "No projects yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "ProjectsWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Projects",
+      "[says] Projects. No projects yet. Import a photo to start one.",
+      "Projects",
+      "No projects yet",
+      "Import a photo to start one.",
+      "[says] Import",
+      "[says] Camera"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "ProjectsWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Projects",
+      "[says] Projects. No projects yet. Import a photo to start one.",
+      "No projects yet"
+     ]
+    }
+   ]
+  }
+ ]
+}
