@@ -1,16 +1,3 @@
-Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
-.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
-
-Welcome to Gradle 8.14.3!
-
-Here are the highlights of this release:
- - Java 24 support
- - GraalVM Native Image toolchain selection
- - Enhancements to test reporting
- - Build Authoring improvements
-
-For more details see https://docs.gradle.org/8.14.3/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 > Task :app-android:preBuild UP-TO-DATE
@@ -36,33 +23,33 @@ Daemon will be stopped at the end of the build
 > Task :muaythai-module:processResources NO-SOURCE
 > Task :bouldering-module:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :bouldering-module:processResources NO-SOURCE
-> Task :core-pose:compileKotlin
-> Task :core-pose:compileJava NO-SOURCE
-> Task :core-pose:classes UP-TO-DATE
+> Task :core-equipment:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :engine:compileKotlin
-> Task :core-pose:jar
 > Task :engine:compileJava NO-SOURCE
 > Task :engine:classes UP-TO-DATE
-> Task :core-session:compileKotlin
+> Task :core-pose:compileKotlin
 > Task :engine:jar
+> Task :core-pose:compileJava NO-SOURCE
+> Task :core-pose:classes UP-TO-DATE
+> Task :core-pose:jar
+> Task :core-session:compileKotlin
 > Task :core-session:compileJava NO-SOURCE
 > Task :core-session:classes UP-TO-DATE
 > Task :core-session:jar
+> Task :core-equipment:compileKotlin
 > Task :archery-module:compileKotlin
 > Task :archery-module:compileJava NO-SOURCE
 > Task :archery-module:classes UP-TO-DATE
 > Task :archery-module:jar
-> Task :core-equipment:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-equipment:compileJava NO-SOURCE
+> Task :core-equipment:processResources NO-SOURCE
+> Task :core-equipment:classes UP-TO-DATE
+> Task :core-equipment:jar
+> Task :core-wellness:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :muaythai-module:compileKotlin
 > Task :muaythai-module:compileJava NO-SOURCE
 > Task :muaythai-module:classes UP-TO-DATE
 > Task :muaythai-module:jar
-> Task :core-equipment:processResources NO-SOURCE
-> Task :core-wellness:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :bouldering-module:compileKotlin
-> Task :bouldering-module:compileJava NO-SOURCE
-> Task :bouldering-module:classes UP-TO-DATE
-> Task :bouldering-module:jar
 > Task :core-wellness:processResources NO-SOURCE
 > Task :core-body:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :fencing-module:compileKotlin
@@ -75,22 +62,22 @@ Daemon will be stopped at the end of the build
 > Task :core-exchange:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core-exchange:processResources NO-SOURCE
 > Task :core-scoring:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core-equipment:compileKotlin
-> Task :core-equipment:compileJava NO-SOURCE
-> Task :core-equipment:classes UP-TO-DATE
-> Task :core-equipment:jar
-> Task :core-scoring:processResources NO-SOURCE
-> Task :core-athlete:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core-body:compileKotlin
 > Task :core-body:compileJava NO-SOURCE
 > Task :core-body:classes UP-TO-DATE
 > Task :core-body:jar
+> Task :core-scoring:processResources NO-SOURCE
+> Task :core-athlete:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :bouldering-module:compileKotlin
+> Task :bouldering-module:compileJava NO-SOURCE
+> Task :bouldering-module:classes UP-TO-DATE
+> Task :bouldering-module:jar
 > Task :core-athlete:processResources NO-SOURCE
 > Task :app-android:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app-android:generateDebugBuildConfig
 > Task :core-athlete:compileKotlin
-> Task :core-wellness:compileKotlin
 > Task :core-scoring:compileKotlin
+> Task :core-wellness:compileKotlin
 > Task :core-wellness:compileJava NO-SOURCE
 > Task :core-wellness:classes UP-TO-DATE
 > Task :app-android:checkDebugAarMetadata
@@ -102,20 +89,20 @@ Daemon will be stopped at the end of the build
 > Task :core-athlete:classes UP-TO-DATE
 > Task :core-athlete:jar
 > Task :app-android:processDebugNavigationResources
-> Task :app-android:compileDebugNavigationResources
 > Task :app-android:generateDebugResValues
+> Task :app-android:compileDebugNavigationResources
 > Task :app-android:mapDebugSourceSetPaths
 > Task :app-android:generateDebugResources
-> Task :core-exchange:compileKotlin
-> Task :core-exchange:compileJava NO-SOURCE
-> Task :core-exchange:classes UP-TO-DATE
-> Task :core-exchange:jar
 > Task :app-android:packageDebugResources
-> Task :core-coach:compileKotlin
+> Task :core-exchange:compileKotlin
 > Task :app-android:mergeDebugResources
+> Task :core-coach:compileKotlin
 > Task :core-coach:compileJava NO-SOURCE
 > Task :core-coach:classes UP-TO-DATE
 > Task :core-coach:jar
+> Task :core-exchange:compileJava NO-SOURCE
+> Task :core-exchange:classes UP-TO-DATE
+> Task :core-exchange:jar
 > Task :app-android:createDebugCompatibleScreenManifests
 > Task :app-android:extractDeepLinksDebug
 > Task :app-android:parseDebugLocalResources
@@ -165,9 +152,9 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app-android:packageDebug
 > Task :app-android:createDebugApkListingFileRedirect
 > Task :app-android:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798636144523.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798636630293.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 4m 22s
+BUILD SUCCESSFUL in 3m 19s
 70 actionable tasks: 70 executed

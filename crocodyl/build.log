@@ -20,46 +20,42 @@ Daemon will be stopped at the end of the build
 > Task :fencing-module:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :fencing-module:processResources NO-SOURCE
 > Task :muaythai-module:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-pose:compileKotlin
 > Task :muaythai-module:processResources NO-SOURCE
-> Task :bouldering-module:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :bouldering-module:processResources NO-SOURCE
-> Task :core-equipment:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-session:compileKotlin
+> Task :core-pose:compileJava NO-SOURCE
+> Task :core-pose:classes UP-TO-DATE
 > Task :engine:compileKotlin
+> Task :core-pose:jar
 > Task :engine:compileJava NO-SOURCE
 > Task :engine:classes UP-TO-DATE
 > Task :engine:jar
-> Task :core-equipment:processResources NO-SOURCE
-> Task :core-wellness:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core-session:compileKotlin
 > Task :core-session:compileJava NO-SOURCE
 > Task :core-session:classes UP-TO-DATE
 > Task :core-session:jar
-> Task :core-pose:compileKotlin
-> Task :core-equipment:compileKotlin
-> Task :core-pose:compileJava NO-SOURCE
-> Task :core-pose:classes UP-TO-DATE
-> Task :core-pose:jar
+> Task :bouldering-module:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :archery-module:compileKotlin
+> Task :archery-module:compileJava NO-SOURCE
+> Task :archery-module:classes UP-TO-DATE
+> Task :archery-module:jar
+> Task :bouldering-module:processResources NO-SOURCE
+> Task :core-equipment:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :muaythai-module:compileKotlin
+> Task :bouldering-module:compileKotlin
+> Task :muaythai-module:compileJava NO-SOURCE
+> Task :muaythai-module:classes UP-TO-DATE
+> Task :muaythai-module:jar
+> Task :bouldering-module:compileJava NO-SOURCE
+> Task :bouldering-module:classes UP-TO-DATE
+> Task :bouldering-module:jar
+> Task :core-equipment:processResources NO-SOURCE
+> Task :core-wellness:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :fencing-module:compileKotlin
 > Task :fencing-module:compileJava NO-SOURCE
 > Task :fencing-module:classes UP-TO-DATE
 > Task :fencing-module:jar
-> Task :archery-module:compileKotlin
-> Task :archery-module:compileJava NO-SOURCE
-> Task :archery-module:classes UP-TO-DATE
-> Task :muaythai-module:compileKotlin
-> Task :archery-module:jar
-> Task :muaythai-module:compileJava NO-SOURCE
-> Task :muaythai-module:classes UP-TO-DATE
-> Task :muaythai-module:jar
-> Task :core-equipment:compileJava NO-SOURCE
-> Task :core-equipment:classes UP-TO-DATE
-> Task :core-equipment:jar
 > Task :core-wellness:processResources NO-SOURCE
 > Task :core-body:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core-wellness:compileKotlin
-> Task :core-wellness:compileJava NO-SOURCE
-> Task :core-wellness:classes UP-TO-DATE
-> Task :core-wellness:jar
 > Task :core-body:processResources NO-SOURCE
 > Task :core-coach:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core-coach:processResources NO-SOURCE
@@ -70,39 +66,43 @@ Daemon will be stopped at the end of the build
 > Task :core-body:compileJava NO-SOURCE
 > Task :core-body:classes UP-TO-DATE
 > Task :core-body:jar
-> Task :bouldering-module:compileKotlin
-> Task :bouldering-module:compileJava NO-SOURCE
-> Task :bouldering-module:classes UP-TO-DATE
-> Task :bouldering-module:jar
 > Task :core-scoring:processResources NO-SOURCE
 > Task :core-athlete:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core-athlete:compileKotlin
-> Task :core-athlete:compileJava NO-SOURCE
+> Task :core-equipment:compileKotlin
+> Task :core-equipment:compileJava NO-SOURCE
+> Task :core-equipment:classes UP-TO-DATE
+> Task :core-equipment:jar
 > Task :core-athlete:processResources NO-SOURCE
-> Task :core-athlete:classes UP-TO-DATE
-> Task :core-athlete:jar
 > Task :app-android:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app-android:generateDebugBuildConfig
-> Task :core-exchange:compileKotlin
-> Task :core-coach:compileKotlin
+> Task :core-athlete:compileKotlin
+> Task :core-wellness:compileKotlin
 > Task :core-scoring:compileKotlin
-> Task :core-coach:compileJava NO-SOURCE
-> Task :core-coach:classes UP-TO-DATE
+> Task :core-wellness:compileJava NO-SOURCE
+> Task :core-wellness:classes UP-TO-DATE
 > Task :app-android:checkDebugAarMetadata
-> Task :core-coach:jar
-> Task :core-exchange:compileJava NO-SOURCE
-> Task :core-exchange:classes UP-TO-DATE
-> Task :core-exchange:jar
+> Task :core-wellness:jar
 > Task :core-scoring:compileJava NO-SOURCE
 > Task :core-scoring:classes UP-TO-DATE
 > Task :core-scoring:jar
+> Task :core-athlete:compileJava NO-SOURCE
+> Task :core-athlete:classes UP-TO-DATE
+> Task :core-athlete:jar
 > Task :app-android:processDebugNavigationResources
 > Task :app-android:compileDebugNavigationResources
 > Task :app-android:generateDebugResValues
 > Task :app-android:mapDebugSourceSetPaths
 > Task :app-android:generateDebugResources
+> Task :core-exchange:compileKotlin
+> Task :core-exchange:compileJava NO-SOURCE
+> Task :core-exchange:classes UP-TO-DATE
+> Task :core-exchange:jar
 > Task :app-android:packageDebugResources
 > Task :app-android:mergeDebugResources
+> Task :core-coach:compileKotlin
+> Task :core-coach:compileJava NO-SOURCE
+> Task :core-coach:classes UP-TO-DATE
+> Task :core-coach:jar
 > Task :app-android:createDebugCompatibleScreenManifests
 > Task :app-android:extractDeepLinksDebug
 > Task :app-android:parseDebugLocalResources
@@ -114,14 +114,15 @@ Daemon will be stopped at the end of the build
 > Task :app-android:processDebugManifest
 > Task :app-android:javaPreCompileDebug
 > Task :app-android:mergeDebugShaders
+> Task :app-android:processDebugManifestForPackage
 > Task :app-android:compileDebugShaders NO-SOURCE
 > Task :app-android:generateDebugAssets UP-TO-DATE
 > Task :app-android:mergeDebugAssets
 > Task :app-android:desugarDebugFileDependencies
 > Task :app-android:compressDebugAssets
-> Task :app-android:processDebugManifestForPackage
-> Task :app-android:checkDebugDuplicateClasses
 > Task :app-android:processDebugResources
+> Task :app-android:checkDebugDuplicateClasses
+> Task :app-android:kspDebugKotlin
 > Task :app-android:mergeExtDexDebug
 > Task :app-android:mergeDebugJniLibFolders
 > Task :app-android:mergeLibDexDebug
@@ -133,7 +134,6 @@ Daemon will be stopped at the end of the build
 > Task :app-android:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libllm_inference_engine_jni.so, libmediapipe_tasks_vision_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
 
-> Task :app-android:kspDebugKotlin
 > Task :app-android:compileDebugKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app-android/src/main/kotlin/xyz/mdhv/formanalyser/app/ui/EndScanScreen.kt:496:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app-android/src/main/kotlin/xyz/mdhv/formanalyser/app/ui/InjuryPhysioScreens.kt:248:44 Condition is always 'true'.
@@ -152,9 +152,9 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app-android:packageDebug
 > Task :app-android:createDebugApkListingFileRedirect
 > Task :app-android:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798622547243.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798636694048.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 5m 18s
+BUILD SUCCESSFUL in 4m
 70 actionable tasks: 70 executed
