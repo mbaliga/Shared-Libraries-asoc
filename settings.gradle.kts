@@ -104,3 +104,7 @@ include(":evidence-schema")
 // Platform-neutral cell-shell maths, extracted so non-Android hosts can reuse it. Pure JVM, no
 // android.* imports; :cell-shell does not depend on it yet (see cell-shell-core/MIGRATION.md).
 include(":cell-shell-core")
+
+// Home screen widgets, drawn with the platform's own RemoteViews: an app says what a widget shows, the kit decides what fits at
+// each size, in light, dark and large text. Plain Java with no dependency, so Capacitor apps can copy the sources instead.
+include(":widget-kit")

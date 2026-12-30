@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keys and nothing else. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/wk_bg" android:clipToOutline="true" android:orientation="vertical" android:padding="@dimen/wk_pad">
+
+    <TextView android:id="@+id/wk_label" style="@style/WkLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="8dp" />
+
+    <LinearLayout android:id="@+id/wk_grid" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" />
+</LinearLayout>

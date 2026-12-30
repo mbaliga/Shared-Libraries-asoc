@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Presses that change only the widget itself, such as showing or hiding titles. Nothing outside the app can call it. -->
+        <receiver android:name="com.asystemofcells.widgetkit.WidgetSwitch" android:exported="false" />
+    </application>
+</manifest>

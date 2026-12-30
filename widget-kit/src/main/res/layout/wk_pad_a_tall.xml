@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wk_pad"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_marginTop="2dp"
+    android:layout_marginBottom="2dp"
+    android:layout_marginStart="2dp"
+    android:layout_marginEnd="2dp"
+    android:layout_weight="1"
+    android:background="@drawable/wk_pad_a"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <ImageView android:id="@+id/wk_pad_icon" android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no" android:tint="@color/wk_ink" />
+
+    <TextView android:id="@+id/wk_pad_name" style="@style/WkPadName" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

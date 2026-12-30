@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wk_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageView android:id="@+id/wk_row_glyph" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginEnd="10dp" android:importantForAccessibility="no" android:tint="@color/wk_ink_2" />
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+
+        <TextView android:id="@+id/wk_row_title" style="@style/WkRow" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView android:id="@+id/wk_row_sub" style="@style/WkQuiet" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/wk_row_trail" style="@style/WkQuiet" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" />
+</LinearLayout>
