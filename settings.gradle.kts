@@ -87,6 +87,9 @@ include(":feedback")
 // implementations remain in their owning products.
 include(":evidence-schema")
 
+// rhythm-now/1: Ebbflow's live, derived headset state for the apps the person switched on there (docs/RHYTHM_NOW.md).
+include(":rhythm-now")
+
 // NOTE: `word-graph/`, `multilang-dict/` and `stickers/` are intentionally absent from this
 // file.
 //
