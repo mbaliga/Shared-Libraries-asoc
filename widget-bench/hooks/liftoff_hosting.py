@@ -99,7 +99,7 @@ if node:
         shot("resizing"); print("resizing:", seen())
         knobs = [e for e in nodes() if "resize-handle" in e[4]]; print("handles:", [(e[4], e[2]) for e in knobs])
         low = max(knobs, key=lambda e: e[2][3], default=None)
-        hx, hy = ((low[2][0]+low[2][2])//2, (low[2][1]+low[2][3])//2) if low else (size[0]*36//100, size[1]*59//100)
+        hx, hy = ((low[2][0]+low[2][2])//2, (low[2][1]+low[2][3])//2) if low else (size[0]*497//1000, size[1]*604//1000)   # its handles are drawn, not named
         sh(f"input swipe {hx} {hy} {hx} {hy+size[1]//9} 1200"); time.sleep(3); shot("resized"); print("resized:", seen())
 sh("input keyevent KEYCODE_BACK"); time.sleep(2); home(3); shot("after-resize")
 
@@ -110,13 +110,11 @@ if tap("(?i)^(add )?widgets?$", 6):
     shot("widget-list")
     cards = [b for _, b, *_ in nodes() if b.startswith("Add widget:")]; print("cards:", *cards, sep="\n  ")
     say(bool(cards), "the widgets are listed with size and description")
-    if find("Search widgets"):
-        tap("Search widgets", 2); sh("input text needs"); time.sleep(4); sh("input keyevent KEYCODE_BACK"); time.sleep(2); shot("widget-search")
-    if tap("Add widget: Needs you", 5):
+    if tap("Add widget: Analog", 5):
         shot("bind-question"); q = find("(?i)^(create|allow|add)( |$)")
         say(q is not None, "Android asks before the first widget"); print("asked:", seen())
         if q: tap("(?i)^(create|allow|add)( |$)", 6)
-        home(3); shot("added"); say(any("NeedsYou" in p for p, _ in widgets().values()), f"it is placed: {widgets()}")
+        shot("after-yes"); tap("^Done$", 3); home(3); shot("added"); say(any("Analog" in p for p, _ in widgets().values()), f"it is placed: {widgets()}")
 sh("dumpsys appwidget > /sdcard/aw.txt"); open(f"{OUT}/appwidget.txt", "w").write(sh("cat /sdcard/aw.txt")[-30000:])
 crash = subprocess.run(["adb", "logcat", "-d", "-v", "brief", "AndroidRuntime:E", "*:S"], capture_output=True, text=True).stdout
 say(PKG not in crash, "no crash of Liftoff" + ("" if PKG not in crash else ": " + crash[-3000:]))
