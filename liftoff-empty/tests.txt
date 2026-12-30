@@ -1,0 +1,35 @@
+app passed 253
+core-catalog passed 301
+core-data passed 808
+core-design failed 2
+core-design passed 32
+core-quality failed 8
+core-quality passed 438
+feature-grid passed 284
+feature-homewidgets failed 1
+feature-homewidgets passed 64
+feature-launchpad passed 9
+
+core-design TranslationCoverageTest.CFG_19_everyLiteralUsedInTheSourceExistsInAllEightLanguages: java.lang.AssertionError: Add these to a core-design L10n table:
+"Mic over keyboard with a headset" (SettingsCategories.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
+"Only while a headset is connected" (SettingsCategories.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
+"Edge style" (SettingsCategories.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
+"Music controls and unread strip" (SettingsCategories.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
+"Brightness follows" (BackgroundPane.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
+"Fixed leaves it to Intensity above. Battery or Signal dims the wallpaper live as it drops, down to a faint minimum — it never goes fully dark." (BackgroundPane
+core-design W13TranslationDeepScanTest.CFG_19_everyStringChosenInsideATranslatorCallExistsInAllEightLanguages: java.lang.AssertionError: Add these to a core-design L10n table:
+"Mic over keyboard with a headset" (SettingsCategories.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
+"Only while a headset is connected" (SettingsCategories.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
+"Edge style" (SettingsCategories.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
+"Music controls and unread strip" (SettingsCategories.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
+"Brightness follows" (BackgroundPane.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
+"Fixed leaves it to Intensity above. Battery or Signal dims the wallpaper live as it drops, down to a faint minimum \u2014 it never goes fully dark." (Backgroun
+feature-homewidgets NeedsYouAndPadsTest.padsPerTier: java.lang.AssertionError: expected:<[2, 4, 6]> but was:<[2, 2, 4, 4, 6]>
+core-quality CommsRenameAuditTest.CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad: java.lang.StackOverflowError
+core-quality HomeWspW6AuditTest.WSP_01_appsAreStartedOnlyThroughTheLaunchLayerExceptTheNamedFallbacks: java.lang.AssertionError: startMainActivity outside the launch layer: [ActionRunner.kt, AppRepository.kt, LaunchExecutor.kt, WidgetTapActivity.kt] expected:<[]> but was:<[WidgetTapActivity.kt]>
+core-quality W13CrossAuditTest.NFR_17_nothingIsLoggedOrPrintedExceptByTheOptInPerformanceMonitor: java.lang.AssertionError: these files log or print: [feature-homewidgets/src/main/kotlin/com/bos/sphere/feature/homewidgets/HomeWidgets.kt] expected:<[]> but was:<[feature-homewidgets/src/main/kotlin/com/bos/sphere/feature/homewidgets/HomeWidgets.kt]>
+core-quality GrantCallSitesTest.CFG_07_everyGrantRouteIsReachedThroughTheExplanationHook: java.lang.AssertionError: grant route outside the explanation hook: [WidgetTapActivity.kt:68]
+core-quality CommsRenameAuditTest.CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad: java.lang.StackOverflowError
+core-quality HomeWspW6AuditTest.WSP_01_appsAreStartedOnlyThroughTheLaunchLayerExceptTheNamedFallbacks: java.lang.AssertionError: startMainActivity outside the launch layer: [ActionRunner.kt, AppRepository.kt, LaunchExecutor.kt, WidgetTapActivity.kt] expected:<[]> but was:<[WidgetTapActivity.kt]>
+core-quality W13CrossAuditTest.NFR_17_nothingIsLoggedOrPrintedExceptByTheOptInPerformanceMonitor: java.lang.AssertionError: these files log or print: [feature-homewidgets/src/main/kotlin/com/bos/sphere/feature/homewidgets/HomeWidgets.kt] expected:<[]> but was:<[feature-homewidgets/src/main/kotlin/com/bos/sphere/feature/homewidgets/HomeWidgets.kt]>
+core-quality GrantCallSitesTest.CFG_07_everyGrantRouteIsReachedThroughTheExplanationHook: java.lang.AssertionError: grant route outside the explanation hook: [WidgetTapActivity.kt:68]
