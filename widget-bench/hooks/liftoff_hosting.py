@@ -100,7 +100,7 @@ if node:
         knobs = [e for e in nodes() if "resize-handle" in e[4]]; print("handles:", [(e[4], e[2]) for e in knobs])
         low = max(knobs, key=lambda e: e[2][3], default=None)
         hx, hy = ((low[2][0]+low[2][2])//2, (low[2][1]+low[2][3])//2) if low else (size[0]*497//1000, size[1]*604//1000)   # its handles are drawn, not named
-        sh(f"input swipe {hx} {hy} {hx} {hy+size[1]//9} 1200"); time.sleep(3); shot("resized"); print("resized:", seen())
+        sh(f"input motionevent DOWN {hx} {hy}"); [sh(f"input motionevent MOVE {hx} {hy-size[1]*k//100}") for k in (1, 2, 4, 6, 8)]; sh(f"input motionevent UP {hx} {hy-size[1]*8//100}")   # upwards: another widget is right below; time.sleep(3); shot("resized"); print("resized:", seen())
 sh("input keyevent KEYCODE_BACK"); time.sleep(2); home(3); shot("after-resize")
 
 # 6. Adding one by hand, with Android's question.
@@ -111,9 +111,9 @@ if tap("(?i)^(add )?widgets?$", 6):
     cards = [b for _, b, *_ in nodes() if b.startswith("Add widget:")]; print("cards:", *cards, sep="\n  ")
     say(bool(cards), "the widgets are listed with size and description")
     if tap("Add widget: Analog", 5):
-        shot("bind-question"); q = find("(?i)^(create|allow|add)( |$)")
+        shot("bind-question"); q = find("(?i)^(create|allow|add)$")
         say(q is not None, "Android asks before the first widget"); print("asked:", seen())
-        if q: tap("(?i)^(create|allow|add)( |$)", 6)
+        if q: tap("(?i)^(create|allow|add)$", 6)
         shot("after-yes"); tap("^Done$", 3); home(3); shot("added"); say(any("Analog" in p for p, _ in widgets().values()), f"it is placed: {widgets()}")
 sh("dumpsys appwidget > /sdcard/aw.txt"); open(f"{OUT}/appwidget.txt", "w").write(sh("cat /sdcard/aw.txt")[-30000:])
 crash = subprocess.run(["adb", "logcat", "-d", "-v", "brief", "AndroidRuntime:E", "*:S"], capture_output=True, text=True).stdout
