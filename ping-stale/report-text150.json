@@ -16,14 +16,12 @@
     {
      "size": "4x2",
      "file": "OpenIncidentsWidget-4x2-text150.png",
-     "faults": [
-      "ellipsis: \"Open incidents\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Open incidents",
-      "[says] Open incidents. 7 open incidents. ◆ Critical: 1. ◇ High: 3. ▲ Medium: 2. ○ Low: 1. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Open incidents. 7 open incidents. ◆ Critical: 1. ◇ High: 3. ▲ Medium: 2. ○ Low: 1. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "Open incidents",
-      "◌ Stale · Mon 9:45 AM",
+      "◌ Stale",
       "7",
       "open incidents",
       "1",
@@ -40,37 +38,33 @@
      "size": "2x1",
      "file": "OpenIncidentsWidget-2x1-text150.png",
      "faults": [
-      "ellipsis: \"7 open incidents · ◆ 1 Critical\""
+      "cut: \"◌ Stale\" needs 31dp, has 29dp"
      ],
      "texts": [
       "[says] Open incidents",
       "[says] Open incidents. 7 open incidents · ◆ 1 Critical. ◌ Stale. Opens Ping",
-      "7 open incidents · ◆ 1 Critical",
+      "7 open incidents",
       "◌ Stale"
      ]
     },
     {
      "size": "2x2",
      "file": "OpenIncidentsWidget-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"open incidents\"",
-      "ellipsis: \"◆ 1 Critical\"",
-      "ellipsis: \"◌ Stale · Mon 9:45 AM\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Open incidents",
-      "[says] Open incidents. 7 open incidents. ◆ 1 Critical. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Open incidents. 7 open incidents. ◆ 1 Critical. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "7",
       "open incidents",
       "◆ 1 Critical",
-      "◌ Stale · Mon 9:45 AM"
+      "◌ Stale"
      ]
     },
     {
      "size": "4x1",
      "file": "OpenIncidentsWidget-4x1-text150.png",
      "faults": [
-      "ellipsis: \"7 open incidents · ◆ 1 Critical\""
+      "cut: \"◌ Stale\" needs 31dp, has 27dp"
      ],
      "texts": [
       "[says] Open incidents",
@@ -82,14 +76,12 @@
     {
      "size": "4x3",
      "file": "OpenIncidentsWidget-4x3-text150.png",
-     "faults": [
-      "ellipsis: \"Open incidents\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Open incidents",
-      "[says] Open incidents. 7 open incidents. ◆ Critical: 1. ◇ High: 3. ▲ Medium: 2. ○ Low: 1. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Open incidents. 7 open incidents. ◆ Critical: 1. ◇ High: 3. ▲ Medium: 2. ○ Low: 1. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "Open incidents",
-      "◌ Stale · Mon 9:45 AM",
+      "◌ Stale",
       "7",
       "open incidents",
       "1",
@@ -105,20 +97,30 @@
     {
      "size": "land1",
      "file": "OpenIncidentsWidget-land1-text150.png",
-     "faults": [
-      "ellipsis: \"7 open incidents · ◆ 1 Critical\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Open incidents",
       "[says] Open incidents. 7 open incidents · ◆ 1 Critical. ◌ Stale. Opens Ping",
-      "7 open incidents · ◆ 1 Critical",
+      "7 open incidents",
       "◌ Stale"
      ]
     },
     {
      "size": "preview",
      "file": "OpenIncidentsWidget-preview-text150.png",
-     "faults": []
+     "faults": [
+      "small text 8sp: \"Open incidents\"",
+      "small text 8sp: \"Synced 14:05\"",
+      "small text 9sp: \"open incidents\"",
+      "small text 11sp: \"1\"",
+      "small text 8sp: \"◆ Critical\"",
+      "small text 11sp: \"2\"",
+      "small text 8sp: \"◇ High\"",
+      "small text 11sp: \"3\"",
+      "small text 8sp: \"▲ Medium\"",
+      "small text 11sp: \"1\"",
+      "small text 8sp: \"○ Low\""
+     ]
     }
    ]
   },
@@ -141,22 +143,22 @@
      ],
      "texts": [
       "[says] Incidents",
-      "[says] Incidents. ◆ Critical · 7 open. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Incidents. ◆ Critical · 7 open. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "◆ Critical · 7 open",
       "Ferry times show yesterday's date after midnight, so the first boat of the morning is missing",
-      "◌ Stale · Mon 9:45 AM"
+      "◌ Stale · Mon 10:11 AM"
      ]
     },
     {
      "size": "2x1",
      "file": "IncidentListWidget-2x1-text150.png",
      "faults": [
-      "ellipsis: \"◆ Critical · 7 open · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\""
+      "cut: \"◌ Stale\" needs 31dp, has 27dp"
      ],
      "texts": [
       "[says] Incidents",
       "[says] Incidents. ◆ Critical · 7 open · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◌ Stale. Opens Ping",
-      "◆ Critical · 7 open · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing",
+      "◆ Critical · 7 open",
       "◌ Stale"
      ]
     },
@@ -164,23 +166,22 @@
      "size": "2x2",
      "file": "IncidentListWidget-2x2-text150.png",
      "faults": [
-      "ellipsis: \"◆ Critical · 7 open\"",
-      "ellipsis: \"Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\"",
-      "ellipsis: \"◌ Stale · Mon 9:45 AM\""
+      "ellipsis: \"Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\""
      ],
      "texts": [
       "[says] Incidents",
-      "[says] Incidents. ◆ Critical · 7 open. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Incidents. ◆ Critical · 7 open. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "◆ Critical · 7 open",
       "Ferry times show yesterday's date after midnight, so the first boat of the morning is missing",
-      "◌ Stale · Mon 9:45 AM"
+      "◌ Stale · Mon 10:11 AM"
      ]
     },
     {
      "size": "4x1",
      "file": "IncidentListWidget-4x1-text150.png",
      "faults": [
-      "ellipsis: \"◆ Critical · 7 open · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\""
+      "ellipsis: \"◆ Critical · 7 open · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\"",
+      "cut: \"◌ Stale\" needs 31dp, has 27dp"
      ],
      "texts": [
       "[says] Incidents",
@@ -193,37 +194,33 @@
      "size": "4x3",
      "file": "IncidentListWidget-4x3-text150.png",
      "faults": [
-      "ellipsis: \"Incidents · 7 open\"",
       "ellipsis: \"Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\"",
       "ellipsis: \"◆ Critical · ◯ Open · Ferry Times\"",
-      "ellipsis: \"Title hidden: it quotes a Play review\"",
+      "ellipsis: \"Title hidden (a Play review)\"",
       "ellipsis: \"◇ High · ◯ Open · Daryavadi Tide Tables and Small Boat Weather\"",
-      "ellipsis: \"Title hidden: it quotes an email\"",
       "ellipsis: \"◇ High · ◐ Acknowledged · Old Quay Market\""
      ],
      "texts": [
       "[says] Incidents",
-      "[says] Incidents · 7 open. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◆ Critical · ◯ Open · Ferry Times. Title hidden: it quotes a Play review. ◇ High · ◯ Open · Daryavadi Tide Tables and Small Boat Weather. Title hidden: it quotes an email. ◇ High · ◐ Acknowledged · Old Quay Market. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Incidents · 7 open. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◆ Critical · ◯ Open · Ferry Times. Title hidden (a Play review). ◇ High · ◯ Open · Daryavadi Tide Tables and Small Boat Weather. Title hidden (an email). ◇ High · ◐ Acknowledged · Old Quay Market. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "Incidents · 7 open",
-      "◌ Stale · Mon 9:45 AM",
+      "◌ Stale",
       "Ferry times show yesterday's date after midnight, so the first boat of the morning is missing",
       "◆ Critical · ◯ Open · Ferry Times",
-      "Title hidden: it quotes a Play review",
+      "Title hidden (a Play review)",
       "◇ High · ◯ Open · Daryavadi Tide Tables and Small Boat Weather",
-      "Title hidden: it quotes an email",
+      "Title hidden (an email)",
       "◇ High · ◐ Acknowledged · Old Quay Market"
      ]
     },
     {
      "size": "land1",
      "file": "IncidentListWidget-land1-text150.png",
-     "faults": [
-      "ellipsis: \"◆ Critical · 7 open · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Incidents",
       "[says] Incidents. ◆ Critical · 7 open · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◌ Stale. Opens Ping",
-      "◆ Critical · 7 open · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing",
+      "◆ Critical · 7 open",
       "◌ Stale"
      ]
     },
@@ -231,11 +228,14 @@
      "size": "preview",
      "file": "IncidentListWidget-preview-text150.png",
      "faults": [
-      "ellipsis: \"Incidents · 7 open\"",
-      "ellipsis: \"Crash when opening the camera\"",
-      "ellipsis: \"Sync stops after an update\"",
-      "ellipsis: \"◇ High · ◐ Acknowledged · Notes\"",
-      "ellipsis: \"Dark-mode text is too faint\""
+      "small text 8sp: \"Incidents · 7 open\"",
+      "small text 8sp: \"Synced 14:05\"",
+      "small text 9sp: \"Crash when opening the camera\"",
+      "small text 8sp: \"◆ Critical · ◯ Open · Tides\"",
+      "small text 9sp: \"Sync stops after an update\"",
+      "small text 8sp: \"◇ High · ◐ Acknowledged · Notes\"",
+      "small text 9sp: \"Dark-mode text is too faint\"",
+      "small text 8sp: \"▲ Medium · ◯ Open · Tides\""
      ]
     }
    ]
@@ -255,14 +255,13 @@
      "size": "4x2",
      "file": "TopIncidentWidget-4x2-text150.png",
      "faults": [
-      "ellipsis: \"Top incident\"",
       "ellipsis: \"Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\""
      ],
      "texts": [
       "[says] Top incident",
-      "[says] Top incident. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◆ Critical · ◯ Open. Ferry Times · 4 signals. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Top incident. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◆ Critical · ◯ Open. Ferry Times · 4 signals. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "Top incident",
-      "◌ Stale · Mon 9:45 AM",
+      "◌ Stale",
       "Ferry times show yesterday's date after midnight, so the first boat of the morning is missing",
       "◆ Critical · ◯ Open",
       "Ferry Times · 4 signals"
@@ -272,7 +271,8 @@
      "size": "2x1",
      "file": "TopIncidentWidget-2x1-text150.png",
      "faults": [
-      "ellipsis: \"◆ Critical · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\""
+      "ellipsis: \"◆ Critical · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\"",
+      "cut: \"◌ Stale\" needs 31dp, has 27dp"
      ],
      "texts": [
       "[says] Top incident",
@@ -285,22 +285,22 @@
      "size": "2x2",
      "file": "TopIncidentWidget-2x2-text150.png",
      "faults": [
-      "ellipsis: \"Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\"",
-      "ellipsis: \"◌ Stale · Mon 9:45 AM\""
+      "ellipsis: \"Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\""
      ],
      "texts": [
       "[says] Top incident",
-      "[says] Top incident. ◆ Critical. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Top incident. ◆ Critical. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "◆ Critical",
       "Ferry times show yesterday's date after midnight, so the first boat of the morning is missing",
-      "◌ Stale · Mon 9:45 AM"
+      "◌ Stale · Mon 10:11 AM"
      ]
     },
     {
      "size": "4x1",
      "file": "TopIncidentWidget-4x1-text150.png",
      "faults": [
-      "ellipsis: \"◆ Critical · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\""
+      "ellipsis: \"◆ Critical · Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\"",
+      "cut: \"◌ Stale\" needs 31dp, has 27dp"
      ],
      "texts": [
       "[says] Top incident",
@@ -313,14 +313,13 @@
      "size": "4x3",
      "file": "TopIncidentWidget-4x3-text150.png",
      "faults": [
-      "ellipsis: \"Top incident\"",
       "ellipsis: \"Ferry times show yesterday's date after midnight, so the first boat of the morning is missing\""
      ],
      "texts": [
       "[says] Top incident",
-      "[says] Top incident. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◆ Critical · ◯ Open. Ferry Times · 4 signals. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Top incident. Ferry times show yesterday's date after midnight, so the first boat of the morning is missing. ◆ Critical · ◯ Open. Ferry Times · 4 signals. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "Top incident",
-      "◌ Stale · Mon 9:45 AM",
+      "◌ Stale",
       "Ferry times show yesterday's date after midnight, so the first boat of the morning is missing",
       "◆ Critical · ◯ Open",
       "Ferry Times · 4 signals"
@@ -342,7 +341,13 @@
     {
      "size": "preview",
      "file": "TopIncidentWidget-preview-text150.png",
-     "faults": []
+     "faults": [
+      "small text 8sp: \"Top incident\"",
+      "small text 8sp: \"Synced 14:05\"",
+      "small text 11sp: \"Crash when opening the camera\"",
+      "small text 9sp: \"◆ Critical · ◯ Open\"",
+      "small text 8sp: \"Tides · 6 signals\""
+     ]
     }
    ]
   },
@@ -363,48 +368,44 @@
      "faults": [],
      "texts": [
       "[says] Replies",
-      "[says] Replies. 6 replies need you. ✕ Failed to send: 1. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Replies. 6 replies need you. ✕ Failed to send: 1. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "6",
       "replies need you",
       "✕ Failed to send: 1",
-      "◌ Stale · Mon 9:45 AM"
+      "◌ Stale · Mon 10:11 AM"
      ]
     },
     {
      "size": "2x1",
      "file": "RepliesWidget-2x1-text150.png",
      "faults": [
-      "ellipsis: \"6 replies need you · ✕ Failed to send: 1\""
+      "cut: \"◌ Stale\" needs 31dp, has 29dp"
      ],
      "texts": [
       "[says] Replies",
       "[says] Replies. 6 replies need you · ✕ Failed to send: 1. ◌ Stale. Opens Ping",
-      "6 replies need you · ✕ Failed to send: 1",
+      "6 replies need you",
       "◌ Stale"
      ]
     },
     {
      "size": "2x2",
      "file": "RepliesWidget-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"replies need you\"",
-      "ellipsis: \"✕ Failed to send: 1\"",
-      "ellipsis: \"◌ Stale · Mon 9:45 AM\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Replies",
-      "[says] Replies. 6 replies need you. ✕ Failed to send: 1. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Replies. 6 replies need you. ✕ Failed to send: 1. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "6",
       "replies need you",
       "✕ Failed to send: 1",
-      "◌ Stale · Mon 9:45 AM"
+      "◌ Stale"
      ]
     },
     {
      "size": "4x1",
      "file": "RepliesWidget-4x1-text150.png",
      "faults": [
-      "ellipsis: \"6 replies need you · ✕ Failed to send: 1\""
+      "cut: \"◌ Stale\" needs 31dp, has 27dp"
      ],
      "texts": [
       "[says] Replies",
@@ -416,32 +417,28 @@
     {
      "size": "4x3",
      "file": "RepliesWidget-4x3-text150.png",
-     "faults": [
-      "ellipsis: \"✎ Waiting for your confirmation\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Replies",
-      "[says] Replies. ✕ Failed to send. 1. ⋯ Send not finished. 1. ✎ Waiting for your confirmation. 4. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Replies. ✕ Failed to send. 1. ⋯ Send not finished. 1. ✎ Waiting for you. 4. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "Replies",
-      "◌ Stale · Mon 9:45 AM",
+      "◌ Stale",
       "✕ Failed to send",
       "1",
       "⋯ Send not finished",
       "1",
-      "✎ Waiting for your confirmation",
+      "✎ Waiting for you",
       "4"
      ]
     },
     {
      "size": "land1",
      "file": "RepliesWidget-land1-text150.png",
-     "faults": [
-      "ellipsis: \"6 replies need you · ✕ Failed to send: 1\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Replies",
       "[says] Replies. 6 replies need you · ✕ Failed to send: 1. ◌ Stale. Opens Ping",
-      "6 replies need you · ✕ Failed to send: 1",
+      "6 replies need you",
       "◌ Stale"
      ]
     },
@@ -449,7 +446,14 @@
      "size": "preview",
      "file": "RepliesWidget-preview-text150.png",
      "faults": [
-      "ellipsis: \"✎ Waiting for your confirmation\""
+      "small text 8sp: \"Replies\"",
+      "small text 8sp: \"Synced 14:05\"",
+      "small text 9sp: \"✕ Failed to send\"",
+      "small text 9sp: \"1\"",
+      "small text 9sp: \"✎ Waiting for you\"",
+      "small text 9sp: \"2\"",
+      "small text 9sp: \"✧ AI drafts to review\"",
+      "small text 9sp: \"1\""
      ]
     }
    ]
@@ -471,8 +475,8 @@
      "faults": [],
      "texts": [
       "[says] Sync status",
-      "[says] Sync status. Sync · Mon 10:05 AM. ◌ Stale: no recent poll. Opens Ping",
-      "Sync · Mon 10:05 AM",
+      "[says] Sync status. Sync · Mon 10:31 AM. ◌ Stale: no recent poll. Opens Ping",
+      "Sync · Mon 10:31 AM",
       "◌ Stale: no recent poll"
      ]
     },
@@ -480,41 +484,35 @@
      "size": "2x1",
      "file": "SyncStatusWidget-2x1-text150.png",
      "faults": [
-      "ellipsis: \"◌ Stale: no recent poll\"",
-      "outside the widget: w_text",
-      "ellipsis: \"Mon 10:05 AM\""
+      "ellipsis: \"Mon 10:31 AM\""
      ],
      "texts": [
       "[says] Sync status",
-      "[says] Sync status. ◌ Stale: no recent poll. Mon 10:05 AM. Opens Ping",
-      "◌ Stale: no recent poll",
-      "Mon 10:05 AM"
+      "[says] Sync status. ◌ Stale: no recent poll. Mon 10:31 AM. Opens Ping",
+      "◌ Stale",
+      "Mon 10:31 AM"
      ]
     },
     {
      "size": "2x2",
      "file": "SyncStatusWidget-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"Sync · Mon 10:05 AM\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Sync status",
-      "[says] Sync status. Sync · Mon 10:05 AM. ◌ Stale: no recent poll. Opens Ping",
-      "Sync · Mon 10:05 AM",
+      "[says] Sync status. Sync · Mon 10:31 AM. ◌ Stale: no recent poll. Opens Ping",
+      "Sync · Mon 10:31 AM",
       "◌ Stale: no recent poll"
      ]
     },
     {
      "size": "4x1",
      "file": "SyncStatusWidget-4x1-text150.png",
-     "faults": [
-      "ellipsis: \"◌ Stale: no recent poll\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Sync status",
-      "[says] Sync status. ◌ Stale: no recent poll. Mon 10:05 AM. Opens Ping",
+      "[says] Sync status. ◌ Stale: no recent poll. Mon 10:31 AM. Opens Ping",
       "◌ Stale: no recent poll",
-      "Mon 10:05 AM"
+      "Mon 10:31 AM"
      ]
     },
     {
@@ -523,35 +521,40 @@
      "faults": [],
      "texts": [
       "[says] Sync status",
-      "[says] Sync status. ◉ GitHub. ◌ Stale · last poll Mon 10:05 AM. ★ Play. ◌ Stale · last poll Mon 10:05 AM. ✉ Mail. ◌ Stale · last poll Mon 10:05 AM. Opens Ping",
+      "[says] Sync status. ◉ GitHub. ◌ Stale · last poll Mon 10:31 AM. ★ Play. ◌ Stale · last poll Mon 10:31 AM. ✉ Mail. ◌ Stale · last poll Mon 10:31 AM. Opens Ping",
       "Sync status",
       "◉ GitHub",
-      "◌ Stale · last poll Mon 10:05 AM",
+      "◌ Stale · last poll Mon 10:31 AM",
       "★ Play",
-      "◌ Stale · last poll Mon 10:05 AM",
+      "◌ Stale · last poll Mon 10:31 AM",
       "✉ Mail",
-      "◌ Stale · last poll Mon 10:05 AM"
+      "◌ Stale · last poll Mon 10:31 AM"
      ]
     },
     {
      "size": "land1",
      "file": "SyncStatusWidget-land1-text150.png",
      "faults": [
-      "cut: \"◌ Stale: no recent poll\" needs 38dp, has 35dp",
-      "ellipsis: \"◌ Stale: no recent poll\""
+      "cut: \"◌ Stale\" needs 38dp, has 35dp"
      ],
      "texts": [
       "[says] Sync status",
-      "[says] Sync status. ◌ Stale: no recent poll. Mon 10:05 AM. Opens Ping",
-      "◌ Stale: no recent poll",
-      "Mon 10:05 AM"
+      "[says] Sync status. ◌ Stale: no recent poll. Mon 10:31 AM. Opens Ping",
+      "◌ Stale",
+      "Mon 10:31 AM"
      ]
     },
     {
      "size": "preview",
      "file": "SyncStatusWidget-preview-text150.png",
      "faults": [
-      "cut: \"— Not set up\" needs 24dp, has 14dp"
+      "small text 8sp: \"Sync status\"",
+      "small text 9sp: \"◉ GitHub\"",
+      "small text 8sp: \"✓ OK · 14:05\"",
+      "small text 9sp: \"★ Play\"",
+      "small text 8sp: \"✕ 1 of 2 failed · 14:05\"",
+      "small text 9sp: \"✉ Mail\"",
+      "small text 8sp: \"— Not set up\""
      ]
     }
    ]
@@ -573,9 +576,9 @@
      "faults": [],
      "texts": [
       "[says] Today",
-      "[says] Today. 10 signals today. ★ Play: 6. ◉ GitHub: 2. ✉ Email: 2. ✎ Manual: 0. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Today. 10 signals today. ★ Play: 6. ◉ GitHub: 2. ✉ Email: 2. ✎ Manual: 0. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "Today",
-      "◌ Stale · Mon 9:45 AM",
+      "◌ Stale",
       "10",
       "signals today",
       "6",
@@ -592,7 +595,7 @@
      "size": "2x1",
      "file": "TodayWidget-2x1-text150.png",
      "faults": [
-      "ellipsis: \"10 signals today\""
+      "cut: \"◌ Stale\" needs 31dp, has 29dp"
      ],
      "texts": [
       "[says] Today",
@@ -604,18 +607,14 @@
     {
      "size": "2x2",
      "file": "TodayWidget-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"signals today\"",
-      "ellipsis: \"since 12:00 AM\"",
-      "ellipsis: \"◌ Stale · Mon 9:45 AM\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Today",
-      "[says] Today. 10 signals today. since 12:00 AM. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Today. 10 signals today. since 12:00 AM. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "10",
       "signals today",
       "since 12:00 AM",
-      "◌ Stale · Mon 9:45 AM"
+      "◌ Stale"
      ]
     },
     {
@@ -635,9 +634,9 @@
      "faults": [],
      "texts": [
       "[says] Today",
-      "[says] Today. 10 signals today. ★ Play: 6. ◉ GitHub: 2. ✉ Email: 2. ✎ Manual: 0. ◌ Stale · Mon 9:45 AM. Opens Ping",
+      "[says] Today. 10 signals today. ★ Play: 6. ◉ GitHub: 2. ✉ Email: 2. ✎ Manual: 0. ◌ Stale · Mon 10:11 AM. Opens Ping",
       "Today",
-      "◌ Stale · Mon 9:45 AM",
+      "◌ Stale",
       "10",
       "signals today",
       "6",
@@ -664,7 +663,19 @@
     {
      "size": "preview",
      "file": "TodayWidget-preview-text150.png",
-     "faults": []
+     "faults": [
+      "small text 8sp: \"Today\"",
+      "small text 8sp: \"Synced 14:05\"",
+      "small text 9sp: \"signals today\"",
+      "small text 11sp: \"3\"",
+      "small text 8sp: \"★ Play\"",
+      "small text 11sp: \"1\"",
+      "small text 8sp: \"◉ GitHub\"",
+      "small text 11sp: \"1\"",
+      "small text 8sp: \"✉ Email\"",
+      "small text 11sp: \"0\"",
+      "small text 8sp: \"✎ Manual\""
+     ]
     }
    ]
   }
