@@ -3,4 +3,4 @@
 set -e
 ./gradlew --no-daemon :app:assembleDebug
 ./gradlew --no-daemon :app:testDebugUnitTest --tests "com.asoc.ping.widget.*" --continue || echo "WIDGET TESTS FAILED"
-python3 ../tools/widget-bench/builds/junit-summary.py app/build/test-results/testDebugUnitTest
+python3 ../tools/widget-bench/builds/junit-summary.py .
