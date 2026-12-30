@@ -41,3 +41,7 @@ adb shell settings put system font_scale 1.0
 adb exec-out "run-as $HOST tar -cf - -C files shots" | tar -xf - -C "$OUT" --strip-components=1
 adb logcat -d -v threadtime | grep -E "AndroidRuntime|FATAL|AppWidget|RemoteViews|WidgetBench|$PKG" | tail -400 > "$OUT/logcat.txt"
 ls "$OUT" | wc -l
+# this branch only: the app's own emulator tests of what its widgets say, when the build made them
+T=$(ls src/mobile/android/app/build/outputs/apk/androidTest/debug/*.apk 2>/dev/null | head -1)
+if [ -n "$T" ]; then adb install -r -t "$T" >> "$OUT/run.log" 2>&1; adb shell am instrument -w -r -e class com.asoc.orrery.WidgetsTest com.asoc.orrery.test/androidx.test.runner.AndroidJUnitRunner > "$OUT/widgets-test.txt" 2>&1; fi
+true
