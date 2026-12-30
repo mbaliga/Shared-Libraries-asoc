@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# You've got Mail: its widget tests first, so what they say lands in build.log beside the pictures, then the debug app.
+# You've got Mail: its tests first, so what they say lands in build.log beside the pictures, then the debug app.
 set -uo pipefail
 ./gradlew --no-daemon :app:testDebugUnitTest > /tmp/tests.log 2>&1 && echo "UNIT TESTS: pass" || { echo "UNIT TESTS: fail"; grep -v "^> Task" /tmp/tests.log | tail -60; }
 python3 - <<'PY'
