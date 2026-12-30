@@ -1,0 +1,628 @@
+{
+ "count": 7,
+ "tag": "text150",
+ "widgets": [
+  {
+   "widget": "UnreadWidget",
+   "label": "Unread",
+   "description": "Unread mail, inbox by inbox",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "UnreadWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Unread",
+      "[says] You've got. 6 unread. 3 from people. Checked Wed 8:00 AM",
+      "You've got",
+      "Wed 8:00 AM",
+      "6 unread",
+      "[says] iCloud, 5",
+      "iCloud",
+      "5",
+      "[says] harbour.example, 1",
+      "harbour.example",
+      "1"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "UnreadWidget-2x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Unread",
+      "[says] You've got. 6 unread. 3 from people. Checked Wed 8:00 AM",
+      "6 unread"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "UnreadWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"iCloud\"",
+      "ellipsis: \"harbour.example\""
+     ],
+     "texts": [
+      "[says] Unread",
+      "[says] You've got. 6 unread. 3 from people. Checked Wed 8:00 AM",
+      "You've got",
+      "6 unread",
+      "[says] iCloud, 5",
+      "iCloud",
+      "5",
+      "[says] harbour.example, 1",
+      "harbour.example",
+      "1"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "UnreadWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Unread",
+      "[says] You've got. 6 unread. 3 from people. Checked Wed 8:00 AM",
+      "6 unread"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "UnreadWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Unread",
+      "[says] You've got. 6 unread. 3 from people. Checked Wed 8:00 AM",
+      "You've got",
+      "Wed 8:00 AM",
+      "6 unread",
+      "[says] iCloud, 5",
+      "iCloud",
+      "5",
+      "[says] harbour.example, 1",
+      "harbour.example",
+      "1",
+      "3 from people"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "UnreadWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Unread",
+      "[says] You've got. 6 unread. 3 from people. Checked Wed 8:00 AM",
+      "6 unread"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "PeopleWidget",
+   "label": "People",
+   "description": "Unread mail from people. Names stay hidden until you press Show",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x3",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "PeopleWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] People",
+      "[says] People. 3 unread. 2 replies to you. Checked Wed 8:00 AM",
+      "People",
+      "Wed 8:00 AM",
+      "3 unread",
+      "[says] Show"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "PeopleWidget-2x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] People",
+      "[says] People. 3 unread. 2 replies to you. Checked Wed 8:00 AM",
+      "3 unread"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "PeopleWidget-2x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] People",
+      "[says] People. 3 unread. 2 replies to you. Checked Wed 8:00 AM",
+      "People",
+      "3 unread",
+      "[says] Show"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "PeopleWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] People",
+      "[says] People. 3 unread. 2 replies to you. Checked Wed 8:00 AM",
+      "3 unread"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "PeopleWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] People",
+      "[says] People. 3 unread. 2 replies to you. Checked Wed 8:00 AM",
+      "People",
+      "Wed 8:00 AM",
+      "3 unread",
+      "2 replies to you",
+      "[says] Show"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "PeopleWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] People",
+      "[says] People. 3 unread. 2 replies to you. Checked Wed 8:00 AM",
+      "3 unread"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "DayWidget",
+   "label": "Today",
+   "description": "How much mail came today, next to the six days before",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "DayWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Wed, Dec 30. 9 arrived. 5 still unread. Checked Wed 8:00 AM. The days before: 14, 9, 19, 13, 6, 3",
+      "Wed, Dec 30",
+      "8:00 AM",
+      "9 arrived",
+      "5 still unread"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "DayWidget-2x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Wed, Dec 30. 9 arrived. 5 still unread. Checked Wed 8:00 AM. The days before: 14, 9, 19, 13, 6, 3",
+      "9 arrived"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "DayWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Wed, Dec 30\""
+     ],
+     "texts": [
+      "[says] Today",
+      "[says] Wed, Dec 30. 9 arrived. 5 still unread. Checked Wed 8:00 AM. The days before: 14, 9, 19, 13, 6, 3",
+      "Wed, Dec 30",
+      "9 arrived"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "DayWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Wed, Dec 30. 9 arrived. 5 still unread. Checked Wed 8:00 AM. The days before: 14, 9, 19, 13, 6, 3",
+      "9 arrived"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "DayWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Wed, Dec 30. 9 arrived. 5 still unread. Checked Wed 8:00 AM. The days before: 14, 9, 19, 13, 6, 3",
+      "Wed, Dec 30",
+      "8:00 AM",
+      "9 arrived",
+      "5 still unread"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "DayWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Wed, Dec 30. 9 arrived. 5 still unread. Checked Wed 8:00 AM. The days before: 14, 9, 19, 13, 6, 3",
+      "9 arrived"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "SendWidget",
+   "label": "To send",
+   "description": "Mail that didn't go, mail that is waiting, and drafts",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "SendWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] To send",
+      "[says] To send. 1 not sent. Still in the outbox",
+      "To send",
+      "1 not sent",
+      "[says] 2 waiting, Next goes Thu 6:00 PM",
+      "2 waiting",
+      "Next goes Thu 6:00 PM",
+      "Still in the outbox"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "SendWidget-2x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] To send",
+      "[says] To send. 1 not sent. Still in the outbox",
+      "1 not sent"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "SendWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"2 waiting\"",
+      "ellipsis: \"Next goes Thu 6:00 PM\"",
+      "ellipsis: \"Still in the outbox\""
+     ],
+     "texts": [
+      "[says] To send",
+      "[says] To send. 1 not sent. Still in the outbox",
+      "To send",
+      "1 not sent",
+      "[says] 2 waiting, Next goes Thu 6:00 PM",
+      "2 waiting",
+      "Next goes Thu 6:00 PM",
+      "Still in the outbox"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "SendWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] To send",
+      "[says] To send. 1 not sent. Still in the outbox",
+      "1 not sent"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "SendWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] To send",
+      "[says] To send. 1 not sent. Still in the outbox",
+      "To send",
+      "1 not sent",
+      "[says] 2 waiting, Next goes Thu 6:00 PM",
+      "2 waiting",
+      "Next goes Thu 6:00 PM",
+      "[says] 3 drafts, On this phone",
+      "3 drafts",
+      "On this phone",
+      "Still in the outbox"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "SendWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] To send",
+      "[says] To send. 1 not sent. Still in the outbox",
+      "1 not sent"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "StarredWidget",
+   "label": "Starred",
+   "description": "Mail you starred. Names stay hidden until you press Show",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x3",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "StarredWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Starred",
+      "[says] Starred. 4 messages. Checked Wed 8:00 AM",
+      "Starred",
+      "Wed 8:00 AM",
+      "4 messages",
+      "[says] Hide"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "StarredWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"4 messages\""
+     ],
+     "texts": [
+      "[says] Starred",
+      "[says] Starred. 4 messages. Checked Wed 8:00 AM",
+      "4 messages"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "StarredWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"4 messages\""
+     ],
+     "texts": [
+      "[says] Starred",
+      "[says] Starred. 4 messages. Checked Wed 8:00 AM",
+      "Starred",
+      "4 messages",
+      "[says] Hide"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "StarredWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Starred",
+      "[says] Starred. 4 messages. Checked Wed 8:00 AM",
+      "4 messages"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "StarredWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Starred",
+      "[says] Starred. 4 messages. Checked Wed 8:00 AM",
+      "Starred",
+      "Wed 8:00 AM",
+      "4 messages",
+      "[says] Kavita Menon, Photos from the regatta",
+      "Kavita Menon",
+      "Photos from the regatta",
+      "[says] Arjun Pillai, The recipe you asked for",
+      "Arjun Pillai",
+      "The recipe you asked for",
+      "[says] Hide"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "StarredWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Starred",
+      "[says] Starred. 4 messages. Checked Wed 8:00 AM",
+      "4 messages"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "LaterWidget",
+   "label": "Later",
+   "description": "Snoozed mail and when it comes back",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LaterWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Later",
+      "[says] Later. 3 snoozed. Next back Thu 9:00 AM. 1 reply reminder",
+      "Later",
+      "3 snoozed",
+      "Next back Thu 9:00 AM\n1 reply reminder"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LaterWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"3 snoozed\""
+     ],
+     "texts": [
+      "[says] Later",
+      "[says] Later. 3 snoozed. Next back Thu 9:00 AM. 1 reply reminder",
+      "3 snoozed"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LaterWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Next back Thu 9:00 AM\n1 reply reminder\""
+     ],
+     "texts": [
+      "[says] Later",
+      "[says] Later. 3 snoozed. Next back Thu 9:00 AM. 1 reply reminder",
+      "Later",
+      "3 snoozed",
+      "Next back Thu 9:00 AM\n1 reply reminder"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LaterWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Later",
+      "[says] Later. 3 snoozed. Next back Thu 9:00 AM. 1 reply reminder",
+      "3 snoozed"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LaterWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Later",
+      "[says] Later. 3 snoozed. Next back Thu 9:00 AM. 1 reply reminder",
+      "Later",
+      "3 snoozed",
+      "Next back Thu 9:00 AM\n1 reply reminder"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LaterWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Later",
+      "[says] Later. 3 snoozed. Next back Thu 9:00 AM. 1 reply reminder",
+      "3 snoozed"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "QuickWidget",
+   "label": "Quick start",
+   "description": "Write, find, inbox and drafts",
+   "resizeMode": 3,
+   "category": 9,
+   "hasPreviewLayout": false,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "QuickWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] You've got Mail. New message",
+      "You've got Mail",
+      "New message",
+      "[says] Write",
+      "[says] Find",
+      "[says] Inbox",
+      "[says] Drafts"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "QuickWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"New message\""
+     ],
+     "texts": [
+      "[says] Quick start",
+      "[says] You've got Mail. New message",
+      "New message"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "QuickWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"You've got Mail\""
+     ],
+     "texts": [
+      "[says] Quick start",
+      "[says] You've got Mail. New message",
+      "You've got Mail",
+      "New message",
+      "[says] Write"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "QuickWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] You've got Mail. New message",
+      "New message"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "QuickWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] You've got Mail. New message",
+      "You've got Mail",
+      "New message",
+      "[says] Write",
+      "[says] Find",
+      "[says] Inbox",
+      "[says] Drafts"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "QuickWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] You've got Mail. New message",
+      "New message"
+     ]
+    }
+   ]
+  }
+ ]
+}
