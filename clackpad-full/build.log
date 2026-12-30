@@ -1,71 +1,63 @@
-Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
-.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
-
-Welcome to Gradle 8.14.3!
-
-Here are the highlights of this release:
- - Java 24 support
- - GraalVM Native Image toolchain selection
- - Enhancements to test reporting
- - Build Authoring improvements
-
-For more details see https://docs.gradle.org/8.14.3/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 > Task :app:copyVizKit
 > Task :app:preBuild
 > Task :app:preDebugBuild
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:compileDebugAidl FROM-CACHE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugBuildConfig FROM-CACHE
 > Task :crash-recovery:preBuild UP-TO-DATE
 > Task :crash-recovery:preDebugBuild UP-TO-DATE
 > Task :llama-native:preBuild UP-TO-DATE
 > Task :llama-native:preDebugBuild UP-TO-DATE
 > Task :crash-recovery:writeDebugAarMetadata
 > Task :llama-native:writeDebugAarMetadata
-> Task :crash-recovery:processDebugNavigationResources
-> Task :app:compileDebugAidl
-> Task :llama-native:processDebugNavigationResources
+> Task :crash-recovery:processDebugNavigationResources FROM-CACHE
+> Task :llama-native:processDebugNavigationResources FROM-CACHE
 > Task :app:checkDebugAarMetadata
 > Task :app:processDebugNavigationResources
-> Task :app:generateDebugResValues
-> Task :app:compileDebugNavigationResources
+> Task :app:compileDebugNavigationResources FROM-CACHE
+> Task :app:generateDebugResValues FROM-CACHE
 > Task :crash-recovery:generateDebugResValues FROM-CACHE
-> Task :crash-recovery:generateDebugResources
-> Task :crash-recovery:packageDebugResources
+> Task :crash-recovery:generateDebugResources FROM-CACHE
+> Task :crash-recovery:packageDebugResources FROM-CACHE
 > Task :llama-native:generateDebugResValues FROM-CACHE
-> Task :llama-native:generateDebugResources
-> Task :llama-native:packageDebugResources
+> Task :llama-native:generateDebugResources FROM-CACHE
+> Task :llama-native:packageDebugResources FROM-CACHE
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :crash-recovery:extractDeepLinksDebug
-> Task :llama-native:extractDeepLinksDebug FROM-CACHE
-> Task :llama-native:processDebugManifest
-> Task :crash-recovery:processDebugManifest
-> Task :app:parseDebugLocalResources
 > Task :app:mergeDebugResources
-> Task :crash-recovery:compileDebugLibraryResources
-> Task :app:processDebugMainManifest
-> Task :app:processDebugManifest
-> Task :crash-recovery:parseDebugLocalResources
-> Task :app:processDebugManifestForPackage
-> Task :llama-native:compileDebugLibraryResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :crash-recovery:extractDeepLinksDebug FROM-CACHE
+> Task :crash-recovery:processDebugManifest FROM-CACHE
+> Task :llama-native:extractDeepLinksDebug FROM-CACHE
+> Task :llama-native:processDebugManifest FROM-CACHE
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :crash-recovery:compileDebugLibraryResources FROM-CACHE
+> Task :crash-recovery:parseDebugLocalResources FROM-CACHE
+> Task :crash-recovery:generateDebugRFile FROM-CACHE
+> Task :llama-native:compileDebugLibraryResources FROM-CACHE
+> Task :llama-native:parseDebugLocalResources FROM-CACHE
+> Task :llama-native:generateDebugRFile FROM-CACHE
 > Task :crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :crash-recovery:compileDebugKotlin FROM-CACHE
+> Task :crash-recovery:javaPreCompileDebug FROM-CACHE
+> Task :crash-recovery:compileDebugJavaWithJavac NO-SOURCE
 > Task :llama-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :llama-native:javaPreCompileDebug
-> Task :crash-recovery:javaPreCompileDebug
-> Task :llama-native:parseDebugLocalResources
+> Task :crash-recovery:bundleLibCompileToJarDebug
+> Task :llama-native:compileDebugKotlin FROM-CACHE
+> Task :llama-native:javaPreCompileDebug FROM-CACHE
+> Task :llama-native:compileDebugJavaWithJavac NO-SOURCE
+> Task :llama-native:bundleLibCompileToJarDebug
 > Task :app:javaPreCompileDebug FROM-CACHE
 > Task :app:mergeDebugShaders
-> Task :crash-recovery:generateDebugRFile
-> Task :llama-native:generateDebugRFile
 > Task :app:compileDebugShaders NO-SOURCE
-> Task :app:processDebugResources
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :crash-recovery:mergeDebugShaders
 > Task :crash-recovery:compileDebugShaders NO-SOURCE
@@ -76,32 +68,23 @@ Daemon will be stopped at the end of the build
 > Task :llama-native:generateDebugAssets UP-TO-DATE
 > Task :llama-native:mergeDebugAssets
 > Task :app:mergeDebugAssets
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :app:compressDebugAssets
-
-> Task :crash-recovery:compileDebugKotlin
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecovery.kt:209:70 'val id: Long' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:965:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:967:136 'fun onBackPressed(): Unit' is deprecated. Deprecated in Java.
-
-> Task :llama-native:compileDebugKotlin
-> Task :app:mergeExtDexDebug
-> Task :crash-recovery:compileDebugJavaWithJavac NO-SOURCE
-> Task :llama-native:compileDebugJavaWithJavac NO-SOURCE
-> Task :llama-native:bundleLibCompileToJarDebug
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :app:processDebugResources
 > Task :crash-recovery:bundleLibRuntimeToJarDebug
-> Task :crash-recovery:bundleLibCompileToJarDebug
 > Task :llama-native:bundleLibRuntimeToJarDebug
+> Task :app:desugarDebugFileDependencies FROM-CACHE
 > Task :crash-recovery:processDebugJavaRes
 > Task :llama-native:processDebugJavaRes
-> Task :crash-recovery:bundleLibRuntimeToDirDebug
 > Task :llama-native:bundleLibRuntimeToDirDebug
+> Task :app:checkDebugDuplicateClasses
+> Task :crash-recovery:bundleLibRuntimeToDirDebug
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:mergeLibDexDebug FROM-CACHE
 > Task :app:mergeDebugJniLibFolders
 > Task :crash-recovery:mergeDebugJniLibFolders
 > Task :crash-recovery:mergeDebugNativeLibs NO-SOURCE
-> Task :crash-recovery:copyDebugJniLibsProjectOnly
 > Task :llama-native:preReleaseBuild UP-TO-DATE
+> Task :crash-recovery:copyDebugJniLibsProjectOnly
 
 > Task :llama-native:configureCMakeRelease[arm64-v8a]
 Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
@@ -117,7 +100,6 @@ Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
 > Task :llama-native:configureCMakeRelease[arm64-v8a]
 C/C++: CMAKE_BUILD_TYPE=Release
 
-> Task :app:mergeLibDexDebug
 > Task :llama-native:buildCMakeRelease[arm64-v8a]
 
 > Task :app:compileDebugKotlin
@@ -211,7 +193,7 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clac
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
 > Task :app:processDebugJavaRes
 > Task :llama-native:mergeDebugJniLibFolders
 > Task :app:validateSigningDebug
@@ -219,14 +201,14 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clac
 > Task :app:writeDebugSigningConfigVersions
 > Task :llama-native:mergeDebugNativeLibs
 > Task :llama-native:copyDebugJniLibsProjectOnly
-> Task :app:mergeDebugJavaResource
-> Task :app:mergeProjectDexDebug
 > Task :app:mergeDebugNativeLibs
+> Task :app:mergeDebugJavaResource
 > Task :app:stripDebugDebugSymbols
+> Task :app:mergeProjectDexDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798631229405.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798632732206.json
 
-BUILD SUCCESSFUL in 5m 52s
-84 actionable tasks: 80 executed, 4 from cache
+BUILD SUCCESSFUL in 4m 57s
+84 actionable tasks: 48 executed, 36 from cache
