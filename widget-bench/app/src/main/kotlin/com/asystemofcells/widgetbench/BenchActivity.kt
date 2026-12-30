@@ -57,6 +57,7 @@ class BenchActivity : Activity() {
     private val density get() = resources.displayMetrics.density
 
     override fun onCreate(state: Bundle?) {
+        requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)   // a title bar would cover the pictures
         super.onCreate(state)
         stage = FrameLayout(this)
         setContentView(stage)
@@ -71,9 +72,15 @@ class BenchActivity : Activity() {
         val pkg = intent.getStringExtra("pkg").orEmpty()
         val only = intent.getStringExtra("only")
         val manager = AppWidgetManager.getInstance(this)
+        begin(manager, pkg, only, 20)
+    }
+
+    /** Android learns of a freshly installed app's widgets a moment after the install returns. */
+    private fun begin(manager: AppWidgetManager, pkg: String, only: String?, tries: Int) {
         val providers = manager.installedProviders
             .filter { it.provider.packageName == pkg }
             .filter { only == null || it.provider.className.endsWith(only) }
+        if (providers.isEmpty() && tries > 0) { ui.postDelayed({ begin(manager, pkg, only, tries - 1) }, 1000); return }
         Log.i(TAG, "$pkg offers ${providers.size}")
         ui.postDelayed({ next(manager, providers, 0) }, 800)
     }
@@ -102,7 +109,7 @@ class BenchActivity : Activity() {
         stage.addView(view)
         place(view, sizes[0])
         // The first draw happens in the app's own process, often from a cold start.
-        ui.postDelayed({ shoot(view, name, shots, 0) { preview(info, name, shots) { host.deleteAppWidgetId(id); next(manager, all, i + 1) } } }, FIRST_MS)
+        ui.postDelayed({ shoot(view, name, shots, 0) { preview(info, name, shots) { host.deleteAppWidgetId(id); next(manager, all, i + 1) } } }, if (i == 0) FIRST_MS * 3 else FIRST_MS)
     }
 
     private fun shoot(view: AppWidgetHostView, name: String, shots: JSONArray, s: Int, then: () -> Unit) {

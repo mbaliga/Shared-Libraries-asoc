@@ -26,7 +26,7 @@ shoot() { # tag
   adb shell "run-as $HOST rm -f files/shots/done-$1"
   adb shell am force-stop $HOST
   adb shell am start -W -n $HOST/.BenchActivity --es pkg "$PKG" --es tag "$1" >> "$OUT/run.log" 2>&1
-  for _ in $(seq 1 60); do
+  for _ in $(seq 1 80); do
     sleep 3
     adb shell "run-as $HOST ls files/shots" 2>/dev/null | grep -q "done-$1" && return 0
   done
