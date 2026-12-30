@@ -1,0 +1,681 @@
+{
+ "count": 6,
+ "tag": "text150",
+ "widgets": [
+  {
+   "widget": "SpaceWidgetProvider",
+   "label": "Space",
+   "description": "Free space on each storage volume, in sizes only.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "2x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "SpaceWidgetProvider-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"Internal storage\""
+     ],
+     "texts": [
+      "[says] Space",
+      "[says] Open Fylz. Internal storage · 4.9 GB free of 5.8 GB · 16% used",
+      "Space",
+      "1 volume",
+      "[says] Open Internal storage in Fylz · Internal storage · 4.9 GB free of 5.8 GB · 16% used",
+      "Internal storage",
+      "4.9 GB free",
+      "of 5.8 GB · 16% used",
+      "as of 1:16 PM"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "SpaceWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"4.9 GB free\""
+     ],
+     "texts": [
+      "[says] Space",
+      "[says] Open Fylz · Internal storage · 4.9 GB free of 5.8 GB · 16% used",
+      "4.9 GB free"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "SpaceWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Internal storage\"",
+      "ellipsis: \"4.9 GB free\"",
+      "ellipsis: \"as of 1:16 PM\""
+     ],
+     "texts": [
+      "[says] Space",
+      "[says] Open Fylz · Internal storage · 4.9 GB free of 5.8 GB · 16% used",
+      "Internal storage",
+      "4.9 GB free",
+      "of 5.8 GB · 16% used",
+      "as of 1:16 PM"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "SpaceWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Space",
+      "[says] Open Fylz · Internal storage · 4.9 GB free of 5.8 GB · 16% used",
+      "4.9 GB free"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "SpaceWidgetProvider-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"Internal storage\""
+     ],
+     "texts": [
+      "[says] Space",
+      "[says] Open Fylz. Internal storage · 4.9 GB free of 5.8 GB · 16% used",
+      "Space",
+      "1 volume",
+      "[says] Open Internal storage in Fylz · Internal storage · 4.9 GB free of 5.8 GB · 16% used",
+      "Internal storage",
+      "4.9 GB free",
+      "of 5.8 GB · 16% used",
+      "as of 1:16 PM"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "SpaceWidgetProvider-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Space",
+      "[says] Open Fylz · Internal storage · 4.9 GB free of 5.8 GB · 16% used",
+      "4.9 GB free"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "SpaceWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"41.2 GB free\"",
+      "ellipsis: \"of 118.0 GB · 65% used\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "BackupsWidgetProvider",
+   "label": "Backups",
+   "description": "Last and next backup, and any plan that needs attention. Plan names are not shown.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "BackupsWidgetProvider-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"Backed up\""
+     ],
+     "texts": [
+      "[says] Backups",
+      "[says] Open backups in Fylz. Backed up · Today 2:04 AM. Next window Tomorrow 2:00 AM",
+      "Backups",
+      "3 plans",
+      "✓",
+      "Backed up",
+      "Today 2:04 AM · Next window Tomorrow 2:00 AM",
+      "✓",
+      "Backed up",
+      "Today 2:04 AM",
+      "Daily at 2:00 AM",
+      "as of 1:16 PM · and 2 more"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "BackupsWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Backed up · Today 2:04 AM\""
+     ],
+     "texts": [
+      "[says] Backups",
+      "[says] Open backups in Fylz. Backed up · Today 2:04 AM. Next window Tomorrow 2:00 AM",
+      "✓",
+      "Backed up · Today 2:04 AM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "BackupsWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Backed up\"",
+      "ellipsis: \"Today 2:04 AM\nNext window Tomorrow 2:00 AM\"",
+      "ellipsis: \"as of 1:16 PM\""
+     ],
+     "texts": [
+      "[says] Backups",
+      "[says] Open backups in Fylz. Backed up · Today 2:04 AM. Next window Tomorrow 2:00 AM",
+      "Backups",
+      "✓",
+      "Backed up",
+      "Today 2:04 AM\nNext window Tomorrow 2:00 AM",
+      "as of 1:16 PM"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "BackupsWidgetProvider-4x1-text150.png",
+     "faults": [
+      "ellipsis: \"Backed up · Today 2:04 AM\""
+     ],
+     "texts": [
+      "[says] Backups",
+      "[says] Open backups in Fylz. Backed up · Today 2:04 AM. Next window Tomorrow 2:00 AM",
+      "✓",
+      "Backed up · Today 2:04 AM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "BackupsWidgetProvider-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"Backed up\""
+     ],
+     "texts": [
+      "[says] Backups",
+      "[says] Open backups in Fylz. Backed up · Today 2:04 AM. Next window Tomorrow 2:00 AM",
+      "Backups",
+      "3 plans",
+      "✓",
+      "Backed up",
+      "Today 2:04 AM · Next window Tomorrow 2:00 AM",
+      "✓",
+      "Backed up",
+      "Today 2:04 AM",
+      "Daily at 2:00 AM",
+      "as of 1:16 PM · and 2 more"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "BackupsWidgetProvider-land1-text150.png",
+     "faults": [
+      "ellipsis: \"Backed up · Today 2:04 AM\""
+     ],
+     "texts": [
+      "[says] Backups",
+      "[says] Open backups in Fylz. Backed up · Today 2:04 AM. Next window Tomorrow 2:00 AM",
+      "✓",
+      "Backed up · Today 2:04 AM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "BackupsWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Next window\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "RecoveryWidgetProvider",
+   "label": "Recovery",
+   "description": "Recycle Bin size and operations that need attention, as counts only.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "RecoveryWidgetProvider-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"Recycle Bin\"",
+      "ellipsis: \"Nothing needs attention\""
+     ],
+     "texts": [
+      "[says] Recovery",
+      "[says] Open Recovery in Fylz. Recycle Bin · 18 items · 7.1 GB. Nothing needs attention",
+      "Recovery",
+      "[says] Open the Recycle Bin in Fylz · 18 items · 7.1 GB",
+      "Recycle Bin",
+      "18 items · 7.1 GB",
+      "Oldest recycled Nov 8 1:13 PM",
+      "[says] Open file activity in Fylz · Nothing needs attention",
+      "✓",
+      "Nothing needs attention",
+      "as of 1:17 PM"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "RecoveryWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Recycle Bin · 18 items\""
+     ],
+     "texts": [
+      "[says] Recovery",
+      "[says] Open the Recycle Bin in Fylz. Recycle Bin · 18 items · 7.1 GB. Nothing needs attention",
+      "Recycle Bin · 18 items"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "RecoveryWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Recycle Bin\"",
+      "ellipsis: \"7.1 GB\n✓ Nothing needs attention\"",
+      "ellipsis: \"as of 1:17 PM\""
+     ],
+     "texts": [
+      "[says] Recovery",
+      "[says] Open the Recycle Bin in Fylz. Recycle Bin · 18 items · 7.1 GB. Nothing needs attention",
+      "Recycle Bin",
+      "18 items",
+      "7.1 GB\n✓ Nothing needs attention",
+      "as of 1:17 PM"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "RecoveryWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Recovery",
+      "[says] Open the Recycle Bin in Fylz. Recycle Bin · 18 items · 7.1 GB. Nothing needs attention",
+      "Recycle Bin · 18 items"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "RecoveryWidgetProvider-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"Recycle Bin\"",
+      "ellipsis: \"Nothing needs attention\""
+     ],
+     "texts": [
+      "[says] Recovery",
+      "[says] Open Recovery in Fylz. Recycle Bin · 18 items · 7.1 GB. Nothing needs attention",
+      "Recovery",
+      "[says] Open the Recycle Bin in Fylz · 18 items · 7.1 GB",
+      "Recycle Bin",
+      "18 items · 7.1 GB",
+      "Oldest recycled Nov 8 1:13 PM",
+      "[says] Open file activity in Fylz · Nothing needs attention",
+      "✓",
+      "Nothing needs attention",
+      "as of 1:17 PM"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "RecoveryWidgetProvider-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Recovery",
+      "[says] Open the Recycle Bin in Fylz. Recycle Bin · 18 items · 7.1 GB. Nothing needs attention",
+      "Recycle Bin · 18 items"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "RecoveryWidgetProvider-preview-text150.png",
+     "faults": [
+      "outside the widget: widget_trailing",
+      "ellipsis: \"Recycle Bin\"",
+      "ellipsis: \"Needs attention\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "OperationsWidgetProvider",
+   "label": "In progress",
+   "description": "File operations and backups running now, with their progress. File names are not shown.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "OperationsWidgetProvider-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"Last: Copy finished · Today 12:47 PM\""
+     ],
+     "texts": [
+      "[says] In progress",
+      "[says] Open file activity in Fylz. Nothing in progress. Last: Copy finished · Today 12:47 PM",
+      "In progress",
+      "Nothing in progress",
+      "Last: Copy finished · Today 12:47 PM",
+      "as of 1:17 PM"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "OperationsWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Nothing in progress\""
+     ],
+     "texts": [
+      "[says] In progress",
+      "[says] Open file activity in Fylz. Nothing in progress. Last: Copy finished · Today 12:47 PM",
+      "Nothing in progress"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "OperationsWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"In progress\"",
+      "ellipsis: \"Last: Copy finished · Today 12:47 PM\"",
+      "ellipsis: \"as of 1:17 PM\""
+     ],
+     "texts": [
+      "[says] In progress",
+      "[says] Open file activity in Fylz. Nothing in progress. Last: Copy finished · Today 12:47 PM",
+      "In progress",
+      "Idle",
+      "Last: Copy finished · Today 12:47 PM",
+      "as of 1:17 PM"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "OperationsWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] In progress",
+      "[says] Open file activity in Fylz. Nothing in progress. Last: Copy finished · Today 12:47 PM",
+      "Nothing in progress"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "OperationsWidgetProvider-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"Last: Copy finished · Today 12:47 PM\""
+     ],
+     "texts": [
+      "[says] In progress",
+      "[says] Open file activity in Fylz. Nothing in progress. Last: Copy finished · Today 12:47 PM",
+      "In progress",
+      "Nothing in progress",
+      "Last: Copy finished · Today 12:47 PM",
+      "as of 1:17 PM"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "OperationsWidgetProvider-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] In progress",
+      "[says] Open file activity in Fylz. Nothing in progress. Last: Copy finished · Today 12:47 PM",
+      "Nothing in progress"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "OperationsWidgetProvider-preview-text150.png",
+     "faults": [
+      "outside the widget: widget_row_2_trailing"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "FoldersWidgetProvider",
+   "label": "Quick folders",
+   "description": "Open Downloads, Camera (DCIM) and the other standard folders in one tap.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "FoldersWidgetProvider-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"Downloads\"",
+      "ellipsis: \"Camera (DCIM)\"",
+      "ellipsis: \"Documents\""
+     ],
+     "texts": [
+      "[says] Quick folders",
+      "[says] Open Fylz. Quick folders",
+      "[says] Open Downloads in Fylz",
+      "Downloads",
+      "[says] Open Camera (DCIM) in Fylz",
+      "Camera (DCIM)",
+      "[says] Open Documents in Fylz",
+      "Documents",
+      "[says] Open Pictures in Fylz",
+      "Pictures",
+      "[says] Open Movies in Fylz",
+      "Movies",
+      "[says] Open Music in Fylz",
+      "Music"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "FoldersWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Downloads\""
+     ],
+     "texts": [
+      "[says] Quick folders",
+      "[says] Open Downloads in Fylz",
+      "Downloads"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "FoldersWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Downloads\"",
+      "ellipsis: \"Camera (DCIM)\""
+     ],
+     "texts": [
+      "[says] Quick folders",
+      "[says] Open Fylz. Quick folders",
+      "[says] Open Downloads in Fylz",
+      "Downloads",
+      "[says] Open Camera (DCIM) in Fylz",
+      "Camera (DCIM)"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "FoldersWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick folders",
+      "[says] Open Downloads in Fylz",
+      "Downloads"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "FoldersWidgetProvider-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"Downloads\"",
+      "ellipsis: \"Camera (DCIM)\"",
+      "ellipsis: \"Documents\""
+     ],
+     "texts": [
+      "[says] Quick folders",
+      "[says] Open Fylz. Quick folders",
+      "[says] Open Downloads in Fylz",
+      "Downloads",
+      "[says] Open Camera (DCIM) in Fylz",
+      "Camera (DCIM)",
+      "[says] Open Documents in Fylz",
+      "Documents",
+      "[says] Open Pictures in Fylz",
+      "Pictures",
+      "[says] Open Movies in Fylz",
+      "Movies",
+      "[says] Open Music in Fylz",
+      "Music"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "FoldersWidgetProvider-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick folders",
+      "[says] Open Downloads in Fylz",
+      "Downloads"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "FoldersWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Downloads\"",
+      "ellipsis: \"Camera (DCIM)\"",
+      "ellipsis: \"Documents\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "IndexWidgetProvider",
+   "label": "Index",
+   "description": "How many items the local index holds and when it was last built.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "2x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "IndexWidgetProvider-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"48,213 indexed items\"",
+      "ellipsis: \"4 folders · 3 smart collections\""
+     ],
+     "texts": [
+      "[says] Index",
+      "[says] Open the index in Fylz. Built · Today 2:14 AM. 48,213 indexed items",
+      "Index",
+      "✓",
+      "48,213 indexed items",
+      "Built · Today 2:14 AM",
+      "4 folders · 3 smart collections",
+      "as of 1:17 PM",
+      "Rebuild",
+      "[says] Rebuild the Fylz index now"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "IndexWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Built · 48,213 indexed items\""
+     ],
+     "texts": [
+      "[says] Index",
+      "[says] Open the index in Fylz. Built · Today 2:14 AM. 48,213 indexed items",
+      "✓",
+      "Built · 48,213 indexed items"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "IndexWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Indexed items\"",
+      "ellipsis: \"Built · Today 2:14 AM\"",
+      "ellipsis: \"as of 1:17 PM\""
+     ],
+     "texts": [
+      "[says] Index",
+      "[says] Open the index in Fylz. Built · Today 2:14 AM. 48,213 indexed items",
+      "Indexed items",
+      "✓",
+      "48,213",
+      "Built · Today 2:14 AM",
+      "as of 1:17 PM"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "IndexWidgetProvider-4x1-text150.png",
+     "faults": [
+      "ellipsis: \"Built · 48,213 indexed items\""
+     ],
+     "texts": [
+      "[says] Index",
+      "[says] Open the index in Fylz. Built · Today 2:14 AM. 48,213 indexed items",
+      "✓",
+      "Built · 48,213 indexed items"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "IndexWidgetProvider-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"48,213 indexed items\"",
+      "ellipsis: \"4 folders · 3 smart collections\""
+     ],
+     "texts": [
+      "[says] Index",
+      "[says] Open the index in Fylz. Built · Today 2:14 AM. 48,213 indexed items",
+      "Index",
+      "✓",
+      "48,213 indexed items",
+      "Built · Today 2:14 AM",
+      "4 folders · 3 smart collections",
+      "as of 1:17 PM",
+      "Rebuild",
+      "[says] Rebuild the Fylz index now"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "IndexWidgetProvider-land1-text150.png",
+     "faults": [
+      "ellipsis: \"Built · 48,213 indexed items\""
+     ],
+     "texts": [
+      "[says] Index",
+      "[says] Open the index in Fylz. Built · Today 2:14 AM. 48,213 indexed items",
+      "✓",
+      "Built · 48,213 indexed items"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "IndexWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Indexed items\"",
+      "ellipsis: \"Built · Today 02:10\""
+     ]
+    }
+   ]
+  }
+ ]
+}
