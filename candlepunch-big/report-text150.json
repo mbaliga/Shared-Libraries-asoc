@@ -17,7 +17,6 @@
      "size": "4x2",
      "file": "ApprovedWidgetProvider-4x2-text150.png",
      "faults": [
-      "ellipsis: \"Unlocked for editing\"",
       "small text 10sp: \"as of Dec 28, 10:47 PM\""
      ],
      "texts": [
@@ -72,10 +71,6 @@
      "size": "4x3",
      "file": "ApprovedWidgetProvider-4x3-text150.png",
      "faults": [
-      "small text 11sp: \"Approved\"",
-      "small text 9sp: \"1,204 \/ 2,676\"",
-      "ellipsis: \"Unlocked for editing\"",
-      "ellipsis: \"Not yet approved\"",
       "small text 10sp: \"as of Dec 28, 10:47 PM\""
      ],
      "texts": [
@@ -106,10 +101,7 @@
      "size": "preview",
      "file": "ApprovedWidgetProvider-preview-text150.png",
      "faults": [
-      "ellipsis: \"Approved\"",
-      "outside the widget: TextView",
-      "cut: \"as of 4 Nov, 14:02\" needs 24dp, has 0dp",
-      "ellipsis: \"as of 4 Nov, 14:02\""
+      "small text 11sp: \"Approved\""
      ]
     }
    ]
@@ -141,19 +133,23 @@
     {
      "size": "2x1",
      "file": "SavedWidgetProvider-2x1-text150.png",
-     "faults": [],
+     "faults": [
+      "small text 11sp: \"Not\nconfirmed\""
+     ],
      "texts": [
       "[says] Saved",
-      "Not confirmed"
+      "Not\nconfirmed"
      ]
     },
     {
      "size": "2x2",
      "file": "SavedWidgetProvider-2x2-text150.png",
-     "faults": [],
+     "faults": [
+      "small text 11sp: \"Not\nconfirmed\""
+     ],
      "texts": [
       "[says] Saved",
-      "Not confirmed"
+      "Not\nconfirmed"
      ]
     },
     {
@@ -191,11 +187,7 @@
     {
      "size": "preview",
      "file": "SavedWidgetProvider-preview-text150.png",
-     "faults": [
-      "cut: \"saved 4 Nov, 14:02\" needs 11dp, has 5dp",
-      "ellipsis: \"saved 4 Nov, 14:02\"",
-      "small text 5sp: \"saved 4 Nov, 14:02\""
-     ]
+     "faults": []
     }
    ]
   },
@@ -235,7 +227,6 @@
      "texts": [
       "[says] Recent projects",
       "Recent",
-      "[says] Open recent project. Opened Dec 28, 10:40 PM",
       "Opened Dec 28, 10:40 PM"
      ]
     },
@@ -248,20 +239,16 @@
      "texts": [
       "[says] Recent projects",
       "Recent",
-      "[says] Open recent project. Opened Dec 28, 10:40 PM",
       "Opened Dec 28, 10:40 PM"
      ]
     },
     {
      "size": "4x1",
      "file": "RecentsWidgetProvider-4x1-text150.png",
-     "faults": [
-      "small text 11sp: \"Opened Dec 28, 10:40 PM\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Recent projects",
       "Recent",
-      "[says] Open recent project. Opened Dec 28, 10:40 PM",
       "Opened Dec 28, 10:40 PM"
      ]
     },
@@ -269,7 +256,6 @@
      "size": "4x3",
      "file": "RecentsWidgetProvider-4x3-text150.png",
      "faults": [
-      "small text 11sp: \"Opened Dec 28, 10:40 PM\"",
       "small text 10sp: \"opened Dec 27, 10:47 PM\""
      ],
      "texts": [
@@ -290,7 +276,6 @@
      ],
      "texts": [
       "[says] Recent projects",
-      "[says] Open recent project. Opened Dec 28, 10:40 PM",
       "Recent · Opened Dec 28, 10:40 PM"
      ]
     },
@@ -371,10 +356,7 @@
     {
      "size": "4x1",
      "file": "WorkbookWidgetProvider-4x1-text150.png",
-     "faults": [
-      "small text 9sp: \"Task 10 of 12\"",
-      "small text 10sp: \"Extend a script (optional)\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Workbook",
       "Task 10 of 12",
@@ -386,7 +368,6 @@
      "size": "4x3",
      "file": "WorkbookWidgetProvider-4x3-text150.png",
      "faults": [
-      "small text 9sp: \"Workbook · Early\"",
       "small text 10sp: \"Task 10 · Extend a script (optional)\"",
       "small text 10sp: \"as of Dec 28, 10:47 PM\""
      ],
@@ -508,7 +489,7 @@
      "size": "preview",
      "file": "LineagesWidgetProvider-preview-text150.png",
      "faults": [
-      "ellipsis: \"Bodoni and Didot. Vertical stress, hairline serifs, maximum contrast. Type stops imitating the hand.\""
+      "cut: \"Bodoni and Didot. Vertical stress, hairline serifs, maximum contrast. Type stops imitating the hand.\" needs 155dp, has 134dp"
      ]
     }
    ]
@@ -527,9 +508,7 @@
     {
      "size": "4x2",
      "file": "ShortcutsWidgetProvider-4x2-text150.png",
-     "faults": [
-      "ellipsis: \"Task 10 · Extend a script (optional)\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Shortcuts",
       "Resume",
@@ -575,9 +554,7 @@
     {
      "size": "4x3",
      "file": "ShortcutsWidgetProvider-4x3-text150.png",
-     "faults": [
-      "ellipsis: \"Task 10 · Extend a script (optional)\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Shortcuts",
       "Resume",

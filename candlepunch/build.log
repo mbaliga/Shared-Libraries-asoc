@@ -1,76 +1,50 @@
-Fetching distribution.
-Downloading https://services.gradle.org/distributions/gradle-9.7.1-bin.zip
-..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%..............90%...............100%
-
-Welcome to Gradle 9.7.1!
-
-Here are the highlights of this release:
- - Isolated Projects graduates to incubating
- - Broader Configuration Cache compatibility
- - Resilient Sync helps you fix broken builds
- - More source locations in problem reports
-
-For more details see https://docs.gradle.org/9.7.1/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 Calculating task graph as no cached configuration is available for tasks: :app-android:assembleDebug
 > Task :build-logic:convention:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:convention:compileKotlin FROM-CACHE
+> Task :build-logic:convention:compileJava NO-SOURCE
 > Task :build-logic:convention:pluginDescriptors
 > Task :build-logic:convention:processResources
-> Task :build-logic:convention:compileKotlin
-> Task :build-logic:convention:compileJava NO-SOURCE
 > Task :build-logic:convention:classes
 > Task :build-logic:convention:jar
 
 > Configure project :app-android
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app-android/build.gradle.kts:90:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
 app-android: no CANDLEPUNCH_KEYSTORE_FILE / CANDLEPUNCH_KEYSTORE_PASSWORD / CANDLEPUNCH_KEY_ALIAS in the environment, so the release build is UNSIGNED and cannot be installed or uploaded. See docs/release/RELEASE_CHECKLIST.md.
-
-> Configure project :shape-preview
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shape-preview/build.gradle.kts:32:28: 'fun provideDelegate(thisRef: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<KotlinSourceSet>' is deprecated. Use 'val element = getByName(name)' instead. See the Gradle 9.6 upgrading guide.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shape-preview/build.gradle.kts:32:28: 'fun <T : Any, U : NamedDomainObjectCollection<T>> U.getting(configuration: T.() -> Unit): NamedDomainObjectCollectionDelegateProvider<T>' is deprecated. Use 'val element = getByName(name) { }' instead. See the Gradle 9.6 upgrading guide.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shape-preview/build.gradle.kts:32:28: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shape-preview/build.gradle.kts:41:28: 'fun provideDelegate(thisRef: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<KotlinSourceSet>' is deprecated. Use 'val element = getByName(name)' instead. See the Gradle 9.6 upgrading guide.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shape-preview/build.gradle.kts:41:28: 'fun <T : Any, U : NamedDomainObjectCollection<T>> U.getting(configuration: T.() -> Unit): NamedDomainObjectCollectionDelegateProvider<T>' is deprecated. Use 'val element = getByName(name) { }' instead. See the Gradle 9.6 upgrading guide.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shape-preview/build.gradle.kts:41:28: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shape-preview/build.gradle.kts:60:27: 'fun provideDelegate(thisRef: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<KotlinSourceSet>' is deprecated. Use 'val element = getByName(name)' instead. See the Gradle 9.6 upgrading guide.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shape-preview/build.gradle.kts:60:27: 'fun <T : Any, U : NamedDomainObjectCollection<T>> U.getting(configuration: T.() -> Unit): NamedDomainObjectCollectionDelegateProvider<T>' is deprecated. Use 'val element = getByName(name) { }' instead. See the Gradle 9.6 upgrading guide.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shape-preview/build.gradle.kts:60:27: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
 
 > Task :app-android:preBuild UP-TO-DATE
 > Task :app-android:preDebugBuild UP-TO-DATE
-> Task :core-font:kmpPartiallyResolvedDependenciesChecker
-> Task :core-geometry:kmpPartiallyResolvedDependenciesChecker
-> Task :core-font:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core-geometry:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app-android:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :core-geometry:jvmProcessResources NO-SOURCE
 > Task :core-geometry:processJvmMainResources SKIPPED
-> Task :engine-trace:kmpPartiallyResolvedDependenciesChecker
 > Task :core-font:jvmProcessResources NO-SOURCE
-> Task :engine-trace:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core-font:processJvmMainResources SKIPPED
+> Task :core-geometry:kmpPartiallyResolvedDependenciesChecker
 > Task :scripts:kmpPartiallyResolvedDependenciesChecker
+> Task :core-geometry:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :scripts:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :scripts:jvmProcessResources NO-SOURCE
-> Task :scripts:processJvmMainResources SKIPPED
+> Task :engine-trace:kmpPartiallyResolvedDependenciesChecker
+> Task :core-font:kmpPartiallyResolvedDependenciesChecker
+> Task :core-font:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :engine-trace:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :engine-trace:jvmProcessResources NO-SOURCE
+> Task :engine-trace:processJvmMainResources SKIPPED
 > Task :project:kmpPartiallyResolvedDependenciesChecker
 > Task :project:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :engine-trace:jvmProcessResources NO-SOURCE
-> Task :project:jvmProcessResources NO-SOURCE
-> Task :project:processJvmMainResources SKIPPED
+> Task :scripts:jvmProcessResources NO-SOURCE
+> Task :scripts:processJvmMainResources SKIPPED
+> Task :learn:kmpPartiallyResolvedDependenciesChecker
 > Task :campaign:kmpPartiallyResolvedDependenciesChecker
+> Task :learn:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :campaign:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :engine-trace:processJvmMainResources SKIPPED
 > Task :qa:kmpPartiallyResolvedDependenciesChecker
 > Task :qa:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :learn:kmpPartiallyResolvedDependenciesChecker
-> Task :learn:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :qa:corpus:kmpPartiallyResolvedDependenciesChecker
-> Task :qa:corpus:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :project:jvmProcessResources NO-SOURCE
+> Task :project:processJvmMainResources SKIPPED
 > Task :learn:jvmProcessResources NO-SOURCE
 > Task :learn:processJvmMainResources SKIPPED
+> Task :qa:corpus:kmpPartiallyResolvedDependenciesChecker
+> Task :qa:corpus:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :learn:scenes:kmpPartiallyResolvedDependenciesChecker
 > Task :learn:scenes:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :qa:jvmProcessResources NO-SOURCE
@@ -78,24 +52,28 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shap
 > Task :campaign:jvmProcessResources
 > Task :campaign:processJvmMainResources SKIPPED
 > Task :qa:corpus:syncCorpusData
+> Task :app-android:generateDebugBuildConfig FROM-CACHE
 > Task :qa:corpus:jvmProcessResources
 > Task :qa:corpus:processJvmMainResources SKIPPED
-> Task :app-android:generateDebugResources
-> Task :app-android:generateDebugBuildConfig
 > Task :compile:androidPreBuild UP-TO-DATE
 > Task :compile:preAndroidMainBuild UP-TO-DATE
+> Task :learn:scenes:syncLearnFaceData
 > Task :compile:generateAndroidMainEmptyResourceFiles
 > Task :shape-preview:androidPreBuild UP-TO-DATE
 > Task :shape-preview:preAndroidMainBuild UP-TO-DATE
 > Task :shape-preview:generateAndroidMainEmptyResourceFiles
 > Task :ui:androidPreBuild UP-TO-DATE
 > Task :ui:preAndroidMainBuild UP-TO-DATE
+> Task :app-android:generateDebugResources
+> Task :core-geometry:compileKotlinJvm FROM-CACHE
+> Task :core-geometry:compileJvmMainJava NO-SOURCE
+> Task :core-geometry:jvmMainClasses UP-TO-DATE
 > Task :ui:generateAndroidMainEmptyResourceFiles
 > Task :project:storage:androidPreBuild UP-TO-DATE
 > Task :project:storage:preAndroidMainBuild UP-TO-DATE
 > Task :project:storage:generateAndroidMainEmptyResourceFiles
-> Task :learn:scenes:syncLearnFaceData
-> Task :app-android:packageDebugResources
+> Task :learn:scenes:jvmProcessResources
+> Task :learn:scenes:processJvmMainResources SKIPPED
 > Task :brief:kmpPartiallyResolvedDependenciesChecker
 > Task :brief:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :brief:jvmProcessResources NO-SOURCE
@@ -108,10 +86,54 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shap
 > Task :compile:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :shape-preview:kmpPartiallyResolvedDependenciesChecker
 > Task :shape-preview:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :learn:scenes:jvmProcessResources
-> Task :learn:scenes:processJvmMainResources SKIPPED
+> Task :core-geometry:jvmJar
+> Task :core-font:compileKotlinJvm FROM-CACHE
+> Task :core-font:compileJvmMainJava NO-SOURCE
+> Task :core-font:jvmMainClasses UP-TO-DATE
+> Task :core-font:jvmJar
+> Task :scripts:compileKotlinJvm FROM-CACHE
+> Task :scripts:compileJvmMainJava NO-SOURCE
+> Task :scripts:jvmMainClasses UP-TO-DATE
+> Task :scripts:jvmJar
+> Task :app-android:packageDebugResources
+> Task :engine-trace:compileKotlinJvm FROM-CACHE
+> Task :engine-trace:compileJvmMainJava NO-SOURCE
+> Task :engine-trace:jvmMainClasses UP-TO-DATE
+> Task :engine-trace:jvmJar
+> Task :learn:compileKotlinJvm FROM-CACHE
+> Task :learn:compileJvmMainJava NO-SOURCE
+> Task :learn:jvmMainClasses UP-TO-DATE
+> Task :learn:jvmJar
+> Task :qa:corpus:compileKotlinJvm FROM-CACHE
+> Task :qa:corpus:compileJvmMainJava NO-SOURCE
+> Task :qa:corpus:jvmMainClasses
+> Task :project:compileKotlinJvm FROM-CACHE
+> Task :project:compileJvmMainJava NO-SOURCE
+> Task :project:jvmMainClasses UP-TO-DATE
+> Task :qa:corpus:jvmJar
+> Task :shape-preview:compileAndroidMain FROM-CACHE
+> Task :learn:scenes:compileKotlinJvm FROM-CACHE
+> Task :learn:scenes:compileJvmMainJava NO-SOURCE
+> Task :learn:scenes:jvmMainClasses
+> Task :app-android:processDebugNavigationResources
+> Task :project:jvmJar
+> Task :engine-construct:compileKotlinJvm FROM-CACHE
+> Task :qa:compileKotlinJvm FROM-CACHE
+> Task :brief:compileKotlinJvm FROM-CACHE
+> Task :qa:compileJvmMainJava NO-SOURCE
+> Task :qa:jvmMainClasses UP-TO-DATE
+> Task :brief:compileJvmMainJava NO-SOURCE
+> Task :brief:jvmMainClasses UP-TO-DATE
+> Task :brief:jvmJar
+> Task :engine-construct:compileJvmMainJava NO-SOURCE
+> Task :engine-construct:jvmMainClasses UP-TO-DATE
+> Task :qa:jvmJar
+> Task :app-android:parseDebugLocalResources
+> Task :shape-preview:bundleAndroidMainClassesToCompileJar
+> Task :engine-construct:jvmJar
 > Task :ui:kmpPartiallyResolvedDependenciesChecker
 > Task :ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :learn:scenes:jvmJar
 > Task :ui:convertXmlValueResourcesForAndroidMain NO-SOURCE
 > Task :ui:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
 > Task :ui:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
@@ -125,38 +147,50 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shap
 > Task :ui:generateExpectResourceCollectorsForCommonMain SKIPPED
 > Task :project:storage:kmpPartiallyResolvedDependenciesChecker
 > Task :project:storage:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app-android:javaPreCompileDebug
-> Task :app-android:generateDebugAssets UP-TO-DATE
-> Task :app-android:processDebugNavigationResources
-> Task :app-android:mergeDebugAssets
-> Task :app-android:compressDebugAssets
-> Task :app-android:parseDebugLocalResources
 > Task :app-android:generateDebugRFile
-> Task :app-android:checkDebugDuplicateClasses
-> Task :app-android:desugarDebugFileDependencies
-> Task :app-android:generateDebugGlobalSynthetics
-> Task :compile:writeAndroidMainAarMetadata
-> Task :shape-preview:writeAndroidMainAarMetadata
-> Task :ui:writeAndroidMainAarMetadata
-> Task :project:storage:writeAndroidMainAarMetadata
-> Task :app-android:checkDebugAarMetadata
-> Task :app-android:mapDebugSourceSetPaths
-> Task :app-android:compileDebugNavigationResources
-> Task :app-android:mergeDebugResources
-> Task :app-android:createDebugCompatibleScreenManifests
-> Task :app-android:extractDeepLinksDebug
-> Task :compile:processAndroidMainManifest
-> Task :shape-preview:processAndroidMainManifest
-> Task :ui:processAndroidMainManifest
-> Task :project:storage:processAndroidMainManifest
-> Task :app-android:processDebugMainManifest
-> Task :app-android:processDebugManifest
-> Task :app-android:processDebugManifestForPackage
-> Task :shape-preview:compileAndroidMain
-> Task :shape-preview:bundleAndroidMainClassesToCompileJar
+> Task :app-android:javaPreCompileDebug FROM-CACHE
+> Task :app-android:generateDebugAssets UP-TO-DATE
+> Task :compile:compileAndroidMain FROM-CACHE
+> Task :campaign:compileKotlinJvm FROM-CACHE
+> Task :compile:bundleAndroidMainClassesToCompileJar
+> Task :campaign:compileJvmMainJava NO-SOURCE
+> Task :campaign:jvmMainClasses
+> Task :app-android:generateDebugGlobalSynthetics FROM-CACHE
+> Task :campaign:jvmJar
+> Task :compile:processAndroidMainJavaRes
 > Task :shape-preview:processAndroidMainJavaRes
+> Task :app-android:mergeDebugAssets
+> Task :app-android:compressDebugAssets FROM-CACHE
+> Task :app-android:desugarDebugFileDependencies FROM-CACHE
+> Task :project:storage:compileAndroidMain FROM-CACHE
+> Task :project:storage:bundleAndroidMainClassesToCompileJar
+> Task :project:storage:processAndroidMainJavaRes
+> Task :project:storage:bundleLibRuntimeToDirAndroidMain
+> Task :compile:bundleLibRuntimeToDirAndroidMain
 > Task :shape-preview:bundleLibRuntimeToDirAndroidMain
-> Task :app-android:processDebugResources
+> Task :shape-preview:writeAndroidMainAarMetadata
+> Task :compile:writeAndroidMainAarMetadata
+> Task :project:storage:writeAndroidMainAarMetadata
+> Task :ui:writeAndroidMainAarMetadata
+> Task :app-android:mapDebugSourceSetPaths
+> Task :app-android:compileDebugNavigationResources FROM-CACHE
+> Task :app-android:checkDebugDuplicateClasses
+> Task :app-android:checkDebugAarMetadata
+> Task :app-android:createDebugCompatibleScreenManifests
+> Task :app-android:extractDeepLinksDebug FROM-CACHE
+> Task :compile:processAndroidMainManifest FROM-CACHE
+> Task :shape-preview:processAndroidMainManifest FROM-CACHE
+> Task :ui:processAndroidMainManifest FROM-CACHE
+> Task :project:storage:processAndroidMainManifest FROM-CACHE
+> Task :ui:compileAndroidMain FROM-CACHE
+> Task :ui:bundleAndroidMainClassesToCompileJar
+> Task :app-android:processDebugMainManifest FROM-CACHE
+> Task :ui:processAndroidMainJavaRes
+> Task :app-android:mergeExtDexDebug FROM-CACHE
+> Task :app-android:processDebugManifest FROM-CACHE
+> Task :ui:bundleLibRuntimeToDirAndroidMain
+> Task :app-android:processDebugManifestForPackage FROM-CACHE
+> Task :app-android:mergeLibDexDebug FROM-CACHE
 > Task :compile:mergeAndroidMainJniLibFolders
 > Task :compile:mergeAndroidMainNativeLibs NO-SOURCE
 > Task :compile:copyAndroidMainJniLibsProjectOnly
@@ -169,20 +203,17 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shap
 > Task :project:storage:mergeAndroidMainJniLibFolders
 > Task :project:storage:mergeAndroidMainNativeLibs NO-SOURCE
 > Task :project:storage:copyAndroidMainJniLibsProjectOnly
+> Task :app-android:mergeDebugResources
 
 > Task :app-android:buildFontcDebug
 info: syncing channel updates for 1.97.0-x86_64-unknown-linux-gnu
 info: latest update on 2026-07-09 for version 1.97.0 (2d8144b78 2026-07-07)
 info: downloading 5 components
 
-> Task :app-android:validateSigningDebug
+> Task :app-android:processDebugResources
 > Task :app-android:writeDebugAppMetadata
 > Task :app-android:writeDebugSigningConfigVersions
-> Task :core-geometry:compileKotlinJvm
-> Task :app-android:mergeExtDexDebug
-> Task :core-geometry:compileJvmMainJava NO-SOURCE
-> Task :core-geometry:jvmMainClasses
-> Task :core-geometry:jvmJar
+> Task :app-android:validateSigningDebug
 
 > Task :app-android:buildFontcDebug
 warn: the missing active toolchain `1.97.0-x86_64-unknown-linux-gnu` has been auto-installed
@@ -194,278 +225,278 @@ info: downloading component rust-std
     Updating crates.io index
  Downloading crates ...
   Downloaded adler2 v2.0.1
-  Downloaded thiserror v1.0.69
-  Downloaded tempfile v3.27.0
   Downloaded testing_table v0.3.0
+  Downloaded thiserror v1.0.69
   Downloaded thiserror v2.0.21
-  Downloaded ansi_term v0.12.1
-  Downloaded arrayvec v0.7.9
-  Downloaded byteorder-lite v0.1.0
-  Downloaded displaydoc v0.2.7
-  Downloaded crossbeam-deque v0.8.8
-  Downloaded base64 v0.23.1
-  Downloaded yoke-derive v0.8.4
+  Downloaded time-core v0.1.9
+  Downloaded tracing-chrome v0.7.2
+  Downloaded tempfile v3.27.0
+  Downloaded thiserror-impl v1.0.69
+  Downloaded thiserror-impl v2.0.21
+  Downloaded thread_local v1.1.10
+  Downloaded which v4.4.2
+  Downloaded yeslogic-unicode-blocks v0.2.0
   Downloaded zerofrom v0.1.8
   Downloaded zerofrom-derive v0.1.8
-  Downloaded android_system_properties v0.1.7
-  Downloaded ascii_plist_derive v1.0.0
-  Downloaded cfg-if v1.0.5
-  Downloaded cfg_aliases v0.2.2
-  Downloaded crossbeam-utils v0.8.23
-  Downloaded darling_macro v0.24.1
-  Downloaded rand_chacha v0.3.1
-  Downloaded time-core v0.1.9
   Downloaded zeroize_derive v1.5.0
-  Downloaded rand_core v0.6.4
-  Downloaded unicode-canonical-combining-class v1.0.0
-  Downloaded writeable v0.6.4
-  Downloaded yeslogic-unicode-blocks v0.2.0
-  Downloaded autocfg v1.5.2
-  Downloaded bytecount v0.6.9
-  Downloaded bytemuck_derive v1.12.1
-  Downloaded cesu8 v1.1.0
-  Downloaded color_quant v1.1.0
-  Downloaded constant_time_eq v0.6.2
-  Downloaded rustc-hash v2.1.5
-  Downloaded rustc_version v0.4.1
-  Downloaded scopeguard v1.2.0
-  Downloaded serde_ignored v0.1.14
-  Downloaded serde_repr v0.1.21
-  Downloaded siphasher v1.0.6
-  Downloaded stable_deref_trait v1.2.1
-  Downloaded strsim v0.11.1
-  Downloaded tabled_derive v0.12.0
-  Downloaded thiserror-impl v1.0.69
-  Downloaded thread_local v1.1.10
+  Downloaded android_system_properties v0.1.7
+  Downloaded time-macros v0.2.32
   Downloaded tinystr v0.8.5
+  Downloaded toml v1.2.3+spec-1.1.0
   Downloaded toml_datetime v1.1.3+spec-1.1.0
-  Downloaded tracing-chrome v0.7.2
+  Downloaded toml_parser v1.1.7+spec-1.1.0
+  Downloaded tracing-attributes v0.1.32
+  Downloaded tracing-core v0.1.37
   Downloaded tracing-log v0.2.0
+  Downloaded unicode-canonical-combining-class v1.0.0
+  Downloaded unicode-ident v1.0.27
   Downloaded unicode-joining-type v1.0.0
+  Downloaded unicode-properties v0.1.5
   Downloaded unicode-script v0.5.9
+  Downloaded unicode_names2_generator v4.0.0
+  Downloaded vergen v10.2.0
   Downloaded vergen-gitcl v10.2.0
   Downloaded vergen-lib v10.2.0
   Downloaded walkdir v2.5.1
-  Downloaded which v4.4.2
-  Downloaded yoke v0.8.4
+  Downloaded weezl v0.1.12
+  Downloaded writeable v0.6.4
+  Downloaded yoke-derive v0.8.4
   Downloaded zeroize v1.9.2
   Downloaded zerovec-derive v0.11.7
   Downloaded zmij v1.0.23
   Downloaded zune-core v0.5.6
-  Downloaded ambassador v0.5.2
-  Downloaded crc32fast v1.5.6
-  Downloaded crossbeam-epoch v0.9.21
+  Downloaded ascii_plist_derive v1.0.0
+  Downloaded byteorder-lite v0.1.0
+  Downloaded cesu8 v1.1.0
+  Downloaded cfg-if v1.0.5
+  Downloaded cfg_aliases v0.2.2
+  Downloaded color_quant v1.1.0
+  Downloaded darling_macro v0.24.1
   Downloaded deranged v0.5.9
+  Downloaded displaydoc v0.2.7
+  Downloaded prost v0.13.5
+  Downloaded tinyvec v1.13.3
+  Downloaded tracing v0.1.45
+  Downloaded ufo2fontir v2.0.0
+  Downloaded unsafe-libyaml v0.2.11
+  Downloaded yoke v0.8.4
+  Downloaded zopfli v0.8.4
+  Downloaded allocator-api2 v0.2.22
+  Downloaded ambassador v0.5.2
+  Downloaded ansi_term v0.12.1
+  Downloaded anyhow v1.0.105
+  Downloaded arrayvec v0.7.9
+  Downloaded autocfg v1.5.2
+  Downloaded bytecount v0.6.9
+  Downloaded bytemuck v1.25.2
+  Downloaded bytemuck_derive v1.12.1
+  Downloaded constant_time_eq v0.6.2
+  Downloaded crc32fast v1.5.6
+  Downloaded crossbeam-deque v0.8.8
+  Downloaded crossbeam-epoch v0.9.21
+  Downloaded crossbeam-utils v0.8.23
+  Downloaded darling v0.24.1
   Downloaded edit-distance v2.2.2
+  Downloaded prost-build v0.13.5
+  Downloaded prost-derive v0.13.5
+  Downloaded prost-types v0.13.5
+  Downloaded quote v1.0.47
+  Downloaded rand_chacha v0.3.1
+  Downloaded rand_core v0.6.4
+  Downloaded rawpointer v0.2.1
+  Downloaded regex v1.13.2
+  Downloaded rustc-hash v2.1.5
+  Downloaded rustc_version v0.4.1
+  Downloaded same-file v1.0.6
+  Downloaded serde_ignored v0.1.14
+  Downloaded serde_repr v0.1.21
+  Downloaded serde_spanned v1.1.3
+  Downloaded unicode-normalization v0.1.26
+  Downloaded zerotrie v0.2.5
+  Downloaded base64 v0.23.1
+  Downloaded bitflags v2.13.2
+  Downloaded bon v3.11.0
+  Downloaded bumpalo v3.20.4
+  Downloaded bytes v1.12.2
+  Downloaded combine v4.6.10
+  Downloaded crossbeam-channel v0.5.17
+  Downloaded darling_core v0.24.1
+  Downloaded rand v0.8.8
+  Downloaded rayon-core v1.13.0
+  Downloaded rustversion v1.0.23
+  Downloaded simd-adler32 v0.3.10
+  Downloaded siphasher v1.0.6
+  Downloaded smol_str v0.3.7
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded strsim v0.11.1
+  Downloaded tabled_derive v0.12.0
+  Downloaded typed-path v0.13.0
+  Downloaded zerovec v0.11.9
+  Downloaded bon-macros v3.11.0
+  Downloaded borsh v1.9.0
   Downloaded either v1.19.0
   Downloaded equivalent v1.0.3
   Downloaded errno v0.3.15
-  Downloaded fixedbitset v0.3.2
-  Downloaded fixedbitset v0.5.9
-  Downloaded fontspector-checkhelper v1.1.1
-  Downloaded heck v0.5.0
-  Downloaded home v0.5.12
-  Downloaded humansize v2.1.3
-  Downloaded jni-sys v0.4.1
-  Downloaded phf_codegen v0.11.3
-  Downloaded prost v0.13.5
-  Downloaded quote v1.0.47
-  Downloaded rawpointer v0.2.1
-  Downloaded rustversion v1.0.23
-  Downloaded same-file v1.0.6
-  Downloaded serde_spanned v1.1.3
-  Downloaded shaperglot v1.2.2
-  Downloaded simd-adler32 v0.3.10
-  Downloaded smallvec v1.16.7
-  Downloaded smol_str v0.3.7
-  Downloaded stringcase v0.4.0
-  Downloaded synstructure v0.14.0
-  Downloaded thiserror-impl v2.0.21
-  Downloaded time-macros v0.2.32
-  Downloaded tinyvec v1.13.3
-  Downloaded toml v1.2.3+spec-1.1.0
-  Downloaded toml_parser v1.1.7+spec-1.1.0
-  Downloaded tracing-attributes v0.1.32
-  Downloaded unicode-ident v1.0.27
-  Downloaded unicode-properties v0.1.5
-  Downloaded unicode_names2_generator v4.0.0
-  Downloaded unsafe-libyaml v0.2.11
-  Downloaded vergen v10.2.0
-  Downloaded weezl v0.1.12
-  Downloaded zopfli v0.8.4
-  Downloaded allocator-api2 v0.2.22
-  Downloaded anyhow v1.0.105
-  Downloaded bitflags v2.13.2
-  Downloaded bon v3.11.0
-  Downloaded bon-macros v3.11.0
-  Downloaded bytemuck v1.25.2
-  Downloaded bytes v1.12.2
-  Downloaded crossbeam-channel v0.5.17
-  Downloaded darling v0.24.1
   Downloaded fastrand v2.5.0
   Downloaded fdeflate v0.3.7
+  Downloaded fixedbitset v0.3.2
+  Downloaded fixedbitset v0.5.9
   Downloaded fnv v1.0.7
   Downloaded foldhash v0.2.0
+  Downloaded fontspector-checkhelper v1.1.1
+  Downloaded home v0.5.12
+  Downloaded scopeguard v1.2.0
+  Downloaded semver v1.0.28
+  Downloaded shaperglot v1.2.2
+  Downloaded stringcase v0.4.0
+  Downloaded time v0.3.55
+  Downloaded tracing-subscriber v0.3.24
+  Downloaded unicode-width v0.2.3
+  Downloaded winnow v1.0.5
+  Downloaded aho-corasick v1.1.5
+  Downloaded font-types v0.12.7
+  Downloaded fontra2fontir v0.6.0
   Downloaded getrandom v0.2.17
   Downloaded gif v0.14.2
   Downloaded glob v0.3.4
   Downloaded glob-match v0.2.1
-  Downloaded iana-time-zone v0.1.65
-  Downloaded icu_provider v2.4.0
+  Downloaded heck v0.5.0
+  Downloaded humansize v2.1.3
   Downloaded ident_case v1.0.1
-  Downloaded matchers v0.2.0
-  Downloaded phf v0.11.3
-  Downloaded prettyplease v0.2.37
-  Downloaded protobuf-support v3.7.2
-  Downloaded ryu v1.0.23
-  Downloaded semver v1.0.28
-  Downloaded serde_yaml v0.9.34+deprecated
-  Downloaded serde_yaml_ng v0.10.0
-  Downloaded sharded-slab v0.1.7
-  Downloaded tracing v0.1.45
-  Downloaded tracing-core v0.1.37
-  Downloaded ufo2fontir v2.0.0
-  Downloaded zerotrie v0.2.5
-  Downloaded borsh v1.9.0
-  Downloaded bumpalo v3.20.4
-  Downloaded combine v4.6.10
-  Downloaded darling_core v0.24.1
-  Downloaded font-types v0.12.7
-  Downloaded fontra2fontir v0.6.0
-  Downloaded getrandom v0.4.4
-  Downloaded icu_locale_core v2.4.0
-  Downloaded icu_properties v2.1.2
-  Downloaded litemap v0.8.3
-  Downloaded lock_api v0.4.14
-  Downloaded log v0.4.35
-  Downloaded matrixmultiply v0.2.4
-  Downloaded rayon-core v1.13.0
-  Downloaded serde v1.0.230
-  Downloaded serde_core v1.0.230
-  Downloaded serde_derive v1.0.230
-  Downloaded typed-path v0.13.0
-  Downloaded unicode-normalization v0.1.26
-  Downloaded zerovec v0.11.9
-  Downloaded euclid v0.22.14
-  Downloaded flate2 v1.1.11
-  Downloaded fontdrasil v2.0.0
-  Downloaded gf-metadata v0.2.5
-  Downloaded glyphs2fontir v2.0.0
-  Downloaded icu_collections v2.1.1
-  Downloaded memchr v2.8.4
-  Downloaded miniz_oxide v0.8.9
-  Downloaded miniz_oxide v0.9.1
-  Downloaded rand v0.8.8
-  Downloaded unicode-width v0.2.3
-  Downloaded winnow v1.0.5
-  Downloaded aho-corasick v1.1.5
-  Downloaded fontc v2.0.1
-  Downloaded fontspector-profile-opentype v1.9.2
-  Downloaded icu_properties_data v2.1.2
-  Downloaded protobuf v3.7.2
-  Downloaded regex v1.13.2
-  Downloaded tracing-subscriber v0.3.24
-  Downloaded zlib-rs v0.6.10
-  Downloaded zune-jpeg v0.5.19
-  Downloaded chrono v0.4.46
-  Downloaded fontir v2.0.0
-  Downloaded rayon v1.12.0
-  Downloaded serde_json v1.0.157
-  Downloaded similar v3.3.0
-  Downloaded time v0.3.55
-  Downloaded write-fonts v0.52.0
-  Downloaded zip v9.10.1
-  Downloaded fontbe v2.0.0
-  Downloaded hashbrown v0.17.2
-  Downloaded itertools v0.15.0
-  Downloaded unicode_names2 v4.0.0
-  Downloaded write-fonts v0.55.0
-  Downloaded write-fonts v0.56.0
-  Downloaded zerocopy v0.8.66
-  Downloaded bstr v1.14.0
-  Downloaded close_already v0.3.5
-  Downloaded tabled v0.22.0
-  Downloaded fea-rs v2.0.0
-  Downloaded quick-xml v0.42.0
-  Downloaded syn v3.0.10
-  Downloaded google-fonts-glyphsets v1.1.3
-  Downloaded libc v0.2.192
-  Downloaded potential_utf v0.1.6
-  Downloaded protoc-bin-vendored v3.3.0
-  Downloaded skrifa v0.46.2
-  Downloaded phf_generator v0.11.3
-  Downloaded phf_shared v0.11.3
-  Downloaded polycool v0.4.0
-  Downloaded powerfmt v0.2.1
-  Downloaded syn v2.0.119
-  Downloaded harfrust v0.13.3
-  Downloaded pin-project-lite v0.2.19
-  Downloaded ppv-lite86 v0.2.21
-  Downloaded prost-derive v0.13.5
-  Downloaded prost-types v0.13.5
-  Downloaded skrifa v0.49.0
-  Downloaded skrifa v0.50.0
-  Downloaded plist v1.11.0
-  Downloaded prettyplease v0.3.0
-  Downloaded proc-macro2 v1.0.107
-  Downloaded protobuf-parse v3.7.2
-  Downloaded regex-syntax v0.8.12
-  Downloaded rustix v0.38.44
-  Downloaded rustix v1.1.7
   Downloaded itoa v1.0.19
-  Downloaded png v0.18.1
-  Downloaded jni-sys v0.3.1
+  Downloaded jni-sys v0.4.1
   Downloaded jni-sys-macros v0.4.1
   Downloaded lazy_static v1.5.1
-  Downloaded jni v0.21.1
-  Downloaded interpolatable v2.0.0
-  Downloaded itertools v0.14.0
-  Downloaded libm v0.2.16
+  Downloaded matchers v0.2.0
   Downloaded multimap v0.10.1
-  Downloaded num_threads v0.1.8
   Downloaded munkres v0.5.2
   Downloaded mutually_exclusive_features v0.1.0
-  Downloaded num-complex v0.3.1
   Downloaded num-conv v0.2.2
+  Downloaded num_threads v0.1.8
+  Downloaded phf_codegen v0.11.3
+  Downloaded rayon v1.12.0
+  Downloaded smallvec v1.16.7
+  Downloaded synstructure v0.14.0
+  Downloaded zlib-rs v0.6.10
+  Downloaded zune-jpeg v0.5.19
+  Downloaded euclid v0.22.14
+  Downloaded flate2 v1.1.11
+  Downloaded fontspector-profile-opentype v1.9.2
+  Downloaded getrandom v0.4.4
+  Downloaded gf-metadata v0.2.5
+  Downloaded glyphs2fontir v2.0.0
+  Downloaded lock_api v0.4.14
   Downloaded num-integer v0.1.47
+  Downloaded phf v0.11.3
+  Downloaded protobuf v3.7.2
+  Downloaded ryu v1.0.23
+  Downloaded serde_core v1.0.230
+  Downloaded serde_derive v1.0.230
+  Downloaded serde_yaml_ng v0.10.0
+  Downloaded sharded-slab v0.1.7
+  Downloaded write-fonts v0.52.0
+  Downloaded zip v9.10.1
+  Downloaded chrono v0.4.46
+  Downloaded fontdrasil v2.0.0
+  Downloaded iana-time-zone v0.1.65
+  Downloaded interpolatable v2.0.0
+  Downloaded jni-sys v0.3.1
+  Downloaded litemap v0.8.3
+  Downloaded matrixmultiply v0.2.4
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded num-complex v0.3.1
+  Downloaded once_cell v1.21.4
   Downloaded ordered-float v5.5.1
   Downloaded parking_lot v0.12.5
   Downloaded parking_lot_core v0.9.12
-  Downloaded read-fonts v0.43.3
-  Downloaded indexmap v2.15.0
-  Downloaded kurbo v0.13.2
-  Downloaded nu-ansi-term v0.50.3
+  Downloaded protobuf-parse v3.7.2
+  Downloaded quick-xml v0.42.0
+  Downloaded serde_yaml v0.9.34+deprecated
+  Downloaded fontc v2.0.1
+  Downloaded fontir v2.0.0
   Downloaded num-traits v0.2.19
-  Downloaded once_cell v1.21.4
   Downloaded papergrid v0.18.0
-  Downloaded prost-build v0.13.5
+  Downloaded phf_generator v0.11.3
+  Downloaded phf_shared v0.11.3
+  Downloaded potential_utf v0.1.6
+  Downloaded powerfmt v0.2.1
+  Downloaded serde v1.0.230
+  Downloaded unicode_names2 v4.0.0
+  Downloaded zerocopy v0.8.66
+  Downloaded fontbe v2.0.0
+  Downloaded icu_locale_core v2.4.0
+  Downloaded icu_properties v2.1.2
+  Downloaded icu_provider v2.4.0
+  Downloaded log v0.4.35
+  Downloaded miniz_oxide v0.9.1
+  Downloaded polycool v0.4.0
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded protobuf-support v3.7.2
+  Downloaded protoc-bin-vendored v3.3.0
+  Downloaded write-fonts v0.55.0
+  Downloaded write-fonts v0.56.0
+  Downloaded icu_collections v2.1.1
+  Downloaded indexmap v2.15.0
+  Downloaded memchr v2.8.4
+  Downloaded miniz_oxide v0.8.9
+  Downloaded pin-project-lite v0.2.19
+  Downloaded plist v1.11.0
+  Downloaded proc-macro2 v1.0.107
+  Downloaded prettyplease v0.2.37
+  Downloaded prettyplease v0.3.0
+  Downloaded similar v3.3.0
+  Downloaded bstr v1.14.0
+  Downloaded jni v0.21.1
+  Downloaded serde_json v1.0.157
+  Downloaded close_already v0.3.5
+  Downloaded fea-rs v2.0.0
+  Downloaded hashbrown v0.17.2
+  Downloaded icu_properties_data v2.1.2
   Downloaded itertools v0.13.0
-  Downloaded regex-automata v0.4.19
+  Downloaded itertools v0.14.0
+  Downloaded itertools v0.15.0
+  Downloaded libm v0.2.16
+  Downloaded png v0.18.1
   Downloaded moxcms v0.8.2
   Downloaded norad v0.19.2
+  Downloaded tabled v0.22.0
+  Downloaded google-fonts-glyphsets v1.1.3
   Downloaded ndarray v0.14.0
+  Downloaded kurbo v0.13.2
+  Downloaded syn v3.0.10
+  Downloaded harfrust v0.13.3
+  Downloaded skrifa v0.46.2
   Downloaded image v0.25.10
-  Downloaded google-fonts-languages v0.7.12
-  Downloaded read-fonts v0.46.0
-  Downloaded read-fonts v0.47.0
+  Downloaded syn v2.0.119
+  Downloaded skrifa v0.49.0
+  Downloaded skrifa v0.50.0
+  Downloaded regex-syntax v0.8.12
+  Downloaded rustix v0.38.44
+  Downloaded read-fonts v0.43.3
+  Downloaded rustix v1.1.7
   Downloaded linesweeper v0.5.0
-  Downloaded fontspector-profile-googlefonts v1.10.4
-  Downloaded pxfm v0.2.3
+  Downloaded regex-automata v0.4.19
+  Downloaded google-fonts-languages v0.7.12
   Downloaded petgraph v0.7.1
+  Downloaded pxfm v0.2.3
+  Downloaded read-fonts v0.46.0
+  Downloaded libc v0.2.192
+  Downloaded fontspector-profile-googlefonts v1.10.4
+  Downloaded read-fonts v0.47.0
   Downloaded glyphs-reader v2.0.0
-  Downloaded linux-raw-sys v0.12.1
   Downloaded google-fonts-subsets v0.202602.1
-  Downloaded protoc-bin-vendored-linux-x86_32 v3.3.0
-  Downloaded protoc-bin-vendored-linux-ppcle_64 v3.3.0
   Downloaded linux-raw-sys v0.4.15
   Downloaded protoc-bin-vendored-macos-aarch_64 v3.3.0
   Downloaded protoc-bin-vendored-macos-x86_64 v3.3.0
-  Downloaded protoc-bin-vendored-linux-s390_64 v3.3.0
-  Downloaded protoc-bin-vendored-linux-x86_64 v3.3.0
-  Downloaded protoc-bin-vendored-win32 v3.3.0
+  Downloaded linux-raw-sys v0.12.1
   Downloaded fontspector-profile-universal v1.10.3
   Downloaded protoc-bin-vendored-linux-aarch_64 v3.3.0
+  Downloaded protoc-bin-vendored-linux-x86_64 v3.3.0
+  Downloaded protoc-bin-vendored-win32 v3.3.0
+  Downloaded protoc-bin-vendored-linux-ppcle_64 v3.3.0
+  Downloaded protoc-bin-vendored-linux-x86_32 v3.3.0
   Downloaded google-fonts-axisregistry v0.6.0
+  Downloaded protoc-bin-vendored-linux-s390_64 v3.3.0
    Compiling proc-macro2 v1.0.107
    Compiling unicode-ident v1.0.27
    Compiling quote v1.0.47
@@ -476,190 +507,111 @@ info: downloading component rust-std
    Compiling equivalent v1.0.3
    Compiling once_cell v1.21.4
    Compiling allocator-api2 v0.2.22
+   Compiling hashbrown v0.17.2
    Compiling syn v3.0.10
    Compiling syn v2.0.119
-   Compiling hashbrown v0.17.2
+   Compiling zmij v1.0.23
    Compiling memchr v2.8.4
    Compiling stable_deref_trait v1.2.1
-   Compiling zmij v1.0.23
+
+> Task :app-android:compileDebugKotlin
+> Task :app-android:processDebugJavaRes
+
+> Task :app-android:buildFontcDebug
    Compiling cfg-if v1.0.5
-   Compiling anyhow v1.0.105
    Compiling indexmap v2.15.0
+   Compiling anyhow v1.0.105
    Compiling either v1.19.0
    Compiling log v0.4.35
-
-> Task :core-font:compileKotlinJvm
-> Task :core-font:compileJvmMainJava NO-SOURCE
-> Task :core-font:jvmMainClasses
-> Task :core-font:jvmJar
-
-> Task :app-android:buildFontcDebug
    Compiling autocfg v1.5.2
    Compiling getrandom v0.4.4
-   Compiling thiserror v1.0.69
    Compiling num-traits v0.2.19
-   Compiling bitflags v2.13.2
+   Compiling thiserror v1.0.69
    Compiling rustversion v1.0.23
-   Compiling itertools v0.14.0
-   Compiling thiserror v2.0.21
+
+> Task :app-android:mergeDebugJavaResource
+> Task :app-android:compileDebugJavaWithJavac
+
+> Task :app-android:buildFontcDebug
+   Compiling bitflags v2.13.2
    Compiling synstructure v0.14.0
-   Compiling protobuf v3.7.2
-   Compiling glob v0.3.4
-   Compiling rustix v1.1.7
+   Compiling itertools v0.14.0
    Compiling prettyplease v0.2.37
+   Compiling protobuf v3.7.2
+   Compiling rustix v1.1.7
+   Compiling glob v0.3.4
    Compiling thiserror-impl v1.0.69
+   Compiling thiserror v2.0.21
+   Compiling prost-derive v0.13.5
    Compiling serde_derive v1.0.230
    Compiling zerofrom-derive v0.1.8
-
-> Task :engine-construct:compileKotlinJvm
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/engine-construct/src/commonMain/kotlin/com/asoc/candlepunch/engine/construct/PenStroke.kt:244:75 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Vec2'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/engine-construct/src/commonMain/kotlin/com/asoc/candlepunch/engine/construct/PenStroke.kt:244:120 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Vec2'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/engine-construct/src/commonMain/kotlin/com/asoc/candlepunch/engine/construct/StrokeResult.kt:233:13 Expression is unused.
-
-> Task :app-android:buildFontcDebug
+   Compiling yoke-derive v0.8.4
    Compiling bytemuck_derive v1.12.1
    Compiling zerofrom v0.1.8
-   Compiling yoke-derive v0.8.4
-   Compiling bytemuck v1.25.2
    Compiling zerovec-derive v0.11.7
-   Compiling displaydoc v0.2.7
    Compiling yoke v0.8.4
-   Compiling thiserror-impl v2.0.21
-   Compiling prost-derive v0.13.5
-   Compiling zerovec v0.11.9
+   Compiling displaydoc v0.2.7
 
-> Task :scripts:compileKotlinJvm
-> Task :scripts:compileJvmMainJava NO-SOURCE
-> Task :scripts:jvmMainClasses
-> Task :scripts:jvmJar
+> Task :app-android:dexBuilderDebug
+> Task :app-android:mergeProjectDexDebug
 
 > Task :app-android:buildFontcDebug
+   Compiling thiserror-impl v2.0.21
+   Compiling zerovec v0.11.9
+   Compiling bytemuck v1.25.2
    Compiling litemap v0.8.3
-   Compiling serde_json v1.0.157
-   Compiling linux-raw-sys v0.12.1
    Compiling smallvec v1.16.7
    Compiling font-types v0.12.7
    Compiling arrayvec v0.7.9
    Compiling tinystr v0.8.5
    Compiling polycool v0.4.0
-   Compiling rustix v0.38.44
-   Compiling itoa v1.0.19
    Compiling kurbo v0.13.2
-   Compiling icu_properties_data v2.1.2
-   Compiling heck v0.5.0
    Compiling writeable v0.6.4
+   Compiling itoa v1.0.19
+   Compiling rustix v0.38.44
+   Compiling icu_properties_data v2.1.2
+   Compiling serde_json v1.0.157
+   Compiling heck v0.5.0
+   Compiling linux-raw-sys v0.12.1
    Compiling icu_locale_core v2.4.0
    Compiling read-fonts v0.46.0
    Compiling potential_utf v0.1.6
    Compiling zerotrie v0.2.5
    Compiling aho-corasick v1.1.5
-   Compiling bytes v1.12.2
+   Compiling fastrand v2.5.0
    Compiling strsim v0.11.1
    Compiling ident_case v1.0.1
-   Compiling linux-raw-sys v0.4.15
+   Compiling bytes v1.12.2
    Compiling regex-syntax v0.8.12
-   Compiling fastrand v2.5.0
-   Compiling tempfile v3.27.0
-   Compiling regex-automata v0.4.19
-   Compiling darling_core v0.24.1
+   Compiling linux-raw-sys v0.4.15
    Compiling prost v0.13.5
+   Compiling darling_core v0.24.1
+   Compiling regex-automata v0.4.19
+   Compiling tempfile v3.27.0
    Compiling icu_provider v2.4.0
    Compiling protobuf-support v3.7.2
-
-> Task :project:compileKotlinJvm
-> Task :engine-trace:compileKotlinJvm
-> Task :engine-trace:compileJvmMainJava NO-SOURCE
-> Task :engine-trace:jvmMainClasses
-
-> Task :app-android:buildFontcDebug
    Compiling icu_collections v2.1.1
    Compiling smol_str v0.3.7
-   Compiling home v0.5.12
    Compiling fixedbitset v0.5.9
+   Compiling home v0.5.12
    Compiling fontdrasil v2.0.0
-   Compiling petgraph v0.7.1
-   Compiling darling_macro v0.24.1
    Compiling which v4.4.2
-
-> Task :engine-trace:jvmJar
-> Task :learn:compileKotlinJvm
-> Task :learn:compileJvmMainJava NO-SOURCE
-> Task :learn:jvmMainClasses
-> Task :learn:jvmJar
-
-> Task :app-android:buildFontcDebug
+   Compiling petgraph v0.7.1
    Compiling icu_properties v2.1.2
+   Compiling darling_macro v0.24.1
    Compiling regex v1.13.2
-
-> Task :project:compileJvmMainJava NO-SOURCE
-> Task :project:jvmMainClasses
-> Task :project:jvmJar
-
-> Task :app-android:buildFontcDebug
    Compiling prost-types v0.13.5
-
-> Task :qa:corpus:compileKotlinJvm
-> Task :qa:corpus:compileJvmMainJava NO-SOURCE
-> Task :qa:corpus:jvmMainClasses
-> Task :qa:corpus:jvmJar
-> Task :learn:scenes:compileKotlinJvm
-> Task :learn:scenes:compileJvmMainJava NO-SOURCE
-> Task :learn:scenes:jvmMainClasses
-> Task :learn:scenes:jvmJar
-
-> Task :app-android:buildFontcDebug
    Compiling ordered-float v5.5.1
    Compiling write-fonts v0.55.0
-
-> Task :engine-construct:compileJvmMainJava NO-SOURCE
-> Task :engine-construct:jvmMainClasses
-> Task :engine-construct:jvmJar
-
-> Task :app-android:buildFontcDebug
-   Compiling protoc-bin-vendored-win32 v3.3.0
-   Compiling protoc-bin-vendored-linux-x86_32 v3.3.0
+   Compiling protoc-bin-vendored-macos-aarch_64 v3.3.0
    Compiling protoc-bin-vendored-linux-aarch_64 v3.3.0
-   Compiling protoc-bin-vendored-macos-x86_64 v3.3.0
-   Compiling protoc-bin-vendored-linux-x86_64 v3.3.0
    Compiling protoc-bin-vendored-linux-ppcle_64 v3.3.0
    Compiling multimap v0.10.1
-   Compiling protoc-bin-vendored-macos-aarch_64 v3.3.0
+   Compiling protoc-bin-vendored-linux-x86_64 v3.3.0
+   Compiling protoc-bin-vendored-macos-x86_64 v3.3.0
+   Compiling protoc-bin-vendored-win32 v3.3.0
+   Compiling protoc-bin-vendored-linux-x86_32 v3.3.0
    Compiling protoc-bin-vendored-linux-s390_64 v3.3.0
-
-> Task :compile:compileAndroidMain
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/compile/src/jvmSharedMain/kotlin/com/asoc/candlepunch/compile/BuildSupport.kt:20:9 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'File?'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/compile/src/jvmSharedMain/kotlin/com/asoc/candlepunch/compile/JvmFontcRunner.kt:34:81 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'File?'.
-
-> Task :compile:bundleAndroidMainClassesToCompileJar
-> Task :brief:compileKotlinJvm
-> Task :brief:compileJvmMainJava NO-SOURCE
-> Task :brief:jvmMainClasses
-> Task :brief:jvmJar
-> Task :compile:processAndroidMainJavaRes
-
-> Task :qa:compileKotlinJvm
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/src/commonMain/kotlin/com/asoc/candlepunch/qa/report/OutlineChecks.kt:188:34 Unnecessary non-null assertion (!!) on a non-null receiver of type 'NodeEconomyCorpus'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/src/commonMain/kotlin/com/asoc/candlepunch/qa/report/OutlineChecks.kt:188:54 Unnecessary non-null assertion (!!) on a non-null receiver of type 'CheckStyle'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/src/commonMain/kotlin/com/asoc/candlepunch/qa/report/OutlineChecks.kt:200:31 Unnecessary non-null assertion (!!) on a non-null receiver of type 'NodeEconomyCorpus'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/src/commonMain/kotlin/com/asoc/candlepunch/qa/report/OutlineChecks.kt:202:38 Unnecessary non-null assertion (!!) on a non-null receiver of type 'CheckStyle'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/src/commonMain/kotlin/com/asoc/candlepunch/qa/report/OutlineChecks.kt:213:83 Unnecessary non-null assertion (!!) on a non-null receiver of type 'CheckStyle'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/src/commonMain/kotlin/com/asoc/candlepunch/qa/report/RecordChecks.kt:176:37 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ImportProvenance'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/src/commonMain/kotlin/com/asoc/candlepunch/qa/report/RecordChecks.kt:189:37 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ImportProvenance'.
-
-> Task :qa:compileJvmMainJava NO-SOURCE
-> Task :qa:jvmMainClasses
-> Task :qa:jvmJar
-> Task :project:storage:compileAndroidMain
-> Task :project:storage:bundleAndroidMainClassesToCompileJar
-> Task :project:storage:processAndroidMainJavaRes
-> Task :project:storage:bundleLibRuntimeToDirAndroidMain
-> Task :compile:bundleLibRuntimeToDirAndroidMain
-> Task :campaign:compileKotlinJvm
-> Task :campaign:compileJvmMainJava NO-SOURCE
-> Task :campaign:jvmMainClasses
-> Task :campaign:jvmJar
-
-> Task :app-android:buildFontcDebug
    Compiling protoc-bin-vendored v3.3.0
    Compiling prost-build v0.13.5
    Compiling protobuf-parse v3.7.2
@@ -669,16 +621,16 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/s
    Compiling simd-adler32 v0.3.10
    Compiling getrandom v0.2.17
    Compiling crc32fast v1.5.6
-   Compiling ppv-lite86 v0.2.21
    Compiling rand_core v0.6.4
+   Compiling ppv-lite86 v0.2.21
    Compiling android_system_properties v0.1.7
-   Compiling adler2 v2.0.1
    Compiling tracing-core v0.1.37
+   Compiling adler2 v2.0.1
    Compiling iana-time-zone v0.1.65
    Compiling rand_chacha v0.3.1
    Compiling tracing-attributes v0.1.32
-   Compiling siphasher v1.0.6
    Compiling prettyplease v0.3.0
+   Compiling siphasher v1.0.6
    Compiling pin-project-lite v0.2.19
    Compiling tracing v0.1.45
    Compiling phf_shared v0.11.3
@@ -689,24 +641,20 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/s
    Compiling zlib-rs v0.6.10
    Compiling phf_generator v0.11.3
    Compiling itertools v0.13.0
-   Compiling winnow v1.0.5
    Compiling scopeguard v1.2.0
-   Compiling lazy_static v1.5.1
    Compiling crossbeam-utils v0.8.23
-   Compiling sharded-slab v0.1.7
-
-> Task :ui:compileAndroidMain
-
-> Task :app-android:buildFontcDebug
-   Compiling lock_api v0.4.14
+   Compiling lazy_static v1.5.1
+   Compiling winnow v1.0.5
    Compiling toml_parser v1.1.7+spec-1.1.0
-   Compiling bon-macros v3.11.0
    Compiling flate2 v1.1.11
+   Compiling sharded-slab v0.1.7
+   Compiling lock_api v0.4.14
+   Compiling bon-macros v3.11.0
    Compiling phf_codegen v0.11.3
    Compiling tracing-log v0.2.0
    Compiling matchers v0.2.0
-   Compiling read-fonts v0.43.3
    Compiling read-fonts v0.47.0
+   Compiling read-fonts v0.43.3
    Compiling quick-xml v0.42.0
    Compiling vergen-lib v10.2.0
    Compiling thread_local v1.1.10
@@ -714,8 +662,8 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/s
    Compiling serde_spanned v1.1.3
    Compiling nu-ansi-term v0.50.3
    Compiling same-file v1.0.6
-   Compiling ryu v1.0.23
    Compiling unsafe-libyaml v0.2.11
+   Compiling ryu v1.0.23
    Compiling walkdir v2.5.1
    Compiling tracing-subscriber v0.3.24
    Compiling toml v1.2.3+spec-1.1.0
@@ -723,110 +671,49 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/qa/s
    Compiling parking_lot v0.12.5
    Compiling unicode_names2_generator v4.0.0
    Compiling itertools v0.15.0
-   Compiling constant_time_eq v0.6.2
    Compiling vergen v10.2.0
-   Compiling time-core v0.1.9
+   Compiling constant_time_eq v0.6.2
+   Compiling powerfmt v0.2.1
    Compiling deranged v0.5.9
    Compiling num-conv v0.2.2
-   Compiling powerfmt v0.2.1
+   Compiling unicode-width v0.2.3
    Compiling rawpointer v0.2.1
    Compiling num_threads v0.1.8
-   Compiling unicode-width v0.2.3
+   Compiling time-core v0.1.9
    Compiling semver v1.0.28
    Compiling crossbeam-epoch v0.9.21
-
-> Task :ui:compileAndroidMain
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/capture/CameraScreen.kt:183:25 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/capture/CameraScreen.kt:191:25 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/capture/CaptureScreen.kt:299:38 Unnecessary non-null assertion (!!) on a non-null receiver of type 'CaptureItem.Sheet'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/check/ReportView.kt:373:13 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/check/ReportView.kt:412:13 'when' is exhaustive so 'else' is redundant here.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/check/ReportView.kt:413:17 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/crash/CrashReportScreen.kt:41:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawCanvas.kt:545:13 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:392:17 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:547:17 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1499:17 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawDesktop.kt:90:36 Unnecessary safe call on a non-null receiver of type 'DrawController'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawEditor.kt:1077:29 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawGlass.kt:174:73 Unnecessary safe call on a non-null receiver of type 'DrawController'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawLayers.kt:497:21 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawToolStrip.kt:103:21 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/glass/CommandPalette.kt:132:17 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/glass/Inspector.kt:191:65 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/glass/Inspector.kt:200:44 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/imports/ImportAuditScreen.kt:265:13 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/learn/OverlayRenderPlan.kt:161:78 Condition is always 'true'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/learn/OverlayRenderPlan.kt:171:69 Redundant call of conversion method.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/project/ProjectUi.kt:224:17 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/settings/AboutScreen.kt:75:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/settings/ThemeEditorScreen.kt:79:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/sheet/CandlepunchSheet.kt:382:95 Unnecessary safe call on a non-null receiver of type 'DrawController'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/sheet/CandlepunchSheet.kt:394:21 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/ship/ShipScreen.kt:105:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/space/SpaceRoom.kt:899:27 Condition is always 'false'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/space/SpaceRoom.kt:905:38 Unnecessary safe call on a non-null receiver of type 'SpaceEditor'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/theme/Settings.kt:36:9 Redundant creation of Json format. Creating instances for each use can be slow.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/trace/TraceCanvas.kt:129:17 Expression is unused.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/trace/TraceScreen.kt:124:67 Condition is always 'true'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/weights/WeightsScreen.kt:82:21 Expression is unused.
-
-> Task :ui:processAndroidMainJavaRes
-
-> Task :app-android:buildFontcDebug
    Compiling ndarray v0.14.0
-   Compiling rustc_version v0.4.1
    Compiling time v0.3.55
+   Compiling rustc_version v0.4.1
    Compiling matrixmultiply v0.2.4
    Compiling unicode_names2 v4.0.0
    Compiling fontir v2.0.0
    Compiling gf-metadata v0.2.5
-
-> Task :ui:bundleAndroidMainClassesToCompileJar
-> Task :ui:bundleLibRuntimeToDirAndroidMain
-
-> Task :app-android:buildFontcDebug
-   Compiling write-fonts v0.56.0
    Compiling skrifa v0.50.0
-
-> Task :app-android:compileDebugKotlin
-> Task :app-android:processDebugJavaRes
-> Task :app-android:mergeDebugJavaResource
-> Task :app-android:compileDebugJavaWithJavac
-
-> Task :app-android:buildFontcDebug
+   Compiling write-fonts v0.56.0
    Compiling fontspector-checkhelper v1.1.1
    Compiling vergen-gitcl v10.2.0
-   Compiling zeroize_derive v1.5.0
-
-> Task :app-android:dexBuilderDebug
-> Task :app-android:mergeProjectDexDebug
-
-> Task :app-android:buildFontcDebug
    Compiling ascii_plist_derive v1.0.0
-   Compiling num-integer v0.1.47
+   Compiling zeroize_derive v1.5.0
    Compiling num-complex v0.3.1
-   Compiling ansi_term v0.12.1
-   Compiling unicode-joining-type v1.0.0
-   Compiling fnv v1.0.7
-   Compiling bytecount v0.6.9
-   Compiling libm v0.2.16
-   Compiling bumpalo v3.20.4
-   Compiling unicode-properties v0.1.5
+   Compiling num-integer v0.1.47
    Compiling glob-match v0.2.1
+   Compiling ansi_term v0.12.1
+   Compiling bytecount v0.6.9
+   Compiling unicode-properties v0.1.5
+   Compiling unicode-joining-type v1.0.0
    Compiling crossbeam-deque v0.8.8
-   Compiling zopfli v0.8.4
+   Compiling bumpalo v3.20.4
+   Compiling libm v0.2.16
+   Compiling fnv v1.0.7
    Compiling papergrid v0.18.0
+   Compiling zopfli v0.8.4
    Compiling fea-rs v2.0.0
-
-> Task :app-android:mergeLibDexDebug
-
-> Task :app-android:buildFontcDebug
    Compiling zeroize v1.9.2
    Compiling glyphs-reader v2.0.0
    Compiling google-fonts-axisregistry v0.6.0
-   Compiling fontspector-checkapi v1.10.2 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/fontspector-checkapi)
    Compiling phf v0.11.3
+   Compiling fontspector-checkapi v1.10.2 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/fontspector-checkapi)
    Compiling testing_table v0.3.0
    Compiling skrifa v0.46.2
    Compiling google-fonts-glyphsets v1.1.3
@@ -834,42 +721,42 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/s
    Compiling fdeflate v0.3.7
    Compiling tabled_derive v0.12.0
    Compiling google-fonts-subsets v0.202602.1
-   Compiling pxfm v0.2.3
-   Compiling typed-path v0.13.0
-   Compiling fixedbitset v0.3.2
    Compiling weezl v0.1.12
    Compiling zune-core v0.5.6
-   Compiling tinyvec v1.13.3
    Compiling base64 v0.23.1
-   Compiling color_quant v1.1.0
    Compiling unicode-canonical-combining-class v1.0.0
    Compiling mutually_exclusive_features v0.1.0
    Compiling rayon-core v1.13.0
-   Compiling close_already v0.3.5
-   Compiling gif v0.14.2
-   Compiling unicode-normalization v0.1.26
-   Compiling plist v1.11.0
-   Compiling zune-jpeg v0.5.19
-   Compiling munkres v0.5.2
+   Compiling color_quant v1.1.0
+   Compiling typed-path v0.13.0
+   Compiling fixedbitset v0.3.2
+   Compiling tinyvec v1.13.3
+   Compiling pxfm v0.2.3
    Compiling moxcms v0.8.2
    Compiling zip v9.10.1
+   Compiling unicode-normalization v0.1.26
+   Compiling munkres v0.5.2
+   Compiling gif v0.14.2
+   Compiling close_already v0.3.5
+   Compiling plist v1.11.0
    Compiling ambassador v0.5.2
+   Compiling zune-jpeg v0.5.19
    Compiling tabled v0.22.0
    Compiling png v0.18.1
-   Compiling write-fonts v0.52.0
    Compiling harfrust v0.13.3
+   Compiling write-fonts v0.52.0
    Compiling serde_yaml_ng v0.10.0
    Compiling skrifa v0.49.0
    Compiling serde_repr v0.1.21
    Compiling jni-sys-macros v0.4.1
    Compiling serde_ignored v0.1.14
    Compiling reqwest v0.12.28 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/reqwest)
-   Compiling rustc-hash v2.1.5
    Compiling jni-sys v0.3.1
    Compiling byteorder-lite v0.1.0
-   Compiling image v0.25.10
-   Compiling interpolatable v2.0.0
+   Compiling rustc-hash v2.1.5
    Compiling linesweeper v0.5.0
+   Compiling interpolatable v2.0.0
+   Compiling image v0.25.10
    Compiling norad v0.19.2
    Compiling jni-sys v0.4.1
    Compiling shaperglot v1.2.2
@@ -877,19 +764,19 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/s
    Compiling fontc v2.0.1
    Compiling serde_yaml v0.9.34+deprecated
    Compiling scraper v0.29.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/scraper)
-   Compiling yeslogic-unicode-blocks v0.2.0
-   Compiling unicode-script v0.5.9
-   Compiling similar v3.3.0
-   Compiling stringcase v0.4.0
    Compiling freetype-rs v0.39.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/freetype-rs)
+   Compiling stringcase v0.4.0
+   Compiling similar v3.3.0
+   Compiling unicode-script v0.5.9
+   Compiling yeslogic-unicode-blocks v0.2.0
    Compiling edit-distance v2.2.2
-   Compiling fontspector-profile-universal v1.10.3
    Compiling fontspector-profile-googlefonts v1.10.4
+   Compiling fontspector-profile-universal v1.10.3
    Compiling ufo2fontir v2.0.0
    Compiling rayon v1.12.0
    Compiling fontspector-profile-opentype v1.9.2
-   Compiling fontra2fontir v0.6.0
    Compiling fontbe v2.0.0
+   Compiling fontra2fontir v0.6.0
    Compiling glyphs2fontir v2.0.0
    Compiling crossbeam-channel v0.5.17
    Compiling tracing-chrome v0.7.2
@@ -898,7 +785,208 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/s
    Compiling candlepunch-gf-check v1.0.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/gf-check)
    Compiling jni v0.21.1
    Compiling candlepunch-fontc v1.0.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/fontc-jni)
-    Finished `release` profile [optimized] target(s) in 4m 41s
+    Finished `release` profile [optimized] target(s) in 3m 57s
+info: downloading component rust-std
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling foldhash v0.2.0
+   Compiling once_cell v1.21.4
+   Compiling equivalent v1.0.3
+   Compiling allocator-api2 v0.2.22
+   Compiling zerofrom v0.1.8
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.4
+   Compiling yoke v0.8.4
+   Compiling hashbrown v0.17.2
+   Compiling bytemuck v1.25.2
+   Compiling log v0.4.35
+   Compiling num-traits v0.2.19
+   Compiling cfg-if v1.0.5
+   Compiling zerovec v0.11.9
+   Compiling thiserror v2.0.21
+   Compiling libc v0.2.192
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling itoa v1.0.19
+   Compiling icu_properties_data v2.1.2
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling icu_collections v2.1.1
+   Compiling indexmap v2.15.0
+   Compiling smol_str v0.3.7
+   Compiling smallvec v1.16.7
+   Compiling font-types v0.12.7
+   Compiling arrayvec v0.7.9
+   Compiling icu_provider v2.4.0
+   Compiling polycool v0.4.0
+   Compiling kurbo v0.13.2
+   Compiling read-fonts v0.46.0
+   Compiling fontdrasil v2.0.0
+   Compiling icu_properties v2.1.2
+   Compiling ordered-float v5.5.1
+   Compiling aho-corasick v1.1.5
+   Compiling regex-syntax v0.8.12
+   Compiling simd-adler32 v0.3.10
+   Compiling bitflags v2.13.2
+   Compiling crc32fast v1.5.6
+   Compiling android_system_properties v0.1.7
+   Compiling adler2 v2.0.1
+   Compiling either v1.19.0
+   Compiling tracing-core v0.1.37
+   Compiling regex-automata v0.4.19
+   Compiling iana-time-zone v0.1.65
+   Compiling bytes v1.12.2
+   Compiling pin-project-lite v0.2.19
+   Compiling tracing v0.1.45
+   Compiling chrono v0.4.46
+   Compiling miniz_oxide v0.9.1
+   Compiling zlib-rs v0.6.10
+   Compiling parking_lot_core v0.9.12
+   Compiling thiserror v1.0.69
+   Compiling scopeguard v1.2.0
+   Compiling lazy_static v1.5.1
+   Compiling winnow v1.0.5
+   Compiling crossbeam-utils v0.8.23
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling flate2 v1.1.11
+   Compiling sharded-slab v0.1.7
+   Compiling lock_api v0.4.14
+   Compiling matchers v0.2.0
+   Compiling prost v0.13.5
+   Compiling tracing-log v0.2.0
+   Compiling google-fonts-languages v0.7.12
+   Compiling read-fonts v0.47.0
+   Compiling write-fonts v0.55.0
+   Compiling read-fonts v0.43.3
+   Compiling quick-xml v0.42.0
+   Compiling serde_spanned v1.1.3
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling thread_local v1.1.10
+   Compiling ryu v1.0.23
+   Compiling unsafe-libyaml v0.2.11
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.24
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling parking_lot v0.12.5
+   Compiling regex v1.13.2
+   Compiling itertools v0.15.0
+   Compiling siphasher v1.0.6
+   Compiling unicode-width v0.2.3
+   Compiling rawpointer v0.2.1
+   Compiling matrixmultiply v0.2.4
+   Compiling crossbeam-epoch v0.9.21
+   Compiling phf_shared v0.11.3
+   Compiling ndarray v0.14.0
+   Compiling constant_time_eq v0.6.2
+   Compiling fontir v2.0.0
+   Compiling write-fonts v0.56.0
+   Compiling skrifa v0.50.0
+   Compiling protobuf-support v3.7.2
+   Compiling num-complex v0.3.1
+   Compiling num-integer v0.1.47
+   Compiling protobuf v3.7.2
+   Compiling getrandom v0.4.4
+   Compiling powerfmt v0.2.1
+   Compiling glob-match v0.2.1
+   Compiling bytecount v0.6.9
+   Compiling same-file v1.0.6
+   Compiling time-core v0.1.9
+   Compiling deranged v0.5.9
+   Compiling bumpalo v3.20.4
+   Compiling unicode-properties v0.1.5
+   Compiling fnv v1.0.7
+   Compiling num-conv v0.2.2
+   Compiling ansi_term v0.12.1
+   Compiling unicode-joining-type v1.0.0
+   Compiling fea-rs v2.0.0
+   Compiling papergrid v0.18.0
+   Compiling time v0.3.55
+   Compiling libm v0.2.16
+   Compiling zopfli v0.8.4
+   Compiling walkdir v2.5.1
+   Compiling crossbeam-deque v0.8.8
+   Compiling zeroize v1.9.2
+   Compiling glyphs-reader v2.0.0
+   Compiling unicode_names2 v4.0.0
+   Compiling fontspector-checkapi v1.10.2 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/fontspector-checkapi)
+   Compiling phf v0.11.3
+   Compiling testing_table v0.3.0
+   Compiling skrifa v0.46.2
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling pxfm v0.2.3
+   Compiling color_quant v1.1.0
+   Compiling base64 v0.23.1
+   Compiling zune-core v0.5.6
+   Compiling typed-path v0.13.0
+   Compiling weezl v0.1.12
+   Compiling tinyvec v1.13.3
+   Compiling mutually_exclusive_features v0.1.0
+   Compiling fixedbitset v0.3.2
+   Compiling unicode-normalization v0.1.26
+   Compiling munkres v0.5.2
+   Compiling close_already v0.3.5
+   Compiling gif v0.14.2
+   Compiling zip v9.10.1
+   Compiling moxcms v0.8.2
+   Compiling zune-jpeg v0.5.19
+   Compiling plist v1.11.0
+   Compiling unicode-canonical-combining-class v1.0.0
+   Compiling rayon-core v1.13.0
+   Compiling google-fonts-subsets v0.202602.1
+   Compiling tabled v0.22.0
+   Compiling png v0.18.1
+   Compiling google-fonts-glyphsets v1.1.3
+   Compiling google-fonts-axisregistry v0.6.0
+   Compiling gf-metadata v0.2.5
+   Compiling serde_yaml_ng v0.10.0
+   Compiling write-fonts v0.52.0
+   Compiling harfrust v0.13.3
+   Compiling skrifa v0.49.0
+   Compiling itertools v0.13.0
+   Compiling serde_ignored v0.1.14
+   Compiling reqwest v0.12.28 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/reqwest)
+   Compiling rustc-hash v2.1.5
+   Compiling byteorder-lite v0.1.0
+   Compiling image v0.25.10
+   Compiling interpolatable v2.0.0
+   Compiling jni-sys v0.3.1
+   Compiling linesweeper v0.5.0
+   Compiling norad v0.19.2
+   Compiling jni-sys v0.4.1
+   Compiling shaperglot v1.2.2
+   Compiling humansize v2.1.3
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling stringcase v0.4.0
+   Compiling freetype-rs v0.39.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/freetype-rs)
+   Compiling scraper v0.29.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/scraper)
+   Compiling yeslogic-unicode-blocks v0.2.0
+   Compiling unicode-script v0.5.9
+   Compiling glob v0.3.4
+   Compiling semver v1.0.28
+   Compiling edit-distance v2.2.2
+   Compiling similar v3.3.0
+   Compiling ufo2fontir v2.0.0
+   Compiling fontspector-profile-universal v1.10.3
+   Compiling fontspector-profile-googlefonts v1.10.4
+   Compiling rayon v1.12.0
+   Compiling fontc v2.0.1
+   Compiling fontspector-profile-opentype v1.9.2
+   Compiling glyphs2fontir v2.0.0
+   Compiling fontra2fontir v0.6.0
+   Compiling fontbe v2.0.0
+   Compiling crossbeam-channel v0.5.17
+   Compiling tracing-chrome v0.7.2
+   Compiling combine v4.6.10
+   Compiling cesu8 v1.1.0
+   Compiling jni v0.21.1
+   Compiling candlepunch-gf-check v1.0.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/gf-check)
+   Compiling candlepunch-fontc v1.0.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/fontc-jni)
+    Finished `release` profile [optimized] target(s) in 3m 07s
 info: downloading component rust-std
    Compiling serde_core v1.0.230
    Compiling serde v1.0.230
@@ -918,9 +1006,9 @@ info: downloading component rust-std
    Compiling zerovec v0.11.9
    Compiling thiserror v2.0.21
    Compiling libc v0.2.192
+   Compiling itoa v1.0.19
    Compiling writeable v0.6.4
    Compiling litemap v0.8.3
-   Compiling itoa v1.0.19
    Compiling icu_properties_data v2.1.2
    Compiling zerotrie v0.2.5
    Compiling tinystr v0.8.5
@@ -930,213 +1018,12 @@ info: downloading component rust-std
    Compiling serde_json v1.0.157
    Compiling icu_collections v2.1.1
    Compiling indexmap v2.15.0
+   Compiling smol_str v0.3.7
    Compiling smallvec v1.16.7
    Compiling font-types v0.12.7
    Compiling arrayvec v0.7.9
    Compiling icu_provider v2.4.0
    Compiling polycool v0.4.0
-   Compiling kurbo v0.13.2
-   Compiling read-fonts v0.46.0
-   Compiling smol_str v0.3.7
-   Compiling fontdrasil v2.0.0
-   Compiling icu_properties v2.1.2
-   Compiling ordered-float v5.5.1
-   Compiling aho-corasick v1.1.5
-   Compiling regex-syntax v0.8.12
-   Compiling simd-adler32 v0.3.10
-   Compiling bitflags v2.13.2
-   Compiling crc32fast v1.5.6
-   Compiling android_system_properties v0.1.7
-   Compiling tracing-core v0.1.37
-   Compiling regex-automata v0.4.19
-   Compiling either v1.19.0
-   Compiling adler2 v2.0.1
-   Compiling iana-time-zone v0.1.65
-   Compiling bytes v1.12.2
-   Compiling pin-project-lite v0.2.19
-   Compiling tracing v0.1.45
-   Compiling chrono v0.4.46
-   Compiling miniz_oxide v0.9.1
-   Compiling zlib-rs v0.6.10
-   Compiling parking_lot_core v0.9.12
-   Compiling thiserror v1.0.69
-   Compiling lazy_static v1.5.1
-   Compiling winnow v1.0.5
-   Compiling scopeguard v1.2.0
-   Compiling crossbeam-utils v0.8.23
-   Compiling flate2 v1.1.11
-   Compiling lock_api v0.4.14
-   Compiling toml_parser v1.1.7+spec-1.1.0
-   Compiling sharded-slab v0.1.7
-   Compiling matchers v0.2.0
-   Compiling prost v0.13.5
-   Compiling write-fonts v0.55.0
-   Compiling tracing-log v0.2.0
-   Compiling google-fonts-languages v0.7.12
-   Compiling read-fonts v0.47.0
-   Compiling read-fonts v0.43.3
-   Compiling quick-xml v0.42.0
-   Compiling serde_spanned v1.1.3
-   Compiling toml_datetime v1.1.3+spec-1.1.0
-   Compiling thread_local v1.1.10
-   Compiling nu-ansi-term v0.50.3
-   Compiling ryu v1.0.23
-   Compiling unsafe-libyaml v0.2.11
-   Compiling tracing-subscriber v0.3.24
-   Compiling toml v1.2.3+spec-1.1.0
-   Compiling parking_lot v0.12.5
-   Compiling regex v1.13.2
-   Compiling itertools v0.15.0
-   Compiling rawpointer v0.2.1
-   Compiling unicode-width v0.2.3
-   Compiling siphasher v1.0.6
-   Compiling phf_shared v0.11.3
-   Compiling crossbeam-epoch v0.9.21
-   Compiling ndarray v0.14.0
-   Compiling matrixmultiply v0.2.4
-   Compiling constant_time_eq v0.6.2
-   Compiling fontir v2.0.0
-   Compiling skrifa v0.50.0
-   Compiling write-fonts v0.56.0
-   Compiling protobuf-support v3.7.2
-   Compiling num-complex v0.3.1
-   Compiling num-integer v0.1.47
-   Compiling protobuf v3.7.2
-   Compiling getrandom v0.4.4
-   Compiling unicode-properties v0.1.5
-   Compiling glob-match v0.2.1
-   Compiling bumpalo v3.20.4
-   Compiling fnv v1.0.7
-   Compiling ansi_term v0.12.1
-   Compiling same-file v1.0.6
-   Compiling powerfmt v0.2.1
-   Compiling deranged v0.5.9
-   Compiling time-core v0.1.9
-   Compiling num-conv v0.2.2
-   Compiling bytecount v0.6.9
-   Compiling crossbeam-deque v0.8.8
-   Compiling unicode-joining-type v1.0.0
-   Compiling papergrid v0.18.0
-   Compiling fea-rs v2.0.0
-   Compiling time v0.3.55
-   Compiling walkdir v2.5.1
-   Compiling zopfli v0.8.4
-   Compiling libm v0.2.16
-   Compiling glyphs-reader v2.0.0
-   Compiling zeroize v1.9.2
-   Compiling unicode_names2 v4.0.0
-   Compiling phf v0.11.3
-   Compiling testing_table v0.3.0
-   Compiling skrifa v0.46.2
-   Compiling miniz_oxide v0.8.9
-   Compiling fontspector-checkapi v1.10.2 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/fontspector-checkapi)
-   Compiling fdeflate v0.3.7
-   Compiling mutually_exclusive_features v0.1.0
-   Compiling typed-path v0.13.0
-   Compiling color_quant v1.1.0
-   Compiling zune-core v0.5.6
-   Compiling pxfm v0.2.3
-   Compiling tinyvec v1.13.3
-   Compiling fixedbitset v0.3.2
-   Compiling weezl v0.1.12
-   Compiling base64 v0.23.1
-   Compiling plist v1.11.0
-   Compiling gif v0.14.2
-   Compiling munkres v0.5.2
-   Compiling unicode-normalization v0.1.26
-   Compiling moxcms v0.8.2
-   Compiling zip v9.10.1
-   Compiling zune-jpeg v0.5.19
-   Compiling unicode-canonical-combining-class v1.0.0
-   Compiling rayon-core v1.13.0
-   Compiling close_already v0.3.5
-   Compiling google-fonts-subsets v0.202602.1
-   Compiling tabled v0.22.0
-   Compiling png v0.18.1
-   Compiling google-fonts-glyphsets v1.1.3
-   Compiling google-fonts-axisregistry v0.6.0
-   Compiling gf-metadata v0.2.5
-   Compiling serde_yaml_ng v0.10.0
-   Compiling write-fonts v0.52.0
-   Compiling harfrust v0.13.3
-   Compiling skrifa v0.49.0
-   Compiling itertools v0.13.0
-   Compiling serde_ignored v0.1.14
-   Compiling byteorder-lite v0.1.0
-   Compiling rustc-hash v2.1.5
-   Compiling reqwest v0.12.28 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/reqwest)
-   Compiling jni-sys v0.3.1
-   Compiling linesweeper v0.5.0
-   Compiling interpolatable v2.0.0
-   Compiling image v0.25.10
-   Compiling norad v0.19.2
-   Compiling jni-sys v0.4.1
-   Compiling shaperglot v1.2.2
-   Compiling humansize v2.1.3
-   Compiling serde_yaml v0.9.34+deprecated
-   Compiling stringcase v0.4.0
-   Compiling semver v1.0.28
-   Compiling edit-distance v2.2.2
-   Compiling unicode-script v0.5.9
-   Compiling similar v3.3.0
-   Compiling scraper v0.29.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/scraper)
-   Compiling glob v0.3.4
-   Compiling freetype-rs v0.39.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/freetype-rs)
-   Compiling yeslogic-unicode-blocks v0.2.0
-   Compiling fontspector-profile-googlefonts v1.10.4
-   Compiling fontspector-profile-universal v1.10.3
-   Compiling ufo2fontir v2.0.0
-   Compiling rayon v1.12.0
-   Compiling fontc v2.0.1
-   Compiling fontspector-profile-opentype v1.9.2
-   Compiling fontra2fontir v0.6.0
-   Compiling glyphs2fontir v2.0.0
-   Compiling fontbe v2.0.0
-   Compiling crossbeam-channel v0.5.17
-   Compiling tracing-chrome v0.7.2
-   Compiling combine v4.6.10
-   Compiling cesu8 v1.1.0
-   Compiling jni v0.21.1
-   Compiling candlepunch-gf-check v1.0.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/gf-check)
-   Compiling candlepunch-fontc v1.0.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/fontc-jni)
-    Finished `release` profile [optimized] target(s) in 2m 34s
-info: downloading component rust-std
-   Compiling serde_core v1.0.230
-   Compiling serde v1.0.230
-   Compiling foldhash v0.2.0
-   Compiling allocator-api2 v0.2.22
-   Compiling equivalent v1.0.3
-   Compiling once_cell v1.21.4
-   Compiling zerofrom v0.1.8
-   Compiling stable_deref_trait v1.2.1
-   Compiling memchr v2.8.4
-   Compiling yoke v0.8.4
-   Compiling hashbrown v0.17.2
-   Compiling bytemuck v1.25.2
-   Compiling log v0.4.35
-   Compiling num-traits v0.2.19
-   Compiling cfg-if v1.0.5
-   Compiling zerovec v0.11.9
-   Compiling thiserror v2.0.21
-   Compiling libc v0.2.192
-   Compiling writeable v0.6.4
-   Compiling itoa v1.0.19
-   Compiling litemap v0.8.3
-   Compiling icu_properties_data v2.1.2
-   Compiling zerotrie v0.2.5
-   Compiling zmij v1.0.23
-   Compiling tinystr v0.8.5
-   Compiling potential_utf v0.1.6
-   Compiling icu_locale_core v2.4.0
-   Compiling indexmap v2.15.0
-   Compiling serde_json v1.0.157
-   Compiling smol_str v0.3.7
-   Compiling icu_collections v2.1.1
-   Compiling smallvec v1.16.7
-   Compiling font-types v0.12.7
-   Compiling arrayvec v0.7.9
-   Compiling polycool v0.4.0
-   Compiling icu_provider v2.4.0
    Compiling kurbo v0.13.2
    Compiling read-fonts v0.46.0
    Compiling fontdrasil v2.0.0
@@ -1148,109 +1035,109 @@ info: downloading component rust-std
    Compiling bitflags v2.13.2
    Compiling crc32fast v1.5.6
    Compiling android_system_properties v0.1.7
-   Compiling adler2 v2.0.1
    Compiling either v1.19.0
    Compiling tracing-core v0.1.37
    Compiling regex-automata v0.4.19
+   Compiling adler2 v2.0.1
    Compiling iana-time-zone v0.1.65
-   Compiling pin-project-lite v0.2.19
    Compiling bytes v1.12.2
-   Compiling tracing v0.1.45
+   Compiling pin-project-lite v0.2.19
    Compiling chrono v0.4.46
+   Compiling tracing v0.1.45
    Compiling miniz_oxide v0.9.1
    Compiling zlib-rs v0.6.10
    Compiling parking_lot_core v0.9.12
    Compiling thiserror v1.0.69
-   Compiling winnow v1.0.5
-   Compiling scopeguard v1.2.0
    Compiling lazy_static v1.5.1
-   Compiling sharded-slab v0.1.7
-   Compiling flate2 v1.1.11
-   Compiling write-fonts v0.55.0
-   Compiling lock_api v0.4.14
+   Compiling scopeguard v1.2.0
+   Compiling winnow v1.0.5
    Compiling crossbeam-utils v0.8.23
    Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling flate2 v1.1.11
+   Compiling lock_api v0.4.14
+   Compiling sharded-slab v0.1.7
+   Compiling write-fonts v0.55.0
    Compiling matchers v0.2.0
    Compiling prost v0.13.5
    Compiling tracing-log v0.2.0
    Compiling google-fonts-languages v0.7.12
-   Compiling read-fonts v0.47.0
    Compiling read-fonts v0.43.3
+   Compiling read-fonts v0.47.0
    Compiling quick-xml v0.42.0
    Compiling serde_spanned v1.1.3
    Compiling toml_datetime v1.1.3+spec-1.1.0
    Compiling thread_local v1.1.10
-   Compiling ryu v1.0.23
-   Compiling nu-ansi-term v0.50.3
    Compiling unsafe-libyaml v0.2.11
+   Compiling nu-ansi-term v0.50.3
+   Compiling ryu v1.0.23
    Compiling tracing-subscriber v0.3.24
    Compiling toml v1.2.3+spec-1.1.0
    Compiling parking_lot v0.12.5
    Compiling regex v1.13.2
    Compiling itertools v0.15.0
-   Compiling unicode-width v0.2.3
    Compiling rawpointer v0.2.1
+   Compiling unicode-width v0.2.3
    Compiling siphasher v1.0.6
-   Compiling crossbeam-epoch v0.9.21
    Compiling ndarray v0.14.0
    Compiling phf_shared v0.11.3
+   Compiling crossbeam-epoch v0.9.21
    Compiling matrixmultiply v0.2.4
    Compiling constant_time_eq v0.6.2
    Compiling fontir v2.0.0
-   Compiling skrifa v0.50.0
    Compiling write-fonts v0.56.0
+   Compiling skrifa v0.50.0
    Compiling protobuf-support v3.7.2
    Compiling num-complex v0.3.1
    Compiling num-integer v0.1.47
    Compiling protobuf v3.7.2
    Compiling getrandom v0.4.4
-   Compiling unicode-properties v0.1.5
-   Compiling deranged v0.5.9
    Compiling bytecount v0.6.9
    Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling time-core v0.1.9
+   Compiling unicode-properties v0.1.5
    Compiling ansi_term v0.12.1
-   Compiling fnv v1.0.7
-   Compiling same-file v1.0.6
    Compiling bumpalo v3.20.4
+   Compiling fnv v1.0.7
    Compiling glob-match v0.2.1
    Compiling powerfmt v0.2.1
-   Compiling time-core v0.1.9
-   Compiling zopfli v0.8.4
-   Compiling time v0.3.55
-   Compiling walkdir v2.5.1
+   Compiling same-file v1.0.6
    Compiling papergrid v0.18.0
-   Compiling fea-rs v2.0.0
-   Compiling unicode-joining-type v1.0.0
-   Compiling crossbeam-deque v0.8.8
+   Compiling walkdir v2.5.1
+   Compiling time v0.3.55
    Compiling libm v0.2.16
-   Compiling zeroize v1.9.2
+   Compiling zopfli v0.8.4
+   Compiling fea-rs v2.0.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling unicode-joining-type v1.0.0
    Compiling glyphs-reader v2.0.0
+   Compiling zeroize v1.9.2
    Compiling unicode_names2 v4.0.0
+   Compiling fontspector-checkapi v1.10.2 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/fontspector-checkapi)
    Compiling phf v0.11.3
    Compiling testing_table v0.3.0
    Compiling skrifa v0.46.2
    Compiling miniz_oxide v0.8.9
    Compiling fdeflate v0.3.7
-   Compiling typed-path v0.13.0
-   Compiling mutually_exclusive_features v0.1.0
    Compiling fixedbitset v0.3.2
-   Compiling tinyvec v1.13.3
    Compiling color_quant v1.1.0
-   Compiling weezl v0.1.12
+   Compiling tinyvec v1.13.3
    Compiling base64 v0.23.1
-   Compiling fontspector-checkapi v1.10.2 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/fontspector-checkapi)
-   Compiling zune-core v0.5.6
    Compiling pxfm v0.2.3
-   Compiling zune-jpeg v0.5.19
+   Compiling zune-core v0.5.6
+   Compiling typed-path v0.13.0
+   Compiling weezl v0.1.12
+   Compiling mutually_exclusive_features v0.1.0
+   Compiling close_already v0.3.5
    Compiling moxcms v0.8.2
-   Compiling plist v1.11.0
-   Compiling rayon-core v1.13.0
-   Compiling unicode-canonical-combining-class v1.0.0
    Compiling gif v0.14.2
    Compiling zip v9.10.1
+   Compiling zune-jpeg v0.5.19
+   Compiling plist v1.11.0
    Compiling unicode-normalization v0.1.26
+   Compiling rayon-core v1.13.0
+   Compiling unicode-canonical-combining-class v1.0.0
    Compiling munkres v0.5.2
-   Compiling close_already v0.3.5
    Compiling google-fonts-subsets v0.202602.1
    Compiling tabled v0.22.0
    Compiling png v0.18.1
@@ -1264,43 +1151,43 @@ info: downloading component rust-std
    Compiling itertools v0.13.0
    Compiling serde_ignored v0.1.14
    Compiling rustc-hash v2.1.5
-   Compiling reqwest v0.12.28 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/reqwest)
    Compiling byteorder-lite v0.1.0
+   Compiling reqwest v0.12.28 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/reqwest)
+   Compiling shaperglot v1.2.2
    Compiling jni-sys v0.3.1
    Compiling image v0.25.10
+   Compiling interpolatable v2.0.0
    Compiling linesweeper v0.5.0
    Compiling jni-sys v0.4.1
    Compiling norad v0.19.2
-   Compiling interpolatable v2.0.0
-   Compiling shaperglot v1.2.2
    Compiling humansize v2.1.3
    Compiling serde_yaml v0.9.34+deprecated
-   Compiling glob v0.3.4
    Compiling similar v3.3.0
    Compiling scraper v0.29.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/scraper)
    Compiling yeslogic-unicode-blocks v0.2.0
    Compiling unicode-script v0.5.9
    Compiling edit-distance v2.2.2
-   Compiling freetype-rs v0.39.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/freetype-rs)
-   Compiling stringcase v0.4.0
    Compiling semver v1.0.28
-   Compiling fontspector-profile-googlefonts v1.10.4
+   Compiling glob v0.3.4
+   Compiling stringcase v0.4.0
+   Compiling freetype-rs v0.39.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/vendor/freetype-rs)
    Compiling fontspector-profile-universal v1.10.3
+   Compiling fontspector-profile-googlefonts v1.10.4
    Compiling ufo2fontir v2.0.0
    Compiling rayon v1.12.0
    Compiling fontc v2.0.1
    Compiling fontspector-profile-opentype v1.9.2
-   Compiling glyphs2fontir v2.0.0
    Compiling fontra2fontir v0.6.0
    Compiling fontbe v2.0.0
+   Compiling glyphs2fontir v2.0.0
    Compiling crossbeam-channel v0.5.17
    Compiling tracing-chrome v0.7.2
    Compiling combine v4.6.10
    Compiling cesu8 v1.1.0
-   Compiling jni v0.21.1
    Compiling candlepunch-gf-check v1.0.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/gf-check)
+   Compiling jni v0.21.1
    Compiling candlepunch-fontc v1.0.0 (/home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/native/fontc-jni)
-    Finished `release` profile [optimized] target(s) in 2m 35s
+    Finished `release` profile [optimized] target(s) in 3m 03s
 ok  out/android/arm64-v8a/libcandlepunch_fontc.so: 26027608 bytes, segments aligned to [16384]
 ok  out/android/armeabi-v7a/libcandlepunch_fontc.so: 18881836 bytes, segments aligned to [16384]
 ok  out/android/x86_64/libcandlepunch_fontc.so: 29706888 bytes, segments aligned to [16384]
@@ -1314,7 +1201,7 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app-android:packageDebug
 > Task :app-android:assembleDebug
 > Task :app-android:createDebugApkListingFileRedirect
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798622688204.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798638367544.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -1324,6 +1211,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 12m 38s
-124 actionable tasks: 124 executed
+BUILD SUCCESSFUL in 10m 54s
+124 actionable tasks: 91 executed, 33 from cache
 Configuration cache entry stored.

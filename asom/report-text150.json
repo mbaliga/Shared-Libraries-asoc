@@ -24,38 +24,35 @@
       "Dec 30",
       "■ 0",
       "rows",
-      "Nothing has left the device today",
-      "Counted from asom's ledger; resets at midnight"
+      "Nothing has left the device today"
      ]
     },
     {
      "size": "2x1",
      "file": "EgressTodayWidgetProvider-2x1-text150.png",
      "faults": [
-      "ellipsis: \"Left the device\""
+      "small text 11sp: \"Left the device\""
      ],
      "texts": [
       "[says] Left the device today",
       "[says] Left the device. Dec 30. 0 rows. Opens the ledger in asom",
       "Left the device",
-      "Dec 30",
-      "■ 0",
-      "rows"
+      "■ 0 rows",
+      "Dec 30"
      ]
     },
     {
      "size": "2x2",
      "file": "EgressTodayWidgetProvider-2x2-text150.png",
      "faults": [
-      "ellipsis: \"Left the device\""
+      "small text 11sp: \"Left the device\""
      ],
      "texts": [
       "[says] Left the device today",
       "[says] Left the device. Dec 30. 0 rows. Opens the ledger in asom",
       "Left the device",
-      "Dec 30",
-      "■ 0",
-      "rows"
+      "■ 0 rows",
+      "Dec 30"
      ]
     },
     {
@@ -89,23 +86,18 @@
     {
      "size": "land1",
      "file": "EgressTodayWidgetProvider-land1-text150.png",
-     "faults": [
-      "ellipsis: \"Left the device\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Left the device today",
       "[says] Left the device. Dec 30. 0 rows. Opens the ledger in asom",
-      "■ 0 rows",
-      "Left the device",
+      "■ 0 rows  Left the device",
       "Dec 30"
      ]
     },
     {
      "size": "preview",
      "file": "EgressTodayWidgetProvider-preview-text150.png",
-     "faults": [
-      "ellipsis: \"▲ cloud 10 · ■ download 2\""
-     ]
+     "faults": []
     }
    ]
   },
@@ -126,44 +118,41 @@
      "faults": [],
      "texts": [
       "[says] asom daemon",
-      "[says] asom daemon. stopped. as of 8:39 AM. not listening · port 11435. Opens asom's status",
+      "[says] asom daemon. stopped. as of 1:54 PM. not listening · port 11435. Opens asom's status",
       "asom daemon",
-      "as of 8:39 AM",
+      "as of 1:54 PM",
       "○ stopped",
       "not listening · port 11435",
       "Start",
-      "[says] Start the asom daemon",
-      "Only apps on this phone can reach it"
+      "[says] Start the asom daemon"
      ]
     },
     {
      "size": "2x1",
      "file": "DaemonWidgetProvider-2x1-text150.png",
      "faults": [
-      "ellipsis: \"asom daemon\"",
-      "ellipsis: \"○ stopped\""
+      "small text 11sp: \"asom daemon\""
      ],
      "texts": [
       "[says] asom daemon",
-      "[says] asom daemon. stopped. as of 8:39 AM. Opens asom's status",
+      "[says] asom daemon. stopped. as of 1:54 PM. Opens asom's status",
       "asom daemon",
-      "8:39 AM",
-      "○ stopped"
+      "○ stopped",
+      "1:54 PM"
      ]
     },
     {
      "size": "2x2",
      "file": "DaemonWidgetProvider-2x2-text150.png",
      "faults": [
-      "ellipsis: \"asom daemon\"",
-      "ellipsis: \"○ stopped\""
+      "small text 11sp: \"asom daemon\""
      ],
      "texts": [
       "[says] asom daemon",
-      "[says] asom daemon. stopped. as of 8:39 AM. Opens asom's status",
+      "[says] asom daemon. stopped. as of 1:54 PM. Opens asom's status",
       "asom daemon",
-      "8:39 AM",
-      "○ stopped"
+      "○ stopped",
+      "1:54 PM"
      ]
     },
     {
@@ -172,9 +161,9 @@
      "faults": [],
      "texts": [
       "[says] asom daemon",
-      "[says] asom daemon. stopped. as of 8:39 AM. Opens asom's status",
+      "[says] asom daemon. stopped. as of 1:54 PM. Opens asom's status",
       "asom daemon",
-      "8:39 AM",
+      "1:54 PM",
       "○ stopped"
      ]
     },
@@ -184,9 +173,9 @@
      "faults": [],
      "texts": [
       "[says] asom daemon",
-      "[says] asom daemon. stopped. as of 8:39 AM. not listening · port 11435. Opens asom's status",
+      "[says] asom daemon. stopped. as of 1:54 PM. not listening · port 11435. Opens asom's status",
       "asom daemon",
-      "as of 8:39 AM",
+      "as of 1:54 PM",
       "○ stopped",
       "not listening · port 11435",
       "Start",
@@ -197,23 +186,19 @@
     {
      "size": "land1",
      "file": "DaemonWidgetProvider-land1-text150.png",
-     "faults": [
-      "ellipsis: \"asom daemon\""
-     ],
+     "faults": [],
      "texts": [
       "[says] asom daemon",
-      "[says] asom daemon. stopped. as of 8:39 AM. Opens asom's status",
-      "○ stopped",
-      "asom daemon",
-      "8:39 AM"
+      "[says] asom daemon. stopped. as of 1:54 PM. Opens asom's status",
+      "○ stopped  asom daemon",
+      "1:54 PM"
      ]
     },
     {
      "size": "preview",
      "file": "DaemonWidgetProvider-preview-text150.png",
      "faults": [
-      "outside the widget: w_unit",
-      "ellipsis: \"serving on 127.0.0.1:11435\""
+      "small text 9sp: \"serving on 127.0.0.1:11435\""
      ]
     }
    ]
@@ -238,34 +223,29 @@
       "[says] Last route. No routes yet. Start the daemon and send a request.. Opens the ledger in asom",
       "Last route",
       "○ No routes yet",
-      "Start the daemon and send a request.",
-      "Metadata only — no prompts, replies or keys"
+      "Start the daemon and send a request."
      ]
     },
     {
      "size": "2x1",
      "file": "LastRouteWidgetProvider-2x1-text150.png",
-     "faults": [
-      "ellipsis: \"○ No routes yet\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Last route",
       "[says] Last route. No routes yet. Opens the ledger in asom",
       "Last route",
-      "○ No routes yet"
+      "○ No routes yet"
      ]
     },
     {
      "size": "2x2",
      "file": "LastRouteWidgetProvider-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"○ No routes yet\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Last route",
       "[says] Last route. No routes yet. Opens the ledger in asom",
       "Last route",
-      "○ No routes yet"
+      "○ No routes yet"
      ]
     },
     {
@@ -295,21 +275,18 @@
     {
      "size": "land1",
      "file": "LastRouteWidgetProvider-land1-text150.png",
-     "faults": [
-      "ellipsis: \"Last route\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Last route",
       "[says] Last route. No routes yet. Opens the ledger in asom",
-      "○ No routes yet",
-      "Last route"
+      "○ No routes yet  Last route"
      ]
     },
     {
      "size": "preview",
      "file": "LastRouteWidgetProvider-preview-text150.png",
      "faults": [
-      "ellipsis: \"served by openrouter\/llama-3.3-70b\""
+      "small text 10sp: \"served by openrouter\/llama-3.3-70b\""
      ]
     }
    ]
@@ -328,45 +305,40 @@
     {
      "size": "4x2",
      "file": "RecentRoutesWidgetProvider-4x2-text150.png",
-     "faults": [
-      "ellipsis: \"Start the daemon and send a request.\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Recent routes",
-      "[says] Recent routes. as of 8:39 AM. No routes yet. Start the daemon and send a request.. Opens the ledger in asom",
+      "[says] Recent routes. as of 1:54 PM. No routes yet. Start the daemon and send a request.. Opens the ledger in asom",
       "Recent routes",
-      "as of 8:39 AM",
+      "as of 1:54 PM",
       "○ No routes yet",
-      "Start the daemon and send a request.",
-      "Metadata only — no prompts, replies or keys"
+      "Start the daemon and send a request."
      ]
     },
     {
      "size": "2x1",
      "file": "RecentRoutesWidgetProvider-2x1-text150.png",
      "faults": [
-      "ellipsis: \"Recent routes\"",
-      "ellipsis: \"○ No routes yet\""
+      "small text 11sp: \"Recent routes\""
      ],
      "texts": [
       "[says] Recent routes",
       "[says] Recent routes. No routes yet. Opens the ledger in asom",
       "Recent routes",
-      "○ No routes yet"
+      "○ No routes yet"
      ]
     },
     {
      "size": "2x2",
      "file": "RecentRoutesWidgetProvider-2x2-text150.png",
      "faults": [
-      "ellipsis: \"Recent routes\"",
-      "ellipsis: \"○ No routes yet\""
+      "small text 11sp: \"Recent routes\""
      ],
      "texts": [
       "[says] Recent routes",
       "[says] Recent routes. No routes yet. Opens the ledger in asom",
       "Recent routes",
-      "○ No routes yet"
+      "○ No routes yet"
      ]
     },
     {
@@ -383,14 +355,12 @@
     {
      "size": "4x3",
      "file": "RecentRoutesWidgetProvider-4x3-text150.png",
-     "faults": [
-      "ellipsis: \"Start the daemon and send a request.\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Recent routes",
-      "[says] Recent routes. as of 8:39 AM. No routes yet. Start the daemon and send a request.. Opens the ledger in asom",
+      "[says] Recent routes. as of 1:54 PM. No routes yet. Start the daemon and send a request.. Opens the ledger in asom",
       "Recent routes",
-      "as of 8:39 AM",
+      "as of 1:54 PM",
       "○ No routes yet",
       "Start the daemon and send a request.",
       "Metadata only — no prompts, replies or keys"
@@ -399,23 +369,17 @@
     {
      "size": "land1",
      "file": "RecentRoutesWidgetProvider-land1-text150.png",
-     "faults": [
-      "ellipsis: \"Recent routes\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Recent routes",
       "[says] Recent routes. No routes yet. Opens the ledger in asom",
-      "○ No routes yet",
-      "Recent routes"
+      "○ No routes yet  Recent routes"
      ]
     },
     {
      "size": "preview",
      "file": "RecentRoutesWidgetProvider-preview-text150.png",
-     "faults": [
-      "ellipsis: \"▲ openrouter\/llama-3.3-70b\"",
-      "ellipsis: \"▲ groq\/llama-3.3-70b · HTTP 429\""
-     ]
+     "faults": []
     }
    ]
   },
@@ -436,41 +400,34 @@
      "faults": [],
      "texts": [
       "[says] AI hotspot",
-      "[says] AI hotspot. as of 8:40 AM. 0 apps paired. Apps join via the AI-hotspot pairing flow.. Opens the AI hotspot in asom",
+      "[says] AI hotspot. as of 1:55 PM. 0 apps paired. Apps join via the AI-hotspot pairing flow.. Opens the AI hotspot in asom",
       "AI hotspot",
-      "as of 8:40 AM",
+      "as of 1:55 PM",
       "○ 0",
       "apps paired",
-      "Apps join via the AI-hotspot pairing flow.",
-      "App names stay inside asom"
+      "Apps join via the AI-hotspot pairing flow."
      ]
     },
     {
      "size": "2x1",
      "file": "HotspotWidgetProvider-2x1-text150.png",
-     "faults": [
-      "ellipsis: \"apps paired\""
-     ],
+     "faults": [],
      "texts": [
       "[says] AI hotspot",
       "[says] AI hotspot. 0 apps paired. Opens the AI hotspot in asom",
       "AI hotspot",
-      "○ 0",
-      "apps paired"
+      "○ 0 apps paired"
      ]
     },
     {
      "size": "2x2",
      "file": "HotspotWidgetProvider-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"apps paired\""
-     ],
+     "faults": [],
      "texts": [
       "[says] AI hotspot",
       "[says] AI hotspot. 0 apps paired. Opens the AI hotspot in asom",
       "AI hotspot",
-      "○ 0",
-      "apps paired"
+      "○ 0 apps paired"
      ]
     },
     {
@@ -491,9 +448,9 @@
      "faults": [],
      "texts": [
       "[says] AI hotspot",
-      "[says] AI hotspot. as of 8:40 AM. 0 apps paired. Apps join via the AI-hotspot pairing flow.. Opens the AI hotspot in asom",
+      "[says] AI hotspot. as of 1:55 PM. 0 apps paired. Apps join via the AI-hotspot pairing flow.. Opens the AI hotspot in asom",
       "AI hotspot",
-      "as of 8:40 AM",
+      "as of 1:55 PM",
       "○ 0",
       "apps paired",
       "Apps join via the AI-hotspot pairing flow.",
@@ -503,22 +460,18 @@
     {
      "size": "land1",
      "file": "HotspotWidgetProvider-land1-text150.png",
-     "faults": [
-      "ellipsis: \"AI hotspot\""
-     ],
+     "faults": [],
      "texts": [
       "[says] AI hotspot",
       "[says] AI hotspot. 0 apps paired. Opens the AI hotspot in asom",
-      "○ 0 apps paired",
-      "AI hotspot"
+      "○ 0 apps paired  AI hotspot"
      ]
     },
     {
      "size": "preview",
      "file": "HotspotWidgetProvider-preview-text150.png",
      "faults": [
-      "outside the widget: w_asof",
-      "ellipsis: \"apps paired\""
+      "small text 8sp: \"apps paired\""
      ]
     }
    ]
@@ -538,13 +491,13 @@
      "size": "4x2",
      "file": "DownloadsWidgetProvider-4x2-text150.png",
      "faults": [
-      "ellipsis: \"Model downloads\""
+      "small text 11sp: \"Model downloads\""
      ],
      "texts": [
       "[says] Model downloads",
-      "[says] Model downloads. as of 8:40 AM. 0 models stored. Nothing downloaded yet. Opens models in asom",
+      "[says] Model downloads. as of 1:55 PM. 0 models stored. Nothing downloaded yet. Opens models in asom",
       "Model downloads",
-      "as of 8:40 AM",
+      "as of 1:55 PM",
       "○ 0",
       "models stored",
       "Nothing downloaded yet"
@@ -554,30 +507,26 @@
      "size": "2x1",
      "file": "DownloadsWidgetProvider-2x1-text150.png",
      "faults": [
-      "ellipsis: \"Model downloads\"",
-      "ellipsis: \"models stored\""
+      "small text 9sp: \"Model downloads\""
      ],
      "texts": [
       "[says] Model downloads",
       "[says] Model downloads. 0 models stored. Opens models in asom",
       "Model downloads",
-      "○ 0",
-      "models stored"
+      "○ 0 models stored"
      ]
     },
     {
      "size": "2x2",
      "file": "DownloadsWidgetProvider-2x2-text150.png",
      "faults": [
-      "ellipsis: \"Model downloads\"",
-      "ellipsis: \"models stored\""
+      "small text 9sp: \"Model downloads\""
      ],
      "texts": [
       "[says] Model downloads",
       "[says] Model downloads. 0 models stored. Opens models in asom",
       "Model downloads",
-      "○ 0",
-      "models stored"
+      "○ 0 models stored"
      ]
     },
     {
@@ -596,13 +545,13 @@
      "size": "4x3",
      "file": "DownloadsWidgetProvider-4x3-text150.png",
      "faults": [
-      "ellipsis: \"Model downloads\""
+      "small text 11sp: \"Model downloads\""
      ],
      "texts": [
       "[says] Model downloads",
-      "[says] Model downloads. as of 8:40 AM. 0 models stored. Nothing downloaded yet. Opens models in asom",
+      "[says] Model downloads. as of 1:55 PM. 0 models stored. Nothing downloaded yet. Opens models in asom",
       "Model downloads",
-      "as of 8:40 AM",
+      "as of 1:55 PM",
       "○ 0",
       "models stored",
       "Nothing downloaded yet"
@@ -611,14 +560,11 @@
     {
      "size": "land1",
      "file": "DownloadsWidgetProvider-land1-text150.png",
-     "faults": [
-      "ellipsis: \"Model downloads\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Model downloads",
       "[says] Model downloads. 0 models stored. Opens models in asom",
-      "○ 0 models stored",
-      "Model downloads"
+      "○ 0 models stored  Model downloads"
      ]
     },
     {

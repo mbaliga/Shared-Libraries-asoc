@@ -1,400 +1,400 @@
-12-30 13:24:10.905   553  1600 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}}
-12-30 13:24:10.905   553  1600 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}}
-12-30 13:24:10.905   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:24:10.905   553  1600 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}
-12-30 13:24:10.906   553  1600 I AppWidgetServiceImpl: Deleted widget id 7 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:24:10.911  3687  3687 I WidgetBench: done light
-12-30 13:24:10.921   553  1506 I AppWidgetServiceImpl: startListening() 0
-12-30 13:24:11.889   553  1591 I AppWidgetServiceImpl: stopListening() 0
-12-30 13:24:11.889   553  1591 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:24:13.356   553  1599 I AppsFilter: interaction: PackageSetting{7feb181 xyz.mdhv.asom/10210} -> PackageSetting{ca85447 com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 13:24:13.416   553   846 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
-12-30 13:24:13.424   553   846 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
-12-30 13:24:13.427   553  1600 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:24:13.470   553  1600 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:24:13.562   553  1600 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:24:13.562   553  1600 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 13:24:13.562   553  1600 I AppWidgetServiceImpl: startListening() 0
-12-30 13:24:13.709   553  1591 I AppsFilter: interaction: PackageSetting{7feb181 xyz.mdhv.asom/10210} -> PackageSetting{685f0d2 com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 13:24:13.723   553   846 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 13:24:13.723   553   846 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
-12-30 13:24:14.003   553   989 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:24:14.116   553  1601 I AppWidgetServiceImpl: deleteHost() 0
-12-30 13:24:14.116   553   570 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~36qIuZhMxpt_S2lE3XnDHQ==/xyz.mdhv.asom-teaLFGVPIuirpjLu7t7SSg==/base.apk' with 1 weak references
-12-30 13:24:14.116   553  1591 I AppWidgetServiceImpl: startListening() 0
-12-30 13:24:14.121   553  1601 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:24:14.122   553  1600 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:24:14.128   553  1601 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 13:24:14.134  4510  4510 I WidgetBench: xyz.mdhv.asom offers 6
-12-30 13:24:14.939   553  1600 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:24:14.939   553  1600 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:24:14.939   553  1600 I AppWidgetServiceImpl: Allocated widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:24:14.940   553   973 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:24:14.940   553   973 I AppWidgetServiceImpl: Bound widget 8 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}
-12-30 13:24:14.942   553  1600 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:24:14.944   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:14.946  4510  4510 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~36qIuZhMxpt_S2lE3XnDHQ==/xyz.mdhv.asom-teaLFGVPIuirpjLu7t7SSg==/lib/x86_64:/data/app/~~36qIuZhMxpt_S2lE3XnDHQ==/xyz.mdhv.asom-teaLFGVPIuirpjLu7t7SSg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-30 13:24:14.950   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:14.951   553   973 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:14.957   553   973 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:24:14.958   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 8
-12-30 13:24:29.967   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:30.728   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:30.728   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:31.436   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:31.437   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:32.147   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:32.147   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:32.858   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:32.858   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:33.586   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:33.586   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:35.013   553  1601 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:24:35.013   553  1601 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}}
-12-30 13:24:35.013   553  1601 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}}
-12-30 13:24:35.014   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:24:35.014   553  1601 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}
-12-30 13:24:35.014   553  1601 I AppWidgetServiceImpl: Deleted widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:24:35.015   553  1601 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:24:35.015   553  1601 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:24:35.015   553  1601 I AppWidgetServiceImpl: Allocated widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:24:35.015   553   973 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:24:35.016   553   973 I AppWidgetServiceImpl: Bound widget 9 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}
-12-30 13:24:35.016   553  1601 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:24:35.016   553  1600 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:35.018   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:35.018   553  1600 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:35.023   553  1600 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:24:35.023   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 9
-12-30 13:24:40.024   553  1600 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:40.742   553  1600 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:40.742   553  1600 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:41.449   553  1600 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:41.449   553  1600 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:42.160   553  1600 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:42.160   553  1600 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:42.870   553  1600 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:42.870   553  1600 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:43.595   553  1600 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:43.595   553  1600 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:44.619  1474  1481 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~36qIuZhMxpt_S2lE3XnDHQ==/xyz.mdhv.asom-teaLFGVPIuirpjLu7t7SSg==/base.apk' with 1 weak references
-12-30 13:24:45.034   553  1594 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:24:45.034   553  1594 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}}
-12-30 13:24:45.034   553  1594 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}}
-12-30 13:24:45.035   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:24:45.035   553  1594 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}
-12-30 13:24:45.035   553  1594 I AppWidgetServiceImpl: Deleted widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:24:45.035   553  1594 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:24:45.035   553  1594 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:24:45.035   553  1594 I AppWidgetServiceImpl: Allocated widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:24:45.035   553  1594 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:24:45.036   553  1594 I AppWidgetServiceImpl: Bound widget 10 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}
-12-30 13:24:45.036   553   973 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:24:45.038   553   636 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:45.040   553   636 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:45.040   553   636 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:45.042   553   636 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:24:45.043   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 10
-12-30 13:24:45.132   553   846 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 13:24:50.043   553   636 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:50.761   553   636 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:50.762   553   636 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:51.468   553   636 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:51.469   553   636 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:52.179   553  1594 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:52.179   553  1594 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:52.889   553  1594 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:52.890   553  1594 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:53.616   553  1594 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:53.616   553  1594 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:55.044   553   973 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:24:55.044   553   973 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}}
-12-30 13:24:55.044   553   973 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}}
-12-30 13:24:55.044   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:24:55.045   553   973 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}
-12-30 13:24:55.045   553   973 I AppWidgetServiceImpl: Deleted widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:24:55.047   553  1594 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:24:55.047   553  1594 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:24:55.047   553  1594 I AppWidgetServiceImpl: Allocated widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:24:55.047   553  1594 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:24:55.047   553  1594 I AppWidgetServiceImpl: Bound widget 11 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}
-12-30 13:24:55.048   553  1594 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:24:55.048   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:55.050   553  1594 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:24:55.051   553  1594 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:24:55.054   553  1594 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:24:55.054   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 11
-12-30 13:25:00.055   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:00.774   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:00.774   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:01.481   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:01.482   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:02.192   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:02.193   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:02.903   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:02.904   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:03.630   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:03.630   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:05.056   553  1506 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:25:05.056   553  1506 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}}
-12-30 13:25:05.056   553  1506 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}}
-12-30 13:25:05.056   553  1506 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}
-12-30 13:25:05.056   553  1506 I AppWidgetServiceImpl: Deleted widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:25:05.057   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:25:05.057   553  1506 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:25:05.057   553  1506 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:25:05.057   553  1506 I AppWidgetServiceImpl: Allocated widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:25:05.058   553  1594 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:25:05.058   553  1594 I AppWidgetServiceImpl: Bound widget 12 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}
-12-30 13:25:05.058   553  1506 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:25:05.059   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:05.060   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:05.060   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:05.066   553  1601 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:25:05.067   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 12
-12-30 13:25:10.065   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:10.784   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:10.784   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:11.492   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:11.492   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:12.203   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:12.203   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:12.913   553  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:12.913   553  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:13.638   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:13.638   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:15.052   553  1506 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:25:15.052   553  1506 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}}
-12-30 13:25:15.052   553  1506 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}}
-12-30 13:25:15.052   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:25:15.052   553  1506 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}
-12-30 13:25:15.053   553  1506 I AppWidgetServiceImpl: Deleted widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:25:15.053   553  1506 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:25:15.053   553  1506 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:25:15.054   553  1506 I AppWidgetServiceImpl: Allocated widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:25:15.054   553  1506 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:25:15.055   553  1506 I AppWidgetServiceImpl: Bound widget 13 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}
-12-30 13:25:15.055   553  1506 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:25:15.056   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:15.058   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:15.058   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:15.063   553  1506 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:25:15.063   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 13
-12-30 13:25:20.065   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:20.783   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:20.783   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:21.490   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:21.491   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:22.201   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:22.201   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:22.913   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:22.913   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:23.636   553  1506 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:23.636   553  1506 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:25.062   553  1506 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:25:25.063   553  1506 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}}
-12-30 13:25:25.063   553  1506 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}}
-12-30 13:25:25.063   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:25:25.063   553  1506 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}
-12-30 13:25:25.063   553  1506 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:25:25.071  4510  4510 I WidgetBench: done dark
-12-30 13:25:25.087   553   973 I AppWidgetServiceImpl: startListening() 0
-12-30 13:25:25.882   553  1589 I AppWidgetServiceImpl: stopListening() 0
-12-30 13:25:25.882   553  1589 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:25:27.394   553  1227 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:25:27.400   553   573 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:25:27.453   553  1587 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:25:27.454   553  1588 I AppWidgetServiceImpl: startListening() 0
-12-30 13:25:27.454   553  1589 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 13:25:30.381   553   573 I AppsFilter: interaction: PackageSetting{7feb181 xyz.mdhv.asom/10210} -> PackageSetting{8fdec03 com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 13:25:30.383   553   846 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
-12-30 13:25:30.383   553   846 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
-12-30 13:25:30.409   553  1590 I AppsFilter: interaction: PackageSetting{7feb181 xyz.mdhv.asom/10210} -> PackageSetting{e14444f com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 13:25:30.432   553   846 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 13:25:30.432   553   846 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
-12-30 13:25:30.769   553  1590 I AppWidgetServiceImpl: deleteHost() 0
-12-30 13:25:30.773   553  1590 I AppWidgetServiceImpl: startListening() 0
-12-30 13:25:30.774   553  1590 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:25:30.784   553   973 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:25:30.791  4704  4704 I WidgetBench: xyz.mdhv.asom offers 6
-12-30 13:25:30.793   553   973 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 13:25:31.124   553  1590 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:25:31.595   553  1590 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:25:31.595   553  1590 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:25:31.595   553  1590 I AppWidgetServiceImpl: Allocated widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:25:31.596   553  1590 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:25:31.596   553  1590 I AppWidgetServiceImpl: Bound widget 14 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}
-12-30 13:25:31.597   553  1590 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:25:31.598   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:31.605  4704  4704 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~36qIuZhMxpt_S2lE3XnDHQ==/xyz.mdhv.asom-teaLFGVPIuirpjLu7t7SSg==/lib/x86_64:/data/app/~~36qIuZhMxpt_S2lE3XnDHQ==/xyz.mdhv.asom-teaLFGVPIuirpjLu7t7SSg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-30 13:25:31.608   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:31.610   553  1590 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:31.653   553  1590 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:25:31.711   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 14
-12-30 13:25:31.723  2801  2812 I xyz.mdhv.asom: Background concurrent mark compact GC freed 3593KB AllocSpace bytes, 4(64KB) LOS objects, 49% free, 4069KB/8138KB, paused 54us,24.945ms total 119.226ms
-12-30 13:25:46.626   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:47.394   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:47.394   553   973 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:48.103   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:48.103   553   973 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:48.814   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:48.814   553   973 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:49.526   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:49.527   553   973 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:50.256   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:50.256   553   973 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:51.687   553   973 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:25:51.687   553   973 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}}
-12-30 13:25:51.687   553   973 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}}
-12-30 13:25:51.687   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:25:51.688   553   973 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}
-12-30 13:25:51.688   553   973 I AppWidgetServiceImpl: Deleted widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:25:51.688   553   973 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:25:51.688   553   973 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:25:51.689   553   973 I AppWidgetServiceImpl: Allocated widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:25:51.689   553  1227 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:25:51.690   553  1227 I AppWidgetServiceImpl: Bound widget 15 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}
-12-30 13:25:51.691   553  1227 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:25:51.691   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:51.692   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:51.693   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:51.698   553  1227 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:25:51.698   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 15
-12-30 13:25:56.697   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:57.416   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:57.416   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:58.126   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:58.126   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:58.839   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:58.839   553  1590 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:25:59.551   553  1590 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:25:59.551   553  1590 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:00.279   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:00.279   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:01.708   553  1227 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:26:01.708   553  1227 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}}
-12-30 13:26:01.708   553  1227 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}}
-12-30 13:26:01.708   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:26:01.708   553  1227 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}
-12-30 13:26:01.708   553  1227 I AppWidgetServiceImpl: Deleted widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:26:01.709   553  1227 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:26:01.709   553  1227 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:26:01.709   553  1227 I AppWidgetServiceImpl: Allocated widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:26:01.710   553  1227 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:26:01.710   553  1227 I AppWidgetServiceImpl: Bound widget 16 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}
-12-30 13:26:01.710   553  1227 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:26:01.710   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:01.712   553  1590 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:01.712   553  1590 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:01.717   553  1590 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:26:01.718   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 16
-12-30 13:26:06.717   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:07.437   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:07.438   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:08.145   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:08.146   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:08.857   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:08.857   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:09.569   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:09.569   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:10.297   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:10.297   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:11.724   553  1227 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:26:11.724   553  1227 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}}
-12-30 13:26:11.724   553  1227 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}}
-12-30 13:26:11.725   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:26:11.725   553  1227 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}
-12-30 13:26:11.725   553  1227 I AppWidgetServiceImpl: Deleted widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:26:11.725   553  1227 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:26:11.726   553  1227 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:26:11.726   553  1227 I AppWidgetServiceImpl: Allocated widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:26:11.726   553  1590 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:26:11.726   553  1590 I AppWidgetServiceImpl: Bound widget 17 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}
-12-30 13:26:11.726   553  1227 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:26:11.727   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:11.728   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:11.728   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:11.733   553  1227 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:26:11.733   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 17
-12-30 13:26:16.734   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:17.454   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:17.454   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:18.162   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:18.162   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:18.874   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:18.874   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:19.585   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:19.585   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:20.313   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:20.314   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:21.742   553  1227 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:26:21.743   553  1227 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}}
-12-30 13:26:21.743   553  1227 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}}
-12-30 13:26:21.743   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:26:21.743   553  1227 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}
-12-30 13:26:21.743   553  1227 I AppWidgetServiceImpl: Deleted widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:26:21.744   553  1227 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:26:21.744   553  1227 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:26:21.744   553  1227 I AppWidgetServiceImpl: Allocated widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:26:21.744   553  1227 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:26:21.744   553  1227 I AppWidgetServiceImpl: Bound widget 18 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}
-12-30 13:26:21.745   553  1227 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:26:21.745   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:21.747   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:21.747   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:21.752   553  1227 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:26:21.752   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 18
-12-30 13:26:26.753   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:27.472   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:27.473   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:28.180   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:28.180   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:28.892   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:28.892   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:29.604   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:29.604   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:30.331   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:30.331   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:31.747   553  1227 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:26:31.747   553  1227 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}}
-12-30 13:26:31.747   553  1227 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}}
-12-30 13:26:31.747   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:26:31.747   553  1227 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}
-12-30 13:26:31.748   553  1227 I AppWidgetServiceImpl: Deleted widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:26:31.749   553  1227 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:26:31.749   553  1227 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:26:31.749   553  1227 I AppWidgetServiceImpl: Allocated widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:26:31.749   553   973 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:26:31.749   553   973 I AppWidgetServiceImpl: Bound widget 19 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}
-12-30 13:26:31.750   553   973 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:26:31.750   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:31.751   553  1227 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:31.752   553  1227 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:31.757   553  1227 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:26:31.757   553   846 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 19
-12-30 13:26:36.758   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:37.477   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:37.478   553   973 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:38.186   553   973 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:38.187   553   973 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:38.899   553  1590 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:38.899   553  1590 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:39.612   553  1590 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:39.613   553  1590 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:40.344   553  1590 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:26:40.344   553  1590 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:26:41.772   553  1590 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:26:41.772   553  1590 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}}
-12-30 13:26:41.772   553  1590 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}}
-12-30 13:26:41.773   553   846 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:26:41.773   553  1590 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}
-12-30 13:26:41.773   553  1590 I AppWidgetServiceImpl: Deleted widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:26:41.779  4704  4704 I WidgetBench: done text150
-12-30 13:26:41.792   553  1590 I AppWidgetServiceImpl: startListening() 0
-12-30 13:26:42.459   553  1594 I AppWidgetServiceImpl: stopListening() 0
-12-30 13:26:42.459   553  1594 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:26:44.182   553  1601 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:26:44.202   553  1590 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:26:44.288   553  1506 I AppWidgetServiceImpl: startListening() 0
-12-30 13:26:44.290   553  1590 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:26:44.292   553  1590 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 13:53:44.863   550   642 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}
+12-30 13:53:44.864   550   642 I AppWidgetServiceImpl: Deleted widget id 7 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:53:44.872  3703  3703 I WidgetBench: done light
+12-30 13:53:44.879   550   642 I AppWidgetServiceImpl: startListening() 0
+12-30 13:53:45.629   550   988 I AppWidgetServiceImpl: stopListening() 0
+12-30 13:53:45.629   550   988 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:53:46.272   550  2012 I AppsFilter: interaction: PackageSetting{508a811 xyz.mdhv.asom/10210} -> PackageSetting{c7811c1 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 13:53:46.282   550   943 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 13:53:46.284   550   845 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 13:53:46.284   550   845 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 13:53:46.298   550  2012 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 13:53:46.474   550   943 I AppWidgetServiceImpl: startListening() 0
+12-30 13:53:46.481   550   943 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 13:53:46.481   550   943 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 13:53:46.618   550   988 I AppsFilter: interaction: PackageSetting{508a811 xyz.mdhv.asom/10210} -> PackageSetting{9987abd com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 13:53:46.626   550   845 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 13:53:46.626   550   845 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 13:53:46.692   550   988 I AppWidgetServiceImpl: deleteHost() 0
+12-30 13:53:46.693   550   988 I AppWidgetServiceImpl: startListening() 0
+12-30 13:53:46.696   550   988 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 13:53:46.701   550  1697 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 13:53:46.705  4455  4455 I WidgetBench: xyz.mdhv.asom offers 6
+12-30 13:53:46.706   550  1697 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 13:53:47.521   550  2012 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:53:47.521   550  2012 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:53:47.521   550  2012 I AppWidgetServiceImpl: Allocated widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:53:47.524   550  1697 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:53:47.525   550  1697 I AppWidgetServiceImpl: Bound widget 8 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}
+12-30 13:53:47.527   550  2012 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:53:47.528   550  1697 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:53:47.530  4455  4455 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~0s2-AgbWUoecQ6Toa9Cf3A==/xyz.mdhv.asom-FmPLlPJJ7cTrpVToCufVqg==/lib/x86_64:/data/app/~~0s2-AgbWUoecQ6Toa9Cf3A==/xyz.mdhv.asom-FmPLlPJJ7cTrpVToCufVqg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 13:53:47.535   550  1697 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:53:47.535   550  1697 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:53:47.569   550  2012 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:53:47.574   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 8
+12-30 13:53:48.384   550   988 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 13:54:02.551   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:03.327   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:03.327   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:04.037   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:04.037   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:04.749   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:04.750   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:05.462   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:05.463   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:06.201   550   988 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:06.201   550   988 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:07.634   550   988 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:54:07.635   550   988 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}}
+12-30 13:54:07.635   550   988 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}}
+12-30 13:54:07.635   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:54:07.635   550   988 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}
+12-30 13:54:07.635   550   988 I AppWidgetServiceImpl: Deleted widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:07.635   550   988 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:54:07.635   550   988 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:54:07.636   550   988 I AppWidgetServiceImpl: Allocated widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:07.636   550  1711 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:54:07.637   550  1711 I AppWidgetServiceImpl: Bound widget 9 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}
+12-30 13:54:07.637   550   988 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:54:07.638   550   988 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:07.639   550   988 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:07.639   550   988 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:07.643   550   988 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:54:07.644   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 9
+12-30 13:54:12.644   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:13.366   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:13.366   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:14.075   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:14.075   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:14.788   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:14.788   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:15.502   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:15.502   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:16.234   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:16.234   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:17.667   550  1711 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:54:17.667   550  1711 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}}
+12-30 13:54:17.667   550  1711 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}}
+12-30 13:54:17.667   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:54:17.667   550  1711 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}
+12-30 13:54:17.668   550  1711 I AppWidgetServiceImpl: Deleted widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:17.668   550  1711 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:54:17.668   550  1711 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:54:17.668   550  1711 I AppWidgetServiceImpl: Allocated widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:17.668   550   988 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:54:17.669   550   988 I AppWidgetServiceImpl: Bound widget 10 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}
+12-30 13:54:17.669   550  1711 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:54:17.669   550   988 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:17.672   550   988 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:17.673   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:17.683   550   988 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:54:17.684   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 10
+12-30 13:54:22.679   550  1406 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:23.403   550  1406 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:23.404   550  1406 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:24.113   550  1406 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:24.114   550  1406 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:24.827   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:24.827   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:25.541   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:25.541   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:26.274   550  1711 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:26.274   550  1711 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:27.707   550  1711 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:54:27.707   550  1711 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}}
+12-30 13:54:27.707   550  1711 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}}
+12-30 13:54:27.707   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:54:27.707   550  1711 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}
+12-30 13:54:27.708   550  1711 I AppWidgetServiceImpl: Deleted widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:27.708   550  1406 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:54:27.709   550  1406 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:54:27.709   550  1406 I AppWidgetServiceImpl: Allocated widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:27.709   550  1406 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:54:27.709   550  1406 I AppWidgetServiceImpl: Bound widget 11 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}
+12-30 13:54:27.709   550  1406 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:54:27.710   550  1697 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:27.713   550  1406 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:27.713   550  1406 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:27.716   550  1406 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:54:27.716   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 11
+12-30 13:54:29.507  1479  1485 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~0s2-AgbWUoecQ6Toa9Cf3A==/xyz.mdhv.asom-FmPLlPJJ7cTrpVToCufVqg==/base.apk' with 1 weak references
+12-30 13:54:32.719   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:33.445   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:33.445   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:34.154   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:34.154   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:34.868   550  2083 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:34.868   550  2083 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:35.581   550  2083 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:35.582   550  2083 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:36.317   550  2083 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:36.317   550  2083 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:37.750   550  2083 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:54:37.750   550  2083 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}}
+12-30 13:54:37.750   550  2083 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}}
+12-30 13:54:37.750   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:54:37.750   550  2083 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}
+12-30 13:54:37.750   550  2083 I AppWidgetServiceImpl: Deleted widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:37.751   550  2083 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:54:37.751   550  2083 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:54:37.751   550  2083 I AppWidgetServiceImpl: Allocated widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:37.751   550  2024 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:54:37.751   550  2024 I AppWidgetServiceImpl: Bound widget 12 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}
+12-30 13:54:37.752   550  2024 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:54:37.752   550  2083 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:37.753   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:37.754   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:37.759   550  2024 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:54:37.759   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 12
+12-30 13:54:42.240   550   570 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~0s2-AgbWUoecQ6Toa9Cf3A==/xyz.mdhv.asom-FmPLlPJJ7cTrpVToCufVqg==/base.apk' with 1 weak references
+12-30 13:54:42.761   550  1406 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:43.485   550  1406 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:43.486   550  1406 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:44.195   550  1406 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:44.195   550  1406 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:44.908   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:44.908   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:45.622   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:45.622   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:46.354   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:46.355   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:47.773   550  2024 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:54:47.773   550  2024 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}}
+12-30 13:54:47.774   550  2024 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}}
+12-30 13:54:47.774   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:54:47.774   550  2024 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}
+12-30 13:54:47.774   550  2024 I AppWidgetServiceImpl: Deleted widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:47.775   550  2024 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:54:47.775   550  2024 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:54:47.775   550  2024 I AppWidgetServiceImpl: Allocated widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:47.775   550  2024 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:54:47.777   550  2024 I AppWidgetServiceImpl: Bound widget 13 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}
+12-30 13:54:47.777   550  2024 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:54:47.778   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:47.780   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:47.780   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:47.785   550  2024 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:54:47.785   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 13
+12-30 13:54:52.786   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:53.508   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:53.509   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:54.218   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:54.219   550  1406 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:54.932   550  1406 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:54.933   550  1406 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:55.647   550  1406 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:55.647   550  1406 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:56.380   550  1406 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:54:56.380   550  1406 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:54:57.812   550  1406 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:54:57.813   550  1406 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}}
+12-30 13:54:57.813   550  1406 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}}
+12-30 13:54:57.813   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:54:57.813   550  1406 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}
+12-30 13:54:57.814   550  1406 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:57.822  4455  4455 I WidgetBench: done dark
+12-30 13:54:57.831   550  2083 I AppWidgetServiceImpl: startListening() 0
+12-30 13:54:58.300   550   943 I AppWidgetServiceImpl: stopListening() 0
+12-30 13:54:58.300   550   943 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:54:59.497   550  1406 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 13:54:59.514   550  1697 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 13:54:59.554   550   943 I AppWidgetServiceImpl: startListening() 0
+12-30 13:54:59.582   550   943 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 13:54:59.586   550  2024 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 13:54:59.799   550  1697 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 13:54:59.810   550   943 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 13:54:59.853   550  1711 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 13:54:59.853   550  1711 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 13:54:59.853   550  2161 I AppWidgetServiceImpl: startListening() 0
+12-30 13:55:02.521   550  2012 I AppsFilter: interaction: PackageSetting{508a811 xyz.mdhv.asom/10210} -> PackageSetting{3e06963 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 13:55:02.526   550   845 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 13:55:02.526   550   845 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 13:55:02.567   550  2161 I AppsFilter: interaction: PackageSetting{508a811 xyz.mdhv.asom/10210} -> PackageSetting{9a84ba8 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 13:55:02.591   550   845 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 13:55:02.591   550   845 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 13:55:03.024   550  2161 I AppWidgetServiceImpl: deleteHost() 0
+12-30 13:55:03.024   550  2161 I AppWidgetServiceImpl: startListening() 0
+12-30 13:55:03.025   550  2161 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 13:55:03.027   550  2024 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 13:55:03.031   550  2024 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 13:55:03.040  4623  4623 I WidgetBench: xyz.mdhv.asom offers 6
+12-30 13:55:03.251   550   642 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 13:55:03.846   550   642 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:55:03.846   550   642 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:55:03.846   550   642 I AppWidgetServiceImpl: Allocated widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:55:03.848   550   642 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:55:03.849   550   642 I AppWidgetServiceImpl: Bound widget 14 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}
+12-30 13:55:03.850   550   642 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:55:03.851   550   642 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:03.853  4623  4623 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~0s2-AgbWUoecQ6Toa9Cf3A==/xyz.mdhv.asom-FmPLlPJJ7cTrpVToCufVqg==/lib/x86_64:/data/app/~~0s2-AgbWUoecQ6Toa9Cf3A==/xyz.mdhv.asom-FmPLlPJJ7cTrpVToCufVqg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 13:55:03.857   550   642 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:03.858   550   642 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:03.905   550   943 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:55:03.912   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 14
+12-30 13:55:18.873   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:19.648   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:19.649   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:20.358   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:20.358   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:21.076   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:21.077   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:21.791   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:21.791   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:22.527   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:22.527   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:23.963   550   943 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:55:23.963   550   943 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}}
+12-30 13:55:23.963   550   943 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}}
+12-30 13:55:23.963   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:55:23.963   550   943 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.EgressTodayWidgetProvider}}}
+12-30 13:55:23.963   550   943 I AppWidgetServiceImpl: Deleted widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:55:23.964   550   943 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:55:23.964   550   943 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:55:23.964   550   943 I AppWidgetServiceImpl: Allocated widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:55:23.964   550  2012 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:55:23.965   550  2012 I AppWidgetServiceImpl: Bound widget 15 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}
+12-30 13:55:23.965   550   642 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:55:23.966   550   943 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:23.966   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:23.966   550   943 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:23.971   550   943 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:55:23.971   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 15
+12-30 13:55:28.971   550   943 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:29.695   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:29.696   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:30.405   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:30.405   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:31.118   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:31.119   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:31.831   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:31.831   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:32.564   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:32.565   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:33.998   550  2024 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:55:33.999   550  2024 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}}
+12-30 13:55:33.999   550  2024 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}}
+12-30 13:55:33.999   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:55:33.999   550  2024 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DaemonWidgetProvider}}}
+12-30 13:55:33.999   550  2024 I AppWidgetServiceImpl: Deleted widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:55:34.000   550  2024 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:55:34.000   550  2024 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:55:34.000   550  2024 I AppWidgetServiceImpl: Allocated widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:55:34.000   550  2012 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:55:34.000   550  2012 I AppWidgetServiceImpl: Bound widget 16 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}
+12-30 13:55:34.001   550  2161 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:55:34.001   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:34.002   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:34.003   550  2012 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:34.009   550  2161 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:55:34.010   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 16
+12-30 13:55:39.008   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:39.734   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:39.735   550  2012 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:40.445   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:40.445   550  2012 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:41.159   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:41.159   550  2012 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:41.873   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:41.873   550  2012 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:42.609   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:42.609   550  2012 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:44.042   550  2012 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:55:44.042   550  2012 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}}
+12-30 13:55:44.042   550  2012 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}}
+12-30 13:55:44.043   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:55:44.043   550  2012 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.LastRouteWidgetProvider}}}
+12-30 13:55:44.043   550  2012 I AppWidgetServiceImpl: Deleted widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:55:44.044   550  2012 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:55:44.044   550  2012 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:55:44.044   550  2012 I AppWidgetServiceImpl: Allocated widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:55:44.045   550  2012 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:55:44.045   550  2012 I AppWidgetServiceImpl: Bound widget 17 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}
+12-30 13:55:44.045   550  2012 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:55:44.046   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:44.047   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:44.047   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:44.053   550  2161 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:55:44.053   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 17
+12-30 13:55:49.053   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:49.778   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:49.779   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:50.488   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:50.489   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:51.201   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:51.202   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:51.915   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:51.915   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:52.651   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:52.651   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:54.086   550  2161 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:55:54.086   550  2161 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}}
+12-30 13:55:54.086   550  2161 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}}
+12-30 13:55:54.087   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:55:54.087   550  2161 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.RecentRoutesWidgetProvider}}}
+12-30 13:55:54.087   550  2161 I AppWidgetServiceImpl: Deleted widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:55:54.088   550  2161 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:55:54.088   550  2161 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:55:54.088   550  2161 I AppWidgetServiceImpl: Allocated widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:55:54.088   550  2161 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:55:54.089   550  2161 I AppWidgetServiceImpl: Bound widget 18 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}
+12-30 13:55:54.089   550  2161 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:55:54.089   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:54.091   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:54.091   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:55:54.095   550  2161 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:55:54.095   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 18
+12-30 13:55:59.097   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:59.821   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:55:59.822   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:00.530   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:00.531   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:01.243   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:01.244   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:01.957   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:01.957   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:02.690   550  2161 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:02.691   550  2161 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:04.110   550  2161 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:56:04.110   550  2161 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}}
+12-30 13:56:04.110   550  2161 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}}
+12-30 13:56:04.110   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:56:04.111   550  2161 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.HotspotWidgetProvider}}}
+12-30 13:56:04.111   550  2161 I AppWidgetServiceImpl: Deleted widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:56:04.111   550  2161 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 13:56:04.111   550  2161 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 13:56:04.111   550  2161 I AppWidgetServiceImpl: Allocated widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:56:04.112   550  2024 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 13:56:04.112   550  2024 I AppWidgetServiceImpl: Bound widget 19 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}
+12-30 13:56:04.113   550  2024 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 13:56:04.113   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:04.114   550  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:04.114   550  2012 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:04.120   550  2012 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 13:56:04.120   550   845 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.asom with widget id: 19
+12-30 13:56:09.120   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:09.844   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:09.844   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:10.553   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:10.553   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:11.270   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:11.271   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:11.985   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:11.985   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:12.719   550  2024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 13:56:12.719   550  2024 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 13:56:14.153   550  2012 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 13:56:14.153   550  2012 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}}
+12-30 13:56:14.153   550  2012 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}}
+12-30 13:56:14.154   550   845 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 13:56:14.154   550  2012 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.asom/xyz.mdhv.asom.widget.DownloadsWidgetProvider}}}
+12-30 13:56:14.154   550  2012 I AppWidgetServiceImpl: Deleted widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:56:14.161  4623  4623 I WidgetBench: done text150
+12-30 13:56:14.169   550  2161 I AppWidgetServiceImpl: startListening() 0
+12-30 13:56:14.541   550  2161 I AppWidgetServiceImpl: stopListening() 0
+12-30 13:56:14.541   550  2161 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 13:56:15.863   550  2024 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 13:56:15.871   550  1406 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 13:56:15.951   550   642 I AppWidgetServiceImpl: startListening() 0
+12-30 13:56:15.951   550  2083 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 13:56:15.953   550  2083 I AppWidgetServiceImpl: notifyProviderInheritance() 0
