@@ -80,7 +80,7 @@ export function match(one, rule, today) {
  * checked against a real alert from any portal, so give your own once you have one.
  */
 export const LABELS = {
-  title: ['Title', 'Tender title', 'Name of work', 'Work description', 'Competition'],
+  title: ['Title', 'Tender', 'Tender title', 'Tender description', 'Name of work', 'Name of the work', 'Items', 'Work description', 'Competition'],
   reference: ['Tender ID', 'Tender reference number', 'Tender ref no', 'Reference number', 'Tender no', 'NIT number', 'NIT no', 'Bid number', 'Bid no'],
   issuer: ['Organisation', 'Organisation chain', 'Organisation name', 'Department', 'Department name', 'Tender inviting authority', 'Buyer'],
   place: ['Location', 'Place', 'Work location', 'City', 'State'],
