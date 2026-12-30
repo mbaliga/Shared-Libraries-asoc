@@ -1,0 +1,400 @@
+12-30 09:24:38.494   557   638 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:24:38.495   557   638 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:24:38.495   557   573 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:38.495   557   638 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:38.497   557   573 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:38.497   557   573 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:24:38.500   557   573 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:24:38.502   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 6
+12-30 09:24:43.501   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:44.224   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:44.225   557  2033 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:24:44.935   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:44.935   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:24:45.654   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:45.654   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:24:46.370   557   976 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:46.370   557   976 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:24:47.103   557   976 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:47.104   557   976 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:24:47.812   557  1969 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:24:47.812   557  1969 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{6:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}}}
+12-30 09:24:47.812   557  1969 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{6:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}}}
+12-30 09:24:47.812   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:24:47.813   557  1969 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}}
+12-30 09:24:47.813   557  1969 I AppWidgetServiceImpl: Deleted widget id 6 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:24:47.823  2788  2788 I WidgetBench: done light
+12-30 09:24:47.834   557   976 I AppWidgetServiceImpl: startListening() 0
+12-30 09:24:47.926  1071  1080 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~LSFiZQp7xUkpD6PypDBopw==/dev.aarso.brwsr-Gucz1_xwAXYFGyXSU9fumw==/base.apk' with 1 weak references
+12-30 09:24:48.679   557   638 I AppWidgetServiceImpl: stopListening() 0
+12-30 09:24:48.679   557   638 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:24:50.613   557   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:24:51.191   557  1599 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:24:51.294   557  1714 I AppsFilter: interaction: PackageSetting{ecf149a dev.aarso.brwsr/10210} -> PackageSetting{29adcb5 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 09:24:51.309   557   572 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:24:51.374   557   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 09:24:51.374   557   852 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 09:24:51.742   557   574 I AppWidgetServiceImpl: startListening() 0
+12-30 09:24:51.763   557   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:24:51.834   557  1599 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:24:51.905   557  1599 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:24:51.953   557   580 I AppsFilter: interaction: PackageSetting{ecf149a dev.aarso.brwsr/10210} -> PackageSetting{cb1e081 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 09:24:51.973   557   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 09:24:51.973   557   852 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 09:24:52.330   557  1599 I AppWidgetServiceImpl: deleteHost() 0
+12-30 09:24:52.358   557   574 I AppWidgetServiceImpl: startListening() 0
+12-30 09:24:52.360   557  1969 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:24:52.361   557   976 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:24:52.363   557  1448 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:24:52.374  4455  4455 I WidgetBench: dev.aarso.brwsr offers 5
+12-30 09:24:52.829   557   574 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:24:52.977  1472  1484 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~LSFiZQp7xUkpD6PypDBopw==/dev.aarso.brwsr-Gucz1_xwAXYFGyXSU9fumw==/base.apk' with 1 weak references
+12-30 09:24:53.051   557   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:24:53.178   557  1969 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:24:53.179   557  1969 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:24:53.179   557  1969 I AppWidgetServiceImpl: Allocated widget id 7 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:24:53.181   557  1969 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:24:53.182   557  1969 I AppWidgetServiceImpl: Bound widget 7 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SearchWidget}}
+12-30 09:24:53.182   557  1969 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:24:53.183   557  2055 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:53.185   557  2055 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:24:53.185   557  2055 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:53.185  4455  4455 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LSFiZQp7xUkpD6PypDBopw==/dev.aarso.brwsr-Gucz1_xwAXYFGyXSU9fumw==/lib/x86_64:/data/app/~~LSFiZQp7xUkpD6PypDBopw==/dev.aarso.brwsr-Gucz1_xwAXYFGyXSU9fumw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 09:24:53.189   557  1969 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:24:53.189   557  1969 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:24:53.197   557  2055 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:24:53.197   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 7
+12-30 09:24:54.127   557   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:25:03.208   557   658 D ActivityManager: freezing 2918 dev.aarso.brwsr
+12-30 09:25:08.202   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:08.962   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:08.962   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:08.963   557   590 D ActivityManager: sync unfroze 2918 dev.aarso.brwsr for 3
+12-30 09:25:09.673   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:09.674   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:10.388   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:10.388   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:11.102   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:11.103   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:11.834   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:11.835   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:12.544   557  1599 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:25:12.545   557  1599 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SearchWidget}}}}
+12-30 09:25:12.545   557  1599 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SearchWidget}}}}
+12-30 09:25:12.545   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:25:12.545   557  1599 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SearchWidget}}}
+12-30 09:25:12.546   557  1599 I AppWidgetServiceImpl: Deleted widget id 7 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:12.547   557  1599 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:25:12.547   557  1599 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:25:12.547   557  1599 I AppWidgetServiceImpl: Allocated widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:12.548   557  1599 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:25:12.548   557  1599 I AppWidgetServiceImpl: Bound widget 8 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.PagesWidget}}
+12-30 09:25:12.549   557  1599 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:25:12.550   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:12.550   557  1599 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:25:12.551   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:12.551   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:12.552   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:12.559   557  1599 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:25:12.560   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 8
+12-30 09:25:17.557   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:18.279   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:18.280   557  2033 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:18.989   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:18.989   557  2033 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:19.703   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:19.704   557  2033 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:20.417   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:20.417   557  1599 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:21.149   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:21.150   557  1599 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:21.858   557  1599 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:25:21.858   557  1599 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.PagesWidget}}}}
+12-30 09:25:21.858   557  1599 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.PagesWidget}}}}
+12-30 09:25:21.858   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:25:21.859   557  1599 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.PagesWidget}}}
+12-30 09:25:21.860   557  1599 I AppWidgetServiceImpl: Deleted widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:21.860   557  2033 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:25:21.860   557  2033 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:25:21.860   557  2033 I AppWidgetServiceImpl: Allocated widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:21.860   557  2033 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:25:21.861   557  2033 I AppWidgetServiceImpl: Bound widget 9 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SitesWidget}}
+12-30 09:25:21.861   557  2033 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:25:21.862   557  2033 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:25:21.862   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:21.862   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:21.863   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:21.863   557  2033 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:21.865   557  2033 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:25:21.866   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 9
+12-30 09:25:26.868   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:27.590   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:27.590   557  1599 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:28.299   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:28.299   557  1599 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:29.013   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:29.013   557  1599 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:29.726   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:29.727   557  1599 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:30.458   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:30.459   557  1599 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:31.167   557  1599 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:25:31.167   557  1599 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SitesWidget}}}}
+12-30 09:25:31.167   557  1599 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SitesWidget}}}}
+12-30 09:25:31.168   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:25:31.168   557  1599 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SitesWidget}}}
+12-30 09:25:31.169   557  1599 I AppWidgetServiceImpl: Deleted widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:31.170   557  2033 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:25:31.170   557  2033 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:25:31.170   557  2033 I AppWidgetServiceImpl: Allocated widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:31.170   557  1599 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:25:31.171   557  1599 I AppWidgetServiceImpl: Bound widget 10 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.BlockingWidget}}
+12-30 09:25:31.171   557  1599 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:25:31.171   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:31.172   557  1599 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:25:31.172   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:31.173   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:31.173   557  1599 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:31.176   557  1599 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:25:31.176   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 10
+12-30 09:25:36.179   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:36.903   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:36.904   557  1599 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:37.612   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:37.613   557  2033 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:38.328   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:38.328   557  2033 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:39.041   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:39.041   557  2033 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:39.775   557  2033 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:39.776   557  2033 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:40.485   557  2033 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:25:40.485   557  2033 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.BlockingWidget}}}}
+12-30 09:25:40.485   557  2033 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.BlockingWidget}}}}
+12-30 09:25:40.486   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:25:40.486   557  2033 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.BlockingWidget}}}
+12-30 09:25:40.486   557  2033 I AppWidgetServiceImpl: Deleted widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:40.487   557  2033 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:25:40.487   557  2033 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:25:40.487   557  2033 I AppWidgetServiceImpl: Allocated widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:40.487   557  1599 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:25:40.488   557  1599 I AppWidgetServiceImpl: Bound widget 11 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}
+12-30 09:25:40.488   557  2033 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:25:40.488   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:40.489   557  1599 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:25:40.489   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:40.490   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:40.490   557  1599 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:40.493   557  1599 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:25:40.494   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 11
+12-30 09:25:45.496   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:46.219   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:46.220   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:46.929   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:46.930   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:47.644   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:47.645   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:48.356   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:48.357   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:49.089   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:49.089   557  2033 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:49.798   557  2033 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:25:49.798   557  2033 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}}}
+12-30 09:25:49.798   557  2033 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}}}
+12-30 09:25:49.798   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:25:49.798   557  2033 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}}
+12-30 09:25:49.799   557  2033 I AppWidgetServiceImpl: Deleted widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:49.804  4455  4455 I WidgetBench: done dark
+12-30 09:25:49.810   557   996 I AppWidgetServiceImpl: startListening() 0
+12-30 09:25:49.865  1365  1371 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~LSFiZQp7xUkpD6PypDBopw==/dev.aarso.brwsr-Gucz1_xwAXYFGyXSU9fumw==/base.apk' with 1 weak references
+12-30 09:25:50.608   557   979 I AppWidgetServiceImpl: stopListening() 0
+12-30 09:25:50.609   557   979 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:50.984   557  1599 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:25:50.993   557  2134 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:25:51.074   557  2055 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:25:51.076   557  2138 I AppWidgetServiceImpl: startListening() 0
+12-30 09:25:51.077   557  2055 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:25:53.966   557  2033 I AppsFilter: interaction: PackageSetting{ecf149a dev.aarso.brwsr/10210} -> PackageSetting{24a8d54 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 09:25:53.969   557   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 09:25:53.969   557   852 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 09:25:53.998   557  2134 I AppsFilter: interaction: PackageSetting{ecf149a dev.aarso.brwsr/10210} -> PackageSetting{80c3f0 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 09:25:53.998   557   852 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 09:25:53.998   557   852 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 09:25:54.386   557   996 I AppWidgetServiceImpl: deleteHost() 0
+12-30 09:25:54.390   557   996 I AppWidgetServiceImpl: startListening() 0
+12-30 09:25:54.392   557   996 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:25:54.408  4670  4670 I WidgetBench: dev.aarso.brwsr offers 5
+12-30 09:25:54.419   557   572 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:25:54.465   557  2134 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:25:54.796   557   996 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:25:55.213   557   996 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:25:55.214   557   996 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:25:55.214   557   996 I AppWidgetServiceImpl: Allocated widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:25:55.216   557   996 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:25:55.228   557  2134 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:25:55.231   557   996 I AppWidgetServiceImpl: Bound widget 12 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SearchWidget}}
+12-30 09:25:55.232   557   996 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:25:55.232   557  2134 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:25:55.243   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:55.246   557  2134 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:25:55.247   557  2134 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:25:55.247   557  2134 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:25:55.248   557  2134 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:25:55.249  4670  4670 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LSFiZQp7xUkpD6PypDBopw==/dev.aarso.brwsr-Gucz1_xwAXYFGyXSU9fumw==/lib/x86_64:/data/app/~~LSFiZQp7xUkpD6PypDBopw==/dev.aarso.brwsr-Gucz1_xwAXYFGyXSU9fumw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 09:25:55.249   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:55.261   557  2134 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:25:55.261   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:55.262   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 12
+12-30 09:25:55.264   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:25:55.264   557  2134 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:25:55.269   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:25:55.276   557  2134 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:25:55.285   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 12
+12-30 09:26:05.290   557   658 D ActivityManager: freezing 2918 dev.aarso.brwsr
+12-30 09:26:10.280   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:11.047   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:11.048   557   996 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:11.050   557   590 D ActivityManager: sync unfroze 2918 dev.aarso.brwsr for 3
+12-30 09:26:11.757   557  1714 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:11.758   557  1714 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:12.471   557  1714 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:12.472   557  1714 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:13.184   557  1714 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:13.185   557  1714 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:13.916   557  1714 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:13.917   557  1714 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:14.626   557  1599 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:26:14.626   557  1599 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SearchWidget}}}}
+12-30 09:26:14.626   557  1599 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SearchWidget}}}}
+12-30 09:26:14.626   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:26:14.626   557  1599 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SearchWidget}}}
+12-30 09:26:14.626   557  1599 I AppWidgetServiceImpl: Deleted widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:26:14.628   557  1599 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:26:14.629   557  1599 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:26:14.629   557  1599 I AppWidgetServiceImpl: Allocated widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:26:14.629   557  1599 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:26:14.630   557  1599 I AppWidgetServiceImpl: Bound widget 13 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.PagesWidget}}
+12-30 09:26:14.630   557  1714 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:26:14.631   557  1714 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:14.631   557  1714 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:14.631   557  1714 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:14.632   557  1714 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:26:14.632   557  1714 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:14.639   557  1714 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:26:14.640   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 13
+12-30 09:26:19.637   557  1599 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:20.359   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:20.359   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:21.068   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:21.068   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:21.783   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:21.783   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:22.496   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:22.497   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:23.228   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:23.228   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:23.937   557  2134 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:26:23.937   557  2134 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.PagesWidget}}}}
+12-30 09:26:23.937   557  2134 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.PagesWidget}}}}
+12-30 09:26:23.937   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:26:23.938   557  2134 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.PagesWidget}}}
+12-30 09:26:23.938   557  2134 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:26:23.938   557  2134 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:26:23.939   557  2134 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:26:23.939   557  2134 I AppWidgetServiceImpl: Allocated widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:26:23.939   557   572 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:26:23.940   557   572 I AppWidgetServiceImpl: Bound widget 14 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SitesWidget}}
+12-30 09:26:23.940   557  2134 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:26:23.940   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:23.941   557  2134 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:26:23.942   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:23.942   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:23.942   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:23.945   557   572 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:26:23.945   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 14
+12-30 09:26:28.948   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:29.670   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:29.670   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:30.378   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:30.379   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:31.093   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:31.093   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:31.805   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:31.806   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:32.537   557  2134 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:32.538   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:33.245   557  2134 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:26:33.246   557  2134 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SitesWidget}}}}
+12-30 09:26:33.246   557  2134 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SitesWidget}}}}
+12-30 09:26:33.246   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:26:33.246   557  2134 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.SitesWidget}}}
+12-30 09:26:33.247   557  2134 I AppWidgetServiceImpl: Deleted widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:26:33.247   557  2134 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:26:33.247   557  2134 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:26:33.247   557  2134 I AppWidgetServiceImpl: Allocated widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:26:33.247   557  2134 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:26:33.248   557  2134 I AppWidgetServiceImpl: Bound widget 15 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.BlockingWidget}}
+12-30 09:26:33.249   557  2134 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:26:33.249   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:33.250   557  2134 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:26:33.250   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:33.251   557  2134 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:33.251   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:33.256   557   572 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:26:33.259   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 15
+12-30 09:26:38.254   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:38.978   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:38.978   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:39.687   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:39.687   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:40.401   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:40.402   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:41.114   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:41.114   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:41.846   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:41.847   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:42.559   557   572 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:26:42.559   557   572 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.BlockingWidget}}}}
+12-30 09:26:42.559   557   572 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.BlockingWidget}}}}
+12-30 09:26:42.559   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:26:42.560   557   572 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.BlockingWidget}}}
+12-30 09:26:42.561   557   572 I AppWidgetServiceImpl: Deleted widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:26:42.562   557   572 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:26:42.562   557   572 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:26:42.562   557   572 I AppWidgetServiceImpl: Allocated widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:26:42.562   557   572 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:26:42.563   557   572 I AppWidgetServiceImpl: Bound widget 16 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}
+12-30 09:26:42.563   557   996 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:26:42.563   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:42.564   557   572 I AppWidgetServiceImpl: getAppWidgetInfo() 0
+12-30 09:26:42.565   557   996 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:42.565   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:42.565   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:42.569   557   572 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:26:42.569   557   852 D AppWidgetServiceImpl: Trying to notify widget update for package dev.aarso.brwsr with widget id: 16
+12-30 09:26:47.571   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:48.295   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:48.295   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:49.003   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:49.004   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:49.718   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:49.719   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:50.433   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:50.433   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:51.166   557   572 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:26:51.167   557   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:26:51.876   557   572 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:26:51.877   557   572 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}}}
+12-30 09:26:51.877   557   572 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}}}
+12-30 09:26:51.877   557   852 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:26:51.877   557   572 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.aarso.brwsr/dev.aarso.brwsr.widget.KeptWidget}}}
+12-30 09:26:51.878   557   572 I AppWidgetServiceImpl: Deleted widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:26:51.884  4670  4670 I WidgetBench: done text150
+12-30 09:26:51.892   557   572 I AppWidgetServiceImpl: startListening() 0
+12-30 09:26:52.887   557  1714 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:26:52.894   557  2134 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:26:52.974   557  2055 I AppWidgetServiceImpl: startListening() 0
+12-30 09:26:52.974   557  1599 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:26:52.976   557  1599 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:26:53.322   557   572 I AppWidgetServiceImpl: stopListening() 0
+12-30 09:26:53.322   557   572 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
