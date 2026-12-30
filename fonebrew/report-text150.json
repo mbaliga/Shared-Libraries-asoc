@@ -1,0 +1,673 @@
+{
+ "count": 6,
+ "tag": "text150",
+ "widgets": [
+  {
+   "widget": "NextUpWidgetProvider",
+   "label": "Next up",
+   "description": "Your open tasks: overdue and due-today first, then the top of your To-do list.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "NextUpWidgetProvider-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. No open tasks. Your To-do list is clear.. 0 open. as of Wed 8:18 AM. Opens Tasks.",
+      "Next up",
+      "as of Wed 8:18 AM",
+      "No open tasks. Your To-do list is clear.",
+      "0 open"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "NextUpWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No open tasks. Your To-do list is clear.\"",
+      "ellipsis: \"as of Wed 8:18 AM\""
+     ],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. No open tasks. Your To-do list is clear.. as of Wed 8:18 AM. Opens Tasks.",
+      "✓",
+      "No open tasks. Your To-do list is clear.",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "NextUpWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Next up\"",
+      "outside the widget: header_title",
+      "ellipsis: \"as of Wed 8:18 AM\"",
+      "ellipsis: \"No open tasks. Your To-do list is clear.\""
+     ],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. No open tasks. Your To-do list is clear.. 0 open. as of Wed 8:18 AM. Opens Tasks.",
+      "Next up",
+      "as of Wed 8:18 AM",
+      "No open tasks. Your To-do list is clear.",
+      "0 open"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "NextUpWidgetProvider-4x1-text150.png",
+     "faults": [
+      "ellipsis: \"No open tasks. Your To-do list is clear.\""
+     ],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. No open tasks. Your To-do list is clear.. as of Wed 8:18 AM. Opens Tasks.",
+      "✓",
+      "No open tasks. Your To-do list is clear.",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "NextUpWidgetProvider-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. No open tasks. Your To-do list is clear.. 0 open. as of Wed 8:18 AM. Opens Tasks.",
+      "Next up",
+      "as of Wed 8:18 AM",
+      "No open tasks. Your To-do list is clear.",
+      "0 open"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "NextUpWidgetProvider-land1-text150.png",
+     "faults": [
+      "ellipsis: \"No open tasks. Your To-do list is clear.\"",
+      "cut: \"as of Wed 8:18 AM\" needs 21dp, has 11dp"
+     ],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. No open tasks. Your To-do list is clear.. as of Wed 8:18 AM. Opens Tasks.",
+      "✓",
+      "No open tasks. Your To-do list is clear.",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "NextUpWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Renew the domain\"",
+      "ellipsis: \"Review the loop budget\"",
+      "ellipsis: \"Flash the Uno sketch\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "ModelWidgetProvider",
+   "label": "Model",
+   "description": "Whether a model is loading or generating, and which model your chats use, on-device or cloud.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "2x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "ModelWidgetProvider-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"⌂ Echo · ChatML · 8k (dev)\"",
+      "ellipsis: \"0 on-device models on this phone\""
+     ],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use Echo · ChatML · 8k (dev), On-device. 0 on-device models on this phone. No downloads running. as of Wed 8:18 AM. Opens the chat.",
+      "Model",
+      "as of Wed 8:18 AM",
+      "● Ready",
+      "⌂ Echo · ChatML · 8k (dev)",
+      "On-device",
+      "0 on-device models on this phone",
+      "No downloads running"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "ModelWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"as of Wed 8:18 AM\""
+     ],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use Echo · ChatML · 8k (dev), On-device. as of Wed 8:18 AM. Opens the chat.",
+      "● Ready",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "ModelWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Model\"",
+      "outside the widget: header_title",
+      "ellipsis: \"as of Wed 8:18 AM\"",
+      "ellipsis: \"⌂ Echo · ChatML · 8k (dev)\"",
+      "ellipsis: \"0 on-device models on this phone\"",
+      "ellipsis: \"No downloads running\""
+     ],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use Echo · ChatML · 8k (dev), On-device. 0 on-device models on this phone. No downloads running. as of Wed 8:18 AM. Opens the chat.",
+      "Model",
+      "as of Wed 8:18 AM",
+      "● Ready",
+      "⌂ Echo · ChatML · 8k (dev)",
+      "On-device",
+      "0 on-device models on this phone",
+      "No downloads running"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "ModelWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use Echo · ChatML · 8k (dev), On-device. as of Wed 8:18 AM. Opens the chat.",
+      "● Ready",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "ModelWidgetProvider-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"⌂ Echo · ChatML · 8k (dev)\"",
+      "ellipsis: \"0 on-device models on this phone\""
+     ],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use Echo · ChatML · 8k (dev), On-device. 0 on-device models on this phone. No downloads running. as of Wed 8:18 AM. Opens the chat.",
+      "Model",
+      "as of Wed 8:18 AM",
+      "● Ready",
+      "⌂ Echo · ChatML · 8k (dev)",
+      "On-device",
+      "0 on-device models on this phone",
+      "No downloads running"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "ModelWidgetProvider-land1-text150.png",
+     "faults": [
+      "cut: \"as of Wed 8:18 AM\" needs 21dp, has 10dp"
+     ],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use Echo · ChatML · 8k (dev), On-device. as of Wed 8:18 AM. Opens the chat.",
+      "● Ready",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "ModelWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Model\"",
+      "outside the widget: header_title",
+      "ellipsis: \"as of Tue 09:41\"",
+      "ellipsis: \"▶ Generating\"",
+      "ellipsis: \"⌂ Chats use an on-device model\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "DownloadsWidgetProvider",
+   "label": "Model downloads",
+   "description": "Progress of model downloads in flight, including paused and failed ones.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "DownloadsWidgetProvider-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"Model downloads\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. No model downloads in flight.. as of Wed 8:18 AM. Opens Models.",
+      "Model downloads",
+      "as of Wed 8:18 AM",
+      "No model downloads in flight."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "DownloadsWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"○ No downloads\"",
+      "ellipsis: \"as of Wed 8:18 AM\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. No downloads. as of Wed 8:18 AM. Opens Models.",
+      "○ No downloads",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "DownloadsWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Model downloads\"",
+      "outside the widget: header_title",
+      "ellipsis: \"as of Wed 8:18 AM\"",
+      "ellipsis: \"No model downloads in flight.\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. No model downloads in flight.. as of Wed 8:18 AM. Opens Models.",
+      "Model downloads",
+      "as of Wed 8:18 AM",
+      "No model downloads in flight."
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "DownloadsWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. No downloads. as of Wed 8:18 AM. Opens Models.",
+      "○ No downloads",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "DownloadsWidgetProvider-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"Model downloads\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. No model downloads in flight.. as of Wed 8:18 AM. Opens Models.",
+      "Model downloads",
+      "as of Wed 8:18 AM",
+      "No model downloads in flight."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "DownloadsWidgetProvider-land1-text150.png",
+     "faults": [
+      "cut: \"as of Wed 8:18 AM\" needs 21dp, has 10dp"
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. No downloads. as of Wed 8:18 AM. Opens Models.",
+      "○ No downloads",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "DownloadsWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Model downloads\"",
+      "ellipsis: \"Downloading · 58% · 1.2 GB of 2.1 GB\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "AgentReviewWidgetProvider",
+   "label": "Agent review",
+   "description": "Changes the coding agent proposed that are waiting for your review. Nothing commits without you.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "AgentReviewWidgetProvider-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"Agent review\""
+     ],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. No Git host connected. Connect one in Settings to use the agent.. as of Wed 8:18 AM. Opens Develop → Agent.",
+      "Agent review",
+      "as of Wed 8:18 AM",
+      "○ No Git host connected",
+      "Connect one in Settings to use the agent.",
+      "Open Agent",
+      "[says] Open Agent"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "AgentReviewWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"○ No Git host connected\"",
+      "ellipsis: \"as of Wed 8:18 AM\""
+     ],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. No Git host connected. as of Wed 8:18 AM. Opens Develop → Agent.",
+      "○ No Git host connected",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "AgentReviewWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Agent review\"",
+      "outside the widget: header_title",
+      "ellipsis: \"as of Wed 8:18 AM\"",
+      "ellipsis: \"○ No Git host connected\"",
+      "cut: \"Connect one in Settings to use the agent.\" needs 52dp, has 50dp",
+      "ellipsis: \"Connect one in Settings to use the agent.\"",
+      "ellipsis: \"Open Agent\""
+     ],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. No Git host connected. Connect one in Settings to use the agent.. as of Wed 8:18 AM. Opens Develop → Agent.",
+      "Agent review",
+      "as of Wed 8:18 AM",
+      "○ No Git host connected",
+      "Connect one in Settings to use the agent.",
+      "Open Agent",
+      "[says] Open Agent"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "AgentReviewWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. No Git host connected. as of Wed 8:18 AM. Opens Develop → Agent.",
+      "○ No Git host connected",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "AgentReviewWidgetProvider-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"Agent review\""
+     ],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. No Git host connected. Connect one in Settings to use the agent.. as of Wed 8:18 AM. Opens Develop → Agent.",
+      "Agent review",
+      "as of Wed 8:18 AM",
+      "○ No Git host connected",
+      "Connect one in Settings to use the agent.",
+      "Open Agent",
+      "[says] Open Agent"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "AgentReviewWidgetProvider-land1-text150.png",
+     "faults": [
+      "cut: \"as of Wed 8:18 AM\" needs 21dp, has 10dp"
+     ],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. No Git host connected. as of Wed 8:18 AM. Opens Develop → Agent.",
+      "○ No Git host connected",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "AgentReviewWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Review it hunk by hunk; nothing commits without you.\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "LoopRunsWidgetProvider",
+   "label": "Loop runs",
+   "description": "Your latest loop runs: running, complete, stopped or failed, with their recorded spend.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LoopRunsWidgetProvider-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. No loop runs yet.. as of Wed 8:18 AM. Opens Loops.",
+      "Loop runs",
+      "as of Wed 8:18 AM",
+      "No loop runs yet."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LoopRunsWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No loop runs yet.\"",
+      "ellipsis: \"as of Wed 8:18 AM\""
+     ],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. No loop runs yet.. as of Wed 8:18 AM. Opens Loops.",
+      "○",
+      "No loop runs yet.",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LoopRunsWidgetProvider-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Loop runs\"",
+      "outside the widget: header_title",
+      "ellipsis: \"as of Wed 8:18 AM\""
+     ],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. No loop runs yet.. as of Wed 8:18 AM. Opens Loops.",
+      "Loop runs",
+      "as of Wed 8:18 AM",
+      "No loop runs yet."
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LoopRunsWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. No loop runs yet.. as of Wed 8:18 AM. Opens Loops.",
+      "○",
+      "No loop runs yet.",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LoopRunsWidgetProvider-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. No loop runs yet.. as of Wed 8:18 AM. Opens Loops.",
+      "Loop runs",
+      "as of Wed 8:18 AM",
+      "No loop runs yet."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LoopRunsWidgetProvider-land1-text150.png",
+     "faults": [
+      "cut: \"as of Wed 8:18 AM\" needs 21dp, has 11dp"
+     ],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. No loop runs yet.. as of Wed 8:18 AM. Opens Loops.",
+      "○",
+      "No loop runs yet.",
+      "as of Wed 8:18 AM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "LoopRunsWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Draft and review\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "QuickStartWidgetProvider",
+   "label": "Quick start",
+   "description": "Start a new chat, or jump to tasks, the agent, loops, models or your chats.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x1",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "QuickStartWidgetProvider-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"+\nNew chat\""
+     ],
+     "texts": [
+      "[says] Quick start",
+      "+\nNew chat",
+      "[says] New chat",
+      "✓\nTasks",
+      "[says] Tasks",
+      "‹›\nAgent",
+      "[says] Agent",
+      "↻\nLoops",
+      "[says] Loops",
+      "▤\nModels",
+      "[says] Models",
+      "☰\nChats",
+      "[says] Chats"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "QuickStartWidgetProvider-2x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] New chat",
+      "+  New chat",
+      "[says] New chat"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "QuickStartWidgetProvider-2x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] New chat",
+      "+  New chat",
+      "[says] New chat"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "QuickStartWidgetProvider-4x1-text150.png",
+     "faults": [
+      "ellipsis: \"+\nNew chat\""
+     ],
+     "texts": [
+      "[says] Quick start",
+      "+\nNew chat",
+      "[says] New chat",
+      "✓\nTasks",
+      "[says] Tasks",
+      "‹›\nAgent",
+      "[says] Agent"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "QuickStartWidgetProvider-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"+\nNew chat\""
+     ],
+     "texts": [
+      "[says] Quick start",
+      "+\nNew chat",
+      "[says] New chat",
+      "✓\nTasks",
+      "[says] Tasks",
+      "‹›\nAgent",
+      "[says] Agent",
+      "↻\nLoops",
+      "[says] Loops",
+      "▤\nModels",
+      "[says] Models",
+      "☰\nChats",
+      "[says] Chats"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "QuickStartWidgetProvider-land1-text150.png",
+     "faults": [
+      "small target 252x34dp: pad1 \"New chat\""
+     ],
+     "texts": [
+      "[says] Quick start",
+      "[says] New chat",
+      "+  New chat",
+      "[says] New chat"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "QuickStartWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"+\nNew chat\""
+     ]
+    }
+   ]
+  }
+ ]
+}

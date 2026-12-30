@@ -1,0 +1,536 @@
+{
+ "count": 6,
+ "tag": "text150",
+ "widgets": [
+  {
+   "widget": "OpenIncidentsWidget",
+   "label": "Open incidents",
+   "description": "Open and acknowledged incidents across your projects, counted by severity. Opens the app; changes nothing.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "OpenIncidentsWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Open incidents",
+      "[says] Open incidents. Add a Play app, a GitHub repo or a mail filter to a project.. No sources set up yet. Opens Ping",
+      "Open incidents",
+      "No sources set up yet",
+      "Add a Play app, a GitHub repo or a mail filter to a project."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "OpenIncidentsWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Open incidents",
+      "[says] Open incidents. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "OpenIncidentsWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Open incidents\"",
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Open incidents",
+      "[says] Open incidents. No sources set up yet. Opens Ping",
+      "Open incidents",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "OpenIncidentsWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Open incidents",
+      "[says] Open incidents. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "OpenIncidentsWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Open incidents",
+      "[says] Open incidents. Add a Play app, a GitHub repo or a mail filter to a project.. No sources set up yet. Opens Ping",
+      "Open incidents",
+      "No sources set up yet",
+      "Add a Play app, a GitHub repo or a mail filter to a project."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "OpenIncidentsWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Open incidents",
+      "[says] Open incidents. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "OpenIncidentsWidget-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "IncidentListWidget",
+   "label": "Incidents",
+   "description": "The most severe open incidents, with severity, status and project. Titles only. Tap one to open it.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x3",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "IncidentListWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Incidents",
+      "[says] Incidents. No sources set up yet. Opens Ping",
+      "Incidents",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "IncidentListWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Incidents",
+      "[says] Incidents. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "IncidentListWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Incidents",
+      "[says] Incidents. No sources set up yet. Opens Ping",
+      "Incidents",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "IncidentListWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Incidents",
+      "[says] Incidents. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "IncidentListWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Incidents",
+      "[says] Incidents. Add a Play app, a GitHub repo or a mail filter to a project.. No sources set up yet. Opens Ping",
+      "Incidents",
+      "No sources set up yet",
+      "Add a Play app, a GitHub repo or a mail filter to a project."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "IncidentListWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Incidents",
+      "[says] Incidents. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "IncidentListWidget-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Incidents · 7 open\"",
+      "ellipsis: \"Crash when opening the camera\"",
+      "ellipsis: \"Sync stops after an update\"",
+      "ellipsis: \"◇ High · ◐ Acknowledged · Notes\"",
+      "ellipsis: \"Dark-mode text is too faint\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "TopIncidentWidget",
+   "label": "Top incident",
+   "description": "The most severe open incident: its title, severity, status and where its signals came from. Tap to open it.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "TopIncidentWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Top incident",
+      "[says] Top incident. Add a Play app, a GitHub repo or a mail filter to a project.. No sources set up yet. Opens Ping",
+      "Top incident",
+      "No sources set up yet",
+      "Add a Play app, a GitHub repo or a mail filter to a project."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "TopIncidentWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Top incident",
+      "[says] Top incident. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "TopIncidentWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Top incident",
+      "[says] Top incident. No sources set up yet. Opens Ping",
+      "Top incident",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "TopIncidentWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Top incident",
+      "[says] Top incident. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "TopIncidentWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Top incident",
+      "[says] Top incident. Add a Play app, a GitHub repo or a mail filter to a project.. No sources set up yet. Opens Ping",
+      "Top incident",
+      "No sources set up yet",
+      "Add a Play app, a GitHub repo or a mail filter to a project."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "TopIncidentWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Top incident",
+      "[says] Top incident. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "TopIncidentWidget-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "RepliesWidget",
+   "label": "Replies",
+   "description": "Play replies that failed to send or still wait for your confirmation. Opens the app; never sends, approves or changes a reply.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "RepliesWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Replies",
+      "[says] Replies. No sources set up yet. Opens Ping",
+      "Replies",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "RepliesWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Replies",
+      "[says] Replies. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "RepliesWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Replies",
+      "[says] Replies. No sources set up yet. Opens Ping",
+      "Replies",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "RepliesWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Replies",
+      "[says] Replies. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "RepliesWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Replies",
+      "[says] Replies. Add a Play app, a GitHub repo or a mail filter to a project.. No sources set up yet. Opens Ping",
+      "Replies",
+      "No sources set up yet",
+      "Add a Play app, a GitHub repo or a mail filter to a project."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "RepliesWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Replies",
+      "[says] Replies. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "RepliesWidget-preview-text150.png",
+     "faults": [
+      "ellipsis: \"✎ Waiting for your confirmation\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "SyncStatusWidget",
+   "label": "Sync status",
+   "description": "When GitHub, Play and mail were last polled, and whether it worked. Opens the app.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "SyncStatusWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Sync status",
+      "[says] Sync status. No sources set up yet. Opens Ping",
+      "Sync status",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "SyncStatusWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Sync status",
+      "[says] Sync status. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "SyncStatusWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Sync status",
+      "[says] Sync status. No sources set up yet. Opens Ping",
+      "Sync status",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "SyncStatusWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Sync status",
+      "[says] Sync status. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "SyncStatusWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Sync status",
+      "[says] Sync status. Add a Play app, a GitHub repo or a mail filter to a project.. No sources set up yet. Opens Ping",
+      "Sync status",
+      "No sources set up yet",
+      "Add a Play app, a GitHub repo or a mail filter to a project."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "SyncStatusWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Sync status",
+      "[says] Sync status. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "SyncStatusWidget-preview-text150.png",
+     "faults": [
+      "cut: \"— Not set up\" needs 24dp, has 14dp"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "TodayWidget",
+   "label": "Today",
+   "description": "Signals whose own source time is today, by channel and project. Opens the app.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "TodayWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Today. Add a Play app, a GitHub repo or a mail filter to a project.. No sources set up yet. Opens Ping",
+      "Today",
+      "No sources set up yet",
+      "Add a Play app, a GitHub repo or a mail filter to a project."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "TodayWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Today",
+      "[says] Today. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "TodayWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"No sources set up yet\""
+     ],
+     "texts": [
+      "[says] Today",
+      "[says] Today. No sources set up yet. Opens Ping",
+      "Today",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "TodayWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Today. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "TodayWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Today. Add a Play app, a GitHub repo or a mail filter to a project.. No sources set up yet. Opens Ping",
+      "Today",
+      "No sources set up yet",
+      "Add a Play app, a GitHub repo or a mail filter to a project."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "TodayWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Today",
+      "[says] Today. No sources set up yet. Opens Ping",
+      "No sources set up yet"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "TodayWidget-preview-text150.png",
+     "faults": []
+    }
+   ]
+  }
+ ]
+}

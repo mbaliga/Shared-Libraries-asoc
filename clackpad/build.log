@@ -1,0 +1,232 @@
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:copyVizKit
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig
+> Task :crash-recovery:preBuild UP-TO-DATE
+> Task :crash-recovery:preDebugBuild UP-TO-DATE
+> Task :llama-native:preBuild UP-TO-DATE
+> Task :llama-native:preDebugBuild UP-TO-DATE
+> Task :crash-recovery:writeDebugAarMetadata
+> Task :llama-native:writeDebugAarMetadata
+> Task :crash-recovery:processDebugNavigationResources
+> Task :llama-native:processDebugNavigationResources
+> Task :app:checkDebugAarMetadata
+> Task :app:processDebugNavigationResources
+> Task :app:compileDebugAidl
+> Task :app:generateDebugResValues
+> Task :app:compileDebugNavigationResources
+> Task :crash-recovery:generateDebugResValues FROM-CACHE
+> Task :crash-recovery:generateDebugResources
+> Task :crash-recovery:packageDebugResources
+> Task :llama-native:generateDebugResValues FROM-CACHE
+> Task :llama-native:generateDebugResources
+> Task :llama-native:packageDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :crash-recovery:extractDeepLinksDebug
+> Task :llama-native:extractDeepLinksDebug FROM-CACHE
+> Task :crash-recovery:compileDebugLibraryResources
+> Task :crash-recovery:processDebugManifest
+> Task :llama-native:processDebugManifest
+> Task :app:parseDebugLocalResources
+> Task :crash-recovery:parseDebugLocalResources
+> Task :llama-native:compileDebugLibraryResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :crash-recovery:generateDebugRFile
+> Task :crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :llama-native:parseDebugLocalResources
+> Task :llama-native:generateDebugRFile
+> Task :crash-recovery:javaPreCompileDebug
+> Task :llama-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :llama-native:javaPreCompileDebug FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :crash-recovery:mergeDebugShaders
+> Task :crash-recovery:compileDebugShaders NO-SOURCE
+> Task :crash-recovery:generateDebugAssets UP-TO-DATE
+> Task :crash-recovery:mergeDebugAssets
+> Task :llama-native:mergeDebugShaders
+> Task :llama-native:compileDebugShaders NO-SOURCE
+> Task :llama-native:generateDebugAssets UP-TO-DATE
+> Task :llama-native:mergeDebugAssets
+> Task :app:processDebugResources
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :app:compressDebugAssets
+
+> Task :crash-recovery:compileDebugKotlin
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecovery.kt:209:70 'val id: Long' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:965:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:967:136 'fun onBackPressed(): Unit' is deprecated. Deprecated in Java.
+
+> Task :llama-native:compileDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :crash-recovery:compileDebugJavaWithJavac NO-SOURCE
+> Task :llama-native:compileDebugJavaWithJavac NO-SOURCE
+> Task :crash-recovery:bundleLibRuntimeToJarDebug
+> Task :llama-native:bundleLibCompileToJarDebug
+> Task :crash-recovery:bundleLibCompileToJarDebug
+> Task :llama-native:bundleLibRuntimeToJarDebug
+> Task :crash-recovery:processDebugJavaRes
+> Task :llama-native:processDebugJavaRes
+> Task :llama-native:bundleLibRuntimeToDirDebug
+> Task :crash-recovery:bundleLibRuntimeToDirDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :crash-recovery:mergeDebugJniLibFolders
+> Task :crash-recovery:mergeDebugNativeLibs NO-SOURCE
+> Task :crash-recovery:copyDebugJniLibsProjectOnly
+> Task :llama-native:preReleaseBuild UP-TO-DATE
+
+> Task :llama-native:configureCMakeRelease[arm64-v8a]
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+
+> Task :app:compileDebugKotlin
+
+> Task :llama-native:configureCMakeRelease[arm64-v8a]
+C/C++: CMAKE_BUILD_TYPE=Release
+
+> Task :app:mergeLibDexDebug
+> Task :llama-native:buildCMakeRelease[arm64-v8a]
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/AnalyticsCharts.kt:80:49 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/AnalyticsCharts.kt:113:9 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/DictEntryRenderer.kt:749:40 'static fun obtain(p0: Int): AccessibilityEvent!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/DictEntryRenderer.kt:760:46 'static fun obtain(p0: View!): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/DictEntryRenderer.kt:767:42 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/DictEntryRenderer.kt:776:14 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/DictEntryRenderer.kt:780:14 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/DictEntryRenderer.kt:783:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/DictEntryRenderer.kt:785:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ExtensionPageActivity.kt:79:40 'var databaseEnabled: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/GameActivity.kt:125:50 'static field VIBRATOR_SERVICE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/HorizKeebService.kt:7394:42 'static field VIBRATOR_SERVICE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/HorizKeebService.kt:10268:58 'static field TRIM_MEMORY_RUNNING_LOW: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/HorizKeebService.kt:10368:93 'static field SHOW_FORCED: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/InlineSuggestionStrip.kt:32:29 '@JvmOverloads' annotation has no effect for methods without default arguments.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeAppSuggestOverlay.kt:49:31 '@JvmOverloads' annotation has no effect for methods without default arguments.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeEditOverlay.kt:55:25 '@JvmOverloads' annotation has no effect for methods without default arguments.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeEditOverlay.kt:63:68 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeEditOverlay.kt:1107:50 'static fun obtain(p0: View!): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeEditOverlay.kt:1113:46 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeEditOverlay.kt:1119:18 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeEditOverlay.kt:1121:18 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeEditOverlay.kt:1128:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeJoystick.kt:63:22 '@JvmOverloads' annotation has no effect for methods without default arguments.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:1242:36 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:7907:40 'static fun obtain(p0: Int): AccessibilityEvent!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:7987:42 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:7995:14 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:7999:14 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:8005:42 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:8012:14 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:8017:14 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:8026:14 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:8073:50 'static fun obtain(p0: View!): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:8083:46 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:8092:22 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:8102:18 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeKeyboardView.kt:8111:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:430:36 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5189:42 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5194:14 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5198:14 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5226:42 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5233:14 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5239:14 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5240:63 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5244:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5246:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5265:40 'static fun obtain(p0: Int): AccessibilityEvent!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5312:42 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5319:14 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5324:14 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5333:14 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5378:50 'static fun obtain(p0: View!): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5390:46 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5400:18 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeLandscapeKeyboardView.kt:5409:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeNumpadKeypad.kt:616:50 'static fun obtain(p0: View!): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeNumpadKeypad.kt:623:46 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeNumpadKeypad.kt:630:18 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeNumpadKeypad.kt:633:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeQuickPullOverlay.kt:77:30 '@JvmOverloads' annotation has no effect for methods without default arguments.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NativeTrackpad.kt:210:22 '@JvmOverloads' annotation has no effect for methods without default arguments.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NoteCanvasView.kt:488:50 'static fun obtain(p0: View!): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NoteCanvasView.kt:495:46 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NoteCanvasView.kt:502:18 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NoteCanvasView.kt:505:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NoteCanvasView.kt:506:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NoteCanvasView.kt:546:37 'static fun obtain(p0: Int): AccessibilityEvent!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/NoteCanvasView.kt:546:63 'static field TYPE_ANNOUNCEMENT: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/PreviewBridge.kt:296:50 'static field VIBRATOR_SERVICE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/SettingsActivity.kt:1205:91 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabFn.kt:159:100 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabFn.kt:265:36 'static fun obtain(p0: Int): AccessibilityEvent!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabRecovery.kt:1204:40 'static fun obtain(p0: Int): AccessibilityEvent!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabRecovery.kt:1254:50 'static fun obtain(p0: View!): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabRecovery.kt:1272:46 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabRecovery.kt:1291:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabRecovery.kt:1315:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabRecovery.kt:1324:18 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabRecovery.kt:1339:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabTransform.kt:487:40 'static fun obtain(p0: Int): AccessibilityEvent!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabTransform.kt:498:50 'static fun obtain(p0: View!): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabTransform.kt:511:46 'static fun obtain(p0: View!, p1: Int): AccessibilityNodeInfo!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabTransform.kt:519:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabTransform.kt:522:18 'fun addAction(p0: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clackpad/app/src/main/kotlin/xyz/mdhv/clackpad/ToolsTabTransform.kt:527:18 'fun setBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :llama-native:mergeDebugJniLibFolders
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :llama-native:mergeDebugNativeLibs
+> Task :llama-native:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeProjectDexDebug
+> Task :app:stripDebugDebugSymbols
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618240829.json
+
+BUILD SUCCESSFUL in 5m 17s
+84 actionable tasks: 79 executed, 5 from cache

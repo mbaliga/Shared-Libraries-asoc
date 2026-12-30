@@ -1,0 +1,495 @@
+{
+ "count": 5,
+ "tag": "text150",
+ "widgets": [
+  {
+   "widget": "ClockWidget",
+   "label": "Gate clock",
+   "description": "The time and date from Sphere's gate, and your next alarm when there's room.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "ClockWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Gate clock",
+      "8:15",
+      "[says] 8:15",
+      "Wed, Dec 30",
+      "[says] Wed, Dec 30",
+      "No alarm set"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "ClockWidget-2x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Gate clock",
+      "8:15",
+      "[says] 8:15"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "ClockWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Wed, Dec 30\"",
+      "ellipsis: \"No alarm set\""
+     ],
+     "texts": [
+      "[says] Gate clock",
+      "8:15",
+      "[says] 8:15",
+      "Wed, Dec 30",
+      "[says] Wed, Dec 30",
+      "No alarm set"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "ClockWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Gate clock",
+      "8:15",
+      "[says] 8:15"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "ClockWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Gate clock",
+      "8:15",
+      "[says] 8:15",
+      "Wed, Dec 30",
+      "[says] Wed, Dec 30",
+      "No alarm set"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "ClockWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Gate clock",
+      "8:15",
+      "[says] 8:15"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "ClockWidget-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "BatteryWidget",
+   "label": "Battery",
+   "description": "Battery level and whether it's charging, with the time it was read.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "2x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "BatteryWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Battery",
+      "[says] Battery 100 percent, Charging, as of 8:15 AM. Tap to read it again.",
+      "100%",
+      "Charging",
+      "Power: charger",
+      "Battery 25 °C",
+      "as of 8:15 AM"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "BatteryWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Charging\"",
+      "ellipsis: \"as of 8:15 AM\""
+     ],
+     "texts": [
+      "[says] Battery",
+      "[says] Battery 100 percent, Charging, as of 8:15 AM. Tap to read it again.",
+      "100%",
+      "Charging",
+      "as of 8:15 AM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "BatteryWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Power: charger\"",
+      "ellipsis: \"as of 8:15 AM\""
+     ],
+     "texts": [
+      "[says] Battery",
+      "[says] Battery 100 percent, Charging, as of 8:15 AM. Tap to read it again.",
+      "100%",
+      "Charging",
+      "Power: charger",
+      "Battery 25 °C",
+      "as of 8:15 AM"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "BatteryWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Battery",
+      "[says] Battery 100 percent, Charging, as of 8:15 AM. Tap to read it again.",
+      "100%",
+      "Charging",
+      "as of 8:15 AM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "BatteryWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Battery",
+      "[says] Battery 100 percent, Charging, as of 8:15 AM. Tap to read it again.",
+      "100%",
+      "Charging",
+      "Power: charger",
+      "Battery 25 °C",
+      "as of 8:15 AM"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "BatteryWidget-land1-text150.png",
+     "faults": [
+      "cut: \"as of 8:15 AM\" needs 24dp, has 19dp"
+     ],
+     "texts": [
+      "[says] Battery",
+      "[says] Battery 100 percent, Charging, as of 8:15 AM. Tap to read it again.",
+      "100%",
+      "Charging",
+      "as of 8:15 AM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "BatteryWidget-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "NowPlayingWidget",
+   "label": "Now playing",
+   "description": "What's playing, with controls when there's room. Uses Sphere's notification access.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "NowPlayingWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Now playing",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to see what's playing. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "NowPlayingWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Notification access is off\"",
+      "ellipsis: \"Sphere needs it to see what's playing. Tap to turn it on.\""
+     ],
+     "texts": [
+      "[says] Now playing",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to see what's playing. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "NowPlayingWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Notification access is off\"",
+      "ellipsis: \"Sphere needs it to see what's playing. Tap to turn it on.\""
+     ],
+     "texts": [
+      "[says] Now playing",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to see what's playing. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "NowPlayingWidget-4x1-text150.png",
+     "faults": [
+      "ellipsis: \"Notification access is off\"",
+      "ellipsis: \"Sphere needs it to see what's playing. Tap to turn it on.\""
+     ],
+     "texts": [
+      "[says] Now playing",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to see what's playing. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "NowPlayingWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Now playing",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to see what's playing. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "NowPlayingWidget-land1-text150.png",
+     "faults": [
+      "ellipsis: \"Notification access is off\"",
+      "cut: \"Sphere needs it to see what's playing. Tap to turn it on.\" needs 45dp, has 13dp",
+      "ellipsis: \"Sphere needs it to see what's playing. Tap to turn it on.\""
+     ],
+     "texts": [
+      "[says] Now playing",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to see what's playing. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "NowPlayingWidget-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Now playing · Music\"",
+      "ellipsis: \"Track hidden by this widget's setting\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "NeedsYouWidget",
+   "label": "Needs you",
+   "description": "How many notifications are waiting, per app. Never what they say. Uses Sphere's notification access.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "NeedsYouWidget-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"Notification access is off\"",
+      "ellipsis: \"Sphere needs it to count notifications. Tap to turn it on.\""
+     ],
+     "texts": [
+      "[says] Needs you",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to count notifications. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "NeedsYouWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Notification access is off\"",
+      "ellipsis: \"Sphere needs it to count notifications. Tap to turn it on.\""
+     ],
+     "texts": [
+      "[says] Needs you",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to count notifications. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "NeedsYouWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Notification access is off\"",
+      "ellipsis: \"Sphere needs it to count notifications. Tap to turn it on.\""
+     ],
+     "texts": [
+      "[says] Needs you",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to count notifications. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "NeedsYouWidget-4x1-text150.png",
+     "faults": [
+      "ellipsis: \"Notification access is off\"",
+      "ellipsis: \"Sphere needs it to count notifications. Tap to turn it on.\""
+     ],
+     "texts": [
+      "[says] Needs you",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to count notifications. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "NeedsYouWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Needs you",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to count notifications. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "NeedsYouWidget-land1-text150.png",
+     "faults": [
+      "ellipsis: \"Notification access is off\"",
+      "cut: \"Sphere needs it to count notifications. Tap to turn it on.\" needs 45dp, has 13dp",
+      "ellipsis: \"Sphere needs it to count notifications. Tap to turn it on.\""
+     ],
+     "texts": [
+      "[says] Needs you",
+      "[says] Notification access is off. Opens the setting to turn it on.",
+      "Notification access is off",
+      "Sphere needs it to count notifications. Tap to turn it on."
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "NeedsYouWidget-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Needs you\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "AppPadsWidget",
+   "label": "App pads",
+   "description": "Up to six apps you choose, one tap each.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x1",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "AppPadsWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] App pads",
+      "[says] Choose apps. Tap to pick up to six apps for these pads.",
+      "Choose apps",
+      "Tap to pick up to six apps for these pads."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "AppPadsWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Choose apps\"",
+      "ellipsis: \"Tap to pick up to six apps for these pads.\""
+     ],
+     "texts": [
+      "[says] App pads",
+      "[says] Choose apps. Tap to pick up to six apps for these pads.",
+      "Choose apps",
+      "Tap to pick up to six apps for these pads."
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "AppPadsWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Choose apps\"",
+      "ellipsis: \"Tap to pick up to six apps for these pads.\""
+     ],
+     "texts": [
+      "[says] App pads",
+      "[says] Choose apps. Tap to pick up to six apps for these pads.",
+      "Choose apps",
+      "Tap to pick up to six apps for these pads."
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "AppPadsWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] App pads",
+      "[says] Choose apps. Tap to pick up to six apps for these pads.",
+      "Choose apps",
+      "Tap to pick up to six apps for these pads."
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "AppPadsWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] App pads",
+      "[says] Choose apps. Tap to pick up to six apps for these pads.",
+      "Choose apps",
+      "Tap to pick up to six apps for these pads."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "AppPadsWidget-land1-text150.png",
+     "faults": [
+      "cut: \"Choose apps\" needs 30dp, has 27dp",
+      "cut: \"Tap to pick up to six apps for these pads.\" needs 45dp, has 0dp"
+     ],
+     "texts": [
+      "[says] App pads",
+      "[says] Choose apps. Tap to pick up to six apps for these pads.",
+      "Choose apps",
+      "Tap to pick up to six apps for these pads."
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "AppPadsWidget-preview-text150.png",
+     "faults": []
+    }
+   ]
+  }
+ ]
+}

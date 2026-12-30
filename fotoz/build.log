@@ -1,0 +1,304 @@
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :hyle-design-system:hyle:preBuild UP-TO-DATE
+> Task :shared-libraries:crash-recovery:preBuild UP-TO-DATE
+> Task :shared-libraries:crash-recovery:preDebugBuild UP-TO-DATE
+> Task :app:preOfflineDebugBuild UP-TO-DATE
+> Task :hyle-design-system:hyle:preDebugBuild UP-TO-DATE
+> Task :app:mergeOfflineDebugNativeDebugMetadata NO-SOURCE
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-libraries:cell-shell:preBuild UP-TO-DATE
+> Task :shared-libraries:cell-shell:preDebugBuild UP-TO-DATE
+> Task :shared-libraries:crash-recovery:writeDebugAarMetadata
+> Task :hyle-design-system:hyle:generateDebugResValues
+> Task :hyle-design-system:hyle:writeDebugAarMetadata
+> Task :shared-libraries:cell-shell:writeDebugAarMetadata
+> Task :shared-libraries:crash-recovery:generateDebugResValues
+> Task :shared-libraries:crash-recovery:generateDebugResources
+> Task :hyle-design-system:hyle:generateDebugResources
+> Task :shared-libraries:crash-recovery:packageDebugResources
+> Task :shared-libraries:cell-shell:generateDebugResValues
+> Task :shared-libraries:cell-shell:generateDebugResources
+> Task :shared-libraries:cell-shell:packageDebugResources
+> Task :hyle-design-system:hyle:packageDebugResources
+> Task :shared-libraries:crash-recovery:extractDeepLinksDebug
+> Task :shared-libraries:cell-shell:extractDeepLinksDebug
+> Task :hyle-design-system:hyle:extractDeepLinksDebug
+> Task :shared-libraries:crash-recovery:processDebugManifest
+> Task :hyle-design-system:hyle:processDebugManifest
+> Task :shared-libraries:cell-shell:processDebugManifest
+> Task :shared-libraries:crash-recovery:parseDebugLocalResources
+> Task :hyle-design-system:hyle:parseDebugLocalResources
+> Task :shared-libraries:cell-shell:parseDebugLocalResources
+> Task :shared-libraries:cell-shell:generateDebugRFile
+> Task :shared-libraries:crash-recovery:generateDebugRFile
+> Task :shared-libraries:cell-shell:compileDebugLibraryResources
+> Task :shared-libraries:cell-shell:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :hyle-design-system:hyle:generateDebugRFile
+> Task :hyle-design-system:hyle:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :hyle-design-system:hyle:compileDebugLibraryResources
+> Task :shared-libraries:crash-recovery:compileDebugLibraryResources
+> Task :core:model:jvmProcessResources NO-SOURCE
+> Task :core:formats:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:formats:jvmProcessResources NO-SOURCE
+> Task :core:metadata:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:metadata:jvmProcessResources NO-SOURCE
+> Task :core:search:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:search:jvmProcessResources NO-SOURCE
+> Task :core:organize:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:organize:jvmProcessResources NO-SOURCE
+> Task :core:db:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:db:preBuild UP-TO-DATE
+> Task :core:db:preDebugBuild UP-TO-DATE
+> Task :core:db:generateDebugResValues
+> Task :core:db:generateDebugResources
+> Task :core:db:packageDebugResources
+> Task :core:model:compileKotlinJvm
+> Task :core:model:jvmMainClasses
+> Task :core:model:jvmJar
+> Task :core:organize:compileKotlinJvm
+> Task :core:organize:jvmMainClasses
+> Task :core:organize:jvmJar
+> Task :core:db:parseDebugLocalResources
+> Task :core:metadata:compileKotlinJvm
+> Task :core:metadata:jvmMainClasses
+> Task :core:metadata:jvmJar
+> Task :core:index:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:index:jvmProcessResources NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateOfflineDebugBuildConfig
+> Task :core:db:javaPreCompileDebug
+> Task :app:generateOfflineDebugResValues
+> Task :core:db:writeDebugAarMetadata
+> Task :hyle-design-system:hyle:javaPreCompileDebug
+> Task :shared-libraries:cell-shell:compileDebugKotlin
+> Task :core:db:generateDebugRFile
+> Task :shared-libraries:crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :hyle-design-system:hyle:mergeDebugShaders
+> Task :hyle-design-system:hyle:compileDebugShaders NO-SOURCE
+> Task :hyle-design-system:hyle:generateDebugAssets UP-TO-DATE
+> Task :app:mapOfflineDebugSourceSetPaths
+> Task :hyle-design-system:hyle:mergeDebugAssets
+> Task :shared-libraries:cell-shell:javaPreCompileDebug
+> Task :shared-libraries:cell-shell:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:formats:compileKotlinJvm
+> Task :hyle-design-system:hyle:mergeDebugJniLibFolders
+> Task :hyle-design-system:hyle:mergeDebugNativeLibs NO-SOURCE
+> Task :core:formats:jvmMainClasses
+> Task :hyle-design-system:hyle:copyDebugJniLibsProjectOnly
+> Task :app:checkOfflineDebugAarMetadata
+> Task :shared-libraries:cell-shell:bundleLibCompileToJarDebug
+> Task :shared-libraries:crash-recovery:mergeDebugShaders
+> Task :shared-libraries:crash-recovery:compileDebugShaders NO-SOURCE
+> Task :shared-libraries:crash-recovery:generateDebugAssets UP-TO-DATE
+> Task :shared-libraries:crash-recovery:mergeDebugAssets
+> Task :shared-libraries:crash-recovery:javaPreCompileDebug
+> Task :shared-libraries:cell-shell:mergeDebugShaders
+> Task :shared-libraries:cell-shell:compileDebugShaders NO-SOURCE
+> Task :shared-libraries:cell-shell:generateDebugAssets UP-TO-DATE
+> Task :shared-libraries:cell-shell:mergeDebugAssets
+> Task :core:formats:jvmJar
+> Task :shared-libraries:cell-shell:bundleLibRuntimeToDirDebug
+> Task :hyle-design-system:hyle:compileDebugKotlin
+> Task :shared-libraries:cell-shell:processDebugJavaRes
+> Task :shared-libraries:cell-shell:bundleLibRuntimeToJarDebug
+> Task :shared-libraries:crash-recovery:mergeDebugJniLibFolders
+> Task :shared-libraries:crash-recovery:mergeDebugNativeLibs NO-SOURCE
+> Task :core:search:compileKotlinJvm
+> Task :shared-libraries:crash-recovery:copyDebugJniLibsProjectOnly
+> Task :shared-libraries:cell-shell:mergeDebugJniLibFolders
+> Task :shared-libraries:cell-shell:mergeDebugNativeLibs NO-SOURCE
+
+> Task :shared-libraries:crash-recovery:compileDebugKotlin
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecovery.kt:209:70 'val id: Long' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:965:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:967:136 'fun onBackPressed(): Unit' is deprecated. Deprecated in Java.
+
+> Task :shared-libraries:crash-recovery:compileDebugJavaWithJavac NO-SOURCE
+> Task :shared-libraries:cell-shell:copyDebugJniLibsProjectOnly
+> Task :shared-libraries:crash-recovery:bundleLibRuntimeToJarDebug
+> Task :shared-libraries:crash-recovery:bundleLibRuntimeToDirDebug
+> Task :shared-libraries:crash-recovery:processDebugJavaRes
+> Task :shared-libraries:crash-recovery:bundleLibCompileToJarDebug
+> Task :core:search:jvmMainClasses
+> Task :core:search:jvmJar
+> Task :app:generateOfflineDebugResources
+> Task :app:packageOfflineDebugResources
+> Task :app:mergeOfflineDebugResources
+> Task :app:createOfflineDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksOfflineDebug
+> Task :core:db:extractDeepLinksDebug
+> Task :app:parseOfflineDebugLocalResources
+> Task :core:db:processDebugManifest
+> Task :core:db:compileDebugLibraryResources
+> Task :app:processOfflineDebugMainManifest
+> Task :app:processOfflineDebugManifest
+> Task :app:processOfflineDebugManifestForPackage
+> Task :app:javaPreCompileOfflineDebug
+
+> Task :hyle-design-system:hyle:compileDebugKotlin
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Aeon.kt:139:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Aeon.kt:141:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Aeon.kt:143:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Aeon.kt:145:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/HyleColorPicker3D.kt:1514:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:151:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:153:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:155:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:157:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:161:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:163:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:165:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:167:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+
+> Task :hyle-design-system:hyle:compileDebugJavaWithJavac NO-SOURCE
+> Task :hyle-design-system:hyle:bundleLibCompileToJarDebug
+> Task :hyle-design-system:hyle:bundleLibRuntimeToDirDebug
+> Task :hyle-design-system:hyle:bundleLibRuntimeToJarDebug
+> Task :hyle-design-system:hyle:processDebugJavaRes
+> Task :app:processOfflineDebugResources
+> Task :app:mergeOfflineDebugShaders
+> Task :app:compileOfflineDebugShaders NO-SOURCE
+> Task :app:generateOfflineDebugAssets UP-TO-DATE
+> Task :core:db:mergeDebugShaders
+> Task :core:db:compileDebugShaders NO-SOURCE
+> Task :core:db:debugAssetsCopyForAGP NO-SOURCE
+> Task :core:db:generateDebugAssets UP-TO-DATE
+> Task :core:db:mergeDebugAssets
+> Task :app:mergeOfflineDebugAssets
+> Task :app:compressOfflineDebugAssets
+> Task :core:db:kspKotlinDesktop
+> Task :core:db:kspDebugKotlinAndroid
+> Task :app:checkOfflineDebugDuplicateClasses
+> Task :core:db:desktopProcessResources NO-SOURCE
+> Task :app:desugarOfflineDebugFileDependencies
+
+> Task :core:db:compileKotlinDesktop
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/build/generated/ksp/desktop/desktopMain/kotlin/com/fotoxplorr/core/db/FotozDatabaseConstructor.kt:5:8 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/build/generated/ksp/desktop/desktopMain/kotlin/com/fotoxplorr/core/db/FotozVectorsDatabaseConstructor.kt:5:8 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/src/commonMain/kotlin/com/fotoxplorr/core/db/FotozDatabase.kt:103:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/src/commonMain/kotlin/com/fotoxplorr/core/db/FotozVectorsDatabase.kt:22:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+
+> Task :core:db:compileDebugKotlinAndroid
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/build/generated/ksp/android/androidDebug/kotlin/com/fotoxplorr/core/db/FotozDatabaseConstructor.kt:5:8 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/build/generated/ksp/android/androidDebug/kotlin/com/fotoxplorr/core/db/FotozVectorsDatabaseConstructor.kt:5:8 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/src/commonMain/kotlin/com/fotoxplorr/core/db/FotozDatabase.kt:103:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/src/commonMain/kotlin/com/fotoxplorr/core/db/FotozVectorsDatabase.kt:22:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+
+> Task :app:mergeExtDexOfflineDebug
+> Task :core:db:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:db:copyRoomSchemas NO-SOURCE
+> Task :core:db:desktopMainClasses
+> Task :core:db:desktopJar
+> Task :core:db:bundleLibCompileToJarDebug
+> Task :core:db:bundleLibRuntimeToJarDebug
+> Task :core:db:bundleLibRuntimeToDirDebug
+> Task :core:index:compileKotlinJvm
+> Task :core:index:jvmMainClasses
+> Task :core:index:jvmJar
+> Task :core:db:processDebugJavaRes
+> Task :app:mergeOfflineDebugJniLibFolders
+> Task :core:db:mergeDebugJniLibFolders
+> Task :core:db:mergeDebugNativeLibs NO-SOURCE
+> Task :core:db:copyDebugJniLibsProjectOnly
+> Task :app:mergeLibDexOfflineDebug
+> Task :app:mergeOfflineDebugNativeLibs
+> Task :app:validateSigningOfflineDebug
+> Task :app:writeOfflineDebugAppMetadata
+> Task :app:writeOfflineDebugSigningConfigVersions
+
+> Task :app:stripOfflineDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libface_detector_v2_jni.so, libmediapipe_tasks_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsqliteJni.so.
+
+> Task :app:compileOfflineDebugKotlin
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/LibraryRuntime.kt:269:32 This declaration is in a preview state and can be changed in a backwards-incompatible manner with a best-effort migration. Its usage should be marked with '@kotlinx.coroutines.FlowPreview' or '@OptIn(kotlinx.coroutines.FlowPreview::class)' if you accept the drawback of relying on preview API
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/ai/SimilarityExplorerScreen.kt:378:21 'fun rememberTransformableState(onTransformation: (@ParameterName(...) Float, @ParameterName(...) Offset, @ParameterName(...) Float) -> Unit): TransformableState' is deprecated. Prefer remembering a TransformableState with a onTransformation lambda that takes the centroid. This centroid (if specified) is the point at which zooming or rotation should happen around which allows for more natural transformations.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/background/BackgroundScheduler.kt:146:13 'val networkType: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/background/BackgroundScheduler.kt:146:34 'val networkType: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/backup/BackupUi.kt:97:38 'val Icons.Outlined.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FactCheck.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/board/BoardHistory.kt:19:25 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation 
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in Kotlin 2.2.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/chroma/ChromaScreen.kt:164:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/editor/EditHistory.kt:14:24 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation 
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in Kotlin 2.2.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/experience/GalleryPreviewScreen.kt:181:37 'val Icons.Outlined.KeyboardArrowLeft: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.KeyboardArrowLeft.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/experience/GalleryPreviewScreen.kt:188:37 'val Icons.Outlined.KeyboardArrowRight: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.KeyboardArrowRight.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/gallery/GalleryContent.kt:766:57 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/gallery/GalleryLookViews.kt:175:77 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/gallery/SettingsIcons.kt:115:30 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/lens/LensCard.kt:198:78 'val Icons.Outlined.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.VolumeUp.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/lens/LensTextActions.kt:203:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/metadata/MetadataWriter.kt:171:25 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/palettebuilder/PaletteEditParts.kt:192:92 'val Icons.Outlined.Undo: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Undo.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/spatial/GeoMetadataRepository.kt:274:19 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/sync/DefaultSyncService.kt:153:17 Condition is always 'true'.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/sync/DropboxProvider.kt:137:43 Unchecked cast of 'kotlin.Any?' to 'kotlin.collections.Map<kotlin.String, kotlin.Any?>'.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/video/VideoExporter.kt:211:60 'constructor(vararg p0: EditedMediaItem): EditedMediaItemSequence.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/viewer/InfoSections.kt:85:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/viewer/PaletteBlock.kt:62:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/viewer/TextSelectActions.kt:90:89 'val Icons.Outlined.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.VolumeUp.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/viewer/TextSelectToolbar.kt:93:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/viewer/VideoPlayer.kt:902:64 'val Icons.Outlined.VolumeOff: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.VolumeOff.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/viewer/VideoPlayer.kt:902:94 'val Icons.Outlined.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.VolumeUp.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/viewer/ViewerActionsRoom.kt:188:34 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/viewer/colour/ProOverlayView.kt:148:25 Condition is always 'true'.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/viewer/sphere/SphereScreen.kt:250:42 'val Icons.Outlined.KeyboardArrowLeft: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.KeyboardArrowLeft.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/com/fotoxplorr/app/viewer/sphere/SphereScreen.kt:253:42 'val Icons.Outlined.KeyboardArrowRight: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.KeyboardArrowRight.
+
+> Task :app:compileOfflineDebugJavaWithJavac
+> Task :app:dexBuilderOfflineDebug
+> Task :app:mergeOfflineDebugGlobalSynthetics
+> Task :app:processOfflineDebugJavaRes
+> Task :app:mergeProjectDexOfflineDebug
+> Task :app:mergeOfflineDebugJavaResource
+> Task :app:packageOfflineDebug
+> Task :app:createOfflineDebugApkListingFileRedirect
+> Task :app:assembleOfflineDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618145765.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 33s
+129 actionable tasks: 129 executed

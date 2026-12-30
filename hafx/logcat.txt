@@ -1,0 +1,400 @@
+12-30 08:13:02.446   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:13:02.446   557   811 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.LibraryWidget}}}
+12-30 08:13:02.446   557   811 I AppWidgetServiceImpl: Deleted widget id 7 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:02.455  2528  2528 I WidgetBench: done light
+12-30 08:13:02.494   557   976 I AppWidgetServiceImpl: startListening() 0
+12-30 08:13:03.939   557  1737 I AppWidgetServiceImpl: stopListening() 0
+12-30 08:13:03.939   557  1737 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:05.109   557  1423 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:13:05.115   557   811 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:13:05.164   557   643 I AppsFilter: interaction: PackageSetting{6e8e2ff dev.hnm.workbench.android/10210} -> PackageSetting{7639eb3 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 08:13:05.177   557   855 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 08:13:05.177   557   855 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 08:13:05.231   557  1423 I AppWidgetServiceImpl: startListening() 0
+12-30 08:13:05.234   557  2089 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:13:05.234   557  2089 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 08:13:05.463   557  1733 I AppsFilter: interaction: PackageSetting{6e8e2ff dev.hnm.workbench.android/10210} -> PackageSetting{84ee2fb com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 08:13:05.466   557   855 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 08:13:05.466   557   855 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 08:13:05.857   557  1737 I AppWidgetServiceImpl: deleteHost() 0
+12-30 08:13:05.875   557  1737 I AppWidgetServiceImpl: startListening() 0
+12-30 08:13:05.876   557  1737 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:13:05.887   557   643 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:13:05.891   557   643 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 08:13:05.907  4241  4241 I WidgetBench: dev.hnm.workbench.android offers 6
+12-30 08:13:06.418   557   976 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:13:06.711   557   976 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:13:06.711   557   976 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:13:06.711   557   976 I AppWidgetServiceImpl: Allocated widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:06.712   557   976 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:13:06.712   557   976 I AppWidgetServiceImpl: Bound widget 8 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.EffectPadsWidget}}
+12-30 08:13:06.713   557   643 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:13:06.713   557   976 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:06.718  4241  4241 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=34, uses_libraries=, library_path=/data/app/~~9oAPSumy7vGh8oYz-vG02g==/dev.hnm.workbench.android--KfBThiW3kIAhabMkYHvzA==/lib/x86_64:/data/app/~~9oAPSumy7vGh8oYz-vG02g==/dev.hnm.workbench.android--KfBThiW3kIAhabMkYHvzA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 08:13:06.720   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:06.721   557   976 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:06.722   557   976 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:13:06.723   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 8
+12-30 08:13:11.453   557   855 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 08:13:11.725   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:12.498   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:12.499   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:13.206   557  2089 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:13.207   557  2089 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:13.925   557  2098 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:13.926   557  2098 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:14.636   557  2089 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:14.637   557  2089 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:15.361   557  2098 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:15.362   557  2098 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:16.788   557   975 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:13:16.788   557   975 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.EffectPadsWidget}}}}
+12-30 08:13:16.788   557   975 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.EffectPadsWidget}}}}
+12-30 08:13:16.788   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:13:16.789   557   975 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.EffectPadsWidget}}}
+12-30 08:13:16.789   557   975 I AppWidgetServiceImpl: Deleted widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:16.790   557   975 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:13:16.790   557   975 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:13:16.790   557   975 I AppWidgetServiceImpl: Allocated widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:16.790   557   975 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:13:16.792   557   975 I AppWidgetServiceImpl: Bound widget 9 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternOfDayWidget}}
+12-30 08:13:16.792   557   975 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:13:16.792   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:16.793   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:16.793   557   975 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:16.796   557   975 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:13:16.796   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 9
+12-30 08:13:21.795   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:22.513   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:22.514   557   975 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:23.220   557  1730 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:23.221   557  1730 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:23.932   557  1730 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:23.933   557  1730 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:24.643   557  1730 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:24.643   557  1730 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:25.369   557  1730 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:25.369   557  1730 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:26.795   557  1730 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:13:26.795   557  1730 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternOfDayWidget}}}}
+12-30 08:13:26.795   557  1730 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternOfDayWidget}}}}
+12-30 08:13:26.796   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:13:26.796   557  1730 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternOfDayWidget}}}
+12-30 08:13:26.796   557  1730 I AppWidgetServiceImpl: Deleted widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:26.797   557  1730 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:13:26.797   557  1730 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:13:26.797   557  1730 I AppWidgetServiceImpl: Allocated widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:26.797   557  1730 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:13:26.797   557  1730 I AppWidgetServiceImpl: Bound widget 10 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternShapeWidget}}
+12-30 08:13:26.798   557   643 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:13:26.798   557  2098 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:26.800   557  2098 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:26.800   557  2098 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:26.800   557  1730 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:13:26.800   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 10
+12-30 08:13:31.804   557  1730 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:32.520   557  1730 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:32.520   557  1730 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:33.229   557  1730 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:33.229   557  1730 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:33.939   557  2098 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:33.940   557  2098 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:34.650   557  2098 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:34.650   557  2098 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:35.375   557  2098 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:35.375   557  2098 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:36.801   557  2098 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:13:36.801   557  2098 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternShapeWidget}}}}
+12-30 08:13:36.801   557  2098 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternShapeWidget}}}}
+12-30 08:13:36.802   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:13:36.802   557  2098 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternShapeWidget}}}
+12-30 08:13:36.802   557  2098 I AppWidgetServiceImpl: Deleted widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:36.802   557  2098 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:13:36.803   557  2098 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:13:36.803   557  2098 I AppWidgetServiceImpl: Allocated widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:36.803   557  1730 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:13:36.805   557  1730 I AppWidgetServiceImpl: Bound widget 11 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.RecentlyFeltWidget}}
+12-30 08:13:36.805   557  1730 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:13:36.805   557  2098 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:36.807   557  1730 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:13:36.807   557  2098 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:36.807   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 11
+12-30 08:13:36.808   557  2098 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:41.813   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:42.530   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:42.531   557   975 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:43.239   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:43.240   557   975 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:43.950   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:43.951   557   975 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:44.663   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:44.664   557   975 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:45.387   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:45.387   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:46.813   557   643 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:13:46.813   557   643 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.RecentlyFeltWidget}}}}
+12-30 08:13:46.814   557   643 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.RecentlyFeltWidget}}}}
+12-30 08:13:46.814   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:13:46.814   557   643 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.RecentlyFeltWidget}}}
+12-30 08:13:46.815   557   643 I AppWidgetServiceImpl: Deleted widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:46.816   557   643 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:13:46.816   557   643 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:13:46.816   557   643 I AppWidgetServiceImpl: Allocated widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:46.816   557   643 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:13:46.816   557   643 I AppWidgetServiceImpl: Bound widget 12 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PhoneHapticsWidget}}
+12-30 08:13:46.816   557   643 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:13:46.817   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:46.818   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:46.818   557   975 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:46.819   557   975 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:13:46.819   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 12
+12-30 08:13:51.823   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:52.545   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:52.546   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:53.252   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:53.253   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:53.963   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:53.963   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:54.674   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:54.674   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:55.399   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:55.399   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:56.825   557   643 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:13:56.825   557   643 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PhoneHapticsWidget}}}}
+12-30 08:13:56.825   557   643 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PhoneHapticsWidget}}}}
+12-30 08:13:56.825   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:13:56.825   557   643 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PhoneHapticsWidget}}}
+12-30 08:13:56.826   557   643 I AppWidgetServiceImpl: Deleted widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:56.827   557   643 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:13:56.827   557   643 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:13:56.827   557   643 I AppWidgetServiceImpl: Allocated widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:13:56.827   557   643 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:13:56.827   557   643 I AppWidgetServiceImpl: Bound widget 13 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.LibraryWidget}}
+12-30 08:13:56.828   557   975 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:13:56.828   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:56.830   557   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:13:56.830   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:13:56.843   557   975 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:13:56.843   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 13
+12-30 08:14:01.836   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:02.554   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:02.554   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:03.262   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:03.262   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:03.973   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:03.974   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:04.684   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:04.684   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:05.409   557   643 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:05.409   557   643 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:06.835   557   643 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:14:06.835   557   643 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.LibraryWidget}}}}
+12-30 08:14:06.835   557   643 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.LibraryWidget}}}}
+12-30 08:14:06.835   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:14:06.835   557   643 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.LibraryWidget}}}
+12-30 08:14:06.836   557   643 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:06.841  4241  4241 I WidgetBench: done dark
+12-30 08:14:06.849   557   975 I AppWidgetServiceImpl: startListening() 0
+12-30 08:14:07.587   557  2098 I AppWidgetServiceImpl: stopListening() 0
+12-30 08:14:07.587   557  2098 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:09.822   557   811 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:14:09.824   557  1392 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:14:09.918   557   811 I AppWidgetServiceImpl: startListening() 0
+12-30 08:14:09.918   557   976 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:14:09.920   557  1971 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 08:14:10.156   557  2098 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:14:10.158   557  1971 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:14:10.183   557  1392 I AppWidgetServiceImpl: startListening() 0
+12-30 08:14:10.184   557  1971 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:14:10.184   557   643 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 08:14:12.859   557   976 I AppsFilter: interaction: PackageSetting{6e8e2ff dev.hnm.workbench.android/10210} -> PackageSetting{b975aa9 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 08:14:12.866   557   855 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 08:14:12.866   557   855 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 08:14:12.891   557  1732 I AppsFilter: interaction: PackageSetting{6e8e2ff dev.hnm.workbench.android/10210} -> PackageSetting{5dac4d5 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 08:14:12.900   557   855 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 08:14:12.900   557   855 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 08:14:13.371   557   574 I AppWidgetServiceImpl: deleteHost() 0
+12-30 08:14:13.371   557   574 I AppWidgetServiceImpl: startListening() 0
+12-30 08:14:13.374   557   574 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:14:13.384  4515  4515 I WidgetBench: dev.hnm.workbench.android offers 6
+12-30 08:14:13.419   557   574 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:14:13.420   557   574 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 08:14:13.856   557  2089 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:14:14.187   557  2089 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:14:14.187   557  2089 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:14:14.187   557  2089 I AppWidgetServiceImpl: Allocated widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:14.187   557  2089 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:14:14.188   557  2089 I AppWidgetServiceImpl: Bound widget 14 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.EffectPadsWidget}}
+12-30 08:14:14.189   557  2089 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:14:14.191   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:14.193  4515  4515 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=34, uses_libraries=, library_path=/data/app/~~9oAPSumy7vGh8oYz-vG02g==/dev.hnm.workbench.android--KfBThiW3kIAhabMkYHvzA==/lib/x86_64:/data/app/~~9oAPSumy7vGh8oYz-vG02g==/dev.hnm.workbench.android--KfBThiW3kIAhabMkYHvzA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 08:14:14.195   557  2089 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:14.195   557  2089 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:14.197   557  2089 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:14:14.197   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 14
+12-30 08:14:19.200   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:19.965   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:19.966   557  1732 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:20.672   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:20.673   557  1732 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:21.383   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:21.384   557  1732 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:22.095   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:22.095   557  1732 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:22.821   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:22.821   557  1732 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:24.250   557  1732 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:14:24.250   557  1732 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.EffectPadsWidget}}}}
+12-30 08:14:24.250   557  1732 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.EffectPadsWidget}}}}
+12-30 08:14:24.250   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:14:24.250   557  1732 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.EffectPadsWidget}}}
+12-30 08:14:24.250   557  1732 I AppWidgetServiceImpl: Deleted widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:24.251   557  1732 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:14:24.251   557  1732 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:14:24.251   557  1732 I AppWidgetServiceImpl: Allocated widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:24.252   557  1732 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:14:24.252   557  1732 I AppWidgetServiceImpl: Bound widget 15 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternOfDayWidget}}
+12-30 08:14:24.252   557  1737 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:14:24.252   557  1737 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:24.253   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:24.253   557  1737 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:24.259   557  1732 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:14:24.259   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 15
+12-30 08:14:29.258   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:29.976   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:29.977   557  1732 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:30.686   557  1737 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:30.686   557  1737 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:31.396   557  1737 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:31.397   557  1737 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:32.107   557  1733 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:32.108   557  1733 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:32.834   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:32.834   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:34.261   557  1733 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:14:34.261   557  1733 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternOfDayWidget}}}}
+12-30 08:14:34.261   557  1733 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternOfDayWidget}}}}
+12-30 08:14:34.261   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:14:34.261   557  1733 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternOfDayWidget}}}
+12-30 08:14:34.262   557  1733 I AppWidgetServiceImpl: Deleted widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:34.263   557  1733 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:14:34.263   557  1733 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:14:34.263   557  1733 I AppWidgetServiceImpl: Allocated widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:34.263   557  1733 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:14:34.264   557  1733 I AppWidgetServiceImpl: Bound widget 16 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternShapeWidget}}
+12-30 08:14:34.264   557  1732 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:14:34.265   557  1733 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:34.266   557  1732 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:34.266   557  1732 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:34.266   557  1733 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:14:34.266   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 16
+12-30 08:14:39.269   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:39.986   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:39.986   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:40.694   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:40.694   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:41.404   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:41.404   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:42.113   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:42.114   557  1733 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:42.838   557  1733 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:42.838   557  1733 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:44.265   557  1733 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:14:44.265   557  1733 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternShapeWidget}}}}
+12-30 08:14:44.265   557  1733 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternShapeWidget}}}}
+12-30 08:14:44.265   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:14:44.265   557  1733 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PatternShapeWidget}}}
+12-30 08:14:44.266   557  1733 I AppWidgetServiceImpl: Deleted widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:44.267   557  1733 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:14:44.267   557  1733 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:14:44.267   557  1733 I AppWidgetServiceImpl: Allocated widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:44.268   557  1733 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:14:44.268   557  1733 I AppWidgetServiceImpl: Bound widget 17 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.RecentlyFeltWidget}}
+12-30 08:14:44.269   557   574 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:14:44.269   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:44.270   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:44.270   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:44.271   557   574 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:14:44.272   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 17
+12-30 08:14:49.275   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:49.993   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:49.993   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:50.701   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:50.702   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:51.413   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:51.413   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:52.124   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:52.124   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:52.849   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:52.849   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:54.277   557   574 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:14:54.277   557   574 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.RecentlyFeltWidget}}}}
+12-30 08:14:54.277   557   574 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.RecentlyFeltWidget}}}}
+12-30 08:14:54.277   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:14:54.277   557   574 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.RecentlyFeltWidget}}}
+12-30 08:14:54.278   557   574 I AppWidgetServiceImpl: Deleted widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:54.278   557  1733 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:14:54.279   557  1733 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:14:54.279   557  1733 I AppWidgetServiceImpl: Allocated widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:14:54.279   557   574 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:14:54.279   557   574 I AppWidgetServiceImpl: Bound widget 18 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PhoneHapticsWidget}}
+12-30 08:14:54.280   557  1733 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:14:54.280   557  1733 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:54.281   557  1733 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:14:54.282   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:14:54.283   557   574 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:14:54.283   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 18
+12-30 08:14:59.288   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:00.013   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:00.013   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:00.721   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:00.722   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:01.433   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:01.433   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:02.144   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:02.144   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:02.873   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:02.873   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:04.300   557   574 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:15:04.300   557   574 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PhoneHapticsWidget}}}}
+12-30 08:15:04.300   557   574 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PhoneHapticsWidget}}}}
+12-30 08:15:04.300   557   574 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.PhoneHapticsWidget}}}
+12-30 08:15:04.300   557   574 I AppWidgetServiceImpl: Deleted widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:15:04.300   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:15:04.301   557   574 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:15:04.301   557   574 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:15:04.301   557   574 I AppWidgetServiceImpl: Allocated widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:15:04.302   557  1733 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:15:04.302   557  1733 I AppWidgetServiceImpl: Bound widget 19 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.LibraryWidget}}
+12-30 08:15:04.303   557  1733 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:15:04.303   557  1733 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:04.307   557  1733 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:04.307   557  1733 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:04.324   557   574 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:15:04.324   557   855 D AppWidgetServiceImpl: Trying to notify widget update for package dev.hnm.workbench.android with widget id: 19
+12-30 08:15:09.314   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:10.033   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:10.034   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:10.741   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:10.742   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:11.452   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:11.452   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:12.162   557   574 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:12.162   557   574 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:12.890   557  1733 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:15:12.890   557  1733 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:15:14.317   557  1733 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:15:14.317   557  1733 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.LibraryWidget}}}}
+12-30 08:15:14.317   557  1733 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.LibraryWidget}}}}
+12-30 08:15:14.318   557   855 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:15:14.318   557  1733 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.hnm.workbench.android/dev.hnm.workbench.android.widget.LibraryWidget}}}
+12-30 08:15:14.319   557  1733 I AppWidgetServiceImpl: Deleted widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:15:14.327  4515  4515 I WidgetBench: done text150
+12-30 08:15:14.336   557  1733 I AppWidgetServiceImpl: startListening() 0
+12-30 08:15:15.032   557   574 I AppWidgetServiceImpl: stopListening() 0
+12-30 08:15:15.032   557   574 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:15:17.422   557   574 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:15:17.425   557   975 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:15:17.495   557   975 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:15:17.495   557  1737 I AppWidgetServiceImpl: startListening() 0
+12-30 08:15:17.500   557  1737 I AppWidgetServiceImpl: notifyProviderInheritance() 0

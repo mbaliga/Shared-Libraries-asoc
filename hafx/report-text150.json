@@ -1,0 +1,691 @@
+{
+ "count": 6,
+ "tag": "text150",
+ "widgets": [
+  {
+   "widget": "EffectPadsWidget",
+   "label": "Effect pads",
+   "description": "Built-in haptic patterns as buttons. Tap one to feel it.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "EffectPadsWidget-4x2-text150.png",
+     "faults": [
+      "cut: \"Effect pads\" needs 21dp, has 18dp"
+     ],
+     "texts": [
+      "[says] Effect pads",
+      "Effect pads",
+      "[says] Feel Tap",
+      "▇▇▁▁▁▁▁▁",
+      "Tap",
+      "[says] Feel Heartbeat",
+      "▇▁▁▁▁▁▁▆",
+      "Heartbeat",
+      "[says] Feel Confirm",
+      "▇▇▁▁▁███",
+      "Confirm",
+      "[says] Feel Success",
+      "▆▅▅▅▅▅▅▃",
+      "Success",
+      "[says] Feel Snap",
+      "██▁▄▄▁▃▃",
+      "Snap",
+      "[says] Feel Notification",
+      "▄▅▅▅▅▅▅▅",
+      "Notification"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "EffectPadsWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Effect pads\"",
+      "ellipsis: \"Tap to open the feel-test gallery\""
+     ],
+     "texts": [
+      "[says] Effect pads",
+      "[says] Open the feel-test gallery",
+      "Effect pads",
+      "Tap to open the feel-test gallery"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "EffectPadsWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"▇▇▁▁▁▁▁▁\"",
+      "ellipsis: \"▇▁▁▁▁▁▁▆\"",
+      "ellipsis: \"Heartbeat\""
+     ],
+     "texts": [
+      "[says] Effect pads",
+      "[says] Feel Tap",
+      "▇▇▁▁▁▁▁▁",
+      "Tap",
+      "[says] Feel Heartbeat",
+      "▇▁▁▁▁▁▁▆",
+      "Heartbeat"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "EffectPadsWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Effect pads",
+      "[says] Open the feel-test gallery",
+      "Effect pads",
+      "Tap to open the feel-test gallery"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "EffectPadsWidget-4x3-text150.png",
+     "faults": [
+      "cut: \"Effect pads\" needs 21dp, has 18dp"
+     ],
+     "texts": [
+      "[says] Effect pads",
+      "Effect pads",
+      "[says] Feel Tap",
+      "▇▇▁▁▁▁▁▁",
+      "Tap",
+      "[says] Feel Heartbeat",
+      "▇▁▁▁▁▁▁▆",
+      "Heartbeat",
+      "[says] Feel Confirm",
+      "▇▇▁▁▁███",
+      "Confirm",
+      "[says] Feel Success",
+      "▆▅▅▅▅▅▅▃",
+      "Success",
+      "[says] Feel Snap",
+      "██▁▄▄▁▃▃",
+      "Snap",
+      "[says] Feel Notification",
+      "▄▅▅▅▅▅▅▅",
+      "Notification"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "EffectPadsWidget-land1-text150.png",
+     "faults": [
+      "cut: \"Tap to open the feel-test gallery\" needs 21dp, has 5dp",
+      "ellipsis: \"Tap to open the feel-test gallery\""
+     ],
+     "texts": [
+      "[says] Effect pads",
+      "[says] Open the feel-test gallery",
+      "Effect pads",
+      "Tap to open the feel-test gallery"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "EffectPadsWidget-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "PatternOfDayWidget",
+   "label": "Pattern of the day",
+   "description": "One pattern from the library each day, with its shape and a button to feel it.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "PatternOfDayWidget-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"Pattern of the day · Wed, Dec 30\"",
+      "ellipsis: \"A spin-up buzz, then a soft landing: reorder, drag complete, lock.\"",
+      "ellipsis: \"Plays here: Native primitives · 2 haptic events · 0.32 s\""
+     ],
+     "texts": [
+      "[says] Pattern of the day",
+      "[says] Pattern of the day for Wed, Dec 30: Spin lock. A spin-up buzz, then a soft landing: reorder, drag complete, lock. Spin lock: 2 haptic events over 0.32 s, peak intensity 0.90, sharpness 0.40–0.55. Plays here: Native primitives · 2 haptic events · 0.32 s. Tap to open it in the workbench.",
+      "Pattern of the day · Wed, Dec 30",
+      "Spin lock",
+      "A spin-up buzz, then a soft landing: reorder, drag complete, lock.",
+      "[says] Spin lock: 2 haptic events over 0.32 s, peak intensity 0.90, sharpness 0.40–0.55.",
+      "Plays here: Native primitives · 2 haptic events · 0.32 s",
+      "Open",
+      "[says] Open Spin lock in the workbench",
+      "Feel it",
+      "[says] Feel today's pattern, Spin lock"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "PatternOfDayWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Wed, Dec 30\""
+     ],
+     "texts": [
+      "[says] Pattern of the day",
+      "[says] Pattern of the day for Wed, Dec 30: Spin lock. Tap to feel it.",
+      "Wed, Dec 30",
+      "Spin lock"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "PatternOfDayWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"Wed, Dec 30\""
+     ],
+     "texts": [
+      "[says] Pattern of the day",
+      "[says] Pattern of the day for Wed, Dec 30: Spin lock. Tap to feel it.",
+      "Wed, Dec 30",
+      "Spin lock"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "PatternOfDayWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Pattern of the day",
+      "[says] Pattern of the day for Wed, Dec 30: Spin lock. Tap to feel it.",
+      "Wed, Dec 30",
+      "Spin lock"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "PatternOfDayWidget-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"Pattern of the day · Wed, Dec 30\"",
+      "ellipsis: \"A spin-up buzz, then a soft landing: reorder, drag complete, lock.\"",
+      "ellipsis: \"Plays here: Native primitives · 2 haptic events · 0.32 s\""
+     ],
+     "texts": [
+      "[says] Pattern of the day",
+      "[says] Pattern of the day for Wed, Dec 30: Spin lock. A spin-up buzz, then a soft landing: reorder, drag complete, lock. Spin lock: 2 haptic events over 0.32 s, peak intensity 0.90, sharpness 0.40–0.55. Plays here: Native primitives · 2 haptic events · 0.32 s. Tap to open it in the workbench.",
+      "Pattern of the day · Wed, Dec 30",
+      "Spin lock",
+      "A spin-up buzz, then a soft landing: reorder, drag complete, lock.",
+      "[says] Spin lock: 2 haptic events over 0.32 s, peak intensity 0.90, sharpness 0.40–0.55.",
+      "Plays here: Native primitives · 2 haptic events · 0.32 s",
+      "Open",
+      "[says] Open Spin lock in the workbench",
+      "Feel it",
+      "[says] Feel today's pattern, Spin lock"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "PatternOfDayWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Pattern of the day",
+      "[says] Pattern of the day for Wed, Dec 30: Spin lock. Tap to feel it.",
+      "Wed, Dec 30",
+      "Spin lock"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "PatternOfDayWidget-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Pattern of the day\"",
+      "ellipsis: \"Two pulses (lub-dub), then silence: alive, loading, a pulse.\""
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "PatternShapeWidget",
+   "label": "Pattern shape",
+   "description": "The intensity and sharpness of the pattern you last felt, drawn over time.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "PatternShapeWidget-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Pattern shape",
+      "[says] Feel a pattern from a pad or the gallery and its shape is drawn here. Tap to open the feel-test gallery.",
+      "Last felt",
+      "Feel a pattern from a pad or the gallery and its shape is drawn here."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "PatternShapeWidget-2x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Pattern shape",
+      "[says] Feel a pattern from a pad or the gallery and its shape is drawn here. Tap to open the feel-test gallery.",
+      "Nothing felt yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "PatternShapeWidget-2x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Pattern shape",
+      "[says] Feel a pattern from a pad or the gallery and its shape is drawn here. Tap to open the feel-test gallery.",
+      "Nothing felt yet"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "PatternShapeWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Pattern shape",
+      "[says] Feel a pattern from a pad or the gallery and its shape is drawn here. Tap to open the feel-test gallery.",
+      "Nothing felt yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "PatternShapeWidget-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Pattern shape",
+      "[says] Feel a pattern from a pad or the gallery and its shape is drawn here. Tap to open the feel-test gallery.",
+      "Last felt",
+      "Feel a pattern from a pad or the gallery and its shape is drawn here."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "PatternShapeWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Pattern shape",
+      "[says] Feel a pattern from a pad or the gallery and its shape is drawn here. Tap to open the feel-test gallery.",
+      "Nothing felt yet"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "PatternShapeWidget-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "RecentlyFeltWidget",
+   "label": "Recently felt",
+   "description": "The last five patterns you felt from the gallery or a widget. Tap one to feel it again.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x3",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "RecentlyFeltWidget-4x2-text150.png",
+     "faults": [
+      "cut: \"Recently felt\" needs 21dp, has 18dp"
+     ],
+     "texts": [
+      "[says] Recently felt",
+      "[says] Nothing felt yet. Patterns you play from the gallery or a pad appear here. Tap to open the feel-test gallery.",
+      "Recently felt",
+      "Nothing felt yet. Patterns you play from the gallery or a pad appear here."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "RecentlyFeltWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Recently felt\"",
+      "ellipsis: \"Nothing felt yet. Patterns you play from the gallery or a pad appear here.\""
+     ],
+     "texts": [
+      "[says] Recently felt",
+      "[says] Nothing felt yet. Patterns you play from the gallery or a pad appear here. Tap to open the feel-test gallery.",
+      "Recently felt",
+      "Nothing felt yet. Patterns you play from the gallery or a pad appear here."
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "RecentlyFeltWidget-2x2-text150.png",
+     "faults": [
+      "cut: \"Recently felt\" needs 21dp, has 18dp",
+      "ellipsis: \"Recently felt\"",
+      "ellipsis: \"Nothing felt yet. Patterns you play from the gallery or a pad appear here.\""
+     ],
+     "texts": [
+      "[says] Recently felt",
+      "[says] Nothing felt yet. Patterns you play from the gallery or a pad appear here. Tap to open the feel-test gallery.",
+      "Recently felt",
+      "Nothing felt yet. Patterns you play from the gallery or a pad appear here."
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "RecentlyFeltWidget-4x1-text150.png",
+     "faults": [
+      "ellipsis: \"Nothing felt yet. Patterns you play from the gallery or a pad appear here.\""
+     ],
+     "texts": [
+      "[says] Recently felt",
+      "[says] Nothing felt yet. Patterns you play from the gallery or a pad appear here. Tap to open the feel-test gallery.",
+      "Recently felt",
+      "Nothing felt yet. Patterns you play from the gallery or a pad appear here."
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "RecentlyFeltWidget-4x3-text150.png",
+     "faults": [
+      "cut: \"Recently felt\" needs 21dp, has 18dp"
+     ],
+     "texts": [
+      "[says] Recently felt",
+      "[says] Nothing felt yet. Patterns you play from the gallery or a pad appear here. Tap to open the feel-test gallery.",
+      "Recently felt",
+      "Nothing felt yet. Patterns you play from the gallery or a pad appear here."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "RecentlyFeltWidget-land1-text150.png",
+     "faults": [
+      "cut: \"Nothing felt yet. Patterns you play from the gallery or a pad appear here.\" needs 21dp, has 5dp",
+      "ellipsis: \"Nothing felt yet. Patterns you play from the gallery or a pad appear here.\""
+     ],
+     "texts": [
+      "[says] Recently felt",
+      "[says] Nothing felt yet. Patterns you play from the gallery or a pad appear here. Tap to open the feel-test gallery.",
+      "Recently felt",
+      "Nothing felt yet. Patterns you play from the gallery or a pad appear here."
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "RecentlyFeltWidget-preview-text150.png",
+     "faults": [
+      "cut: \"Recently felt\" needs 21dp, has 18dp"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "PhoneHapticsWidget",
+   "label": "This phone's haptics",
+   "description": "What this phone's vibrator reports: composition primitives, amplitude control and predefined effects.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "PhoneHapticsWidget-4x2-text150.png",
+     "faults": [
+      "ellipsis: \"● LOW_TICK yes\"",
+      "ellipsis: \"● QUICK_RISE yes\"",
+      "ellipsis: \"● SLOW_RISE yes\"",
+      "ellipsis: \"● QUICK_FALL yes\"",
+      "cut: \"amplitude control: yes · predefined effects: CLICK, TICK\" needs 21dp, has 17dp",
+      "ellipsis: \"amplitude control: yes · predefined effects: CLICK, TICK\""
+     ],
+     "texts": [
+      "[says] This phone's haptics",
+      "[says] Supported: CLICK, TICK, LOW_TICK, THUD, SPIN, QUICK_RISE, SLOW_RISE, QUICK_FALL. Not supported: none. 8\/8 composition primitives. Native composition primitives. amplitude control: yes · predefined effects: CLICK, TICK. Tap to open the gallery and its self-test.",
+      "This phone",
+      "8\/8",
+      "composition primitives",
+      "Native composition primitives",
+      "● CLICK yes",
+      "● TICK yes",
+      "● LOW_TICK yes",
+      "● THUD yes",
+      "● SPIN yes",
+      "● QUICK_RISE yes",
+      "● SLOW_RISE yes",
+      "● QUICK_FALL yes",
+      "amplitude control: yes · predefined effects: CLICK, TICK"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "PhoneHapticsWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"composition primitives\""
+     ],
+     "texts": [
+      "[says] This phone's haptics",
+      "[says] 8\/8 composition primitives. Native composition primitives. amplitude control: yes · predefined effects: CLICK, TICK. Tap to open the gallery and its self-test.",
+      "8\/8",
+      "composition primitives"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "PhoneHapticsWidget-2x2-text150.png",
+     "faults": [
+      "ellipsis: \"composition primitives\""
+     ],
+     "texts": [
+      "[says] This phone's haptics",
+      "[says] 8\/8 composition primitives. Native composition primitives. amplitude control: yes · predefined effects: CLICK, TICK. Tap to open the gallery and its self-test.",
+      "8\/8",
+      "composition primitives"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "PhoneHapticsWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] This phone's haptics",
+      "[says] 8\/8 composition primitives. Native composition primitives. amplitude control: yes · predefined effects: CLICK, TICK. Tap to open the gallery and its self-test.",
+      "8\/8",
+      "composition primitives"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "PhoneHapticsWidget-4x3-text150.png",
+     "faults": [
+      "ellipsis: \"● LOW_TICK yes\"",
+      "ellipsis: \"● QUICK_RISE yes\"",
+      "ellipsis: \"● SLOW_RISE yes\"",
+      "ellipsis: \"● QUICK_FALL yes\"",
+      "ellipsis: \"amplitude control: yes · predefined effects: CLICK, TICK\""
+     ],
+     "texts": [
+      "[says] This phone's haptics",
+      "[says] Supported: CLICK, TICK, LOW_TICK, THUD, SPIN, QUICK_RISE, SLOW_RISE, QUICK_FALL. Not supported: none. 8\/8 composition primitives. Native composition primitives. amplitude control: yes · predefined effects: CLICK, TICK. Tap to open the gallery and its self-test.",
+      "This phone",
+      "8\/8",
+      "composition primitives",
+      "Native composition primitives",
+      "● CLICK yes",
+      "● TICK yes",
+      "● LOW_TICK yes",
+      "● THUD yes",
+      "● SPIN yes",
+      "● QUICK_RISE yes",
+      "● SLOW_RISE yes",
+      "● QUICK_FALL yes",
+      "amplitude control: yes · predefined effects: CLICK, TICK"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "PhoneHapticsWidget-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] This phone's haptics",
+      "[says] 8\/8 composition primitives. Native composition primitives. amplitude control: yes · predefined effects: CLICK, TICK. Tap to open the gallery and its self-test.",
+      "8\/8",
+      "composition primitives"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "PhoneHapticsWidget-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "LibraryWidget",
+   "label": "Library at a glance",
+   "description": "How many patterns there are to feel, and how this phone plays them.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x3",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LibraryWidget-4x2-text150.png",
+     "faults": [
+      "cut: \"Library · 57 patterns\" needs 21dp, has 18dp"
+     ],
+     "texts": [
+      "[says] Library at a glance",
+      "[says] Library · 57 patterns. Tap to open the feel-test gallery.",
+      "Library · 57 patterns",
+      "[says] Native primitives, how this phone plays them: 27",
+      "Native primitives",
+      "how this phone plays them",
+      "27",
+      "[says] Amplitude waveform, how this phone plays them: 30",
+      "Amplitude waveform",
+      "how this phone plays them",
+      "30",
+      "[says] Reference, in the gallery: 15",
+      "Reference",
+      "in the gallery",
+      "15"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LibraryWidget-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Library · 57 patterns\"",
+      "ellipsis: \"Tap to open the feel-test gallery\""
+     ],
+     "texts": [
+      "[says] Library at a glance",
+      "[says] Library · 57 patterns. Tap to open the feel-test gallery.",
+      "Library · 57 patterns",
+      "Tap to open the feel-test gallery"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LibraryWidget-2x2-text150.png",
+     "faults": [
+      "cut: \"Library · 57 patterns\" needs 21dp, has 18dp",
+      "ellipsis: \"Library · 57 patterns\"",
+      "ellipsis: \"Native primitives\"",
+      "ellipsis: \"how this phone plays them\""
+     ],
+     "texts": [
+      "[says] Library at a glance",
+      "[says] Library · 57 patterns. Tap to open the feel-test gallery.",
+      "Library · 57 patterns",
+      "[says] Native primitives, how this phone plays them: 27",
+      "Native primitives",
+      "how this phone plays them",
+      "27"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LibraryWidget-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Library at a glance",
+      "[says] Library · 57 patterns. Tap to open the feel-test gallery.",
+      "Library · 57 patterns",
+      "Tap to open the feel-test gallery"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LibraryWidget-4x3-text150.png",
+     "faults": [
+      "cut: \"Library · 57 patterns\" needs 21dp, has 18dp"
+     ],
+     "texts": [
+      "[says] Library at a glance",
+      "[says] Library · 57 patterns. Tap to open the feel-test gallery.",
+      "Library · 57 patterns",
+      "[says] Native primitives, how this phone plays them: 27",
+      "Native primitives",
+      "how this phone plays them",
+      "27",
+      "[says] Amplitude waveform, how this phone plays them: 30",
+      "Amplitude waveform",
+      "how this phone plays them",
+      "30",
+      "[says] Reference, in the gallery: 15",
+      "Reference",
+      "in the gallery",
+      "15",
+      "[says] Buzz, in the gallery: 1",
+      "Buzz",
+      "in the gallery",
+      "1",
+      "[says] Variation, in the gallery: 3",
+      "Variation",
+      "in the gallery",
+      "3"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LibraryWidget-land1-text150.png",
+     "faults": [
+      "cut: \"Tap to open the feel-test gallery\" needs 21dp, has 5dp",
+      "ellipsis: \"Tap to open the feel-test gallery\""
+     ],
+     "texts": [
+      "[says] Library at a glance",
+      "[says] Library · 57 patterns. Tap to open the feel-test gallery.",
+      "Library · 57 patterns",
+      "Tap to open the feel-test gallery"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "LibraryWidget-preview-text150.png",
+     "faults": [
+      "cut: \"Library · 57 patterns\" needs 21dp, has 18dp"
+     ]
+    }
+   ]
+  }
+ ]
+}

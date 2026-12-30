@@ -1,0 +1,118 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 561 packages in 20s
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.7.1-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%..............90%...............100%
+
+Welcome to Gradle 9.7.1!
+
+Here are the highlights of this release:
+ - Isolated Projects graduates to incubating
+ - Broader Configuration Cache compatibility
+ - Resilient Sync helps you fix broken builds
+ - More source locations in problem reports
+
+For more details see https://docs.gradle.org/9.7.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/android/app/build.gradle.kts:78:43: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+> Task :app:buildWebApp
+
+> bocal-music@1.0.0-rc.1 preview:standalone
+> node scripts/sync-handoff.mjs && vite build --config vite.preview.config.ts && node scripts/inline-preview-assets.mjs && node scripts/check-bundle-syntax.mjs
+
+sync-handoff: public/downloads/BOCAL_HANDOFF.md refreshed from docs/
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.preview.config.ts:16:22). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+
+/images/bocal-logo.png referenced in /images/bocal-logo.png didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/images/bocal-logotype.png referenced in /images/bocal-logotype.png didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/images/bocal-alto-sax-cinematic.webp referenced in /images/bocal-alto-sax-cinematic.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/images/bocal-oboe-cinematic.webp referenced in /images/bocal-oboe-cinematic.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/images/bocal-tenor-sax-cinematic.webp referenced in /images/bocal-tenor-sax-cinematic.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/images/bocal-clarinet-cinematic.webp referenced in /images/bocal-clarinet-cinematic.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/images/bocal-soprano-sax-cinematic.webp referenced in /images/bocal-soprano-sax-cinematic.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/images/bocal-flute-cinematic.webp referenced in /images/bocal-flute-cinematic.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/images/bocal-bassoon-cinematic.webp referenced in /images/bocal-bassoon-cinematic.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 1685 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-BxCQ7rpE.js
+[plugin vite:singlefile] Inlining: style-CO7Rp1uP.css
+computing gzip size...
+preview-dist/index.html  1,763.56 kB │ gzip: 503.23 kB
+
+[32m✓ built in 1.55s[39m
+inline-preview-assets: inlined 14 asset(s) into preview-dist/index.html
+check-bundle-syntax: 3 inline <script> block(s) are valid JS with no ES2020+ node shapes left unlowered.
+check-bundle-syntax: Promise.allSettled (Chrome 76) is present and shimmed/guarded (preview/index.html defines the standard Promise.allSettled in a classic <head> script when it is missing (React 19.3 calls it unguarded).)
+check-bundle-syntax: AbortSignal.any (Chrome 116) is present and shimmed/guarded (dependency code guards every call with `typeof AbortSignal.any === "function"`; AbortSignal itself has existed since Chrome 66, so the property read cannot throw.)
+check-bundle-syntax: globalThis (Chrome 71) is present and shimmed/guarded (preview/index.html defines `window.globalThis = window` in a classic <head> script that runs before the deferred module script.)
+check-bundle-syntax: PASSED.
+
+> Task :app:stageWebApp
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :app:parseDebugLocalResources
+> Task :app:mergeDebugAssets
+> Task :app:generateDebugRFile
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes
+> Task :app:mapDebugSourceSetPaths
+> Task :app:mergeLibDexDebug
+> Task :app:compileDebugNavigationResources
+> Task :app:mergeDebugJavaResource
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:mergeDebugResources
+> Task :app:mergeDebugJniLibFolders
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugNativeLibs
+> Task :app:stripDebugDebugSymbols
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:dexBuilderDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618155661.json
+
+BUILD SUCCESSFUL in 2m 28s
+40 actionable tasks: 40 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html

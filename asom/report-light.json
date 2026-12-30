@@ -1,0 +1,591 @@
+{
+ "count": 6,
+ "tag": "light",
+ "widgets": [
+  {
+   "widget": "EgressTodayWidgetProvider",
+   "label": "Left the device today",
+   "description": "Ledger rows that left this phone today, with the estimated cost where a cost basis exists.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "EgressTodayWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 0 rows. Nothing has left the device today. Opens the ledger in asom",
+      "Left the device",
+      "Dec 30",
+      "■ 0",
+      "rows",
+      "Nothing has left the device today",
+      "Counted from asom's ledger; resets at midnight"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "EgressTodayWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"Left the device\""
+     ],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 0 rows. Opens the ledger in asom",
+      "Left the device",
+      "Dec 30",
+      "■ 0",
+      "rows"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "EgressTodayWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"Left the device\""
+     ],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 0 rows. Opens the ledger in asom",
+      "Left the device",
+      "Dec 30",
+      "■ 0",
+      "rows"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "EgressTodayWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 0 rows. Opens the ledger in asom",
+      "Left the device",
+      "Dec 30",
+      "■ 0",
+      "rows"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "EgressTodayWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 0 rows. Nothing has left the device today. Opens the ledger in asom",
+      "Left the device",
+      "Dec 30",
+      "■ 0",
+      "rows",
+      "Nothing has left the device today",
+      "Counted from asom's ledger; resets at midnight"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "EgressTodayWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 0 rows. Opens the ledger in asom",
+      "■ 0 rows",
+      "Left the device",
+      "Dec 30"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "EgressTodayWidgetProvider-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "DaemonWidgetProvider",
+   "label": "asom daemon",
+   "description": "Whether the daemon is serving on 127.0.0.1:11435, with Start and Stop.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "DaemonWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 8:15 AM. not listening · port 11435. Opens asom's status",
+      "asom daemon",
+      "as of 8:15 AM",
+      "○ stopped",
+      "not listening · port 11435",
+      "Start",
+      "[says] Start the asom daemon",
+      "Only apps on this phone can reach it"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "DaemonWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"asom daemon\""
+     ],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 8:15 AM. Opens asom's status",
+      "asom daemon",
+      "8:15 AM",
+      "○ stopped"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "DaemonWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"asom daemon\""
+     ],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 8:15 AM. Opens asom's status",
+      "asom daemon",
+      "8:15 AM",
+      "○ stopped"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "DaemonWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 8:15 AM. Opens asom's status",
+      "asom daemon",
+      "8:15 AM",
+      "○ stopped"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "DaemonWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 8:15 AM. not listening · port 11435. Opens asom's status",
+      "asom daemon",
+      "as of 8:15 AM",
+      "○ stopped",
+      "not listening · port 11435",
+      "Start",
+      "[says] Start the asom daemon",
+      "Only apps on this phone can reach it"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "DaemonWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 8:15 AM. Opens asom's status",
+      "○ stopped",
+      "asom daemon",
+      "8:15 AM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "DaemonWidgetProvider-preview-light.png",
+     "faults": [
+      "outside the widget: w_unit"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "LastRouteWidgetProvider",
+   "label": "Last route",
+   "description": "Which provider served the last request, and whether anything left the device.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LastRouteWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. No routes yet. Start the daemon and send a request.. Opens the ledger in asom",
+      "Last route",
+      "○ No routes yet",
+      "Start the daemon and send a request.",
+      "Metadata only — no prompts, replies or keys"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LastRouteWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"○ No routes yet\""
+     ],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. No routes yet. Opens the ledger in asom",
+      "Last route",
+      "○ No routes yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LastRouteWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"○ No routes yet\""
+     ],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. No routes yet. Opens the ledger in asom",
+      "Last route",
+      "○ No routes yet"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LastRouteWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. No routes yet. Opens the ledger in asom",
+      "Last route",
+      "○ No routes yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LastRouteWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. No routes yet. Start the daemon and send a request.. Opens the ledger in asom",
+      "Last route",
+      "○ No routes yet",
+      "Start the daemon and send a request.",
+      "Metadata only — no prompts, replies or keys"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LastRouteWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. No routes yet. Opens the ledger in asom",
+      "○ No routes yet",
+      "Last route"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "LastRouteWidgetProvider-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "RecentRoutesWidgetProvider",
+   "label": "Recent routes",
+   "description": "The newest routes from the ledger: egress, provider and time.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "RecentRoutesWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. as of 8:15 AM. No routes yet. Start the daemon and send a request.. Opens the ledger in asom",
+      "Recent routes",
+      "as of 8:15 AM",
+      "○ No routes yet",
+      "Start the daemon and send a request.",
+      "Metadata only — no prompts, replies or keys"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "RecentRoutesWidgetProvider-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. No routes yet. Opens the ledger in asom",
+      "Recent routes",
+      "○ No routes yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "RecentRoutesWidgetProvider-2x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. No routes yet. Opens the ledger in asom",
+      "Recent routes",
+      "○ No routes yet"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "RecentRoutesWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. No routes yet. Opens the ledger in asom",
+      "Recent routes",
+      "○ No routes yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "RecentRoutesWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. as of 8:15 AM. No routes yet. Start the daemon and send a request.. Opens the ledger in asom",
+      "Recent routes",
+      "as of 8:15 AM",
+      "○ No routes yet",
+      "Start the daemon and send a request.",
+      "Metadata only — no prompts, replies or keys"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "RecentRoutesWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. No routes yet. Opens the ledger in asom",
+      "○ No routes yet",
+      "Recent routes"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "RecentRoutesWidgetProvider-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "HotspotWidgetProvider",
+   "label": "AI hotspot",
+   "description": "How many apps are paired, and any request waiting for your approval. Counts only.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "2x1",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "HotspotWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. as of 8:15 AM. 0 apps paired. Apps join via the AI-hotspot pairing flow.. Opens the AI hotspot in asom",
+      "AI hotspot",
+      "as of 8:15 AM",
+      "○ 0",
+      "apps paired",
+      "Apps join via the AI-hotspot pairing flow.",
+      "App names stay inside asom"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "HotspotWidgetProvider-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. 0 apps paired. Opens the AI hotspot in asom",
+      "AI hotspot",
+      "○ 0",
+      "apps paired"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "HotspotWidgetProvider-2x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. 0 apps paired. Opens the AI hotspot in asom",
+      "AI hotspot",
+      "○ 0",
+      "apps paired"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "HotspotWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. 0 apps paired. Opens the AI hotspot in asom",
+      "AI hotspot",
+      "○ 0",
+      "apps paired"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "HotspotWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. as of 8:15 AM. 0 apps paired. Apps join via the AI-hotspot pairing flow.. Opens the AI hotspot in asom",
+      "AI hotspot",
+      "as of 8:15 AM",
+      "○ 0",
+      "apps paired",
+      "Apps join via the AI-hotspot pairing flow.",
+      "App names stay inside asom"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "HotspotWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. 0 apps paired. Opens the AI hotspot in asom",
+      "○ 0 apps paired",
+      "AI hotspot"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "HotspotWidgetProvider-preview-light.png",
+     "faults": [
+      "outside the widget: w_asof"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "DownloadsWidgetProvider",
+   "label": "Model downloads",
+   "description": "Model download progress and how much model storage is on this phone.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "DownloadsWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. as of 8:16 AM. 0 models stored. Nothing downloaded yet. Opens models in asom",
+      "Model downloads",
+      "as of 8:16 AM",
+      "○ 0",
+      "models stored",
+      "Nothing downloaded yet"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "DownloadsWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"models stored\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. 0 models stored. Opens models in asom",
+      "Model downloads",
+      "○ 0",
+      "models stored"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "DownloadsWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"models stored\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. 0 models stored. Opens models in asom",
+      "Model downloads",
+      "○ 0",
+      "models stored"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "DownloadsWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. 0 models stored. Opens models in asom",
+      "Model downloads",
+      "○ 0",
+      "models stored"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "DownloadsWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. as of 8:16 AM. 0 models stored. Nothing downloaded yet. Opens models in asom",
+      "Model downloads",
+      "as of 8:16 AM",
+      "○ 0",
+      "models stored",
+      "Nothing downloaded yet"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "DownloadsWidgetProvider-land1-light.png",
+     "faults": [
+      "ellipsis: \"Model downloads\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. 0 models stored. Opens models in asom",
+      "○ 0 models stored",
+      "Model downloads"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "DownloadsWidgetProvider-preview-light.png",
+     "faults": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :core:preBuild UP-TO-DATE
+> Task :androidApp:preBuild UP-TO-DATE
+> Task :ui:preBuild UP-TO-DATE
+> Task :ui:preDebugBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
+> Task :core:preDebugBuild UP-TO-DATE
+> Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :androidApp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :androidApp:generateDebugResValues
+> Task :ui:generateDebugResValues FROM-CACHE
+> Task :core:generateDebugResValues FROM-CACHE
+> Task :ui:writeDebugAarMetadata
+> Task :core:writeDebugAarMetadata
+> Task :core:generateDebugResources
+> Task :ui:generateDebugResources
+> Task :androidApp:generateDebugResources
+> Task :core:packageDebugResources
+> Task :ui:packageDebugResources
+> Task :core:extractDeepLinksDebug
+> Task :ui:extractDeepLinksDebug
+> Task :core:processDebugManifest
+> Task :ui:processDebugManifest
+> Task :ui:compileDebugLibraryResources
+> Task :core:compileDebugLibraryResources
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:javaPreCompileDebug
+> Task :ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :ui:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :ui:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :ui:generateResourceAccessorsForCommonMain SKIPPED
+> Task :ui:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :ui:generateComposeResClass SKIPPED
+> Task :ui:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :ui:convertXmlValueResourcesForAndroidDebug NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForAndroidDebug NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForAndroidDebug NO-SOURCE
+> Task :ui:generateResourceAccessorsForAndroidDebug SKIPPED
+> Task :ui:javaPreCompileDebug FROM-CACHE
+> Task :core:parseDebugLocalResources
+> Task :ui:parseDebugLocalResources
+> Task :core:mergeDebugShaders
+> Task :ui:mergeDebugShaders
+> Task :core:compileDebugShaders NO-SOURCE
+> Task :core:debugAssetsCopyForAGP NO-SOURCE
+> Task :core:generateDebugAssets UP-TO-DATE
+> Task :core:packageDebugAssets
+> Task :ui:compileDebugShaders NO-SOURCE
+> Task :core:generateDebugRFile
+> Task :ui:generateDebugRFile
+> Task :ui:copyDebugComposeResourcesToAndroidAssets
+> Task :ui:debugAssetsCopyForAGP NO-SOURCE
+> Task :ui:generateDebugAssets UP-TO-DATE
+> Task :ui:packageDebugAssets
+> Task :ui:mergeDebugJniLibFolders
+> Task :ui:mergeDebugNativeLibs NO-SOURCE
+> Task :ui:copyDebugJniLibsProjectOnly
+> Task :core:mergeDebugJniLibFolders
+> Task :core:mergeDebugNativeLibs NO-SOURCE
+> Task :core:copyDebugJniLibsProjectOnly
+> Task :androidApp:checkDebugAarMetadata
+> Task :androidApp:mapDebugSourceSetPaths
+> Task :androidApp:packageDebugResources
+> Task :androidApp:createDebugCompatibleScreenManifests
+> Task :androidApp:extractDeepLinksDebug FROM-CACHE
+> Task :androidApp:parseDebugLocalResources
+> Task :androidApp:mergeDebugResources
+> Task :androidApp:processDebugMainManifest
+> Task :androidApp:processDebugManifest
+> Task :androidApp:javaPreCompileDebug FROM-CACHE
+> Task :androidApp:mergeDebugShaders
+> Task :androidApp:compileDebugShaders NO-SOURCE
+> Task :androidApp:generateDebugAssets UP-TO-DATE
+> Task :androidApp:mergeDebugAssets
+> Task :androidApp:compressDebugAssets
+> Task :androidApp:desugarDebugFileDependencies
+> Task :androidApp:processDebugManifestForPackage
+> Task :androidApp:checkDebugDuplicateClasses
+> Task :androidApp:processDebugResources
+
+> Task :core:compileDebugKotlinAndroid
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/src/commonMain/kotlin/dev/hnm/workbench/core/device/DeviceDatabase.kt:37:55 This declaration needs opt-in. Its usage should be marked with '@kotlinx.serialization.ExperimentalSerializationApi' or '@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)'
+
+> Task :core:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:processDebugJavaRes
+> Task :core:bundleLibCompileToJarDebug
+> Task :androidApp:mergeExtDexDebug
+> Task :core:bundleLibRuntimeToJarDebug
+> Task :core:bundleLibRuntimeToDirDebug
+> Task :androidApp:mergeDebugJniLibFolders
+> Task :androidApp:mergeDebugNativeLibs
+> Task :androidApp:validateSigningDebug
+> Task :androidApp:writeDebugAppMetadata
+
+> Task :androidApp:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :androidApp:writeDebugSigningConfigVersions
+> Task :ui:compileDebugKotlinAndroid
+> Task :ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui:bundleLibCompileToJarDebug
+> Task :ui:bundleLibRuntimeToJarDebug
+> Task :ui:processDebugJavaRes
+> Task :ui:bundleLibRuntimeToDirDebug
+> Task :androidApp:mergeLibDexDebug
+
+> Task :androidApp:compileDebugKotlin
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/androidApp/src/main/kotlin/dev/hnm/workbench/android/AndroidHaptics.kt:193:17 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/androidApp/src/main/kotlin/dev/hnm/workbench/android/AndroidHaptics.kt:274:17 'when' is exhaustive so 'else' is redundant here.
+
+> Task :androidApp:compileDebugJavaWithJavac NO-SOURCE
+> Task :androidApp:dexBuilderDebug
+> Task :androidApp:mergeDebugGlobalSynthetics
+> Task :androidApp:processDebugJavaRes
+> Task :androidApp:mergeProjectDexDebug
+> Task :androidApp:mergeDebugJavaResource
+> Task :androidApp:packageDebug
+> Task :androidApp:createDebugApkListingFileRedirect
+> Task :androidApp:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618126787.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 57s
+74 actionable tasks: 69 executed, 5 from cache

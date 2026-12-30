@@ -1,0 +1,284 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Reusing configuration cache.
+> Task :app-android:preBuild UP-TO-DATE
+> Task :app-android:preDebugBuild UP-TO-DATE
+> Task :app-android:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :core-geometry:jvmProcessResources NO-SOURCE
+> Task :core-geometry:processJvmMainResources SKIPPED
+> Task :core-geometry:kmpPartiallyResolvedDependenciesChecker
+> Task :core-geometry:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-font:kmpPartiallyResolvedDependenciesChecker
+> Task :engine-trace:kmpPartiallyResolvedDependenciesChecker
+> Task :core-font:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :engine-trace:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :scripts:kmpPartiallyResolvedDependenciesChecker
+> Task :scripts:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-font:jvmProcessResources NO-SOURCE
+> Task :core-font:processJvmMainResources SKIPPED
+> Task :engine-trace:jvmProcessResources NO-SOURCE
+> Task :engine-trace:processJvmMainResources SKIPPED
+> Task :scripts:jvmProcessResources NO-SOURCE
+> Task :scripts:processJvmMainResources SKIPPED
+> Task :project:jvmProcessResources NO-SOURCE
+> Task :project:processJvmMainResources SKIPPED
+> Task :project:kmpPartiallyResolvedDependenciesChecker
+> Task :project:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :campaign:kmpPartiallyResolvedDependenciesChecker
+> Task :campaign:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :learn:kmpPartiallyResolvedDependenciesChecker
+> Task :learn:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :qa:corpus:kmpPartiallyResolvedDependenciesChecker
+> Task :qa:corpus:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :qa:kmpPartiallyResolvedDependenciesChecker
+> Task :qa:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :learn:jvmProcessResources NO-SOURCE
+> Task :learn:processJvmMainResources SKIPPED
+> Task :learn:scenes:kmpPartiallyResolvedDependenciesChecker
+> Task :learn:scenes:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :qa:jvmProcessResources NO-SOURCE
+> Task :qa:processJvmMainResources SKIPPED
+> Task :qa:corpus:syncCorpusData UP-TO-DATE
+> Task :campaign:jvmProcessResources UP-TO-DATE
+> Task :campaign:processJvmMainResources SKIPPED
+> Task :learn:scenes:syncLearnFaceData UP-TO-DATE
+> Task :qa:corpus:jvmProcessResources UP-TO-DATE
+> Task :qa:corpus:processJvmMainResources SKIPPED
+> Task :learn:scenes:jvmProcessResources UP-TO-DATE
+> Task :learn:scenes:processJvmMainResources SKIPPED
+> Task :compile:androidPreBuild UP-TO-DATE
+> Task :app-android:generateDebugBuildConfig UP-TO-DATE
+> Task :shape-preview:androidPreBuild UP-TO-DATE
+> Task :shape-preview:preAndroidMainBuild UP-TO-DATE
+> Task :compile:preAndroidMainBuild UP-TO-DATE
+> Task :shape-preview:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :app-android:generateDebugResources UP-TO-DATE
+> Task :compile:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :ui:androidPreBuild UP-TO-DATE
+> Task :ui:preAndroidMainBuild UP-TO-DATE
+> Task :project:storage:androidPreBuild UP-TO-DATE
+> Task :project:storage:preAndroidMainBuild UP-TO-DATE
+> Task :ui:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :project:storage:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+> Task :brief:kmpPartiallyResolvedDependenciesChecker
+> Task :brief:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :brief:jvmProcessResources NO-SOURCE
+> Task :brief:processJvmMainResources SKIPPED
+> Task :engine-construct:kmpPartiallyResolvedDependenciesChecker
+> Task :engine-construct:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :engine-construct:jvmProcessResources NO-SOURCE
+> Task :engine-construct:processJvmMainResources SKIPPED
+> Task :app-android:packageDebugResources UP-TO-DATE
+> Task :core-geometry:compileKotlinJvm UP-TO-DATE
+> Task :shape-preview:kmpPartiallyResolvedDependenciesChecker
+> Task :compile:kmpPartiallyResolvedDependenciesChecker
+> Task :compile:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shape-preview:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui:kmpPartiallyResolvedDependenciesChecker
+> Task :ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-geometry:compileJvmMainJava NO-SOURCE
+> Task :core-geometry:jvmMainClasses UP-TO-DATE
+> Task :ui:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core-geometry:jvmJar UP-TO-DATE
+> Task :ui:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :shape-preview:compileAndroidMain UP-TO-DATE
+> Task :engine-construct:compileKotlinJvm UP-TO-DATE
+> Task :shape-preview:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :ui:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :engine-construct:compileJvmMainJava NO-SOURCE
+> Task :engine-construct:jvmMainClasses UP-TO-DATE
+> Task :core-font:compileKotlinJvm UP-TO-DATE
+> Task :ui:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core-font:compileJvmMainJava NO-SOURCE
+> Task :core-font:jvmMainClasses UP-TO-DATE
+> Task :ui:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :engine-construct:jvmJar UP-TO-DATE
+> Task :ui:generateComposeResClass SKIPPED
+> Task :ui:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :ui:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :ui:generateResourceAccessorsForCommonMain SKIPPED
+> Task :ui:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :project:storage:kmpPartiallyResolvedDependenciesChecker
+> Task :core-font:jvmJar UP-TO-DATE
+> Task :app-android:javaPreCompileDebug UP-TO-DATE
+> Task :learn:compileKotlinJvm UP-TO-DATE
+> Task :learn:compileJvmMainJava NO-SOURCE
+> Task :learn:jvmMainClasses UP-TO-DATE
+> Task :scripts:compileKotlinJvm UP-TO-DATE
+> Task :scripts:compileJvmMainJava NO-SOURCE
+> Task :scripts:jvmMainClasses UP-TO-DATE
+> Task :learn:jvmJar UP-TO-DATE
+> Task :scripts:jvmJar UP-TO-DATE
+> Task :qa:corpus:compileKotlinJvm UP-TO-DATE
+> Task :project:compileKotlinJvm UP-TO-DATE
+> Task :project:compileJvmMainJava NO-SOURCE
+> Task :project:jvmMainClasses UP-TO-DATE
+> Task :qa:corpus:compileJvmMainJava NO-SOURCE
+> Task :qa:corpus:jvmMainClasses UP-TO-DATE
+> Task :project:jvmJar UP-TO-DATE
+> Task :engine-trace:compileKotlinJvm UP-TO-DATE
+> Task :qa:corpus:jvmJar UP-TO-DATE
+> Task :engine-trace:compileJvmMainJava NO-SOURCE
+> Task :engine-trace:jvmMainClasses UP-TO-DATE
+> Task :engine-trace:jvmJar UP-TO-DATE
+> Task :learn:scenes:compileKotlinJvm UP-TO-DATE
+> Task :learn:scenes:compileJvmMainJava NO-SOURCE
+> Task :learn:scenes:jvmMainClasses UP-TO-DATE
+> Task :learn:scenes:jvmJar UP-TO-DATE
+> Task :qa:compileKotlinJvm UP-TO-DATE
+> Task :qa:compileJvmMainJava NO-SOURCE
+> Task :qa:jvmMainClasses UP-TO-DATE
+> Task :brief:compileKotlinJvm UP-TO-DATE
+> Task :qa:jvmJar UP-TO-DATE
+> Task :brief:compileJvmMainJava NO-SOURCE
+> Task :brief:jvmMainClasses UP-TO-DATE
+> Task :brief:jvmJar UP-TO-DATE
+> Task :project:storage:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :campaign:compileKotlinJvm UP-TO-DATE
+> Task :campaign:compileJvmMainJava NO-SOURCE
+> Task :campaign:jvmMainClasses UP-TO-DATE
+> Task :compile:compileAndroidMain UP-TO-DATE
+> Task :compile:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :app-android:generateDebugAssets UP-TO-DATE
+> Task :campaign:jvmJar UP-TO-DATE
+> Task :project:storage:compileAndroidMain UP-TO-DATE
+> Task :project:storage:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+> Task :app-android:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :compile:processAndroidMainJavaRes UP-TO-DATE
+> Task :shape-preview:processAndroidMainJavaRes UP-TO-DATE
+> Task :project:storage:processAndroidMainJavaRes UP-TO-DATE
+> Task :app-android:processDebugNavigationResources UP-TO-DATE
+> Task :app-android:mergeDebugAssets UP-TO-DATE
+> Task :app-android:compressDebugAssets UP-TO-DATE
+> Task :app-android:parseDebugLocalResources UP-TO-DATE
+> Task :app-android:desugarDebugFileDependencies UP-TO-DATE
+> Task :app-android:generateDebugRFile UP-TO-DATE
+> Task :project:storage:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :compile:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :shape-preview:bundleLibRuntimeToDirAndroidMain UP-TO-DATE
+> Task :compile:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :shape-preview:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :ui:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :project:storage:writeAndroidMainAarMetadata UP-TO-DATE
+> Task :app-android:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app-android:compileDebugNavigationResources UP-TO-DATE
+> Task :app-android:checkDebugAarMetadata UP-TO-DATE
+> Task :app-android:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app-android:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app-android:extractDeepLinksDebug UP-TO-DATE
+> Task :compile:processAndroidMainManifest UP-TO-DATE
+> Task :shape-preview:processAndroidMainManifest UP-TO-DATE
+> Task :ui:processAndroidMainManifest UP-TO-DATE
+> Task :project:storage:processAndroidMainManifest UP-TO-DATE
+> Task :app-android:mergeDebugResources UP-TO-DATE
+> Task :app-android:buildFontcDebug UP-TO-DATE
+> Task :app-android:mergeDebugJniLibFolders UP-TO-DATE
+> Task :compile:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :compile:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :compile:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :shape-preview:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :shape-preview:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :shape-preview:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :ui:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :ui:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :ui:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :project:storage:mergeAndroidMainJniLibFolders UP-TO-DATE
+> Task :project:storage:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :project:storage:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+> Task :app-android:mergeExtDexDebug UP-TO-DATE
+> Task :app-android:validateSigningDebug UP-TO-DATE
+> Task :app-android:writeDebugAppMetadata UP-TO-DATE
+> Task :app-android:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app-android:processDebugMainManifest UP-TO-DATE
+> Task :app-android:processDebugManifest UP-TO-DATE
+> Task :app-android:processDebugManifestForPackage UP-TO-DATE
+> Task :app-android:mergeDebugNativeLibs UP-TO-DATE
+> Task :app-android:stripDebugDebugSymbols UP-TO-DATE
+> Task :app-android:processDebugResources UP-TO-DATE
+
+> Task :ui:compileAndroidMain
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:837:9 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1019:9 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1073:13 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1084:13 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1093:17 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1193:13 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1248:13 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1253:13 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1304:13 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1370:13 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1468:42 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1560:44 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1560:50 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1797:21 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1845:28 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1849:5 Conflicting overloads:
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:1849:9 'say' hides member of supertype 'DrawHooks' and needs an 'override' modifier.
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt:2147:14 Conflicting overloads:
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawPageMenuItems.kt:78:74 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawRoom.kt:224:20 Overload resolution ambiguity between candidates:
+fun say(text: String): Unit
+fun say(text: String): Unit
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/shell/ProjectsScreen.kt:256:37 'when' expression must be exhaustive. Add the 'DONE', 'OPEN_ELSEWHERE', 'FAILED' branches or an 'else' branch.
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/shell/ProjectsScreen.kt:257:41 Unresolved reference 'ProjectWorkspace'.
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/shell/ProjectsScreen.kt:259:41 Unresolved reference 'ProjectWorkspace'.
+e: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/shell/ProjectsScreen.kt:263:41 Unresolved reference 'ProjectWorkspace'.
+
+> Task :ui:compileAndroidMain FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':ui:compileAndroidMain' (registered by plugin 'com.android.internal.kotlin.multiplatform.library').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: OVERLOAD_RESOLUTION_AMBIGUITY
+       Kotlin compiler error
+         Overload resolution ambiguity between candidates:
+         fun say(text: String): Unit
+         fun say(text: String): Unit
+         Location: /home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/ui/src/commonMain/kotlin/com/asoc/candlepunch/ui/draw/DrawController.kt line 837
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 34s
+108 actionable tasks: 17 executed, 91 up-to-date
+Configuration cache entry reused.

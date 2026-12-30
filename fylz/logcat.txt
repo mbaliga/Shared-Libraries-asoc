@@ -1,0 +1,400 @@
+12-30 08:18:08.991   560   856 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 08:18:08.991   560   856 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 08:18:09.978   560   961 I AppWidgetServiceImpl: deleteHost() 0
+12-30 08:18:09.978   560   961 I AppWidgetServiceImpl: deleteHostLocked() Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}
+12-30 08:18:09.979   560   961 I AppWidgetServiceImpl: Deleted host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:18:09.979   560  1909 I AppWidgetServiceImpl: startListening() 0
+12-30 08:18:09.981   560  1909 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:18:09.981   560   961 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 08:18:09.982   560  1909 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:18:09.998  4368  4368 I WidgetBench: com.asoc.fylz offers 6
+12-30 08:18:10.617   560   576 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:18:10.856   560   576 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:18:10.856   560   576 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:18:10.856   560   576 I AppWidgetServiceImpl: Allocated widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:18:10.862   560  1909 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:18:10.862   560  1909 I AppWidgetServiceImpl: Bound widget 8 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.SpaceWidgetProvider}}
+12-30 08:18:10.871   560  1909 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:18:10.873   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:10.879  4368  4368 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~yfCTxQDFjcgfCRrp3S4Q8Q==/com.asoc.fylz-Y6IheQ8hsQY-c8uiR6Tnjw==/lib/x86_64:/data/app/~~yfCTxQDFjcgfCRrp3S4Q8Q==/com.asoc.fylz-Y6IheQ8hsQY-c8uiR6Tnjw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 08:18:10.882   560  1909 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:18:10.897   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:10.909   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:10.939   560  1909 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:18:10.943   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 8
+12-30 08:18:15.917   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:16.710   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:16.711   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:17.441   560   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:17.441   560   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:18.174   560   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:18.174   560   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:18.911   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:18.912   560   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:19.687   560   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:19.687   560   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:21.119   560   961 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:18:21.119   560   961 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.SpaceWidgetProvider}}}}
+12-30 08:18:21.119   560   961 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.SpaceWidgetProvider}}}}
+12-30 08:18:21.119   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:18:21.119   560   961 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.SpaceWidgetProvider}}}
+12-30 08:18:21.120   560   961 I AppWidgetServiceImpl: Deleted widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:18:21.120   560   961 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:18:21.120   560   961 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:18:21.120   560   961 I AppWidgetServiceImpl: Allocated widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:18:21.121   560   576 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:18:21.122   560   576 I AppWidgetServiceImpl: Bound widget 9 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.BackupsWidgetProvider}}
+12-30 08:18:21.123   560   576 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:18:21.124   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:21.125   560   961 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:18:21.127   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:21.127   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:21.130   560   961 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:18:21.131   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 9
+12-30 08:18:26.128   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:26.871   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:26.871   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:27.582   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:27.583   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:28.301   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:28.301   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:29.018   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:29.018   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:29.762   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:29.763   560   960 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:31.203   560   960 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:18:31.203   560   960 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.BackupsWidgetProvider}}}}
+12-30 08:18:31.203   560   960 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.BackupsWidgetProvider}}}}
+12-30 08:18:31.203   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:18:31.203   560   960 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.BackupsWidgetProvider}}}
+12-30 08:18:31.203   560   960 I AppWidgetServiceImpl: Deleted widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:18:31.204   560   960 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:18:31.205   560   960 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:18:31.205   560   960 I AppWidgetServiceImpl: Allocated widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:18:31.205   560  1909 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:18:31.206   560  1909 I AppWidgetServiceImpl: Bound widget 10 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.RecoveryWidgetProvider}}
+12-30 08:18:31.206   560  1909 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:18:31.206   560   960 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:31.207   560  1909 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:18:31.208   560   960 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:31.209   560   960 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:31.212   560   960 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:18:31.212   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 10
+12-30 08:18:36.214   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:36.954   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:36.955   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:37.665   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:37.666   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:38.383   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:38.383   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:39.099   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:39.100   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:39.839   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:39.840   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:41.278   560   961 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:18:41.279   560   961 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.RecoveryWidgetProvider}}}}
+12-30 08:18:41.279   560   961 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.RecoveryWidgetProvider}}}}
+12-30 08:18:41.279   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:18:41.279   560   961 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.RecoveryWidgetProvider}}}
+12-30 08:18:41.279   560   961 I AppWidgetServiceImpl: Deleted widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:18:41.280   560   961 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:18:41.280   560   961 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:18:41.280   560   961 I AppWidgetServiceImpl: Allocated widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:18:41.280   560  1909 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:18:41.282   560  1909 I AppWidgetServiceImpl: Bound widget 11 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.OperationsWidgetProvider}}
+12-30 08:18:41.282   560  1909 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:18:41.283   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:41.283   560  1909 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:18:41.284   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:41.284   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:41.289   560   961 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:18:41.289   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 11
+12-30 08:18:46.286   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:47.014   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:47.014   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:47.725   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:47.726   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:48.443   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:48.443   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:49.159   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:49.159   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:49.904   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:49.905   560   961 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:51.349   560   960 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:18:51.349   560   960 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.OperationsWidgetProvider}}}}
+12-30 08:18:51.349   560   960 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.OperationsWidgetProvider}}}}
+12-30 08:18:51.349   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:18:51.350   560   960 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.OperationsWidgetProvider}}}
+12-30 08:18:51.350   560   960 I AppWidgetServiceImpl: Deleted widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:18:51.350   560   960 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:18:51.350   560   960 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:18:51.350   560   960 I AppWidgetServiceImpl: Allocated widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:18:51.351   560   960 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:18:51.351   560   960 I AppWidgetServiceImpl: Bound widget 12 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.FoldersWidgetProvider}}
+12-30 08:18:51.352   560   576 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:18:51.353   560   960 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:51.354   560   960 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:18:51.355   560   960 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:51.355   560   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:51.357   560   576 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:18:51.357   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 12
+12-30 08:18:56.362   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:57.090   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:57.091   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:57.800   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:57.801   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:58.517   560   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:58.517   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:59.233   560   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:59.233   560   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:18:59.974   560   576 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:18:59.974   560   576 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:01.413   560   576 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:19:01.414   560   576 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.FoldersWidgetProvider}}}}
+12-30 08:19:01.414   560   576 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.FoldersWidgetProvider}}}}
+12-30 08:19:01.414   560   576 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.FoldersWidgetProvider}}}
+12-30 08:19:01.414   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:19:01.415   560   576 I AppWidgetServiceImpl: Deleted widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:01.415   560   576 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:19:01.416   560   576 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:19:01.416   560   576 I AppWidgetServiceImpl: Allocated widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:01.416   560  1909 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:19:01.417   560  1909 I AppWidgetServiceImpl: Bound widget 13 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.IndexWidgetProvider}}
+12-30 08:19:01.417   560   576 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:19:01.418   560   960 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:01.418   560  1909 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:19:01.419   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:01.420   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:01.424   560  1909 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:19:01.424   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 13
+12-30 08:19:06.425   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:07.154   560  1909 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:07.154   560  1909 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:07.882   560   961 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:07.883   560   970 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:08.133  1608  1614 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~yfCTxQDFjcgfCRrp3S4Q8Q==/com.asoc.fylz-Y6IheQ8hsQY-c8uiR6Tnjw==/base.apk' with 1 weak references
+12-30 08:19:08.275   560   856 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 08:19:08.604   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:08.605   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:09.321   560  1910 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:09.321   560  1910 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:10.059   560  1910 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:10.060   560  1910 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:11.489   560  2453 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:19:11.489   560  2453 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.IndexWidgetProvider}}}}
+12-30 08:19:11.489   560  2453 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.IndexWidgetProvider}}}}
+12-30 08:19:11.489   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:19:11.489   560  2453 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.IndexWidgetProvider}}}
+12-30 08:19:11.490   560  2453 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:11.497  4368  4368 I WidgetBench: done dark
+12-30 08:19:11.509   560  2453 I AppWidgetServiceImpl: startListening() 0
+12-30 08:19:11.646  1385  1402 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~yfCTxQDFjcgfCRrp3S4Q8Q==/com.asoc.fylz-Y6IheQ8hsQY-c8uiR6Tnjw==/base.apk' with 1 weak references
+12-30 08:19:12.227   560  2453 I AppWidgetServiceImpl: stopListening() 0
+12-30 08:19:12.227   560  2453 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:14.270   560  2467 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:19:14.286   560   961 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:19:14.384   560  2467 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:19:14.384   560  1906 I AppWidgetServiceImpl: startListening() 0
+12-30 08:19:14.384   560  2467 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 08:19:14.686   560  1906 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:19:14.691   560  1652 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:19:14.764   560  2467 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:19:14.764   560  1910 I AppWidgetServiceImpl: startListening() 0
+12-30 08:19:14.766   560  1910 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 08:19:17.290   560  1906 I AppsFilter: interaction: PackageSetting{8961159 com.asoc.fylz/10210} -> PackageSetting{ebb904b com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 08:19:17.294   560   856 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 08:19:17.294   560   856 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 08:19:17.325   560   968 I AppsFilter: interaction: PackageSetting{8961159 com.asoc.fylz/10210} -> PackageSetting{36cdf70 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 08:19:17.334   560   856 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 08:19:17.334   560   856 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 08:19:17.794   560  1906 I AppWidgetServiceImpl: deleteHost() 0
+12-30 08:19:17.794   560  1906 I AppWidgetServiceImpl: startListening() 0
+12-30 08:19:17.795   560  1906 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:19:17.796   560   970 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:19:17.828   560   982 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 08:19:17.833  4603  4603 I WidgetBench: com.asoc.fylz offers 6
+12-30 08:19:18.529   560  1652 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:19:18.664   560  1910 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:19:18.664   560  1910 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:19:18.664   560  1910 I AppWidgetServiceImpl: Allocated widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:18.665   560  1910 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:19:18.666   560  1910 I AppWidgetServiceImpl: Bound widget 14 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.SpaceWidgetProvider}}
+12-30 08:19:18.667   560   970 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:19:18.668   560  1910 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:18.672  4603  4603 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~yfCTxQDFjcgfCRrp3S4Q8Q==/com.asoc.fylz-Y6IheQ8hsQY-c8uiR6Tnjw==/lib/x86_64:/data/app/~~yfCTxQDFjcgfCRrp3S4Q8Q==/com.asoc.fylz-Y6IheQ8hsQY-c8uiR6Tnjw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 08:19:18.675   560  1910 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:19:18.682   560  1910 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:18.683   560  1910 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:18.698   560  1910 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:19:18.698   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 14
+12-30 08:19:23.687   560   968 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:24.475   560   968 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:24.475   560   968 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:25.187   560  1910 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:25.187   560  1910 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:25.906   560  1910 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:25.906   560  1910 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:26.623   560  1652 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:26.624   560  1652 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:27.369   560  1652 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:27.370   560  1652 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:28.799   560  1652 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:19:28.799   560  1652 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.SpaceWidgetProvider}}}}
+12-30 08:19:28.799   560  1652 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.SpaceWidgetProvider}}}}
+12-30 08:19:28.799   560  1652 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.SpaceWidgetProvider}}}
+12-30 08:19:28.800   560  1652 I AppWidgetServiceImpl: Deleted widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:28.800   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:19:28.800   560  1652 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:19:28.800   560  1652 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:19:28.800   560  1652 I AppWidgetServiceImpl: Allocated widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:28.800   560  1652 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:19:28.801   560  1652 I AppWidgetServiceImpl: Bound widget 15 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.BackupsWidgetProvider}}
+12-30 08:19:28.802   560  1652 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:19:28.803   560  1652 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:28.803   560  1652 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:19:28.804   560  1652 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:28.805   560  1652 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:28.807   560  1652 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:19:28.808   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 15
+12-30 08:19:33.811   560  1652 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:34.548   560   968 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:34.549   560   968 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:35.259   560  1652 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:35.260   560  1652 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:35.977   560  1652 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:35.977   560  1652 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:36.694   560  1652 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:36.694   560  1652 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:37.436   560  1652 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:37.437   560  1652 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:38.878   560  1652 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:19:38.878   560  1652 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.BackupsWidgetProvider}}}}
+12-30 08:19:38.878   560  1652 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.BackupsWidgetProvider}}}}
+12-30 08:19:38.879   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:19:38.879   560  1652 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.BackupsWidgetProvider}}}
+12-30 08:19:38.880   560  1652 I AppWidgetServiceImpl: Deleted widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:38.880   560  1652 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:19:38.881   560  1652 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:19:38.881   560  1652 I AppWidgetServiceImpl: Allocated widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:38.882   560   968 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:19:38.882   560   968 I AppWidgetServiceImpl: Bound widget 16 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.RecoveryWidgetProvider}}
+12-30 08:19:38.883   560   968 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:19:38.883   560   968 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:38.884   560   968 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:19:38.886   560   968 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:38.886   560   968 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:38.895   560   968 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:19:38.895   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 16
+12-30 08:19:43.892   560   970 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:44.622   560   970 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:44.622   560   970 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:45.332   560   970 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:45.332   560   970 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:46.050   560   970 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:46.050   560   970 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:46.768   560   970 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:46.768   560   970 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:47.510   560   970 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:47.510   560   970 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:48.953   560   970 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:19:48.953   560   970 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.RecoveryWidgetProvider}}}}
+12-30 08:19:48.953   560   970 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.RecoveryWidgetProvider}}}}
+12-30 08:19:48.953   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:19:48.953   560   970 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.RecoveryWidgetProvider}}}
+12-30 08:19:48.955   560   970 I AppWidgetServiceImpl: Deleted widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:48.956   560   970 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:19:48.956   560   970 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:19:48.956   560   970 I AppWidgetServiceImpl: Allocated widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:48.956   560   970 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:19:48.957   560   970 I AppWidgetServiceImpl: Bound widget 17 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.OperationsWidgetProvider}}
+12-30 08:19:48.958   560  1906 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:19:48.958   560   970 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:48.959   560   982 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:19:48.961   560   982 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:48.961   560   982 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:48.965   560   982 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:19:48.965   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 17
+12-30 08:19:53.967   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:54.696   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:54.696   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:55.407   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:55.408   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:56.126   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:56.126   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:56.843   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:56.843   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:57.584   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:57.585   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:59.026   560  2467 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:19:59.026   560  2467 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.OperationsWidgetProvider}}}}
+12-30 08:19:59.026   560  2467 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.OperationsWidgetProvider}}}}
+12-30 08:19:59.026   560  2467 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.OperationsWidgetProvider}}}
+12-30 08:19:59.026   560  2467 I AppWidgetServiceImpl: Deleted widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:59.027   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:19:59.027   560  2467 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:19:59.027   560  2467 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:19:59.027   560  2467 I AppWidgetServiceImpl: Allocated widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:19:59.027   560  2467 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:19:59.029   560  2467 I AppWidgetServiceImpl: Bound widget 18 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.FoldersWidgetProvider}}
+12-30 08:19:59.029   560  2467 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:19:59.029   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:59.031   560   982 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:19:59.033   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:19:59.033   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:19:59.034   560  2467 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:19:59.035   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 18
+12-30 08:20:04.035   560   982 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:04.767   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:04.768   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:05.480   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:05.480   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:06.197   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:06.198   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:06.914   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:06.914   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:07.656   560  2467 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:07.656   560  2467 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:09.098   560   982 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:20:09.098   560   982 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.FoldersWidgetProvider}}}}
+12-30 08:20:09.098   560   982 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.FoldersWidgetProvider}}}}
+12-30 08:20:09.098   560   982 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.FoldersWidgetProvider}}}
+12-30 08:20:09.099   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:20:09.099   560   982 I AppWidgetServiceImpl: Deleted widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:20:09.100   560  1906 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 08:20:09.100   560  1906 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 08:20:09.100   560  1906 I AppWidgetServiceImpl: Allocated widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:20:09.101   560  1906 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 08:20:09.101   560  1906 I AppWidgetServiceImpl: Bound widget 19 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.IndexWidgetProvider}}
+12-30 08:20:09.101   560   982 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 08:20:09.102   560  1906 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:09.103   560   968 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 08:20:09.104   560  1906 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:09.104   560  1906 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:09.108   560  1906 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 08:20:09.108   560   856 D AppWidgetServiceImpl: Trying to notify widget update for package com.asoc.fylz with widget id: 19
+12-30 08:20:14.111   560  1906 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:14.840   560  1906 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:14.840   560  1906 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:15.550   560  1906 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:15.551   560  1906 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:16.267   560  1906 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:16.268   560  1906 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:16.984   560  1906 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:16.984   560  1906 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:17.724   560  1906 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 08:20:17.725   560  1906 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 08:20:19.154   560  1906 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 08:20:19.154   560  1906 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.IndexWidgetProvider}}}}
+12-30 08:20:19.154   560  1906 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.IndexWidgetProvider}}}}
+12-30 08:20:19.155   560   856 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 08:20:19.155   560  1906 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{com.asoc.fylz/io.github.mbaliga.fylz.widget.IndexWidgetProvider}}}
+12-30 08:20:19.155   560  1906 I AppWidgetServiceImpl: Deleted widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:20:19.163  4603  4603 I WidgetBench: done text150
+12-30 08:20:19.177   560  1906 I AppWidgetServiceImpl: startListening() 0
+12-30 08:20:20.042   560  1652 I AppWidgetServiceImpl: stopListening() 0
+12-30 08:20:20.043   560  1652 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 08:20:22.208   560   968 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:20:22.216   560  1909 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 08:20:22.298   560  1906 I AppWidgetServiceImpl: startListening() 0
+12-30 08:20:22.306   560  1910 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 08:20:22.312   560  1906 I AppWidgetServiceImpl: notifyProviderInheritance() 0
