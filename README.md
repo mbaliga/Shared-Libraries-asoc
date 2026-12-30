@@ -59,6 +59,7 @@ should land once rather than be duplicated by a placeholder.
 | viz-kit | [`web/viz-kit/`](web/viz-kit/README.md) | `ASOC.viz`: thirty-five charts in one ink. |
 | loop-engine | [`web/loop-engine/`](web/loop-engine/README.md) | ES modules, no dependencies: loop definition validation, runner, run state machine, ledger, replay, and the **designer core** (step kinds, drafts, edits with undo, library, one loop file format, compatibility against an app profile; [DESIGNER.md](web/loop-engine/DESIGNER.md)). `npm test` (unit tests plus the conformance corpus; CI `web-loop-engine.yml`). |
 | loop-studio | [`web/loop-studio/`](web/loop-studio/README.md) | ES module + demo: graph editor, inspector, validation and a mock-run panel over loop-engine. |
+| docket-kit | [`web/docket-kit/`](web/docket-kit/README.md) | ES modules, no dependencies: forms filled from saved answers, answers read off a page, tenders or competitions matched to rules, and dockets. The web version of `:form-core`, `:reading-core` and `:docket-core`. |
 
 One shared unit here is **not** a Gradle module and has no coordinate:
 
