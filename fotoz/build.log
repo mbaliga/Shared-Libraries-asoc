@@ -1,4 +1,10 @@
-ted. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/DiscoverExperimentalCardTest.kt:33:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryCompositeSelectionTest.kt:54:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryMapModeTest.kt:37:19 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryQuickStripSelectionTest.kt:42:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryScrollAxisTest.kt:42:19 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryTimelineStripTest.kt:43:19 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/GalleryViewerRoundTripTest.kt:43:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/PeekWindowGestureTest.kt:60:19 'fun <reified A : ComponentActivity> createAndroidComposeRule(effectContext: CoroutineContext = ...): AndroidComposeTestRule<ActivityScenarioRule<A>, A>' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createAndroidComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/PeoplePaneComposeTest.kt:34:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/java/com/fotoxplorr/app/gallery/RailPointerComposeTest.kt:45:19 'fun createComposeRule(effectContext: CoroutineContext = ...): ComposeContentTestRule' is deprecated. Use `androidx.compose.ui.test.junit4.v2.createComposeRule` instead. The v2 APIs use StandardTestDispatcher instead of UnconfinedTestDispatcher, which aligns with standard coroutine behavior by queuing tasks rather than executing them immediately. Tests relying on immediate execution may require explicit synchronization. Please refer to the migration guide for more details.
@@ -102,30 +108,10 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/
 
 > Task :app:compileOfflineDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processOfflineDebugUnitTestJavaRes
-
 > Task :app:testOfflineDebugUnitTest
-
-WidgetRenderTest > every layout fits at its own minimum size at every font size from 1x to 2x FAILED
-    java.lang.AssertionError at WidgetRenderTest.kt:225
-
-WidgetRenderTest > every message fits at every size and every font size, and promises privacy only in full FAILED
-    java.lang.AssertionError at WidgetRenderTest.kt:256
-
-60 tests completed, 2 failed
-
-> Task :app:testOfflineDebugUnitTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798631437630.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798632917564.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:testOfflineDebugUnitTest'.
-> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/build/reports/tests/testOfflineDebugUnitTest/index.html
-
-* Try:
-> Run with --scan to get full insights.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -133,48 +119,11 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 42s
+BUILD SUCCESSFUL in 2m 7s
 108 actionable tasks: 8 executed, 100 up-to-date
-WIDGET TESTS FAILED
 TESTS com.fotoxplorr.app.widget.RefreshCoalescerTest 6 failed 0 errors 0
 TESTS com.fotoxplorr.app.widget.WidgetContentTest 19 failed 0 errors 0
 TESTS com.fotoxplorr.app.widget.WidgetPrivacyTest 7 failed 0 errors 0
 TESTS com.fotoxplorr.app.widget.WidgetRefreshJobTest 2 failed 0 errors 0
-TESTS com.fotoxplorr.app.widget.WidgetRenderTest 13 failed 2 errors 0
-FAILED every layout fits at its own minimum size at every font size from 1x to 2x 
- java.lang.AssertionError: LIBRARY MEDIUM at 1.8x (250.0x147.0 dp, 21486 items): [widget_cell0_value cut: 97px for 149px ("19,834")]
-LIBRARY LARGE at 1.8x (250.0x321.0 dp, 21486 items): [widget_cell0_value cut: 97px for 149px ("19,834")]
-LIBRARY MEDIUM at 2.0x (250.0x160.0 dp, 21486 items): [widget_cell0_value cut: 107px for 166px ("19,834")]
-LIBRARY LARGE at 2.0x (250.0x353.0 dp, 21486 items): [widget_cell0_value cut: 107px for 166px ("19,834")]
-FAILED every message fits at every size and every font size, and promises privacy only in full 
- java.lang.AssertionError: FAVOURITE empty TITLE at 1.8x (130.0x100.0 dp): [widget_title cut: 152px for 160px ("No favourites to show")]
-FAVOURITE empty NARROW_NOTE at 1.8x (126.0x260.0 dp): [shortened: Open Fotoz ›]
-ON_THIS_DAY empty TITLE at 1.8x (130.0x100.0 dp): [widget_title cut: 152px for 160px ("Nothing from this day")]
-ON_THIS_DAY empty LINE at 1.8x (250.0x150.0 dp): [widget_message cut: 117px for 125px ("None taken on Nov 4.")]
-ON_THIS_DAY empty NARROW_NOTE at 1.8x (126.0x260.0 dp): [shortened: Open Fotoz ›]
-RECENT empty NARROW_NOTE at 1.8x (126.0x260.0 dp): [shortened: Open Fotoz ›]
-LIBRARY empty LINE at 1.8x (250.0x150.0 dp): [widget_message cut: 117px for 125px ("Your totals appear here.")]
-LIBRARY empty NARROW_NOTE at 1.8x (126.0x260.0 dp): [shortened: Open Fotoz ›]
-COLLECTIONS empty TITLE at 1.8x (130.0x100.0 dp): [widget_title cut: 152px for 160px ("No collections to show")]
-COLLECTIONS empty NARROW_NOTE at 1.8x (126.0x260.0 dp): [shortened: Open Fotoz ›]
-INDEXING empty NARROW_NOTE at 1.8x (126.0x260.0 dp): [shortened: Open Fotoz ›]
-no access LINE at 1.8x (250.0x150.0 dp): [widget_message cut: 117px for 125px ("Allow access in Fotoz.")]
-no access NARROW_NOTE at 1.8x (126.0x260.0 dp): [shortened: Open Fotoz ›]
-error NARROW_NOTE at 1.8x (126.0x260.0 dp): [shortened: Open Fotoz ›]
-FAVOURITE empty TITLE at 2.0x (130.0x110.0 dp): [widget_title cut: 172px for 179px ("No favourites to show")]
-FAVOURITE empty NARROW_NOTE at 2.0x (126.0x300.0 dp): [shortened: Open Fotoz ›]
-ON_THIS_DAY empty TITLE at 2.0x (130.0x110.0 dp): [widget_title cut: 172px for 179px ("Nothing from this day")]
-ON_THIS_DAY empty NARROW_NOTE at 2.0x (126.0x300.0 dp): [shortened: Open Fotoz ›]
-RECENT empty TITLE at 2.0x (130.0x110.0 dp): [widget_title cut: 172px for 179px ("No photos to show")]
-RECENT empty NARROW_NOTE at 2.0x (126.0x300.0 dp): [shortened: Open Fotoz ›]
-RECENT empty FULL at 2.0x (250.0x520.0 dp): [widget_action cut: 28px for 65px ("Open Fotoz ›")]
-LIBRARY empty TITLE at 2.0x (130.0x110.0 dp): [widget_title cut: 172px for 179px ("Nothing to count yet")]
-LIBRARY empty NARROW_NOTE at 2.0x (126.0x300.0 dp): [shortened: Open Fotoz ›]
-COLLECTIONS empty TITLE at 2.0x (130.0x110.0 dp): [widget_title cut: 172px for 179px ("No collections to show")]
-COLLECTIONS empty NARROW_NOTE at 2.0x (126.0x300.0 dp): [shortened: Open Fotoz ›]
-INDEXING empty TITLE at 2.0x (130.0x110.0 dp): [widget_title cut: 172px for 179px ("Nothing to index yet")]
-INDEXING empty NARROW_NOTE at 2.0x (126.0x300.0 dp): [shortened: Open Fotoz ›]
-no access TITLE at 2.0x (130.0x110.0 dp): [widget_title cut: 172px for 179px ("Photos not available")]
-no access NARROW_NOTE at 2.0x (126.0x300.0 dp): [shortened: Open Fotoz ›]
-error NARROW_NOTE at 2.0x (126.0x300.0 dp): [shortened: Open Fotoz ›]
+TESTS com.fotoxplorr.app.widget.WidgetRenderTest 13 failed 0 errors 0
 TESTS com.fotoxplorr.app.widget.WidgetSizingTest 13 failed 0 errors 0
