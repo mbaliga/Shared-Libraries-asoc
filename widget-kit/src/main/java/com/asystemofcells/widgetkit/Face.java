@@ -18,6 +18,8 @@ public final class Face {
     public String unit = "";
     /** One line that matters most, then up to a few lines under it. */
     public String title = "";
+    /** The title opens with a number, as in "6 unread": where there is room the number is drawn large. See {@link #figure}. */
+    public boolean figure;
     public String body = "";
     /** A closing line, shown only when there is room. */
     public String foot = "";
@@ -44,6 +46,8 @@ public final class Face {
     public Face asOf(String s) { asOf = nn(s); return this; }
     public Face value(String v, String u) { value = nn(v); unit = nn(u); return this; }
     public Face title(String s) { title = nn(s); return this; }
+    /** Draw the number that opens the title large. For counts and lengths, never for a name someone else chose. */
+    public Face figure() { figure = true; return this; }
     public Face body(String s) { body = nn(s); return this; }
     public Face foot(String s) { foot = nn(s); return this; }
     public Face glyph(int id) { glyph = id; return this; }
@@ -63,6 +67,14 @@ public final class Face {
             if (!s.isEmpty()) b.append(b.length() == 0 ? "" : ". ").append(s);
         }
         return b.toString();
+    }
+
+    /** "1,284 blocked" as {"1,284", "blocked"}, or null when it doesn't open with a number or is only a number. */
+    static String[] split(String s) {
+        int i = 0;
+        while (i < s.length() && (Character.isDigit(s.charAt(i)) || (i > 0 && ".,'".indexOf(s.charAt(i)) >= 0 && i + 1 < s.length() && Character.isDigit(s.charAt(i + 1))))) i++;
+        if (i == 0 || i >= s.length() || !Character.isWhitespace(s.charAt(i)) && !Character.isSpaceChar(s.charAt(i))) return null;
+        return new String[] {s.substring(0, i), s.substring(i + 1).trim()};
     }
 
     static String nn(String s) { return s == null ? "" : s; }

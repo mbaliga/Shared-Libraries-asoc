@@ -50,13 +50,19 @@ public final class WidgetKit {
         float text = c.getResources().getConfiguration().fontScale;
         // On a narrow widget "as of" has no place at the top, so it closes the widget instead.
         String closing = f.foot.isEmpty() && w < 190 ? f.asOf : f.foot;
+        String[] figure = f.figure && f.value.isEmpty() ? Face.split(f.title) : null;
+        String value = figure == null ? f.value : figure[0], unit = figure == null ? f.unit : figure[1], title = figure == null ? f.title : "";
         Fit.Has has = new Fit.Has();
-        has.value = !f.value.isEmpty(); has.title = !f.title.isEmpty(); has.body = !f.body.isEmpty(); has.bar = f.progress >= 0;
+        has.value = !value.isEmpty(); has.title = !title.isEmpty(); has.body = !f.body.isEmpty(); has.bar = f.progress >= 0;
         has.foot = !closing.isEmpty(); has.more = !f.moreFormat.isEmpty();
         has.rows = f.rows.size(); has.rowsInAll = f.rowsInAll; has.pads = f.pads.size();
         for (Face.Row r : f.rows) { has.rowSubs |= !r.sub.isEmpty(); has.rowTaps |= r.tap != null; }
         has.art = f.art != null; has.artFills = f.artFills; has.artAspect = f.art == null ? 1f : f.art.aspect();
         Fit fit = Fit.of(w, h, text, has);
+        if (figure != null && !fit.low && !fit.value) {      // no room for a large number: say it as a title
+            value = unit = ""; title = f.title; has.value = false; has.title = true;
+            fit = Fit.of(w, h, text, has);
+        }
         int main = -1;
         for (int i = 0; i < f.pads.size() && main < 0; i++) if (f.pads.get(i).main) main = i;
         int[] keys = Fit.keep(f.pads.size(), main, fit.padCount);
@@ -121,13 +127,13 @@ public final class WidgetKit {
         }
         if (fit.value) {
             RemoteViews p = new RemoteViews(pkg, R.layout.wk_part_value);
-            p.setTextViewText(R.id.wk_value, f.value);
-            text(p, R.id.wk_unit, f.unit);
+            p.setTextViewText(R.id.wk_value, value);
+            text(p, R.id.wk_unit, unit);
             v.addView(R.id.wk_stack, p);
         }
         if (fit.title) {
             RemoteViews p = new RemoteViews(pkg, R.layout.wk_part_title);
-            p.setTextViewText(R.id.wk_title, f.title);
+            p.setTextViewText(R.id.wk_title, title);
             p.setInt(R.id.wk_title, "setMaxLines", fit.titleLines);
             v.addView(R.id.wk_stack, p);
         }
