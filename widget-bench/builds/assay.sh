@@ -3,7 +3,14 @@
 set -euo pipefail
 G="$PWD/../tools/widget-bench/gradlew"
 "$G" --no-daemon -p android-console :app:assembleDebug
-"$G" --no-daemon -p android-console --continue :app:testDebugUnitTest :app:lintDebug > ../checks.log 2>&1 && echo "CHECKS PASSED" || echo "CHECKS FAILED"
+ok="CHECKS FAILED"
+for n in 1 2 3 4; do
+  if "$G" --no-daemon -p android-console --continue :app:testDebugUnitTest :app:lintDebug > ../checks.log 2>&1; then ok="CHECKS PASSED"; break; fi
+  # Robolectric fetches its Android from Maven Central, which sometimes refuses. Only that is worth another try.
+  grep -rqs "Failed to fetch maven artifact" android-console/app/build/test-results || break
+  sleep 90
+done
+echo "$ok"
 python3 - <<'P'
 import glob, xml.etree.ElementTree as E
 n = bad = 0
