@@ -1,0 +1,643 @@
+{
+ "count": 6,
+ "tag": "light",
+ "widgets": [
+  {
+   "widget": "EgressTodayWidgetProvider",
+   "label": "Left the device today",
+   "description": "Ledger rows that left this phone today, with the estimated cost where a cost basis exists.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "EgressTodayWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 1 row. No cost basis — not estimated. cloud 1. 18.0 KB sent · tokens 0 in, 0 out. Opens the ledger in asom",
+      "Left the device",
+      "Dec 30",
+      "▲ 1",
+      "row",
+      "No cost basis — not estimated",
+      "▲ cloud 1",
+      "18.0 KB sent · tokens 0 in, 0 out",
+      "Counted from asom's ledger; resets at midnight"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "EgressTodayWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"Left the device\""
+     ],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 1 row. Opens the ledger in asom",
+      "Left the device",
+      "Dec 30",
+      "▲ 1",
+      "row"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "EgressTodayWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"Left the device\""
+     ],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 1 row. Opens the ledger in asom",
+      "Left the device",
+      "Dec 30",
+      "▲ 1",
+      "row"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "EgressTodayWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 1 row. Opens the ledger in asom",
+      "Left the device",
+      "Dec 30",
+      "▲ 1",
+      "row"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "EgressTodayWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 1 row. No cost basis — not estimated. cloud 1. 18.0 KB sent · tokens 0 in, 0 out. Opens the ledger in asom",
+      "Left the device",
+      "Dec 30",
+      "▲ 1",
+      "row",
+      "No cost basis — not estimated",
+      "▲ cloud 1",
+      "18.0 KB sent · tokens 0 in, 0 out",
+      "Counted from asom's ledger; resets at midnight"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "EgressTodayWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Left the device today",
+      "[says] Left the device. Dec 30. 1 row. Opens the ledger in asom",
+      "▲ 1 row",
+      "Left the device",
+      "Dec 30"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "EgressTodayWidgetProvider-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "DaemonWidgetProvider",
+   "label": "asom daemon",
+   "description": "Whether the daemon is serving on 127.0.0.1:11435, with Start and Stop.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "DaemonWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 1:11 PM. not listening · port 11435. Opens asom's status",
+      "asom daemon",
+      "as of 1:11 PM",
+      "○ stopped",
+      "not listening · port 11435",
+      "Start",
+      "[says] Start the asom daemon",
+      "Only apps on this phone can reach it"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "DaemonWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"asom daemon\""
+     ],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 1:11 PM. Opens asom's status",
+      "asom daemon",
+      "1:11 PM",
+      "○ stopped"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "DaemonWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"asom daemon\""
+     ],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 1:11 PM. Opens asom's status",
+      "asom daemon",
+      "1:11 PM",
+      "○ stopped"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "DaemonWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 1:11 PM. Opens asom's status",
+      "asom daemon",
+      "1:11 PM",
+      "○ stopped"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "DaemonWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 1:11 PM. not listening · port 11435. Opens asom's status",
+      "asom daemon",
+      "as of 1:11 PM",
+      "○ stopped",
+      "not listening · port 11435",
+      "Start",
+      "[says] Start the asom daemon",
+      "Only apps on this phone can reach it"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "DaemonWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] asom daemon",
+      "[says] asom daemon. stopped. as of 1:11 PM. Opens asom's status",
+      "○ stopped",
+      "asom daemon",
+      "1:11 PM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "DaemonWidgetProvider-preview-light.png",
+     "faults": [
+      "outside the widget: w_unit"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "LastRouteWidgetProvider",
+   "label": "Last route",
+   "description": "Which provider served the last request, and whether anything left the device.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LastRouteWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. 12:59 PM. cloud. sent to groq\/llama-3.3-70b-versatile — not served. HTTP 429 · 12:59 PM. No cost basis — not estimated. tokens ? in · ? out · 180 ms · 18.0 KB sent. Opens the ledger in asom",
+      "Last route",
+      "12:59 PM",
+      "▲ cloud",
+      "sent to groq\/llama-3.3-70b-versatile — not served",
+      "HTTP 429 · 12:59 PM",
+      "No cost basis — not estimated",
+      "tokens ? in · ? out · 180 ms · 18.0 KB sent",
+      "Metadata only — no prompts, replies or keys"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LastRouteWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"Last route\"",
+      "ellipsis: \"▲ groq\/llama-3.3-70b-versatile · HTTP 429\""
+     ],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. 12:59 PM. groq\/llama-3.3-70b-versatile · HTTP 429. Opens the ledger in asom",
+      "Last route",
+      "12:59 PM",
+      "▲ groq\/llama-3.3-70b-versatile · HTTP 429"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LastRouteWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"Last route\"",
+      "ellipsis: \"▲ groq\/llama-3.3-70b-versatile · HTTP 429\""
+     ],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. 12:59 PM. groq\/llama-3.3-70b-versatile · HTTP 429. Opens the ledger in asom",
+      "Last route",
+      "12:59 PM",
+      "▲ groq\/llama-3.3-70b-versatile · HTTP 429"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LastRouteWidgetProvider-4x1-light.png",
+     "faults": [
+      "ellipsis: \"▲ groq\/llama-3.3-70b-versatile · HTTP 429\""
+     ],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. 12:59 PM. groq\/llama-3.3-70b-versatile · HTTP 429. Opens the ledger in asom",
+      "Last route",
+      "12:59 PM",
+      "▲ groq\/llama-3.3-70b-versatile · HTTP 429"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LastRouteWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. 12:59 PM. cloud. sent to groq\/llama-3.3-70b-versatile — not served. HTTP 429 · 12:59 PM. No cost basis — not estimated. tokens ? in · ? out · 180 ms · 18.0 KB sent. Opens the ledger in asom",
+      "Last route",
+      "12:59 PM",
+      "▲ cloud",
+      "sent to groq\/llama-3.3-70b-versatile — not served",
+      "HTTP 429 · 12:59 PM",
+      "No cost basis — not estimated",
+      "tokens ? in · ? out · 180 ms · 18.0 KB sent",
+      "Metadata only — no prompts, replies or keys"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LastRouteWidgetProvider-land1-light.png",
+     "faults": [
+      "ellipsis: \"▲ groq\/llama-3.3-70b-versatile · HTTP 429\"",
+      "ellipsis: \"Last route\"",
+      "outside the widget: w_title"
+     ],
+     "texts": [
+      "[says] Last route",
+      "[says] Last route. 12:59 PM. groq\/llama-3.3-70b-versatile · HTTP 429. Opens the ledger in asom",
+      "▲ groq\/llama-3.3-70b-versatile · HTTP 429",
+      "Last route",
+      "12:59 PM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "LastRouteWidgetProvider-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "RecentRoutesWidgetProvider",
+   "label": "Recent routes",
+   "description": "The newest routes from the ledger: egress, provider and time.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "RecentRoutesWidgetProvider-4x2-light.png",
+     "faults": [
+      "ellipsis: \"▲ groq\/llama-3.3-70b-versatile · HTTP 429\"",
+      "ellipsis: \"▲ cloud · not served · HTTP 502\""
+     ],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. as of 1:12 PM. groq\/llama-3.3-70b-versatile · HTTP 429 12:59 PM. local:qwen3-1.7b Dec 29, 5:31 AM. cloud · not served · HTTP 502 Dec 28, 6:11 AM. Opens the ledger in asom",
+      "Recent routes",
+      "as of 1:12 PM",
+      "▲ groq\/llama-3.3-70b-versatile · HTTP 429",
+      "12:59 PM",
+      "■ local:qwen3-1.7b",
+      "Dec 29, 5:31 AM",
+      "▲ cloud · not served · HTTP 502",
+      "Dec 28, 6:11 AM",
+      "Metadata only — no prompts, replies or keys"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "RecentRoutesWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"▲ groq\/llama-3.3-70b-versatile · HTTP 429\""
+     ],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. groq\/llama-3.3-70b-versatile · HTTP 429 12:59 PM. Opens the ledger in asom",
+      "Recent routes",
+      "▲ groq\/llama-3.3-70b-versatile · HTTP 429",
+      "12:59 PM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "RecentRoutesWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"▲ groq\/llama-3.3-70b-versatile · HTTP 429\""
+     ],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. groq\/llama-3.3-70b-versatile · HTTP 429 12:59 PM. Opens the ledger in asom",
+      "Recent routes",
+      "▲ groq\/llama-3.3-70b-versatile · HTTP 429",
+      "12:59 PM"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "RecentRoutesWidgetProvider-4x1-light.png",
+     "faults": [
+      "ellipsis: \"▲ groq\/llama-3.3-70b-versatile · HTTP 429\""
+     ],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. groq\/llama-3.3-70b-versatile · HTTP 429 12:59 PM. Opens the ledger in asom",
+      "Recent routes",
+      "▲ groq\/llama-3.3-70b-versatile · HTTP 429",
+      "12:59 PM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "RecentRoutesWidgetProvider-4x3-light.png",
+     "faults": [
+      "ellipsis: \"▲ groq\/llama-3.3-70b-versatile · HTTP 429\"",
+      "ellipsis: \"▲ cloud · not served · HTTP 502\""
+     ],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. as of 1:12 PM. groq\/llama-3.3-70b-versatile · HTTP 429 12:59 PM. local:qwen3-1.7b Dec 29, 5:31 AM. cloud · not served · HTTP 502 Dec 28, 6:11 AM. Opens the ledger in asom",
+      "Recent routes",
+      "as of 1:12 PM",
+      "▲ groq\/llama-3.3-70b-versatile · HTTP 429",
+      "12:59 PM",
+      "■ local:qwen3-1.7b",
+      "Dec 29, 5:31 AM",
+      "▲ cloud · not served · HTTP 502",
+      "Dec 28, 6:11 AM",
+      "Metadata only — no prompts, replies or keys"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "RecentRoutesWidgetProvider-land1-light.png",
+     "faults": [
+      "ellipsis: \"▲ groq\/llama-3.3-70b-versatile · HTTP 429\"",
+      "ellipsis: \"Recent routes\"",
+      "outside the widget: w_title"
+     ],
+     "texts": [
+      "[says] Recent routes",
+      "[says] Recent routes. groq\/llama-3.3-70b-versatile · HTTP 429 12:59 PM. Opens the ledger in asom",
+      "▲ groq\/llama-3.3-70b-versatile · HTTP 429",
+      "Recent routes",
+      "12:59 PM"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "RecentRoutesWidgetProvider-preview-light.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "HotspotWidgetProvider",
+   "label": "AI hotspot",
+   "description": "How many apps are paired, and any request waiting for your approval. Counts only.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "2x1",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "HotspotWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. as of 1:12 PM. 1 app paired. last approval Dec 29, 10:11 PM. Opens the AI hotspot in asom",
+      "AI hotspot",
+      "as of 1:12 PM",
+      "● 1",
+      "app paired",
+      "last approval Dec 29, 10:11 PM",
+      "App names stay inside asom"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "HotspotWidgetProvider-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. 1 app paired. Opens the AI hotspot in asom",
+      "AI hotspot",
+      "● 1",
+      "app paired"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "HotspotWidgetProvider-2x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. 1 app paired. Opens the AI hotspot in asom",
+      "AI hotspot",
+      "● 1",
+      "app paired"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "HotspotWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. 1 app paired. Opens the AI hotspot in asom",
+      "AI hotspot",
+      "● 1",
+      "app paired"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "HotspotWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. as of 1:12 PM. 1 app paired. last approval Dec 29, 10:11 PM. Opens the AI hotspot in asom",
+      "AI hotspot",
+      "as of 1:12 PM",
+      "● 1",
+      "app paired",
+      "last approval Dec 29, 10:11 PM",
+      "App names stay inside asom"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "HotspotWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] AI hotspot",
+      "[says] AI hotspot. 1 app paired. Opens the AI hotspot in asom",
+      "● 1 app paired",
+      "AI hotspot"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "HotspotWidgetProvider-preview-light.png",
+     "faults": [
+      "outside the widget: w_asof"
+     ]
+    }
+   ]
+  },
+  {
+   "widget": "DownloadsWidgetProvider",
+   "label": "Model downloads",
+   "description": "Model download progress and how much model storage is on this phone.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "3x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "DownloadsWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. as of 1:12 PM. 2 models stored. 609.8 MB of models on disk. Opens models in asom",
+      "Model downloads",
+      "as of 1:12 PM",
+      "● 2",
+      "models stored",
+      "609.8 MB of models on disk"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "DownloadsWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"models stored\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. 2 models stored. Opens models in asom",
+      "Model downloads",
+      "● 2",
+      "models stored"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "DownloadsWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"models stored\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. 2 models stored. Opens models in asom",
+      "Model downloads",
+      "● 2",
+      "models stored"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "DownloadsWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. 2 models stored. Opens models in asom",
+      "Model downloads",
+      "● 2",
+      "models stored"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "DownloadsWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. as of 1:12 PM. 2 models stored. 609.8 MB of models on disk. Opens models in asom",
+      "Model downloads",
+      "as of 1:12 PM",
+      "● 2",
+      "models stored",
+      "609.8 MB of models on disk"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "DownloadsWidgetProvider-land1-light.png",
+     "faults": [
+      "ellipsis: \"Model downloads\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. 2 models stored. Opens models in asom",
+      "● 2 models stored",
+      "Model downloads"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "DownloadsWidgetProvider-preview-light.png",
+     "faults": []
+    }
+   ]
+  }
+ ]
+}
