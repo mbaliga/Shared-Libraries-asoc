@@ -1,0 +1,126 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :shared-libraries:widget-kit:preBuild UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-libraries:widget-kit:preDebugBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :shared-libraries:crash-recovery:preBuild UP-TO-DATE
+> Task :shared-libraries:crash-recovery:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResValues
+> Task :shared-libraries:widget-kit:writeDebugAarMetadata
+> Task :shared-libraries:crash-recovery:writeDebugAarMetadata
+> Task :shared-libraries:widget-kit:generateDebugResValues FROM-CACHE
+> Task :shared-libraries:widget-kit:generateDebugResources FROM-CACHE
+> Task :app:generateDebugResources
+> Task :shared-libraries:widget-kit:packageDebugResources FROM-CACHE
+> Task :shared-libraries:crash-recovery:generateDebugResValues FROM-CACHE
+> Task :shared-libraries:crash-recovery:generateDebugResources FROM-CACHE
+> Task :shared-libraries:crash-recovery:packageDebugResources FROM-CACHE
+> Task :shared-libraries:widget-kit:extractDeepLinksDebug FROM-CACHE
+> Task :shared-libraries:crash-recovery:extractDeepLinksDebug FROM-CACHE
+> Task :shared-libraries:widget-kit:processDebugManifest FROM-CACHE
+> Task :shared-libraries:crash-recovery:processDebugManifest FROM-CACHE
+> Task :shared-libraries:widget-kit:parseDebugLocalResources FROM-CACHE
+> Task :shared-libraries:widget-kit:generateDebugRFile FROM-CACHE
+> Task :shared-libraries:crash-recovery:parseDebugLocalResources FROM-CACHE
+> Task :shared-libraries:crash-recovery:generateDebugRFile FROM-CACHE
+> Task :shared-libraries:widget-kit:compileDebugLibraryResources FROM-CACHE
+> Task :shared-libraries:crash-recovery:compileDebugLibraryResources FROM-CACHE
+> Task :shared-libraries:widget-kit:javaPreCompileDebug FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :shared-libraries:widget-kit:compileDebugJavaWithJavac FROM-CACHE
+> Task :shared-libraries:crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-libraries:widget-kit:bundleLibCompileToJarDebug
+> Task :shared-libraries:crash-recovery:compileDebugKotlin FROM-CACHE
+> Task :shared-libraries:crash-recovery:javaPreCompileDebug FROM-CACHE
+> Task :shared-libraries:crash-recovery:compileDebugJavaWithJavac NO-SOURCE
+> Task :shared-libraries:widget-kit:processDebugJavaRes NO-SOURCE
+> Task :shared-libraries:crash-recovery:bundleLibCompileToJarDebug
+> Task :shared-libraries:crash-recovery:processDebugJavaRes
+> Task :shared-libraries:widget-kit:bundleLibRuntimeToJarDebug
+> Task :shared-libraries:crash-recovery:bundleLibRuntimeToJarDebug
+> Task :shared-libraries:widget-kit:mergeDebugShaders
+> Task :shared-libraries:widget-kit:compileDebugShaders NO-SOURCE
+> Task :shared-libraries:widget-kit:generateDebugAssets UP-TO-DATE
+> Task :shared-libraries:widget-kit:mergeDebugAssets
+> Task :shared-libraries:crash-recovery:mergeDebugShaders
+> Task :shared-libraries:crash-recovery:compileDebugShaders NO-SOURCE
+> Task :shared-libraries:crash-recovery:generateDebugAssets UP-TO-DATE
+> Task :shared-libraries:crash-recovery:mergeDebugAssets
+> Task :shared-libraries:crash-recovery:bundleLibRuntimeToDirDebug
+> Task :shared-libraries:widget-kit:bundleLibRuntimeToDirDebug
+> Task :shared-libraries:widget-kit:mergeDebugJniLibFolders
+> Task :shared-libraries:widget-kit:mergeDebugNativeLibs NO-SOURCE
+> Task :shared-libraries:crash-recovery:mergeDebugJniLibFolders
+> Task :shared-libraries:crash-recovery:mergeDebugNativeLibs NO-SOURCE
+> Task :shared-libraries:widget-kit:copyDebugJniLibsProjectOnly
+> Task :shared-libraries:crash-recovery:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:processDebugManifestForPackage
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:compileDebugKotlin
+> Task :app:mergeExtDexDebug
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/dev/aarso/brwsr/ui/Orb.kt:130:44 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/dev/aarso/brwsr/ui/Orb.kt:131:47 'val Icons.Filled.ArrowForward: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowForward.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/dev/aarso/brwsr/ui/Orb.kt:468:43 'val Icons.Filled.ArrowForward: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowForward.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/dev/aarso/brwsr/ui/SiteMenu.kt:69:34 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/java/dev/aarso/brwsr/ui/SiteMenu.kt:70:34 'val Icons.Filled.ArrowForward: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowForward.
+
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :app:mergeProjectDexDebug
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:validateSigningDebug
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798643661320.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 6s
+78 actionable tasks: 57 executed, 21 from cache
