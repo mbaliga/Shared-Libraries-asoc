@@ -28,17 +28,17 @@ def row(ago, model, provider, served, egress, out_, tin, tout, cost, ms, status,
     led.execute(f"INSERT INTO route_log ({','.join(f)}) VALUES ({','.join('?' * len(f))})", list(f.values()))
 
 if kind == "full":
-    row(3, "auto-fast", "openrouter", "meta-llama/llama-3.3-70b-instruct", "cloud", 18_420, 4_120, 612, 0.0031, 2_140, 200)
-    row(9, "auto-fast", "groq", "llama-3.3-70b-versatile", "cloud", 18_420, None, None, None, 180, 429)
+    row(3, "auto-fast", "openrouter", "llama-3.3-70b", "cloud", 18_420, 4_120, 612, 0.0031, 2_140, 200)
+    row(9, "auto-fast", "groq", "llama-3.3-70b", "cloud", 18_420, None, None, None, 180, 429)
     row(41, "qwen3-1.7b", "local", "qwen3-1.7b", "local", 0, 210, 96, None, 5_300, 200)
     row(58, "gpt-oss-120b", None, None, "peer", 6_020, 1_310, 420, None, 3_900, 200, reach="peer", servedClass="peer", peerAlias="harbour-tablet", peerNode="n1", terminal=1)
     led.execute("UPDATE route_log SET servedModel='qwen3-8b' WHERE peerAlias='harbour-tablet'")
     row(58, "gpt-oss-120b", None, "qwen3-8b", "peer", 6_020, 1_310, 420, None, 3_900, 200, peerAlias="harbour-tablet", meshKind="INFER_SENT", phase="OUTCOME", terminal=0)
     row(75, "local-only", None, None, "local", 0, None, None, None, 4, 501)
-    for i in range(14): row(100 + i * 7, "auto-cheap", "mistral", "mistral-small-latest", "cloud", 9_800 + i * 310, 1_900, 260, 0.0004 if i % 3 else None, 900, 200)
+    for i in range(14): row(100 + i * 7, "auto-cheap", "openrouter", "gpt-oss-20b", "cloud", 9_800 + i * 310, 1_900, 260, 0.0004 if i % 3 else None, 900, 200)
     row(231, "-", None, None, "download", 640, None, None, None, 300, 200)
 else:
-    row(12, "auto-fast", "groq", "llama-3.3-70b-versatile", "cloud", 18_420, None, None, None, 180, 429)
+    row(12, "auto-fast", "groq", "llama-3.3-70b", "cloud", 18_420, None, None, None, 180, 429)
     row(1_900, "qwen3-1.7b", "local", "qwen3-1.7b", "local", 0, 210, 96, None, 5_300, 200)
     row(3_300, "auto-fast", None, None, "cloud", 0, None, None, None, 9_000, 502)
 led.commit()
