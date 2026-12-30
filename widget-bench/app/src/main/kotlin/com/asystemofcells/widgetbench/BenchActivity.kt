@@ -1,6 +1,9 @@
 package com.asystemofcells.widgetbench
 
 import android.app.Activity
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetManager
@@ -8,6 +11,9 @@ import android.appwidget.AppWidgetProviderInfo
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Rect
+import android.media.MediaMetadata
+import android.media.session.MediaSession
+import android.media.session.PlaybackState
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -69,10 +75,29 @@ class BenchActivity : Activity() {
         host = AppWidgetHost(this, HOST_ID)
         host.deleteHost()
         host.startListening()
+        if (intent.getBooleanExtra("stage", false)) props()
+        if (intent.getBooleanExtra("only_stage", false)) return finish()
         val pkg = intent.getStringExtra("pkg").orEmpty()
         val only = intent.getStringExtra("only")
         val manager = AppWidgetManager.getInstance(this)
         begin(manager, pkg, only, 20)
+    }
+
+    private var session: MediaSession? = null
+
+    /** Something for widgets that show media or notifications: a made-up song and three made-up notices. */
+    private fun props() {
+        session = MediaSession(this, "bench").apply {
+            setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, "Harbour lights").putString(MediaMetadata.METADATA_KEY_ARTIST, "The Daryavadi Four").build())
+            val can = PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_SKIP_TO_NEXT or PlaybackState.ACTION_SKIP_TO_PREVIOUS
+            setPlaybackState(PlaybackState.Builder().setActions(can).setState(PlaybackState.STATE_PLAYING, 0, 1f).build())
+            isActive = true
+        }
+        val notes = getSystemService(NotificationManager::class.java)
+        notes.createNotificationChannel(NotificationChannel("bench", "Bench", NotificationManager.IMPORTANCE_DEFAULT))
+        listOf("Tide table for tomorrow", "Library book due Friday", "Market opens at nine").forEachIndexed { i, t ->
+            notes.notify(i, Notification.Builder(this, "bench").setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle(t).setContentText("Daryavadi").setGroup("g$i").setOnlyAlertOnce(true).setWhen(1).build())
+        }
     }
 
     /** Android learns of a freshly installed app's widgets a moment after the install returns. */
@@ -226,6 +251,7 @@ class BenchActivity : Activity() {
 
     override fun onDestroy() {
         host.stopListening()
+        session?.release()
         super.onDestroy()
     }
 

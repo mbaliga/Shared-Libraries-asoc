@@ -5,6 +5,8 @@
     <!-- A test tool for our own emulators; it is never shipped, so it may see every package. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application android:label="Widget bench" android:allowBackup="false" tools:ignore="MissingApplicationIcon">
         <activity
             android:name=".BenchActivity"

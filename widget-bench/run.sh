@@ -22,10 +22,16 @@ if [ -n "$SEED" ] && [ -d "$SEED" ]; then
   done
 fi
 
+# Optional per-app steps, named after the app: what the app needs before its pictures, and what to try after them.
+NAME=$(basename "${SEED:-none}"); HOOKS=$(cd "$(dirname "$0")" && pwd)/hooks
+export PKG HOST OUT
+[ -f "$HOOKS/$NAME.env" ] && . "$HOOKS/$NAME.env"
+[ -f "$HOOKS/$NAME-before.sh" ] && bash "$HOOKS/$NAME-before.sh" >> "$OUT/run.log" 2>&1
+
 shoot() { # tag
   adb shell "run-as $HOST rm -f files/shots/done-$1"
   adb shell am force-stop $HOST
-  adb shell am start -W -n $HOST/.BenchActivity --es pkg "$PKG" --es tag "$1" >> "$OUT/run.log" 2>&1
+  adb shell am start -W -n $HOST/.BenchActivity --es pkg "$PKG" --es tag "$1" ${BENCH_EXTRAS:-} >> "$OUT/run.log" 2>&1
   for _ in $(seq 1 80); do
     sleep 3
     adb shell "run-as $HOST ls files/shots" 2>/dev/null | grep -q "done-$1" && return 0
@@ -40,4 +46,5 @@ adb shell settings put system font_scale 1.5; sleep 3; shoot text150
 adb shell settings put system font_scale 1.0
 adb exec-out "run-as $HOST tar -cf - -C files shots" | tar -xf - -C "$OUT" --strip-components=1
 adb logcat -d -v threadtime | grep -E "AndroidRuntime|FATAL|AppWidget|RemoteViews|WidgetBench|$PKG" | tail -400 > "$OUT/logcat.txt"
+[ -f "$HOOKS/$NAME-after.sh" ] && timeout 900 bash "$HOOKS/$NAME-after.sh" 2>&1 | tee "$OUT/after.log"
 ls "$OUT" | wc -l

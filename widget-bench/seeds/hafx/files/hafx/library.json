@@ -1,0 +1,943 @@
+[
+  {
+    "name": "Tap",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.75,
+            "sharpness": 0.85
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Selection",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.35,
+            "sharpness": 0.95
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Double tap",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.8,
+            "sharpness": 0.9
+          },
+          {
+            "type": "transient",
+            "time": 0.1,
+            "intensity": 0.8,
+            "sharpness": 0.9
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Confirm",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.8,
+            "sharpness": 0.9
+          },
+          {
+            "type": "transient",
+            "time": 0.08,
+            "intensity": 1.0,
+            "sharpness": 0.5
+          }
+        ]
+      },
+      {
+        "type": "audio",
+        "id": "a1",
+        "events": [
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.06,
+            "waveform": "SINE",
+            "frequencyHz": 880.0,
+            "gain": 0.7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Success",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.7,
+            "sharpness": 0.8
+          },
+          {
+            "type": "continuous",
+            "time": 0.04,
+            "duration": 0.18,
+            "intensity": 0.6,
+            "sharpness": 0.4,
+            "envelope": {
+              "attack": 0.03,
+              "sustain": 0.8,
+              "release": 0.06
+            }
+          }
+        ]
+      },
+      {
+        "type": "audio",
+        "id": "a1",
+        "events": [
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.05,
+            "waveform": "SINE",
+            "frequencyHz": 523.0,
+            "gain": 0.6
+          },
+          {
+            "type": "osc",
+            "time": 0.06,
+            "duration": 0.14,
+            "waveform": "SINE",
+            "frequencyHz": 784.0,
+            "gain": 0.7,
+            "envelope": {
+              "attack": 0.02,
+              "release": 0.08
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Error",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 1.0,
+            "sharpness": 0.2
+          },
+          {
+            "type": "transient",
+            "time": 0.12,
+            "intensity": 1.0,
+            "sharpness": 0.2
+          }
+        ]
+      },
+      {
+        "type": "audio",
+        "id": "a1",
+        "events": [
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.08,
+            "waveform": "SAW",
+            "frequencyHz": 180.0,
+            "envelope": {
+              "attack": 0.003,
+              "release": 0.05
+            }
+          },
+          {
+            "type": "osc",
+            "time": 0.12,
+            "duration": 0.08,
+            "waveform": "SAW",
+            "frequencyHz": 160.0,
+            "envelope": {
+              "attack": 0.003,
+              "release": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Warning",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.6,
+            "sharpness": 0.7
+          },
+          {
+            "type": "transient",
+            "time": 0.1,
+            "intensity": 0.8,
+            "sharpness": 0.7
+          },
+          {
+            "type": "transient",
+            "time": 0.2,
+            "intensity": 1.0,
+            "sharpness": 0.7
+          }
+        ]
+      },
+      {
+        "type": "audio",
+        "id": "a1",
+        "events": [
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.05,
+            "waveform": "SINE",
+            "frequencyHz": 440.0,
+            "gain": 0.5
+          },
+          {
+            "type": "osc",
+            "time": 0.1,
+            "duration": 0.05,
+            "waveform": "SINE",
+            "frequencyHz": 554.0,
+            "gain": 0.6
+          },
+          {
+            "type": "osc",
+            "time": 0.2,
+            "duration": 0.05,
+            "waveform": "SINE",
+            "frequencyHz": 659.0,
+            "gain": 0.7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Notification",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "continuous",
+            "time": 0.0,
+            "duration": 0.25,
+            "intensity": 0.55,
+            "sharpness": 0.3,
+            "envelope": {
+              "attack": 0.06,
+              "sustain": 0.8,
+              "release": 0.08
+            }
+          },
+          {
+            "type": "transient",
+            "time": 0.28,
+            "intensity": 0.5,
+            "sharpness": 0.6
+          }
+        ]
+      },
+      {
+        "type": "audio",
+        "id": "a1",
+        "events": [
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.2,
+            "waveform": "SINE",
+            "frequencyHz": 660.0,
+            "gain": 0.5,
+            "envelope": {
+              "attack": 0.05,
+              "sustain": 0.7,
+              "release": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Toggle ON",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "primitive",
+            "time": 0.0,
+            "primitiveType": "SLOW_RISE",
+            "scale": 0.7
+          },
+          {
+            "type": "transient",
+            "time": 0.22,
+            "intensity": 0.85,
+            "sharpness": 0.7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Toggle OFF",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.75,
+            "sharpness": 0.75
+          },
+          {
+            "type": "primitive",
+            "time": 0.04,
+            "primitiveType": "QUICK_FALL",
+            "scale": 0.65
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Swipe",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "primitive",
+            "time": 0.0,
+            "primitiveType": "QUICK_RISE",
+            "scale": 0.8
+          },
+          {
+            "type": "continuous",
+            "time": 0.04,
+            "duration": 0.12,
+            "intensity": 0.5,
+            "sharpness": 0.6,
+            "envelope": {
+              "sustain": 0.6,
+              "release": 0.08
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Snap",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 1.0,
+            "sharpness": 1.0
+          },
+          {
+            "type": "transient",
+            "time": 0.06,
+            "intensity": 0.4,
+            "sharpness": 0.5
+          },
+          {
+            "type": "transient",
+            "time": 0.11,
+            "intensity": 0.15,
+            "sharpness": 0.4
+          }
+        ]
+      },
+      {
+        "type": "audio",
+        "id": "a1",
+        "events": [
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.04,
+            "waveform": "NOISE",
+            "frequencyHz": 0.0,
+            "gain": 0.9,
+            "envelope": {
+              "attack": 0.001,
+              "release": 0.03
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Heartbeat",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.9,
+            "sharpness": 0.3
+          },
+          {
+            "type": "transient",
+            "time": 0.15,
+            "intensity": 0.7,
+            "sharpness": 0.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Triple tick",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.65,
+            "sharpness": 0.9
+          },
+          {
+            "type": "transient",
+            "time": 0.07,
+            "intensity": 0.65,
+            "sharpness": 0.9
+          },
+          {
+            "type": "transient",
+            "time": 0.14,
+            "intensity": 0.65,
+            "sharpness": 0.9
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Spin lock",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "primitive",
+            "time": 0.0,
+            "primitiveType": "SPIN",
+            "scale": 0.9
+          },
+          {
+            "type": "transient",
+            "time": 0.3,
+            "intensity": 0.7,
+            "sharpness": 0.55
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Unlock confirmation",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "starter",
+        "events": [
+          {
+            "type": "primitive",
+            "time": 0.0,
+            "primitiveType": "LOW_TICK",
+            "scale": 0.45
+          },
+          {
+            "type": "primitive",
+            "time": 0.1,
+            "primitiveType": "CLICK",
+            "scale": 0.8
+          }
+        ]
+      },
+      {
+        "type": "audio",
+        "id": "starter-sound",
+        "name": "Paired sound",
+        "events": [
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.02,
+            "waveform": "SINE",
+            "frequencyHz": 650.0,
+            "gain": 0.07,
+            "envelope": {
+              "attack": 0.001,
+              "decay": 0.01,
+              "sustain": 0.2,
+              "release": 0.018
+            }
+          },
+          {
+            "type": "osc",
+            "time": 0.1,
+            "duration": 0.028,
+            "waveform": "SINE",
+            "frequencyHz": 980.0,
+            "gain": 0.14,
+            "envelope": {
+              "attack": 0.0015,
+              "decay": 0.012,
+              "sustain": 0.2,
+              "release": 0.036
+            }
+          },
+          {
+            "type": "osc",
+            "time": 0.1,
+            "duration": 0.015,
+            "waveform": "SINE",
+            "frequencyHz": 1960.0,
+            "gain": 0.025,
+            "envelope": {
+              "attack": 0.001,
+              "decay": 0.007,
+              "sustain": 0.1,
+              "release": 0.02
+            }
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "hafx.preset.id": "unlock-confirmation",
+      "hafx.preset.description": "Two taps paired with a short rising, percussive tone.",
+      "hafx.reference.note": "HAfx interpretation of the cross-device unlock confirmation. The source documents the interaction, not its waveform or timing. Sound, haptics and their alignment are original HAfx design, not an Apple recording. This effect does not unlock another device.",
+      "hafx.reference.title": "Apple Support · Unlock your iPhone with Apple Watch",
+      "hafx.reference.url": "https://support.apple.com/en-gb/102438",
+      "hafx.reference.quote": "your watch gives haptic feedback and shows an alert",
+      "hafx.reference.secondary.title": "Apple Support · Unlock your Mac with Apple Watch",
+      "hafx.reference.secondary.url": "https://support.apple.com/en-us/102442",
+      "hafx.reference.checked": "2026-10-18",
+      "hafx.design.modalities": "audio+haptics",
+      "hafx.design.author": "HAfx original synthesis and timing"
+    }
+  },
+  {
+    "name": "Lock latch",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "starter",
+        "events": [
+          {
+            "type": "primitive",
+            "time": 0.0,
+            "primitiveType": "CLICK",
+            "scale": 0.75
+          },
+          {
+            "type": "primitive",
+            "time": 0.075,
+            "primitiveType": "LOW_TICK",
+            "scale": 0.3
+          }
+        ]
+      },
+      {
+        "type": "audio",
+        "id": "starter-sound",
+        "name": "Paired sound",
+        "events": [
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.022,
+            "waveform": "SINE",
+            "frequencyHz": 620.0,
+            "gain": 0.13,
+            "envelope": {
+              "attack": 0.001,
+              "decay": 0.01,
+              "sustain": 0.18,
+              "release": 0.02
+            }
+          },
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.012,
+            "waveform": "SINE",
+            "frequencyHz": 1240.0,
+            "gain": 0.02,
+            "envelope": {
+              "attack": 0.001,
+              "decay": 0.006,
+              "sustain": 0.1,
+              "release": 0.014
+            }
+          },
+          {
+            "type": "osc",
+            "time": 0.075,
+            "duration": 0.018,
+            "waveform": "SINE",
+            "frequencyHz": 390.0,
+            "gain": 0.045,
+            "envelope": {
+              "attack": 0.001,
+              "decay": 0.008,
+              "sustain": 0.15,
+              "release": 0.022
+            }
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "hafx.preset.id": "lock-latch",
+      "hafx.preset.description": "A firm close and a smaller latch, paired with a descending click.",
+      "hafx.reference.note": "Original HAfx sound-and-haptic companion to Unlock confirmation. Apple documents a Lock iPhone action; this source does not specify a lock haptic or sound. This is a sensation preview, not a security action.",
+      "hafx.reference.title": "Apple Support · Lock iPhone action after an unlock",
+      "hafx.reference.url": "https://support.apple.com/en-gb/102438",
+      "hafx.reference.quote": "tap the Lock iPhone button",
+      "hafx.reference.secondary.title": "",
+      "hafx.reference.secondary.url": "",
+      "hafx.reference.checked": "2026-10-18",
+      "hafx.design.modalities": "audio+haptics",
+      "hafx.design.author": "HAfx original synthesis and timing"
+    }
+  },
+  {
+    "name": "Soft detent",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "starter",
+        "events": [
+          {
+            "type": "primitive",
+            "time": 0.0,
+            "primitiveType": "LOW_TICK",
+            "scale": 0.3
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "hafx.preset.id": "soft-detent",
+      "hafx.preset.description": "A restrained tick for a single step through a list, dial or timeline.",
+      "hafx.reference.note": "Original HAfx tuning of a device-native primitive, informed by Android's guidance on subtle feedback for frequent interactions. Not a recording of a specific device.",
+      "hafx.reference.title": "Android Developers · Haptics design principles",
+      "hafx.reference.url": "https://developer.android.com/develop/ui/views/haptics/haptics-principles",
+      "hafx.reference.quote": "Favor rich and clear haptics over buzzy haptics.",
+      "hafx.reference.secondary.title": "",
+      "hafx.reference.secondary.url": "",
+      "hafx.reference.checked": "2026-10-18",
+      "hafx.design.modalities": "haptics",
+      "hafx.design.author": "HAfx original synthesis and timing"
+    }
+  },
+  {
+    "name": "Boundary bump",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "starter",
+        "events": [
+          {
+            "type": "primitive",
+            "time": 0.0,
+            "primitiveType": "THUD",
+            "scale": 0.55
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "hafx.preset.id": "boundary-bump",
+      "hafx.preset.description": "One rounded bump to mark the end of a range.",
+      "hafx.reference.note": "Original HAfx range-boundary cue. Android's GESTURE_THRESHOLD_DEACTIVATE and REJECT describe related interaction meanings; this is an editable design, not a platform constant replay.",
+      "hafx.reference.title": "Android Developers · HapticFeedbackConstants",
+      "hafx.reference.url": "https://developer.android.com/reference/android/view/HapticFeedbackConstants#REJECT",
+      "hafx.reference.quote": "A haptic effect to signal the rejection or failure of a user interaction.",
+      "hafx.reference.secondary.title": "",
+      "hafx.reference.secondary.url": "",
+      "hafx.reference.checked": "2026-10-18",
+      "hafx.design.modalities": "haptics",
+      "hafx.design.author": "HAfx original synthesis and timing"
+    }
+  },
+  {
+    "name": "Search match",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "starter",
+        "events": [
+          {
+            "type": "primitive",
+            "time": 0.0,
+            "primitiveType": "LOW_TICK",
+            "scale": 0.42
+          },
+          {
+            "type": "primitive",
+            "time": 0.16,
+            "primitiveType": "LOW_TICK",
+            "scale": 0.28
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "hafx.preset.id": "search-match",
+      "hafx.preset.description": "Two quiet, spaced ticks to mark a match while scrubbing text.",
+      "hafx.reference.note": "Original HAfx search cue inspired by event confirmation and restrained frequent feedback. Its effect on reading or search performance has not been established.",
+      "hafx.reference.title": "Android Developers · Haptics design principles",
+      "hafx.reference.url": "https://developer.android.com/develop/ui/views/haptics/haptics-principles",
+      "hafx.reference.quote": "well crafted haptics provide valuable sensory feedback",
+      "hafx.reference.secondary.title": "",
+      "hafx.reference.secondary.url": "",
+      "hafx.reference.checked": "2026-10-18",
+      "hafx.design.modalities": "haptics",
+      "hafx.design.author": "HAfx original synthesis and timing"
+    }
+  },
+  {
+    "name": "Completion bloom",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "starter",
+        "events": [
+          {
+            "type": "primitive",
+            "time": 0.0,
+            "primitiveType": "QUICK_RISE",
+            "scale": 0.55
+          },
+          {
+            "type": "primitive",
+            "time": 0.18,
+            "primitiveType": "TICK",
+            "scale": 0.7
+          },
+          {
+            "type": "primitive",
+            "time": 0.28,
+            "primitiveType": "LOW_TICK",
+            "scale": 0.25
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "hafx.preset.id": "completion-bloom",
+      "hafx.preset.description": "A small lift that lands, then gently fades into a final tick.",
+      "hafx.reference.note": "Original HAfx completion pattern based on the documented meaning of success. It is not Apple's success haptic or an extracted Taptic Engine waveform.",
+      "hafx.reference.title": "Apple Developer · WKHapticType.success",
+      "hafx.reference.url": "https://developer.apple.com/documentation/watchkit/wkhaptictype/success",
+      "hafx.reference.quote": "Indicates the successful completion of a task or the answering of a question.",
+      "hafx.reference.secondary.title": "",
+      "hafx.reference.secondary.url": "",
+      "hafx.reference.checked": "2026-10-18",
+      "hafx.design.modalities": "haptics",
+      "hafx.design.author": "HAfx original synthesis and timing"
+    }
+  },
+  {
+    "name": "Daryavadi ferry bell",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.8,
+            "sharpness": 0.9
+          },
+          {
+            "type": "transient",
+            "time": 0.08,
+            "intensity": 1.0,
+            "sharpness": 0.5
+          }
+        ]
+      },
+      {
+        "type": "audio",
+        "id": "a1",
+        "events": [
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.06,
+            "waveform": "SINE",
+            "frequencyHz": 880.0,
+            "gain": 0.7
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "hafx.document": "c5ed8c0fbdacee682a6c0f561e28a63e",
+      "hafx.revision": "d9ccbd56f269290f60348cb9016ae1a0",
+      "hafx.source": "studio"
+    }
+  },
+  {
+    "name": "Harbour gate",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.7,
+            "sharpness": 0.8
+          },
+          {
+            "type": "continuous",
+            "time": 0.04,
+            "duration": 0.18,
+            "intensity": 0.6,
+            "sharpness": 0.4,
+            "envelope": {
+              "attack": 0.03,
+              "sustain": 0.8,
+              "release": 0.06
+            }
+          }
+        ]
+      },
+      {
+        "type": "audio",
+        "id": "a1",
+        "events": [
+          {
+            "type": "osc",
+            "time": 0.0,
+            "duration": 0.05,
+            "waveform": "SINE",
+            "frequencyHz": 523.0,
+            "gain": 0.6
+          },
+          {
+            "type": "osc",
+            "time": 0.06,
+            "duration": 0.14,
+            "waveform": "SINE",
+            "frequencyHz": 784.0,
+            "gain": 0.7,
+            "envelope": {
+              "attack": 0.02,
+              "release": 0.08
+            }
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "hafx.document": "bea07ed53c32759e757ee1168c09b6b4",
+      "hafx.revision": "6c44494d2d11d4db1732bf9e2987abe8",
+      "hafx.source": "studio"
+    }
+  },
+  {
+    "name": "Tide clock",
+    "tracks": [
+      {
+        "type": "haptic",
+        "id": "h1",
+        "events": [
+          {
+            "type": "transient",
+            "time": 0.0,
+            "intensity": 0.9,
+            "sharpness": 0.3
+          },
+          {
+            "type": "transient",
+            "time": 0.15,
+            "intensity": 0.7,
+            "sharpness": 0.2
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "hafx.document": "4ebdd194bea67262e7174e634c216add",
+      "hafx.revision": "cea0f3d4f852c0e79206772906e431ed",
+      "hafx.source": "studio"
+    }
+  }
+]
