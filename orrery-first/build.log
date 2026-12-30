@@ -1,15 +1,17 @@
 
-added 2 packages in 626ms
+added 2 packages in 2s
 
-added 99 packages in 1s
+added 99 packages in 846ms
 built /home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/web/dist/personal-tracker.html 1305481 bytes, version 0.2.0 with fonts (sample data)
 staged mobile/www/index.html
-✔ Copying web assets from www to android/app/src/main/assets/public in 2.79ms
-✔ Creating capacitor.config.json in android/app/src/main/assets in 417.96μs
-✔ copy android in 6.56ms
-✔ Updating Android plugins in 306.51μs
-✔ update android in 10.17ms
-[info] Sync finished in 0.025s
+✔ Copying web assets from www to android/app/src/main/assets/public in 3.00ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 346.71μs
+✔ copy android in 6.52ms
+✔ Updating Android plugins in 281.02μs
+✔ update android in 10.37ms
+[info] Sync finished in 0.026s
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-all.zip
+.....................10%.....................20%......................30%.....................40%......................50%.....................60%.....................70%......................80%.....................90%......................100%
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 
@@ -25,22 +27,22 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 > Task :app:generateDebugBuildConfig
 > Task :capacitor-android:preBuild UP-TO-DATE
 > Task :capacitor-android:preDebugBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug
 > Task :capacitor-cordova-android-plugins:preBuild UP-TO-DATE
 > Task :capacitor-cordova-android-plugins:preDebugBuild UP-TO-DATE
-> Task :app:javaPreCompileDebug
 > Task :capacitor-android:writeDebugAarMetadata
 > Task :widget-kit:preBuild UP-TO-DATE
-> Task :widget-kit:preDebugBuild UP-TO-DATE
 > Task :capacitor-cordova-android-plugins:writeDebugAarMetadata
+> Task :widget-kit:preDebugBuild UP-TO-DATE
 > Task :widget-kit:writeDebugAarMetadata
 > Task :capacitor-android:processDebugNavigationResources
 > Task :capacitor-cordova-android-plugins:processDebugNavigationResources
-> Task :widget-kit:processDebugNavigationResources
 > Task :app:checkDebugAarMetadata
+> Task :widget-kit:processDebugNavigationResources
 > Task :app:processDebugNavigationResources
 > Task :app:generateDebugResValues
-> Task :app:compileDebugNavigationResources
 > Task :capacitor-android:generateDebugResValues
+> Task :app:compileDebugNavigationResources
 > Task :capacitor-android:generateDebugResources
 > Task :capacitor-android:packageDebugResources
 > Task :capacitor-cordova-android-plugins:generateDebugResValues
@@ -58,23 +60,23 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 > Task :capacitor-android:extractDeepLinksDebug
 > Task :capacitor-cordova-android-plugins:extractDeepLinksDebug
 > Task :widget-kit:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
 > Task :capacitor-android:processDebugManifest
 > Task :widget-kit:processDebugManifest
 > Task :capacitor-cordova-android-plugins:processDebugManifest
 > Task :capacitor-android:compileDebugLibraryResources
-> Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
-> Task :capacitor-android:parseDebugLocalResources
 > Task :capacitor-cordova-android-plugins:compileDebugLibraryResources
 > Task :app:processDebugManifestForPackage
+> Task :capacitor-android:parseDebugLocalResources
 > Task :capacitor-cordova-android-plugins:parseDebugLocalResources
-> Task :widget-kit:compileDebugLibraryResources
+> Task :capacitor-cordova-android-plugins:generateDebugRFile
 > Task :capacitor-android:generateDebugRFile
 > Task :capacitor-android:javaPreCompileDebug
-> Task :capacitor-cordova-android-plugins:generateDebugRFile
-> Task :widget-kit:parseDebugLocalResources
+> Task :widget-kit:compileDebugLibraryResources
 > Task :capacitor-cordova-android-plugins:javaPreCompileDebug
+> Task :widget-kit:parseDebugLocalResources
 
 > Task :capacitor-android:compileDebugJavaWithJavac
 Note: Some input files use unchecked or unsafe operations.
@@ -85,7 +87,6 @@ Note: Recompile with -Xlint:unchecked for details.
 > Task :capacitor-cordova-android-plugins:compileDebugJavaWithJavac NO-SOURCE
 > Task :capacitor-cordova-android-plugins:bundleLibCompileToJarDebug
 > Task :widget-kit:javaPreCompileDebug
-> Task :app:mergeDebugShaders
 
 > Task :widget-kit:compileDebugJavaWithJavac
 Note: /home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/mobile/android/widget-kit/src/main/java/com/asystemofcells/widgetkit/WidgetKit.java uses or overrides a deprecated API.
@@ -93,8 +94,9 @@ Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:processDebugResources
 > Task :widget-kit:bundleLibCompileToJarDebug
-> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:mergeDebugShaders
 > Task :app:compileDebugJavaWithJavac
+> Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :capacitor-android:mergeDebugShaders
 > Task :capacitor-android:compileDebugShaders NO-SOURCE
@@ -122,10 +124,10 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:checkDebugDuplicateClasses
 > Task :capacitor-android:bundleLibRuntimeToDirDebug
 > Task :app:mergeDebugJavaResource
+> Task :app:mergeDebugGlobalSynthetics
 > Task :widget-kit:bundleLibRuntimeToDirDebug
 > Task :capacitor-cordova-android-plugins:bundleLibRuntimeToDirDebug
 > Task :app:mergeProjectDexDebug
-> Task :app:mergeDebugGlobalSynthetics
 > Task :app:mergeDebugJniLibFolders
 > Task :capacitor-android:mergeDebugJniLibFolders
 > Task :capacitor-android:mergeDebugNativeLibs NO-SOURCE
@@ -139,14 +141,14 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:validateSigningDebug
 > Task :app:mergeDebugNativeLibs NO-SOURCE
 > Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeLibDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeLibDexDebug
 > Task :app:mergeExtDexDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798628873287.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798635133273.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/mobile/android/build/reports/problems/problems-report.html
 
@@ -156,7 +158,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 18s
+BUILD SUCCESSFUL in 54s
 92 actionable tasks: 92 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -239,16 +241,16 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 > Task :capacitor-android:processDebugJavaRes UP-TO-DATE
 > Task :capacitor-cordova-android-plugins:bundleLibRuntimeToJarDebug UP-TO-DATE
 > Task :capacitor-cordova-android-plugins:processDebugJavaRes NO-SOURCE
-> Task :app:bundleDebugClassesToRuntimeJar
-> Task :app:bundleDebugClassesToCompileJar
-> Task :app:javaPreCompileDebugUnitTest
 > Task :widget-kit:bundleLibRuntimeToJarDebug UP-TO-DATE
-> Task :app:compileDebugUnitTestJavaWithJavac
 > Task :widget-kit:processDebugJavaRes NO-SOURCE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :capacitor-android:checkDebugAarMetadata
+> Task :app:compileDebugUnitTestJavaWithJavac
 > Task :app:testDebugUnitTest
 > Task :capacitor-android:mergeDebugJniLibFolders UP-TO-DATE
 > Task :capacitor-android:mergeDebugNativeLibs NO-SOURCE
-> Task :capacitor-android:checkDebugAarMetadata
 > Task :capacitor-android:stripDebugDebugSymbols NO-SOURCE
 > Task :capacitor-android:copyDebugJniLibsProjectAndLocalJars
 > Task :capacitor-android:extractDebugAnnotations
@@ -276,18 +278,18 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 > Task :widget-kit:mergeDebugConsumerProguardFiles
 > Task :widget-kit:prepareDebugArtProfile
 > Task :widget-kit:prepareLintJarForPublish
-> Task :capacitor-cordova-android-plugins:checkDebugAarMetadata
-> Task :capacitor-cordova-android-plugins:mergeDebugJniLibFolders UP-TO-DATE
-> Task :capacitor-cordova-android-plugins:mergeDebugNativeLibs NO-SOURCE
-> Task :capacitor-cordova-android-plugins:stripDebugDebugSymbols NO-SOURCE
 > Task :widget-kit:mergeDebugJavaResource
-> Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectAndLocalJars
 > Task :capacitor-android:mergeDebugJavaResource
-> Task :capacitor-cordova-android-plugins:extractDebugAnnotations
+> Task :capacitor-cordova-android-plugins:checkDebugAarMetadata
 > Task :capacitor-android:syncDebugLibJars
 > Task :capacitor-android:bundleDebugLocalLintAar
 > Task :widget-kit:syncDebugLibJars
 > Task :widget-kit:bundleDebugLocalLintAar
+> Task :capacitor-cordova-android-plugins:mergeDebugJniLibFolders UP-TO-DATE
+> Task :capacitor-cordova-android-plugins:mergeDebugNativeLibs NO-SOURCE
+> Task :capacitor-cordova-android-plugins:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-cordova-android-plugins:extractDebugAnnotations
 > Task :capacitor-cordova-android-plugins:extractDeepLinksForAarDebug
 > Task :capacitor-cordova-android-plugins:mergeDebugShaders UP-TO-DATE
 > Task :capacitor-cordova-android-plugins:compileDebugShaders NO-SOURCE
@@ -298,11 +300,11 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 > Task :capacitor-cordova-android-plugins:prepareDebugArtProfile
 > Task :capacitor-cordova-android-plugins:prepareLintJarForPublish
 > Task :app:preDebugAndroidTestBuild SKIPPED
-> Task :capacitor-cordova-android-plugins:mergeDebugJavaResource
 > Task :app:generateDebugAndroidTestResValues
+> Task :capacitor-cordova-android-plugins:mergeDebugJavaResource
+> Task :capacitor-android:createFullJarDebug
 > Task :capacitor-cordova-android-plugins:syncDebugLibJars
 > Task :capacitor-cordova-android-plugins:bundleDebugLocalLintAar
-> Task :capacitor-android:createFullJarDebug
 > Task :capacitor-android:writeDebugLintModelMetadata
 > Task :capacitor-cordova-android-plugins:createFullJarDebug
 > Task :capacitor-cordova-android-plugins:writeDebugLintModelMetadata
@@ -341,10 +343,10 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 > Task :app:compileDebugAndroidTestNavigationResources
 > Task :app:mapDebugAndroidTestSourceSetPaths
 > Task :app:generateDebugAndroidTestResources
+> Task :app:mergeDebugAndroidTestResources
 > Task :app:mergeDebugAndroidTestShaders
 > Task :app:compileDebugAndroidTestShaders NO-SOURCE
 > Task :app:generateDebugAndroidTestAssets UP-TO-DATE
-> Task :app:mergeDebugAndroidTestResources
 > Task :app:mergeDebugAndroidTestAssets
 > Task :app:compressDebugAndroidTestAssets
 > Task :app:desugarDebugAndroidTestFileDependencies
@@ -352,9 +354,10 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 > Task :app:mergeDebugAndroidTestJavaResource
 > Task :app:checkDebugAndroidTestDuplicateClasses
 > Task :app:processDebugAndroidTestResources
+> Task :capacitor-cordova-android-plugins:lintAnalyzeDebug
+> Task :app:mergeExtDexDebugAndroidTest
 > Task :app:compileDebugAndroidTestJavaWithJavac
 > Task :app:dexBuilderDebugAndroidTest
-> Task :app:mergeExtDexDebugAndroidTest
 > Task :app:mergeDebugAndroidTestGlobalSynthetics
 > Task :capacitor-android:bundleLibRuntimeToDirDebug UP-TO-DATE
 > Task :widget-kit:bundleLibRuntimeToDirDebug UP-TO-DATE
@@ -374,7 +377,6 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 > Task :app:packageDebugAndroidTest
 > Task :app:createDebugAndroidTestApkListingFileRedirect
 > Task :app:assembleDebugAndroidTest
-> Task :capacitor-cordova-android-plugins:lintAnalyzeDebug
 > Task :widget-kit:lintAnalyzeDebug
 > Task :app:lintAnalyzeDebugAndroidTest
 > Task :app:lintAnalyzeDebugUnitTest
@@ -391,7 +393,7 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 Wrote HTML report to file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/mobile/android/app/build/reports/lint-results-debug.html
 
 > Task :app:lintDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798628892086.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798635184446.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/mobile/android/build/reports/problems/problems-report.html
 
@@ -401,7 +403,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 26s
+BUILD SUCCESSFUL in 39s
 181 actionable tasks: 105 executed, 76 up-to-date
 /home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/mobile/android/app/src/main/res/xml/config.xml:2: Warning: The resource R.xml.config appears to be unused [UnusedResources]
 <widget version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">

@@ -41,7 +41,8 @@
      "texts": [
       "[says] Needs you",
       "[says] Needs you, 5. Choose the ferry timetable. Approve the lamp order. Say yes to the hall. Which boatyard gets the slipway contract this spring. Sign off the tide tables",
-      "Choose the ferry timetable"
+      "Choose the ferry timetable",
+      "Needs you"
      ]
     },
     {
@@ -49,28 +50,30 @@
      "file": "OrreryWidgets$Needs-2x2-text150.png",
      "faults": [
       "ellipsis: \"Choose the ferry timetable\"",
-      "ellipsis: \"Approve the lamp order\""
+      "ellipsis: \"Dec 30, 8:05 AM\""
      ],
      "texts": [
       "[says] Needs you",
       "[says] Needs you, 5. Choose the ferry timetable. Approve the lamp order. Say yes to the hall. Which boatyard gets the slipway contract this spring. Sign off the tide tables",
       "Needs you",
       "Choose the ferry timetable",
-      "Approve the lamp order",
-      "[says] Hide titles"
+      "[says] Hide titles",
+      "Dec 30, 8:05 AM"
      ]
     },
     {
      "size": "4x1",
      "file": "OrreryWidgets$Needs-4x1-text150.png",
      "faults": [
-      "ellipsis: \"Choose the ferry timetable\""
+      "ellipsis: \"Choose the ferry timetable\"",
+      "ellipsis: \"Needs you · Dec 30, 8:05 AM\""
      ],
      "texts": [
       "[says] Needs you",
       "[says] Needs you, 5. Choose the ferry timetable, Jan 2. Approve the lamp order, Jan 5. Say yes to the hall, Jan 11. Which boatyard gets the slipway contract this spring. Sign off the tide tables",
       "Choose the ferry timetable",
-      "Jan 2"
+      "Needs you · Dec 30, 8:05 AM",
+      "[says] Hide titles"
      ]
     },
     {
@@ -105,7 +108,8 @@
      "texts": [
       "[says] Needs you",
       "[says] Needs you, 5. Choose the ferry timetable, Jan 2. Approve the lamp order, Jan 5. Say yes to the hall, Jan 11. Which boatyard gets the slipway contract this spring. Sign off the tide tables",
-      "Choose the ferry timetable"
+      "Choose the ferry timetable",
+      "[says] Hide titles"
      ]
     }
    ]
@@ -149,23 +153,23 @@
      "texts": [
       "[says] Plan",
       "[says] 4 on Dec 30. 2.5 of 3 slots taken. Draw the harbour map. Approve the lamp order. Write to the boatyard about the slipway. Post the notice",
-      "Draw the harbour map"
+      "Draw the harbour map",
+      "Dec 30"
      ]
     },
     {
      "size": "2x2",
      "file": "OrreryWidgets$Plan-2x2-text150.png",
      "faults": [
-      "ellipsis: \"Draw the harbour map\"",
-      "ellipsis: \"Approve the lamp order\""
+      "ellipsis: \"Draw the harbour map\""
      ],
      "texts": [
       "[says] Plan",
       "[says] 4 on Dec 30. 2.5 of 3 slots taken. Draw the harbour map. Approve the lamp order. Write to the boatyard about the slipway. Post the notice",
       "Dec 30",
       "Draw the harbour map",
-      "Approve the lamp order",
-      "[says] Hide titles"
+      "[says] Hide titles",
+      "8:05 AM"
      ]
     },
     {
@@ -178,7 +182,8 @@
       "[says] Plan",
       "[says] 4 on Dec 30. 2.5 of 3 slots taken. Draw the harbour map, Jan 4. Approve the lamp order, Jan 5. Write to the boatyard about the slipway. Post the notice, Dec 30",
       "Draw the harbour map",
-      "Jan 4"
+      "Dec 30 · 8:05 AM",
+      "[says] Hide titles"
      ]
     },
     {
@@ -213,7 +218,8 @@
      "texts": [
       "[says] Plan",
       "[says] 4 on Dec 30. 2.5 of 3 slots taken. Draw the harbour map, Jan 4. Approve the lamp order, Jan 5. Write to the boatyard about the slipway. Post the notice, Dec 30",
-      "Draw the harbour map"
+      "Draw the harbour map",
+      "[says] Hide titles"
      ]
     }
    ]
@@ -256,30 +262,38 @@
      "texts": [
       "[says] Next date",
       "[says] Next date. Lantern night. Jan 2. Dec 30, 8:05 AM",
-      "Lantern night"
+      "Lantern night",
+      "Next date"
      ]
     },
     {
      "size": "2x2",
      "file": "OrreryWidgets$Dates-2x2-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Lantern night\"",
+      "ellipsis: \"Dec 30, 8:05 AM\""
+     ],
      "texts": [
       "[says] Next date",
       "[says] Next date. Lantern night. Jan 2. Dec 30, 8:05 AM",
       "Next date",
       "Lantern night",
-      "[says] Hide titles"
+      "[says] Hide titles",
+      "Dec 30, 8:05 AM"
      ]
     },
     {
      "size": "4x1",
      "file": "OrreryWidgets$Dates-4x1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Dates, 3 · Dec 30, 8:05 AM\""
+     ],
      "texts": [
       "[says] Next date",
       "[says] Dates, 3. Lantern night, Jan 2. Harbour open day, Jan 11. Tide tables to print, Jan 23",
       "Lantern night",
-      "Jan 2"
+      "Dates, 3 · Dec 30, 8:05 AM",
+      "[says] Hide titles"
      ]
     },
     {
@@ -310,7 +324,8 @@
      "texts": [
       "[says] Next date",
       "[says] Dates, 3. Lantern night, Jan 2. Harbour open day, Jan 11. Tide tables to print, Jan 23",
-      "Lantern night"
+      "Lantern night",
+      "[says] Hide titles"
      ]
     }
    ]
@@ -335,11 +350,10 @@
       "[says] Board. 23 open. Doing, 3. Review, 1. Ready, 7. Backlog, 12",
       "Board",
       "Dec 30, 8:05 AM",
-      "23 open",
+      "23",
+      "open",
       "Doing",
-      "3",
-      "Review",
-      "1"
+      "3"
      ]
     },
     {
@@ -349,22 +363,25 @@
      "texts": [
       "[says] Board",
       "[says] Board. 23 open. Doing, 3. Review, 1. Ready, 7. Backlog, 12",
-      "23 open"
+      "23 open",
+      "Board"
      ]
     },
     {
      "size": "2x2",
      "file": "OrreryWidgets$Board-2x2-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Dec 30, 8:05 AM\""
+     ],
      "texts": [
       "[says] Board",
       "[says] Board. 23 open. Doing, 3. Review, 1. Ready, 7. Backlog, 12",
       "Board",
-      "23 open",
+      "23",
+      "open",
       "Doing",
       "3",
-      "Review",
-      "1"
+      "Dec 30, 8:05 AM"
      ]
     },
     {
@@ -374,7 +391,8 @@
      "texts": [
       "[says] Board",
       "[says] Board. 23 open. Doing, 3. Review, 1. Ready, 7. Backlog, 12",
-      "23 open"
+      "23 open",
+      "Board · Dec 30, 8:05 AM"
      ]
     },
     {
@@ -386,7 +404,8 @@
       "[says] Board. 23 open. Doing, 3. Review, 1. Ready, 7. Backlog, 12",
       "Board",
       "Dec 30, 8:05 AM",
-      "23 open",
+      "23",
+      "open",
       "Doing",
       "3",
       "Review",
@@ -439,7 +458,8 @@
      "texts": [
       "[says] Focus",
       "[says] Focus, Dec 30. 4h 20m. 6 blocks",
-      "4h 20m"
+      "4h 20m",
+      "Dec 30"
      ]
     },
     {
@@ -461,7 +481,9 @@
      "texts": [
       "[says] Focus",
       "[says] Focus, Dec 30. 4h 20m. 6 blocks",
-      "4h 20m"
+      "4h 20m",
+      "Dec 30",
+      "[says] Start a block"
      ]
     },
     {
@@ -484,7 +506,8 @@
      "texts": [
       "[says] Focus",
       "[says] Focus, Dec 30. 4h 20m. 6 blocks",
-      "4h 20m"
+      "4h 20m",
+      "[says] Start a block"
      ]
     }
    ]
@@ -516,7 +539,8 @@
      "texts": [
       "[says] Sky",
       "[says] Sky. 9 projects, 23 open. 3 have work in progress",
-      "23 open"
+      "23 open",
+      "Sky"
      ]
     },
     {
@@ -535,7 +559,8 @@
      "texts": [
       "[says] Sky",
       "[says] Sky. 9 projects, 23 open. 3 have work in progress",
-      "23 open"
+      "23 open",
+      "Sky · Dec 30, 8:05 AM"
      ]
     },
     {
@@ -593,30 +618,37 @@
      "texts": [
       "[says] Day",
       "[says] Dec 30. Steps, 7,240. Kcal, 2,210. Sitting, 5h 10m. Sleep, 7h 5m",
-      "7,240"
+      "7,240",
+      "Steps"
      ]
     },
     {
      "size": "2x2",
      "file": "OrreryWidgets$Measures-2x2-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Dec 30, 8:05 AM\""
+     ],
      "texts": [
       "[says] Day",
       "[says] Dec 30. Steps, 7,240. Kcal, 2,210. Sitting, 5h 10m. Sleep, 7h 5m",
       "Steps",
       "7,240",
-      "[says] Hide figures"
+      "[says] Hide figures",
+      "Dec 30, 8:05 AM"
      ]
     },
     {
      "size": "4x1",
      "file": "OrreryWidgets$Measures-4x1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Dec 30 · Dec 30, 8:05 AM\""
+     ],
      "texts": [
       "[says] Day",
       "[says] Dec 30. Steps, 7,240. Kcal, 2,210. Sitting, 5h 10m. Sleep, 7h 5m",
       "Steps",
-      "7,240"
+      "Dec 30 · Dec 30, 8:05 AM",
+      "[says] Hide figures"
      ]
     },
     {
@@ -646,7 +678,8 @@
      "texts": [
       "[says] Day",
       "[says] Dec 30. Steps, 7,240. Kcal, 2,210. Sitting, 5h 10m. Sleep, 7h 5m",
-      "Steps 7,240"
+      "Steps 7,240",
+      "[says] Hide figures"
      ]
     }
    ]
@@ -681,7 +714,8 @@
      "texts": [
       "[says] Two weeks",
       "[says] Steps, Dec 30. 7,240. From Garmin",
-      "7,240"
+      "7,240",
+      "Steps"
      ]
     },
     {
@@ -703,7 +737,9 @@
      "texts": [
       "[says] Two weeks",
       "[says] Steps, Dec 30. 7,240. From Garmin",
-      "7,240"
+      "7,240",
+      "Steps",
+      "[says] Hide figures"
      ]
     },
     {
@@ -726,7 +762,8 @@
      "texts": [
       "[says] Two weeks",
       "[says] Steps, Dec 30. 7,240. From Garmin",
-      "7,240"
+      "7,240",
+      "[says] Hide figures"
      ]
     }
    ]
@@ -748,12 +785,14 @@
      "faults": [],
      "texts": [
       "[says] Add",
-      "[says] Orrery. New task",
+      "[says] Orrery",
       "Orrery",
-      "New task",
       "[says] Task",
+      "Task",
       "[says] Date",
-      "[says] Note"
+      "Date",
+      "[says] Note",
+      "Note"
      ]
     },
     {
@@ -762,8 +801,8 @@
      "faults": [],
      "texts": [
       "[says] Add",
-      "[says] Orrery. New task",
-      "New task"
+      "[says] Orrery",
+      "[says] Task"
      ]
     },
     {
@@ -772,10 +811,12 @@
      "faults": [],
      "texts": [
       "[says] Add",
-      "[says] Orrery. New task",
+      "[says] Orrery",
       "Orrery",
-      "New task",
-      "[says] Task"
+      "[says] Task",
+      "Task",
+      "[says] Date",
+      "Date"
      ]
     },
     {
@@ -784,8 +825,10 @@
      "faults": [],
      "texts": [
       "[says] Add",
-      "[says] Orrery. New task",
-      "New task"
+      "[says] Orrery",
+      "[says] Task",
+      "[says] Date",
+      "[says] Note"
      ]
     },
     {
@@ -794,12 +837,14 @@
      "faults": [],
      "texts": [
       "[says] Add",
-      "[says] Orrery. New task",
+      "[says] Orrery",
       "Orrery",
-      "New task",
       "[says] Task",
+      "Task",
       "[says] Date",
-      "[says] Note"
+      "Date",
+      "[says] Note",
+      "Note"
      ]
     },
     {
@@ -808,8 +853,10 @@
      "faults": [],
      "texts": [
       "[says] Add",
-      "[says] Orrery. New task",
-      "New task"
+      "[says] Orrery",
+      "Orrery",
+      "[says] Task",
+      "[says] Date"
      ]
     }
    ]

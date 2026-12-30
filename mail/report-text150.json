@@ -22,13 +22,12 @@
       "[says] You've got. 6 unread. 3 from people. Checked Wed 9:00 AM",
       "You've got",
       "Wed 9:00 AM",
-      "6 unread",
+      "6",
+      "unread",
       "[says] iCloud, 5",
       "iCloud",
       "5",
-      "[says] harbour.example, 1",
-      "harbour.example",
-      "1"
+      "3 from people"
      ]
     },
     {
@@ -38,26 +37,26 @@
      "texts": [
       "[says] Unread",
       "[says] You've got. 6 unread. 3 from people. Checked Wed 9:00 AM",
-      "6 unread"
+      "6 unread",
+      "You've got"
      ]
     },
     {
      "size": "2x2",
      "file": "UnreadWidget-2x2-text150.png",
      "faults": [
-      "ellipsis: \"harbour.example\""
+      "ellipsis: \"3 from people\""
      ],
      "texts": [
       "[says] Unread",
       "[says] You've got. 6 unread. 3 from people. Checked Wed 9:00 AM",
       "You've got",
-      "6 unread",
+      "6",
+      "unread",
       "[says] iCloud, 5",
       "iCloud",
       "5",
-      "[says] harbour.example, 1",
-      "harbour.example",
-      "1"
+      "3 from people"
      ]
     },
     {
@@ -67,7 +66,8 @@
      "texts": [
       "[says] Unread",
       "[says] You've got. 6 unread. 3 from people. Checked Wed 9:00 AM",
-      "6 unread"
+      "6 unread",
+      "You've got · Wed 9:00 AM"
      ]
     },
     {
@@ -79,7 +79,8 @@
       "[says] You've got. 6 unread. 3 from people. Checked Wed 9:00 AM",
       "You've got",
       "Wed 9:00 AM",
-      "6 unread",
+      "6",
+      "unread",
       "[says] iCloud, 5",
       "iCloud",
       "5",
@@ -121,7 +122,8 @@
       "[says] People. 3 unread. Checked Wed 9:00 AM",
       "People",
       "Wed 9:00 AM",
-      "3 unread",
+      "3",
+      "unread",
       "[says] Hide"
      ]
     },
@@ -132,7 +134,8 @@
      "texts": [
       "[says] People",
       "[says] People. 3 unread. Checked Wed 9:00 AM",
-      "3 unread"
+      "3 unread",
+      "People"
      ]
     },
     {
@@ -143,18 +146,23 @@
       "[says] People",
       "[says] People. 3 unread. Checked Wed 9:00 AM",
       "People",
-      "3 unread",
+      "3",
+      "unread",
       "[says] Hide"
      ]
     },
     {
      "size": "4x1",
      "file": "PeopleWidget-4x1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"People · Wed 9:00 AM\""
+     ],
      "texts": [
       "[says] People",
       "[says] People. 3 unread. Checked Wed 9:00 AM",
-      "3 unread"
+      "3 unread",
+      "People · Wed 9:00 AM",
+      "[says] Hide"
      ]
     },
     {
@@ -168,13 +176,11 @@
       "[says] People. 3 unread. Checked Wed 9:00 AM",
       "People",
       "Wed 9:00 AM",
-      "3 unread",
+      "3",
+      "unread",
       "[says] Tomas Quill, Re: Your boat is ready, and the bill came to less than we said",
       "Tomas Quill",
       "Re: Your boat is ready, and the bill came to less than we said",
-      "[says] Ishaan Rao, Re: Lunch by the pier?",
-      "Ishaan Rao",
-      "Re: Lunch by the pier?",
       "[says] Hide"
      ]
     },
@@ -185,7 +191,8 @@
      "texts": [
       "[says] People",
       "[says] People. 3 unread. Checked Wed 9:00 AM",
-      "3 unread"
+      "3 unread",
+      "[says] Hide"
      ]
     }
    ]
@@ -210,7 +217,8 @@
       "[says] Dec 30. 9 arrived. 5 still unread. Checked Wed 9:00 AM. The days before: 14, 9, 19, 13, 6, 3",
       "Dec 30",
       "9:00 AM",
-      "9 arrived",
+      "9",
+      "arrived",
       "5 still unread"
      ]
     },
@@ -221,18 +229,24 @@
      "texts": [
       "[says] Today",
       "[says] Dec 30. 9 arrived. 5 still unread. Checked Wed 9:00 AM. The days before: 14, 9, 19, 13, 6, 3",
-      "9 arrived"
+      "9 arrived",
+      "Dec 30"
      ]
     },
     {
      "size": "2x2",
      "file": "DayWidget-2x2-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"5 still unread\""
+     ],
      "texts": [
       "[says] Today",
       "[says] Dec 30. 9 arrived. 5 still unread. Checked Wed 9:00 AM. The days before: 14, 9, 19, 13, 6, 3",
       "Dec 30",
-      "9 arrived"
+      "9",
+      "arrived",
+      "5 still unread",
+      "9:00 AM"
      ]
     },
     {
@@ -242,7 +256,8 @@
      "texts": [
       "[says] Today",
       "[says] Dec 30. 9 arrived. 5 still unread. Checked Wed 9:00 AM. The days before: 14, 9, 19, 13, 6, 3",
-      "9 arrived"
+      "9 arrived",
+      "Dec 30 · 9:00 AM"
      ]
     },
     {
@@ -254,7 +269,8 @@
       "[says] Dec 30. 9 arrived. 5 still unread. Checked Wed 9:00 AM. The days before: 14, 9, 19, 13, 6, 3",
       "Dec 30",
       "9:00 AM",
-      "9 arrived",
+      "9",
+      "arrived",
       "5 still unread"
      ]
     },
@@ -289,7 +305,8 @@
       "[says] To send",
       "[says] To send. 1 not sent",
       "To send",
-      "1 not sent",
+      "1",
+      "not sent",
       "[says] 2 waiting, Thu 6:00 PM",
       "2 waiting",
       "Thu 6:00 PM"
@@ -302,7 +319,8 @@
      "texts": [
       "[says] To send",
       "[says] To send. 1 not sent",
-      "1 not sent"
+      "1 not sent",
+      "To send"
      ]
     },
     {
@@ -313,7 +331,8 @@
       "[says] To send",
       "[says] To send. 1 not sent",
       "To send",
-      "1 not sent",
+      "1",
+      "not sent",
       "[says] 2 waiting, Thu 6:00 PM",
       "2 waiting",
       "Thu 6:00 PM"
@@ -326,7 +345,8 @@
      "texts": [
       "[says] To send",
       "[says] To send. 1 not sent",
-      "1 not sent"
+      "1 not sent",
+      "To send"
      ]
     },
     {
@@ -337,7 +357,8 @@
       "[says] To send",
       "[says] To send. 1 not sent",
       "To send",
-      "1 not sent",
+      "1",
+      "not sent",
       "[says] 2 waiting, Thu 6:00 PM",
       "2 waiting",
       "Thu 6:00 PM",
@@ -377,7 +398,8 @@
       "[says] Starred. 4 starred. 1 unread. Checked Wed 9:00 AM",
       "Starred",
       "Wed 9:00 AM",
-      "4 starred",
+      "4",
+      "starred",
       "[says] Show"
      ]
     },
@@ -388,7 +410,8 @@
      "texts": [
       "[says] Starred",
       "[says] Starred. 4 starred. 1 unread. Checked Wed 9:00 AM",
-      "4 starred"
+      "4 starred",
+      "Starred"
      ]
     },
     {
@@ -399,18 +422,23 @@
       "[says] Starred",
       "[says] Starred. 4 starred. 1 unread. Checked Wed 9:00 AM",
       "Starred",
-      "4 starred",
+      "4",
+      "starred",
       "[says] Show"
      ]
     },
     {
      "size": "4x1",
      "file": "StarredWidget-4x1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Starred · Wed 9:00 AM\""
+     ],
      "texts": [
       "[says] Starred",
       "[says] Starred. 4 starred. 1 unread. Checked Wed 9:00 AM",
-      "4 starred"
+      "4 starred",
+      "Starred · Wed 9:00 AM",
+      "[says] Show"
      ]
     },
     {
@@ -422,7 +450,8 @@
       "[says] Starred. 4 starred. 1 unread. Checked Wed 9:00 AM",
       "Starred",
       "Wed 9:00 AM",
-      "4 starred",
+      "4",
+      "starred",
       "1 unread",
       "[says] Show"
      ]
@@ -434,7 +463,8 @@
      "texts": [
       "[says] Starred",
       "[says] Starred. 4 starred. 1 unread. Checked Wed 9:00 AM",
-      "4 starred"
+      "4 starred",
+      "[says] Show"
      ]
     }
    ]
@@ -458,7 +488,8 @@
       "[says] Snoozed",
       "[says] Snoozed. 3 waiting. Next: Thu 9:00 AM",
       "Snoozed",
-      "3 waiting",
+      "3",
+      "waiting",
       "Next: Thu 9:00 AM"
      ]
     },
@@ -469,7 +500,8 @@
      "texts": [
       "[says] Snoozed",
       "[says] Snoozed. 3 waiting. Next: Thu 9:00 AM",
-      "3 waiting"
+      "3 waiting",
+      "Snoozed"
      ]
     },
     {
@@ -480,7 +512,8 @@
       "[says] Snoozed",
       "[says] Snoozed. 3 waiting. Next: Thu 9:00 AM",
       "Snoozed",
-      "3 waiting",
+      "3",
+      "waiting",
       "Next: Thu 9:00 AM"
      ]
     },
@@ -491,7 +524,8 @@
      "texts": [
       "[says] Snoozed",
       "[says] Snoozed. 3 waiting. Next: Thu 9:00 AM",
-      "3 waiting"
+      "3 waiting",
+      "Snoozed"
      ]
     },
     {
@@ -502,7 +536,8 @@
       "[says] Snoozed",
       "[says] Snoozed. 3 waiting. Next: Thu 9:00 AM",
       "Snoozed",
-      "3 waiting",
+      "3",
+      "waiting",
       "Next: Thu 9:00 AM"
      ]
     },
@@ -535,13 +570,16 @@
      "faults": [],
      "texts": [
       "[says] Quick start",
-      "[says] Mail. Write",
+      "[says] Mail",
       "Mail",
-      "Write",
       "[says] Write",
+      "Write",
       "[says] Find",
+      "Find",
       "[says] Inbox",
-      "[says] Drafts"
+      "Inbox",
+      "[says] Drafts",
+      "Drafts"
      ]
     },
     {
@@ -550,8 +588,8 @@
      "faults": [],
      "texts": [
       "[says] Quick start",
-      "[says] Mail. Write",
-      "Write"
+      "[says] Mail",
+      "[says] Write"
      ]
     },
     {
@@ -560,10 +598,12 @@
      "faults": [],
      "texts": [
       "[says] Quick start",
-      "[says] Mail. Write",
+      "[says] Mail",
       "Mail",
+      "[says] Write",
       "Write",
-      "[says] Write"
+      "[says] Find",
+      "Find"
      ]
     },
     {
@@ -572,8 +612,11 @@
      "faults": [],
      "texts": [
       "[says] Quick start",
-      "[says] Mail. Write",
-      "Write"
+      "[says] Mail",
+      "[says] Write",
+      "[says] Find",
+      "[says] Inbox",
+      "[says] Drafts"
      ]
     },
     {
@@ -582,13 +625,16 @@
      "faults": [],
      "texts": [
       "[says] Quick start",
-      "[says] Mail. Write",
+      "[says] Mail",
       "Mail",
-      "Write",
       "[says] Write",
+      "Write",
       "[says] Find",
+      "Find",
       "[says] Inbox",
-      "[says] Drafts"
+      "Inbox",
+      "[says] Drafts",
+      "Drafts"
      ]
     },
     {
@@ -597,8 +643,10 @@
      "faults": [],
      "texts": [
       "[says] Quick start",
-      "[says] Mail. Write",
-      "Write"
+      "[says] Mail",
+      "Mail",
+      "[says] Write",
+      "[says] Find"
      ]
     }
    ]

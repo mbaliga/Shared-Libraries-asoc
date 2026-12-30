@@ -38,8 +38,8 @@
      "texts": [
       "[says] Search",
       "[says] brwsr. Search. DuckDuckGo",
-      "brwsr",
-      "Search"
+      "Search",
+      "brwsr"
      ]
     },
     {
@@ -63,8 +63,10 @@
      "texts": [
       "[says] Search",
       "[says] brwsr. Search. DuckDuckGo",
+      "Search",
       "brwsr",
-      "Search"
+      "[says] Search",
+      "[says] Pages"
      ]
     },
     {
@@ -92,7 +94,9 @@
      "texts": [
       "[says] Search",
       "[says] brwsr. Search. DuckDuckGo",
-      "Search"
+      "Search",
+      "[says] Search",
+      "[says] Pages"
      ]
     }
    ]
@@ -135,8 +139,8 @@
      "texts": [
       "[says] Open pages",
       "[says] Open. Ferry times, Daryavadi harbour",
-      "Open",
-      "Ferry times, Daryavadi harbour"
+      "Ferry times, Daryavadi harbour",
+      "Open"
      ]
     },
     {
@@ -160,12 +164,16 @@
     {
      "size": "4x1",
      "file": "PagesWidget-4x1-light.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Ferry times, Daryavadi harbour\""
+     ],
      "texts": [
       "[says] Open pages",
       "[says] Open. Ferry times, Daryavadi harbour",
+      "Ferry times, Daryavadi harbour",
       "Open",
-      "Ferry times, Daryavadi harbour"
+      "[says] Hide",
+      "[says] Pages"
      ]
     },
     {
@@ -201,7 +209,9 @@
      "texts": [
       "[says] Open pages",
       "[says] Open. Ferry times, Daryavadi harbour",
-      "Ferry times, Daryavadi harbour"
+      "Ferry times, Daryavadi harbour",
+      "[says] Hide",
+      "[says] Pages"
      ]
     }
    ]
@@ -238,14 +248,12 @@
     {
      "size": "2x1",
      "file": "SitesWidget-2x1-light.png",
-     "faults": [
-      "ellipsis: \"Daryavadi Ferries\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Your sites",
       "[says] Your sites. Daryavadi Ferries",
-      "Your sites",
-      "Daryavadi Ferries"
+      "Daryavadi Ferries",
+      "Your sites"
      ]
     },
     {
@@ -275,8 +283,10 @@
      "texts": [
       "[says] Your sites",
       "[says] Your sites. Daryavadi Ferries",
+      "Daryavadi Ferries",
       "Your sites",
-      "Daryavadi Ferries"
+      "[says] Hide",
+      "[says] Search"
      ]
     },
     {
@@ -306,11 +316,15 @@
     {
      "size": "land1",
      "file": "SitesWidget-land1-light.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Daryavadi Ferries\""
+     ],
      "texts": [
       "[says] Your sites",
       "[says] Your sites. Daryavadi Ferries",
-      "Daryavadi Ferries"
+      "Daryavadi Ferries",
+      "[says] Hide",
+      "[says] Search"
      ]
     }
    ]
@@ -334,13 +348,12 @@
       "[says] Blocking",
       "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
       "Dec 30",
-      "1,284 blocked",
+      "1,284",
+      "blocked",
       "Ads",
       "Blocked",
       "Cookies",
-      "2 sites allowed",
-      "Pop-ups",
-      "Blocked"
+      "2 sites allowed"
      ]
     },
     {
@@ -350,25 +363,26 @@
      "texts": [
       "[says] Blocking",
       "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
-      "Dec 30",
-      "1,284 blocked"
+      "1,284 blocked",
+      "Dec 30"
      ]
     },
     {
      "size": "2x2",
      "file": "BlockingWidget-2x2-light.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"blocked\""
+     ],
      "texts": [
       "[says] Blocking",
       "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
       "Dec 30",
-      "1,284 blocked",
+      "1,284",
+      "blocked",
       "Ads",
       "Blocked",
       "Cookies",
-      "2 sites allowed",
-      "Pop-ups",
-      "Blocked"
+      "2 sites allowed"
      ]
     },
     {
@@ -378,8 +392,8 @@
      "texts": [
       "[says] Blocking",
       "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
-      "Dec 30",
-      "1,284 blocked"
+      "1,284 blocked",
+      "Dec 30"
      ]
     },
     {
@@ -390,7 +404,8 @@
       "[says] Blocking",
       "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
       "Dec 30",
-      "1,284 blocked",
+      "1,284",
+      "blocked",
       "Ads",
       "Blocked",
       "Cookies",
@@ -432,7 +447,8 @@
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
       "Kept here",
-      "312 pages",
+      "312",
+      "pages",
       "Open",
       "5",
       "Sites",
@@ -448,8 +464,8 @@
      "texts": [
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
-      "Kept here",
-      "312 pages"
+      "312 pages",
+      "Kept here"
      ]
     },
     {
@@ -460,7 +476,8 @@
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
       "Kept here",
-      "312 pages",
+      "312",
+      "pages",
       "Open",
       "5",
       "Sites",
@@ -476,8 +493,9 @@
      "texts": [
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
+      "312 pages",
       "Kept here",
-      "312 pages"
+      "[says] Clear…"
      ]
     },
     {
@@ -488,7 +506,8 @@
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
       "Kept here",
-      "312 pages",
+      "312",
+      "pages",
       "Open",
       "5",
       "Sites",
@@ -508,7 +527,8 @@
      "texts": [
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
-      "312 pages"
+      "312 pages",
+      "[says] Clear…"
      ]
     }
    ]

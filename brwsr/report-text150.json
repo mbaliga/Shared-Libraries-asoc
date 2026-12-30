@@ -34,7 +34,8 @@
      "texts": [
       "[says] Search",
       "[says] brwsr. Search. DuckDuckGo",
-      "Search"
+      "Search",
+      "brwsr"
      ]
     },
     {
@@ -56,7 +57,10 @@
      "texts": [
       "[says] Search",
       "[says] brwsr. Search. DuckDuckGo",
-      "Search"
+      "Search",
+      "brwsr",
+      "[says] Search",
+      "[says] Pages"
      ]
     },
     {
@@ -81,7 +85,9 @@
      "texts": [
       "[says] Search",
       "[says] brwsr. Search. DuckDuckGo",
-      "Search"
+      "Search",
+      "[says] Search",
+      "[says] Pages"
      ]
     }
    ]
@@ -121,7 +127,8 @@
      "texts": [
       "[says] Open pages",
       "[says] Open. Ferry times, Daryavadi harbour",
-      "Ferry times, Daryavadi harbour"
+      "Ferry times, Daryavadi harbour",
+      "Open"
      ]
     },
     {
@@ -147,7 +154,10 @@
      "texts": [
       "[says] Open pages",
       "[says] Open. Ferry times, Daryavadi harbour",
-      "Ferry times, Daryavadi harbour"
+      "Ferry times, Daryavadi harbour",
+      "Open",
+      "[says] Hide",
+      "[says] Pages"
      ]
     },
     {
@@ -181,7 +191,9 @@
      "texts": [
       "[says] Open pages",
       "[says] Open. Ferry times, Daryavadi harbour",
-      "Ferry times, Daryavadi harbour"
+      "Ferry times, Daryavadi harbour",
+      "[says] Hide",
+      "[says] Pages"
      ]
     }
    ]
@@ -219,7 +231,8 @@
      "texts": [
       "[says] Your sites",
       "[says] Your sites. Daryavadi Ferries",
-      "Daryavadi Ferries"
+      "Daryavadi Ferries",
+      "Your sites"
      ]
     },
     {
@@ -239,11 +252,16 @@
     {
      "size": "4x1",
      "file": "SitesWidget-4x1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Daryavadi Ferries\""
+     ],
      "texts": [
       "[says] Your sites",
       "[says] Your sites. Daryavadi Ferries",
-      "Daryavadi Ferries"
+      "Daryavadi Ferries",
+      "Your sites",
+      "[says] Hide",
+      "[says] Search"
      ]
     },
     {
@@ -268,11 +286,15 @@
     {
      "size": "land1",
      "file": "SitesWidget-land1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Daryavadi Ferries\""
+     ],
      "texts": [
       "[says] Your sites",
       "[says] Your sites. Daryavadi Ferries",
-      "Daryavadi Ferries"
+      "Daryavadi Ferries",
+      "[says] Hide",
+      "[says] Search"
      ]
     }
    ]
@@ -296,7 +318,8 @@
       "[says] Blocking",
       "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
       "Dec 30",
-      "1,284 blocked",
+      "1,284",
+      "blocked",
       "Ads",
       "Blocked"
      ]
@@ -310,20 +333,22 @@
      "texts": [
       "[says] Blocking",
       "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
-      "1,284 blocked"
+      "1,284 blocked",
+      "Dec 30"
      ]
     },
     {
      "size": "2x2",
      "file": "BlockingWidget-2x2-text150.png",
      "faults": [
-      "ellipsis: \"1,284 blocked\""
+      "ellipsis: \"blocked\""
      ],
      "texts": [
       "[says] Blocking",
       "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
       "Dec 30",
-      "1,284 blocked",
+      "1,284",
+      "blocked",
       "Ads",
       "Blocked"
      ]
@@ -335,7 +360,8 @@
      "texts": [
       "[says] Blocking",
       "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
-      "1,284 blocked"
+      "1,284 blocked",
+      "Dec 30"
      ]
     },
     {
@@ -346,13 +372,12 @@
       "[says] Blocking",
       "[says] Dec 30. 1,284 blocked. Ads: Blocked. Cookies: 2 sites allowed. Pop-ups: Blocked. Filter lists: From Dec 28",
       "Dec 30",
-      "1,284 blocked",
+      "1,284",
+      "blocked",
       "Ads",
       "Blocked",
       "Cookies",
-      "2 sites allowed",
-      "Pop-ups",
-      "Blocked"
+      "2 sites allowed"
      ]
     },
     {
@@ -386,9 +411,8 @@
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
       "Kept here",
-      "312 pages",
-      "Open",
-      "5",
+      "312",
+      "pages",
       "[says] Clear…"
      ]
     },
@@ -401,22 +425,22 @@
      "texts": [
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
-      "312 pages"
+      "312 pages",
+      "Kept here"
      ]
     },
     {
      "size": "2x2",
      "file": "KeptWidget-2x2-text150.png",
      "faults": [
-      "ellipsis: \"312 pages\""
+      "ellipsis: \"pages\""
      ],
      "texts": [
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
       "Kept here",
-      "312 pages",
-      "Open",
-      "5",
+      "312",
+      "pages",
       "[says] Clear…"
      ]
     },
@@ -427,7 +451,9 @@
      "texts": [
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
-      "312 pages"
+      "312 pages",
+      "Kept here",
+      "[says] Clear…"
      ]
     },
     {
@@ -438,7 +464,8 @@
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
       "Kept here",
-      "312 pages",
+      "312",
+      "pages",
       "Open",
       "5",
       "Sites",
@@ -455,7 +482,8 @@
      "texts": [
       "[says] Kept on phone",
       "[says] Kept here. 312 pages. Open: 5. Sites: 6. Sites allowed cookies: 2. Sites you changed: 2",
-      "312 pages"
+      "312 pages",
+      "[says] Clear…"
      ]
     }
    ]
