@@ -49,14 +49,14 @@ widgets on this phone:
 placed from a saved home: ['com.runout.app/com.runout.app.RunoutWidgets$NowPlaying', 'com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider', 'com.bos.sphere/com.bos.sphere.feature.homewidgets.BatteryWidget']
 OK    widgets whose ids were lost are bound again: {20: ('com.runout.app/com.runout.app.RunoutWidgets$NowPlaying', ' '), 21: ('com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider', ' '), 22: ('com.bos.sphere/com.bos.sphere.feature.homewidgets.BatteryWidget', ' ')}
 NOTE  Android's own list doesn't print the size a widget was told; the pictures show whether each one fits its place
-on screen: ['Battery', 'Battery 100 percent, Charging, at 10:30\xa0AM. Tap to read it again.', '100%', 'Charging', 'at 10:30\xa0AM', 'Now playing', 'Now playing. Harbour lights. The Daryavadi Trio\nNight bus home. Paused', 'Now playing', 'Paused', 'Harbour lights', 'Previous', 'Play', 'Digital', 'Wed, Dec 30', '10:30', 'Camera', 'Music', 'Radar', 'All apps', 'Comms', 'Open recents']
+on screen: ['Battery', 'Battery 100 percent, Charging, at 10:51\xa0AM. Tap to read it again.', '100%', 'Charging', 'at 10:51\xa0AM', 'Now playing', 'Now playing. Harbour lights. The Daryavadi Trio\nNight bus home. Paused', 'Now playing', 'Paused', 'Harbour lights', 'Previous', 'Play', 'Digital', 'Wed, Dec 30', '10:52', 'Camera', 'Music', 'Radar', 'All apps', 'Comms', 'Open recents']
 sideways: {20: ('com.runout.app/com.runout.app.RunoutWidgets$NowPlaying', ' '), 21: ('com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider', ' '), 22: ('com.bos.sphere/com.bos.sphere.feature.homewidgets.BatteryWidget', ' ')}
 OK    the same widgets after a restart: [20, 21, 22]
 OK    a removed app's widget says it is not available
 OK    it comes back with its app: {21: ('com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider', ' '), 22: ('com.bos.sphere/com.bos.sphere.feature.homewidgets.BatteryWidget', ' '), 23: ('com.runout.app/com.runout.app.RunoutWidgets$NowPlaying', ' ')}
-resizing: ['Battery', 'Battery 100 percent, Charging, at 10:31\xa0AM. Tap to read it again.', '100%', 'Charging', 'at 10:31\xa0AM', 'Now playing', 'Now playing. Nothing on. Pick a record', 'Nothing on', 'Pick a record', 'Digital', 'Wed, Dec 30', '10:31', 'Camera', 'Music', 'Radar', 'All apps', 'Comms', 'Open recents']
+resizing: ['Battery', 'Battery 100 percent, Charging, at 10:52\xa0AM. Tap to read it again.', '100%', 'Charging', 'at 10:52\xa0AM', 'Now playing', 'Now playing. Nothing on. Pick a record', 'Nothing on', 'Pick a record', 'Digital', 'Wed, Dec 30', '10:53', 'Camera', 'Music', 'Radar', 'All apps', 'Comms', 'Open recents']
 handles: []
-resized: ['Comms menu', 'Comms', 'Time: 10:31 AM', '10:31', 'AM', 'Volume', 'Battery: 100%, charging', 'Connectivity: Wi-Fi', 'All', 'ALL', 'Unread', 'UNREAD', 'Files', 'FILES', 'Timeline', 'TIMELINE', 'S', 'Show notifications here', 'Reads the title, text and actions of your notifications, and which media is playing, so Comms and the media strip can show them.', 'Stays on this device. Nothing is sent anywhere.', 'Allow notification access', 'Home card. Return to home']
+resized: ['Battery', 'Battery 100 percent, Charging, at 10:52\xa0AM. Tap to read it again.', '100%', 'Charging', 'at 10:52\xa0AM', 'Now playing', 'Now playing. Nothing on. Pick a record', 'Nothing on', 'Pick a record', 'Digital', 'Wed, Dec 30', '10:53', 'Camera', 'Music', 'Radar', 'All apps', 'Comms', 'Open recents']
 editor: ['Close sheet', 'Home', 'Add apps', 'Add widgets', 'Edit home', 'PAGES', 'Off', 'Paginated', 'Continuous', 'ORDER', 'Left to right', 'Right to left']
 cards:
   Add widget: Calendar month view, Calendar, 9x12. Show your calendar one month at a time
@@ -68,5 +68,12 @@ cards:
   Add widget: Analog, Clock, 3x2
   Add widget: Digital, Clock, 3x2
 OK    the widgets are listed with size and description
-FAIL  no 'Add widget: Needs you' on screen; there is: neds | Clear | Speak to search | Cancel | Editing page 1 of 1 | Undo | Redo | Done | Add widgets | Widget previews | e | All | Calendar | Chrome | Clock | Add widget: Calendar month view, Calendar, 9x12. Show your calendar one month at a time | Calendar month view | 9x12 | Add widget: Calendar schedule, Calendar, 4x7. View your tasks and upcoming events | Calendar schedule | 4x7 | Add widget: Chrome bookmarks, Chrome, 7x6 | Chrome bookmarks | 7x6 | Add widget: Chrome Dino, Chrome, 4x4 | Chrome Dino | 4x4 | Add widget: Chrome search, Chrome, 9x2 | Chrome search | 9x2 | Add widget: Chrome Shortcuts, Chrome, 10x2 | Chrome Shortcuts | 10x2 | Add widget: Stacked, Clock, 3x2 | Stacked | 3x2 | Add widget: Favorite contacts, Contacts, 4x1. Create a shortcut for up to 7 of your top starred contacts | Favorite contacts | 4x1 | Apps | Widgets | Folders | + Page
+OK    Android asks before the first widget
+asked: ['Create widget and allow access?', 'After you create the widget, the application can access everything displayed.\n\nApplication: Liftoff Launcher\nWidget: Analog\n', 'Always allow Liftoff Launcher to create widgets and access their data', 'Cancel', 'Create']
+FAIL  no '^Done$' on screen; there is: Create widget and allow access? | After you create the widget, the application can access everything displayed.
+
+Application: Liftoff Launcher
+Widget: Analog
+ | Always allow Liftoff Launcher to create widgets and access their data | Cancel | Create
+FAIL  it is placed: {21: ('com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider', ' '), 22: ('com.bos.sphere/com.bos.sphere.feature.homewidgets.BatteryWidget', ' '), 23: ('com.runout.app/com.runout.app.RunoutWidgets$NowPlaying', ' ')}
 OK    no crash of Liftoff

@@ -1,94 +1,92 @@
-ask :core-catalog:compileDebugShaders NO-SOURCE
+eDebugAssets UP-TO-DATE
+> Task :core-catalog:mergeDebugShaders UP-TO-DATE
+> Task :core-capabilities:packageDebugAssets UP-TO-DATE
+> Task :core-catalog:compileDebugShaders NO-SOURCE
 > Task :core-catalog:generateDebugAssets UP-TO-DATE
-> Task :feature-dock:processDebugManifest UP-TO-DATE
 > Task :core-data:mergeDebugShaders UP-TO-DATE
 > Task :core-data:compileDebugShaders NO-SOURCE
 > Task :core-data:generateDebugAssets UP-TO-DATE
-> Task :core-data:packageDebugAssets UP-TO-DATE
 > Task :core-catalog:packageDebugAssets UP-TO-DATE
-> Task :core-input:mergeDebugShaders UP-TO-DATE
+> Task :core-data:packageDebugAssets UP-TO-DATE
 > Task :core-design:mergeDebugShaders UP-TO-DATE
 > Task :core-design:compileDebugShaders NO-SOURCE
+> Task :core-input:mergeDebugShaders UP-TO-DATE
 > Task :core-design:generateDebugAssets UP-TO-DATE
 > Task :core-input:compileDebugShaders NO-SOURCE
 > Task :core-input:generateDebugAssets UP-TO-DATE
-> Task :core-design:packageDebugAssets UP-TO-DATE
-> Task :core-quality:mergeDebugShaders UP-TO-DATE
 > Task :core-input:packageDebugAssets UP-TO-DATE
-> Task :core-quality:compileDebugShaders NO-SOURCE
-> Task :core-quality:generateDebugAssets UP-TO-DATE
-> Task :core-quality:packageDebugAssets UP-TO-DATE
-> Task :feature-grid:mergeDebugShaders UP-TO-DATE
-> Task :feature-grid:compileDebugShaders NO-SOURCE
+> Task :core-design:packageDebugAssets UP-TO-DATE
 > Task :core-signals:mergeDebugShaders UP-TO-DATE
-> Task :feature-grid:generateDebugAssets UP-TO-DATE
 > Task :core-signals:compileDebugShaders NO-SOURCE
 > Task :core-signals:generateDebugAssets UP-TO-DATE
+> Task :core-signals:packageDebugAssets UP-TO-DATE
+> Task :core-quality:mergeDebugShaders UP-TO-DATE
+> Task :core-quality:compileDebugShaders NO-SOURCE
+> Task :core-quality:generateDebugAssets UP-TO-DATE
+> Task :feature-grid:mergeDebugShaders UP-TO-DATE
+> Task :feature-grid:compileDebugShaders NO-SOURCE
+> Task :feature-grid:generateDebugAssets UP-TO-DATE
+> Task :core-quality:packageDebugAssets UP-TO-DATE
 > Task :feature-search:mergeDebugShaders UP-TO-DATE
+> Task :core-launch:mergeDebugShaders UP-TO-DATE
 > Task :feature-search:compileDebugShaders NO-SOURCE
 > Task :feature-search:generateDebugAssets UP-TO-DATE
-> Task :core-signals:packageDebugAssets UP-TO-DATE
-> Task :core-launch:mergeDebugShaders UP-TO-DATE
-> Task :feature-search:packageDebugAssets UP-TO-DATE
 > Task :core-launch:compileDebugShaders NO-SOURCE
 > Task :core-launch:generateDebugAssets UP-TO-DATE
+> Task :feature-search:packageDebugAssets UP-TO-DATE
 > Task :core-launch:packageDebugAssets UP-TO-DATE
 > Task :feature-dock:mergeDebugShaders UP-TO-DATE
 > Task :feature-dock:compileDebugShaders NO-SOURCE
 > Task :feature-dock:generateDebugAssets UP-TO-DATE
-> Task :feature-grid:compileDebugKotlin UP-TO-DATE
 > Task :feature-dock:packageDebugAssets UP-TO-DATE
 > Task :feature-grid:generateDebugUnitTestAssets UP-TO-DATE
 > Task :feature-grid:packageDebugAssets UP-TO-DATE
-> Task :feature-grid:compileDebugJavaWithJavac NO-SOURCE
-> Task :feature-grid:bundleLibCompileToJarDebug UP-TO-DATE
 > Task :feature-dock:compileDebugKotlin UP-TO-DATE
-> Task :feature-grid:mergeDebugUnitTestAssets
 > Task :feature-dock:compileDebugJavaWithJavac NO-SOURCE
-> Task :feature-grid:mergeDebugAssets
 > Task :feature-dock:bundleLibRuntimeToJarDebug UP-TO-DATE
 > Task :feature-dock:processDebugJavaRes UP-TO-DATE
 > Task :feature-dock:bundleLibCompileToJarDebug UP-TO-DATE
-> Task :feature-grid:bundleLibRuntimeToJarDebug UP-TO-DATE
-> Task :feature-search:bundleLibRuntimeToJarDebug UP-TO-DATE
-> Task :feature-search:processDebugJavaRes UP-TO-DATE
 > Task :feature-grid:processDebugJavaRes UP-TO-DATE
+> Task :feature-grid:mergeDebugUnitTestAssets
+> Task :feature-grid:mergeDebugAssets
+> Task :feature-search:processDebugJavaRes UP-TO-DATE
+> Task :feature-search:bundleLibRuntimeToJarDebug UP-TO-DATE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:preBuild UP-TO-DATE
-> Task :crash-recovery:preBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
+> Task :crash-recovery:preBuild UP-TO-DATE
 > Task :crash-recovery:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
 > Task :crash-recovery:writeDebugAarMetadata UP-TO-DATE
 > Task :feature-desktop:preBuild UP-TO-DATE
-> Task :app:generateDebugBuildConfig UP-TO-DATE
 > Task :feature-desktop:preDebugBuild UP-TO-DATE
+> Task :feature-desktop:writeDebugAarMetadata UP-TO-DATE
 > Task :feature-homewidgets:preBuild UP-TO-DATE
 > Task :feature-homewidgets:preDebugBuild UP-TO-DATE
-> Task :feature-desktop:writeDebugAarMetadata UP-TO-DATE
-> Task :feature-homewidgets:writeDebugAarMetadata UP-TO-DATE
-> Task :shaders:preBuild UP-TO-DATE
 > Task :feature-launchpad:preBuild UP-TO-DATE
 > Task :feature-launchpad:preDebugBuild UP-TO-DATE
-> Task :shaders:preDebugBuild UP-TO-DATE
+> Task :feature-homewidgets:writeDebugAarMetadata UP-TO-DATE
 > Task :feature-launchpad:writeDebugAarMetadata UP-TO-DATE
-> Task :shaders:writeDebugAarMetadata UP-TO-DATE
+> Task :shaders:preBuild UP-TO-DATE
+> Task :shaders:preDebugBuild UP-TO-DATE
 > Task :app:generateDebugResValues UP-TO-DATE
 > Task :crash-recovery:generateDebugResValues UP-TO-DATE
+> Task :shaders:writeDebugAarMetadata UP-TO-DATE
 > Task :crash-recovery:generateDebugResources UP-TO-DATE
-> Task :app:checkDebugAarMetadata UP-TO-DATE
 > Task :crash-recovery:packageDebugResources UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
 > Task :feature-desktop:generateDebugResValues UP-TO-DATE
-> Task :feature-homewidgets:generateDebugResValues UP-TO-DATE
 > Task :feature-desktop:generateDebugResources UP-TO-DATE
-> Task :feature-homewidgets:generateDebugResources UP-TO-DATE
+> Task :feature-homewidgets:generateDebugResValues UP-TO-DATE
 > Task :feature-desktop:packageDebugResources UP-TO-DATE
 > Task :feature-launchpad:generateDebugResValues UP-TO-DATE
-> Task :feature-homewidgets:packageDebugResources UP-TO-DATE
-> Task :shaders:generateDebugResValues UP-TO-DATE
 > Task :feature-launchpad:generateDebugResources UP-TO-DATE
-> Task :shaders:generateDebugResources UP-TO-DATE
-> Task :shaders:packageDebugResources UP-TO-DATE
+> Task :feature-homewidgets:generateDebugResources UP-TO-DATE
 > Task :feature-launchpad:packageDebugResources UP-TO-DATE
+> Task :shaders:generateDebugResValues UP-TO-DATE
+> Task :shaders:generateDebugResources UP-TO-DATE
+> Task :feature-homewidgets:packageDebugResources UP-TO-DATE
+> Task :shaders:packageDebugResources UP-TO-DATE
 > Task :app:generateDebugResources UP-TO-DATE
 > Task :app:mapDebugSourceSetPaths UP-TO-DATE
 > Task :app:packageDebugResources UP-TO-DATE
@@ -96,34 +94,34 @@ ask :core-catalog:compileDebugShaders NO-SOURCE
 > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
 > Task :app:extractDeepLinksDebug UP-TO-DATE
 > Task :crash-recovery:extractDeepLinksDebug UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
 > Task :crash-recovery:processDebugManifest UP-TO-DATE
 > Task :feature-desktop:extractDeepLinksDebug UP-TO-DATE
-> Task :app:mergeDebugResources UP-TO-DATE
 > Task :feature-homewidgets:extractDeepLinksDebug UP-TO-DATE
 > Task :feature-desktop:processDebugManifest UP-TO-DATE
-> Task :feature-launchpad:extractDeepLinksDebug UP-TO-DATE
 > Task :feature-homewidgets:processDebugManifest UP-TO-DATE
+> Task :feature-launchpad:extractDeepLinksDebug UP-TO-DATE
 > Task :feature-launchpad:processDebugManifest UP-TO-DATE
 > Task :shaders:extractDeepLinksDebug UP-TO-DATE
-> Task :crash-recovery:compileDebugLibraryResources UP-TO-DATE
 > Task :shaders:processDebugManifest UP-TO-DATE
+> Task :crash-recovery:compileDebugLibraryResources UP-TO-DATE
 > Task :crash-recovery:parseDebugLocalResources UP-TO-DATE
 > Task :crash-recovery:generateDebugRFile UP-TO-DATE
 > Task :feature-desktop:compileDebugLibraryResources UP-TO-DATE
 > Task :feature-desktop:parseDebugLocalResources UP-TO-DATE
-> Task :feature-desktop:generateDebugRFile UP-TO-DATE
 > Task :app:processDebugMainManifest UP-TO-DATE
 > Task :app:processDebugManifest UP-TO-DATE
-> Task :feature-homewidgets:compileDebugLibraryResources UP-TO-DATE
+> Task :feature-desktop:generateDebugRFile UP-TO-DATE
 > Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :feature-homewidgets:compileDebugLibraryResources UP-TO-DATE
 > Task :feature-homewidgets:parseDebugLocalResources UP-TO-DATE
-> Task :feature-homewidgets:generateDebugRFile UP-TO-DATE
 > Task :feature-launchpad:compileDebugLibraryResources UP-TO-DATE
+> Task :feature-homewidgets:generateDebugRFile UP-TO-DATE
 > Task :feature-launchpad:parseDebugLocalResources UP-TO-DATE
 > Task :shaders:compileDebugLibraryResources UP-TO-DATE
+> Task :shaders:parseDebugLocalResources UP-TO-DATE
 > Task :feature-launchpad:generateDebugRFile UP-TO-DATE
 > Task :crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :shaders:parseDebugLocalResources UP-TO-DATE
 > Task :shaders:generateDebugRFile UP-TO-DATE
 > Task :crash-recovery:compileDebugKotlin UP-TO-DATE
 > Task :crash-recovery:javaPreCompileDebug UP-TO-DATE
@@ -131,6 +129,15 @@ ask :core-catalog:compileDebugShaders NO-SOURCE
 > Task :crash-recovery:bundleLibCompileToJarDebug UP-TO-DATE
 > Task :feature-desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :feature-grid:processDebugUnitTestManifest
+> Task :feature-grid:robolectricJars
+> Task :feature-desktop:javaPreCompileDebug UP-TO-DATE
+> Task :feature-homewidgets:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature-homewidgets:compileDebugKotlin UP-TO-DATE
+> Task :feature-homewidgets:javaPreCompileDebug UP-TO-DATE
+> Task :feature-homewidgets:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature-homewidgets:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature-launchpad:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature-desktop:compileDebugKotlin UP-TO-DATE
 
 > Task :app:processDebugResources UP-TO-DATE
 WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 36
@@ -150,28 +157,11 @@ To suppress this warning, add/update
     android.suppressUnsupportedCompileSdk=36
 to this project's gradle.properties.
 
-> Task :feature-desktop:compileDebugKotlin UP-TO-DATE
-> Task :feature-homewidgets:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :feature-desktop:javaPreCompileDebug UP-TO-DATE
+> Task :feature-launchpad:javaPreCompileDebug UP-TO-DATE
+> Task :shaders:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :feature-desktop:compileDebugJavaWithJavac NO-SOURCE
 > Task :feature-desktop:bundleLibCompileToJarDebug UP-TO-DATE
-> Task :feature-homewidgets:javaPreCompileDebug UP-TO-DATE
-> Task :feature-launchpad:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :feature-homewidgets:compileDebugKotlin UP-TO-DATE
-> Task :feature-homewidgets:compileDebugJavaWithJavac NO-SOURCE
-> Task :feature-homewidgets:bundleLibCompileToJarDebug UP-TO-DATE
-> Task :feature-grid:processDebugUnitTestResources FROM-CACHE
-> Task :feature-launchpad:javaPreCompileDebug UP-TO-DATE
-> Task :feature-launchpad:compileDebugKotlin UP-TO-DATE
-> Task :feature-launchpad:compileDebugJavaWithJavac NO-SOURCE
-> Task :feature-launchpad:bundleLibCompileToJarDebug UP-TO-DATE
-> Task :shaders:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :shaders:compileDebugKotlin UP-TO-DATE
 > Task :shaders:javaPreCompileDebug UP-TO-DATE
-> Task :shaders:compileDebugJavaWithJavac NO-SOURCE
-> Task :shaders:bundleLibCompileToJarDebug UP-TO-DATE
-> Task :feature-grid:robolectricJars
-> Task :feature-grid:packageDebugUnitTestForUnitTest
 > Task :app:javaPreCompileDebug UP-TO-DATE
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
@@ -179,34 +169,42 @@ to this project's gradle.properties.
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :crash-recovery:mergeDebugShaders UP-TO-DATE
-> Task :feature-grid:generateDebugUnitTestConfig
+> Task :feature-grid:processDebugUnitTestResources FROM-CACHE
+> Task :shaders:compileDebugKotlin UP-TO-DATE
 > Task :crash-recovery:compileDebugShaders NO-SOURCE
+> Task :feature-launchpad:compileDebugKotlin UP-TO-DATE
+> Task :shaders:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature-launchpad:compileDebugJavaWithJavac NO-SOURCE
+> Task :shaders:bundleLibCompileToJarDebug UP-TO-DATE
 > Task :crash-recovery:generateDebugAssets UP-TO-DATE
+> Task :feature-launchpad:bundleLibCompileToJarDebug UP-TO-DATE
 > Task :crash-recovery:packageDebugAssets UP-TO-DATE
 > Task :feature-desktop:mergeDebugShaders UP-TO-DATE
 > Task :feature-desktop:compileDebugShaders NO-SOURCE
 > Task :feature-desktop:generateDebugAssets UP-TO-DATE
+> Task :feature-desktop:packageDebugAssets UP-TO-DATE
 > Task :feature-homewidgets:mergeDebugShaders UP-TO-DATE
 > Task :feature-homewidgets:compileDebugShaders NO-SOURCE
 > Task :feature-homewidgets:generateDebugAssets UP-TO-DATE
-> Task :feature-desktop:packageDebugAssets UP-TO-DATE
-> Task :feature-launchpad:mergeDebugShaders UP-TO-DATE
 > Task :feature-homewidgets:packageDebugAssets UP-TO-DATE
+> Task :feature-launchpad:mergeDebugShaders UP-TO-DATE
 > Task :feature-launchpad:compileDebugShaders NO-SOURCE
 > Task :feature-launchpad:generateDebugAssets UP-TO-DATE
-> Task :shaders:mergeDebugShaders UP-TO-DATE
 > Task :feature-launchpad:packageDebugAssets UP-TO-DATE
-> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :shaders:mergeDebugShaders UP-TO-DATE
 > Task :shaders:compileDebugShaders NO-SOURCE
 > Task :shaders:generateDebugAssets UP-TO-DATE
 > Task :shaders:packageDebugAssets UP-TO-DATE
-> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:mergeDebugAssets UP-TO-DATE
-> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
 > Task :app:packageDebugUnitTestForUnitTest
-> Task :app:bundleDebugClassesToRuntimeJar
+> Task :feature-grid:packageDebugUnitTestForUnitTest
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature-grid:generateDebugUnitTestConfig
 > Task :app:generateDebugUnitTestConfig
+> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
 > Task :crash-recovery:bundleLibRuntimeToJarDebug UP-TO-DATE
 > Task :crash-recovery:processDebugJavaRes UP-TO-DATE
 > Task :feature-desktop:bundleLibRuntimeToJarDebug UP-TO-DATE
@@ -222,7 +220,6 @@ to this project's gradle.properties.
 > Task :feature-grid:processDebugUnitTestJavaRes
 > Task :app:robolectricJars
 > Task :feature-grid:testDebugUnitTest FROM-CACHE
-
 > Task :app:compileDebugUnitTestKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/kotlin/com/bos/sphere/A11ySweepTourTest.kt:66:94 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.io.File?'.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/test/kotlin/com/bos/sphere/A11ySweepTourTest.kt:76:61 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.io.File?'.
@@ -238,17 +235,20 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
 
-OpenGLRenderer W 12-30 10:20:37  3129  3162 Trying to start new animators on 0x7f5652573c80 (UnprojectedRipple) without an animation handle!
+OpenGLRenderer W 12-30 10:47:42  3274  3308 Trying to start new animators on 0x7f7345c4e200 (UnprojectedRipple) without an animation handle!
 
 > Task :app:testDebugUnitTest
+
+EditIntegrateW47AppTest > HOM_12_w47_c5_doneInThePageEditorKeepsTheChanges FAILED
+    java.lang.AssertionError at SemanticsNodeInteraction.kt:178
 
 TourRecreateSmokeTest > CFG_09_tourSafeModeOffersTheAppsRestoreSnapshotAndCarryOn FAILED
     java.lang.AssertionError at TourRecreateSmokeTest.kt:136
 
-253 tests completed, 1 failed
+253 tests completed, 2 failed
 
 > Task :app:testDebugUnitTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798625948308.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798627563193.json
 
 FAILURE: Build failed with an exception.
 
@@ -259,6 +259,6 @@ Execution failed for task ':app:testDebugUnitTest'.
 * Try:
 > Run with --scan to get full insights.
 
-BUILD FAILED in 2m 22s
+BUILD FAILED in 2m 31s
 303 actionable tasks: 17 executed, 8 from cache, 278 up-to-date
 Configuration cache entry stored.
