@@ -2,27 +2,14 @@ UNIT TESTS: fail
 WidgetLayoutFitTest > noLabelNumberOrStateIsCutOnAPhone[31] FAILED
 WidgetLayoutFitTest > noLabelNumberOrStateIsCutOnAPhone FAILED
 * What went wrong:
-BUILD FAILED in 3m 28s
+BUILD FAILED in 1m 44s
 tests <testsuite name="xyz.mdhv.formanalyser.app.widget.WidgetBelowApi31Test" tests="3" skipped="0" failures="0" errors="0"
-tests <testsuite name="xyz.mdhv.formanalyser.app.widget.WidgetLayoutFitTest" tests="4" skipped="0" failures="2" errors="0"
+tests <testsuite name="xyz.mdhv.formanalyser.app.widget.WidgetLayoutFitTest" tests="6" skipped="0" failures="2" errors="0"
 FAILED noLabelNumberOrStateIsCutOnAPhone[31] java.lang.AssertionError: Cut on a phone:
-NEXT_PHYSIO/NextPhysio LARGE 276.0x338.0 @1.0x: 12 exercises · 3 plans · Today's session logged
-LAST_SCORECARD/LastScorecard LARGE 276.0x338.0 @1.3x: Rig
-NEXT_PHYSIO/NextPhysio LARGE 276.0x338.0 @1.3x: 12 exercises · 3 plans · Today's session logged
-READINESS/Readiness TALL 130.0x220.0 @1.3x: No check-in logged · As of 9:30 AM
-LAST_SCORECARD/LastScorecard LARGE 276.0x338.0 @1.5x: Rig
-LAST_SCORECARD/LastScorecard LARGE 276.0x338.0 @1.5x: Outdoor competition recurve
-THIS_WEEK/ThisWeek WIDE 276.0x220.0 @1.5x: Sports and exercise
-THIS_WEEK/ThisWeek LARGE 276.0x338.0 @1.5x: Sports and exercise
-THIS_WEEK/ThisWeek COMPACT 269.0x51.0 @1.5x: 1260 min trained
-NEXT_PHYSIO/NextPhysio LARGE 276.0x338.0 @1.5x: 12 exercises · 3 plans · Today's session logged
-READINESS/Readiness STACK 130.0x102.0 @1.5x: ○ Rest advised
-READINESS/Readiness LARGE 276.0x338.0 @1.5x: Check-in Wed, Nov 4 8:30 AM
-READINESS/Readiness TALL 130.0x220.0 @1.5x: No check-in logged · As of 9:30 AM
-ACTIVE_RIG/ActiveRig TALL 130.0x220.0 @1.5x: Recurve · ≈ 37 lbs estimated
+NEXT_PHYSIO/NextPhysio TALL 130.0x220.0 @1.5x: 12 exercises · 3 plans
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at xyz.mdhv.formanalyser.app.widget.WidgetLayoutFitTest.noLabelNumberOrStateIsCutOnAPhone(WidgetLayoutFitTest.kt:194)
+	at xyz.mdhv.formanalyser.app.widget.WidgetLayoutFitTest.noLabelNumberOrStateIsCutOnAPhone(WidgetLayoutFitTest.kt:217)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
@@ -39,23 +26,10 @@ ACTIVE_RIG/ActiveRig TALL 130.0x220.0 @1.5x: Recurve · ≈ 37 lbs estimated
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 
 FAILED noLabelNumberOrStateIsCutOnAPhone java.lang.AssertionError: Cut on a phone:
-NEXT_PHYSIO/NextPhysio LARGE 276.0x338.0 @1.0x: 12 exercises · 3 plans · Today's session logged
-LAST_SCORECARD/LastScorecard LARGE 276.0x338.0 @1.3x: Rig
-NEXT_PHYSIO/NextPhysio LARGE 276.0x338.0 @1.3x: 12 exercises · 3 plans · Today's session logged
-READINESS/Readiness TALL 130.0x220.0 @1.3x: No check-in logged · As of 9:30 AM
-LAST_SCORECARD/LastScorecard LARGE 276.0x338.0 @1.5x: Rig
-LAST_SCORECARD/LastScorecard LARGE 276.0x338.0 @1.5x: Outdoor competition recurve
-THIS_WEEK/ThisWeek WIDE 276.0x220.0 @1.5x: Sports and exercise
-THIS_WEEK/ThisWeek LARGE 276.0x338.0 @1.5x: Sports and exercise
-THIS_WEEK/ThisWeek COMPACT 269.0x51.0 @1.5x: 1260 min trained
-NEXT_PHYSIO/NextPhysio LARGE 276.0x338.0 @1.5x: 12 exercises · 3 plans · Today's session logged
-READINESS/Readiness STACK 130.0x102.0 @1.5x: ○ Rest advised
-READINESS/Readiness LARGE 276.0x338.0 @1.5x: Check-in Wed, Nov 4 8:30 AM
-READINESS/Readiness TALL 130.0x220.0 @1.5x: No check-in logged · As of 9:30 AM
-ACTIVE_RIG/ActiveRig TALL 130.0x220.0 @1.5x: Recurve · ≈ 37 lbs estimated
+NEXT_PHYSIO/NextPhysio TALL 130.0x220.0 @1.5x: 12 exercises · 3 plans
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at xyz.mdhv.formanalyser.app.widget.WidgetLayoutFitTest.noLabelNumberOrStateIsCutOnAPhone(WidgetLayoutFitTest.kt:194)
+	at xyz.mdhv.formanalyser.app.widget.WidgetLayoutFitTest.noLabelNumberOrStateIsCutOnAPhone(WidgetLayoutFitTest.kt:217)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
@@ -197,13 +171,12 @@ Daemon will be stopped at the end of the build
 > Task :app-android:desugarDebugFileDependencies
 > Task :app-android:compressDebugAssets
 > Task :app-android:dexBuilderDebug
-> Task :app-android:mergeDebugGlobalSynthetics
 > Task :app-android:processDebugJavaRes UP-TO-DATE
+> Task :app-android:mergeDebugGlobalSynthetics
 > Task :app-android:mergeDebugJniLibFolders
 > Task :app-android:checkDebugDuplicateClasses
 > Task :app-android:mergeDebugNativeLibs
 > Task :app-android:mergeLibDexDebug
-> Task :app-android:mergeProjectDexDebug
 > Task :app-android:mergeDebugJavaResource
 > Task :app-android:validateSigningDebug
 > Task :app-android:writeDebugAppMetadata
@@ -212,11 +185,12 @@ Daemon will be stopped at the end of the build
 > Task :app-android:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libllm_inference_engine_jni.so, libmediapipe_tasks_vision_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
 
+> Task :app-android:mergeProjectDexDebug
 > Task :app-android:mergeExtDexDebug
 > Task :app-android:packageDebug
 > Task :app-android:createDebugApkListingFileRedirect
 > Task :app-android:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798636929892.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798637924512.json
 
-BUILD SUCCESSFUL in 1m 31s
+BUILD SUCCESSFUL in 29s
 70 actionable tasks: 17 executed, 53 up-to-date
