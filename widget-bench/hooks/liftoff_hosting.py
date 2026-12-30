@@ -64,7 +64,7 @@ stop(); sh(f"appwidget grantbind --package {PKG} --user 0")
 sh(f"cmd package set-home-activity {PKG}/.MainActivity"); sh(f"cmd role add-role-holder --user 0 android.app.role.HOME {PKG}")
 prefs("launcher_prefs", '<boolean name="onboardingDone" value="true" /><string name="style">Grid</string><string name="homePages">Paginated</string><boolean name="glanceEnabled" value="false" />')
 spans = [(4, 2), (4, 1), (2, 2)]
-lines = [f"I\twidget:-{1001+i}\tWidget\t{p.split('/')[1].split('.')[-1]}\t{p}\t0\nW\twidget:-{1001+i}\t{spans[i][0]}\t{spans[i][1]}\n" for i, p in enumerate(picked[:3])]
+lines = [f"I\twidget:-{1001+i}\tWidget\t{['Now playing', 'Digital clock', 'Battery'][i]}\t{p}\t0\nW\twidget:-{1001+i}\t{spans[i][0]}\t{spans[i][1]}\n" for i, p in enumerate(picked[:3])]
 esc = lambda s: html.escape(s).replace("\t", "&#9;").replace("\n", "&#10;")
 prefs("home_extras", f'<string name="extras">{esc("".join(lines))}</string>')
 home(14); past_welcome(); shot("saved-home")
@@ -87,35 +87,36 @@ if os.path.exists(APK):
     subprocess.run(["adb", "install", "-r", "-g", APK], capture_output=True); time.sleep(12); shot("app-back")
     say(any(RUNOUT in p for p, _ in widgets().values()) and not find("Not available"), f"it comes back with its app: {widgets()}")
 
-# 5. Adding one by hand, with Android's question and the app's own settings screen.
-stop(); sh(f"appwidget revokebind --package {PKG} --user 0")
-prefs("home_extras", ""); prefs("home_layout", ""); home(8); past_welcome(); shot("empty-home")
 size = list(map(int, re.findall(r"\d+", sh("wm size"))[-2:]))
-sh(f"input swipe {size[0]//2} {size[1]//2} {size[0]//2} {size[1]//2} 1200"); time.sleep(4); shot("editor")
-if tap("^Widgets$", 6):
+def hold(x, y): sh(f"input swipe {x} {y} {x} {y} 1200"); time.sleep(3)
+def seen(): return list(dict.fromkeys((a or b) for a, b, *_ in nodes() if a or b))[:60]
+
+# 5. Resizing another app's widget: hold it, Resize, drag its lower edge.
+node = find("Nothing on|Harbour lights|Now playing")
+if node:
+    x0, y0, x1, y1 = node[2]; hold((x0+x1)//2, (y0+y1)//2); shot("held")
+    if tap("^Resize", 3):
+        shot("resizing"); print("resizing:", seen())
+        knobs = [e for e in nodes() if "resize-handle" in e[4]]; print("handles:", [(e[4], e[2]) for e in knobs])
+        low = max(knobs, key=lambda e: e[2][3], default=None)
+        hx, hy = ((low[2][0]+low[2][2])//2, (low[2][1]+low[2][3])//2) if low else (size[0]*36//100, size[1]*59//100)
+        sh(f"input swipe {hx} {hy} {hx} {hy+size[1]//9} 1200"); time.sleep(3); shot("resized"); print("resized:", seen())
+sh("input keyevent KEYCODE_BACK"); time.sleep(2); home(3); shot("after-resize")
+
+# 6. Adding one by hand, with Android's question.
+sh(f"appwidget revokebind --package {PKG} --user 0")
+hold(size[0]//2, size[1]*80//100); shot("editor"); print("editor:", seen())
+if tap("(?i)^(add )?widgets?$", 6):
     shot("widget-list")
     cards = [b for _, b, *_ in nodes() if b.startswith("Add widget:")]; print("cards:", *cards, sep="\n  ")
     say(bool(cards), "the widgets are listed with size and description")
     if find("Search widgets"):
         tap("Search widgets", 2); sh("input text needs"); time.sleep(4); sh("input keyevent KEYCODE_BACK"); time.sleep(2); shot("widget-search")
     if tap("Add widget: Needs you", 5):
-        shot("bind-question"); q = find("(?i)^(create|allow|add)")
-        say(q is not None, "Android asks before the first widget"); 
+        shot("bind-question"); q = find("(?i)^(create|allow|add)( |$)")
+        say(q is not None, "Android asks before the first widget"); print("asked:", seen())
         if q: tap("(?i)^(create|allow|add)( |$)", 6)
-        shot("added"); say(any("NeedsYou" in p for p, _ in widgets().values()), f"it is placed: {widgets()}")
-        # 6. Resizing: hold it, pick Resize if the menu has it, and look.
-        node = find("(?i)needs you|all quiet|waiting|access")
-        if node:
-            x0, y0, x1, y1 = node[2]; cx, cy = (x0+x1)//2, (y0+y1)//2
-            sh(f"input swipe {cx} {cy} {cx} {cy} 1200"); time.sleep(3); shot("held")
-            print("menu:", [a or b for a, b, *_ in nodes() if a or b][:40])
-            if find("(?i)resize|bigger|wider|taller"): 
-                tap("(?i)resize|bigger|wider|taller", 4); shot("resizing")
-                knobs = [e for e in nodes() if "resize-handle" in e[4]]; print("handles:", [(e[4], e[2]) for e in knobs])
-                low = max(knobs, key=lambda e: e[2][3], default=None)
-                if low: hx, hy = (low[2][0]+low[2][2])//2, (low[2][1]+low[2][3])//2; sh(f"input swipe {hx} {hy} {hx} {hy+400} 900"); time.sleep(3)
-                shot("resized")
-                print("after:", [a or b for a, b, *_ in nodes() if a or b][:40])
+        home(3); shot("added"); say(any("NeedsYou" in p for p, _ in widgets().values()), f"it is placed: {widgets()}")
 sh("dumpsys appwidget > /sdcard/aw.txt"); open(f"{OUT}/appwidget.txt", "w").write(sh("cat /sdcard/aw.txt")[-30000:])
 crash = subprocess.run(["adb", "logcat", "-d", "-v", "brief", "AndroidRuntime:E", "*:S"], capture_output=True, text=True).stdout
 say(PKG not in crash, "no crash of Liftoff" + ("" if PKG not in crash else ": " + crash[-3000:]))
