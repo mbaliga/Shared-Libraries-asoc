@@ -1,0 +1,63 @@
+12-30 12:48:38.631   563  1881 W system_server: Long monitor contention with owner binder:563_10 (1417) at android.content.pm.ParceledListSlice com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile(int, int, java.lang.String)(AppWidgetServiceImpl.java:1992) waiters=0 in int[] com.android.server.appwidget.AppWidgetServiceImpl.getAppWidgetIds(android.content.ComponentName) for 689ms
+12-30 12:48:38.666  1215  1248 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 12:48:38.681   563  1420 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:48:38.824   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_ADDED on user 0
+12-30 12:48:39.584   563  1879 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 12:48:39.599   563  1885 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:48:39.614  1215  1222 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~xVArTBbw9YF9FmnNseIpDA==/com.asoc.orrery-bJ_rDuDKifuJ_ujzvVPNNQ==/base.apk' with 1 weak references
+12-30 12:48:39.622   563   986 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 12:48:39.672   563  1957 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:48:39.713   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_ADDED on user 0
+12-30 12:48:39.714   563   860 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 12:48:39.714   563   882 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10210, mPackageName='com.asoc.orrery, mAppProcessToken='null'}
+12-30 12:48:39.714   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:39.715   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:39.742   563   860 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 12:48:39.749   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:39.827   563   651 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:48:39.827   563   651 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:48:39.827   563   651 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 12:48:39.842   563  1413 I AppWidgetServiceImpl: startListening() 0
+12-30 12:48:39.844   563   651 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 12:48:39.846   563   996 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 12:48:40.236  1539  1715 I A       : GoogleAppWidgets onStartupAfterPackageReplaced
+12-30 12:48:40.317   563   583 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 12:48:40.516  1445  1776 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 12:48:40.554   563  1885 I AppWidgetServiceImpl: getAppWidgetIdsForHost() 0
+12-30 12:48:40.692   563   563 I AppsFilter: interaction: PackageSetting{db88c35 com.android.microdroid.empty_payload/10187} -> PackageSetting{84a08ca com.asoc.orrery/10210} BLOCKED
+12-30 12:48:40.761   563  1884 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 12:48:40.841  1445  1776 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 12:48:40.864   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:40.864   563   860 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 12:48:40.890  1445  1458 W ogle.android.as: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~xVArTBbw9YF9FmnNseIpDA==/com.asoc.orrery-bJ_rDuDKifuJ_ujzvVPNNQ==/base.apk' with 2 weak references
+12-30 12:48:40.913   563   872 D ShortcutService: adding package: com.asoc.orrery userId0
+12-30 12:48:40.913   563   872 D ShortcutService: handlePackageAdded: com.asoc.orrery user=0
+12-30 12:48:40.913   563   872 D ShortcutService: rescanPackageIfNeeded 0@com.asoc.orrery, forceRescan=true , isNewApp=true
+12-30 12:48:40.913   563   872 D ShortcutService: Package com.asoc.orrery has 0 manifest shortcut(s), and 0 share target(s)
+12-30 12:48:40.914   563   872 D ShortcutService: changing package: com.asoc.orrery userId0
+12-30 12:48:40.914   563   872 D ShortcutService: handlePackageChanged: com.asoc.orrery user=0
+12-30 12:48:40.914   563   872 D ShortcutService: rescanPackageIfNeeded 0@com.asoc.orrery, forceRescan=true , isNewApp=true
+12-30 12:48:40.914   563   872 D ShortcutService: Package com.asoc.orrery has 0 manifest shortcut(s), and 0 share target(s)
+12-30 12:48:41.031   563   622 I AppsFilter: interaction: PackageSetting{84a08ca com.asoc.orrery/10210} -> PackageSetting{b1c8c1c com.google.android.googlequicksearchbox/10144} BLOCKED
+12-30 12:48:41.031   563   622 I AppsFilter: interaction: PackageSetting{84a08ca com.asoc.orrery/10210} -> PackageSetting{7806025 com.google.android.as/10136} BLOCKED
+12-30 12:48:41.031   563   622 I AppsFilter: interaction: PackageSetting{84a08ca com.asoc.orrery/10210} -> PackageSetting{9265fa com.google.android.partnersetup/10133} BLOCKED
+12-30 12:48:41.031   563   622 I AppsFilter: interaction: PackageSetting{84a08ca com.asoc.orrery/10210} -> PackageSetting{2c3c7ab com.google.android.inputmethod.latin/10152} BLOCKED
+12-30 12:48:41.560   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:41.612   563   860 I AppWidgetServiceImpl: deleteWidgetsLocked() provider=Provider{ProviderId{user:0, app:10144, cmp:ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.opa.widget.impl.OpaWidgetProvider}}} userId=-1
+12-30 12:48:41.612   563   860 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10144, cmp:ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.opa.widget.impl.OpaWidgetProvider}}}
+12-30 12:48:41.612   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:41.615   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:41.615   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:41.615   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:41.615   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:41.615   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:41.615   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:41.615   563   860 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 12:48:41.624   563   860 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 12:48:41.624   563   860 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 12:48:41.896   916   916 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.asoc.orrery, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-30 12:48:42.158  1055  1055 D CarrierSvcBindHelper: onPackageModified: com.asoc.orrery
+12-30 12:48:42.326  1055  1271 D ImsResolver: maybeAddedImsService, packageName: com.asoc.orrery
+12-30 12:48:42.449   563   583 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 12:48:42.455   563  1238 I AppWidgetServiceImpl: setWidgetPreview() 0
+12-30 12:48:42.460   563   860 D AppWidgetServiceImpl: Trying to notify widget providers changed
