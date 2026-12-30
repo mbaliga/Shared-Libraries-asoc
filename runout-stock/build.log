@@ -6,18 +6,18 @@ added 111 packages in 3s
 > runout@0.0.0 build:web
 > node scripts/build-web.mjs
 
-build:web → staged index.html, src into www/ (5 dev-only files skipped, 6 station packs, 4932 KB, build d3dbf81 · 2026-12-30 12:45 UTC)
-✔ Adding native android project in android in 15.42ms
-✔ add in 15.80ms
-✔ Copying web assets from www to android/app/src/main/assets/public in 57.75ms
-✔ Creating capacitor.config.json in android/app/src/main/assets in 232.21μs
-✔ copy android in 61.81ms
-✔ Updating Android plugins in 796.23μs
+build:web → staged index.html, src into www/ (5 dev-only files skipped, 6 station packs, 4932 KB, build 1b93e70 · 2026-12-30 14:51 UTC)
+✔ Adding native android project in android in 18.11ms
+✔ add in 18.57ms
+✔ Copying web assets from www to android/app/src/main/assets/public in 55.00ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 266.67μs
+✔ copy android in 59.53ms
+✔ Updating Android plugins in 814.55μs
 [info] Found 2 Capacitor plugins for android:
        @capacitor-community/text-to-speech@5.1.0
        @capacitor/app@6.0.3
-✔ update android in 12.96ms
-✔ Syncing Gradle in 91.68μs
+✔ update android in 13.40ms
+✔ Syncing Gradle in 108.13μs
 [success] android platform added!
 Follow the Developer Workflow guide to get building:
 https://capacitorjs.com/docs/basics/workflow
@@ -33,15 +33,15 @@ android securestore: SecureStorePlugin -> com.runout.app; MainActivity patched
 android widgets: 6 widgets, 12 files -> com.runout.app
 android isolation: CrossOriginIsolationPlugin -> com.runout.app; MainActivity patched; androidx.webkit androidx.webkit:webkit:1.18.0 (build.gradle changed)
 android signing: build.gradle patched
-✔ Copying web assets from www to android/app/src/main/assets/public in 77.32ms
-✔ Creating capacitor.config.json in android/app/src/main/assets in 357.73μs
-✔ copy android in 82.16ms
-✔ Updating Android plugins in 716.57μs
+✔ Copying web assets from www to android/app/src/main/assets/public in 60.93ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 422.79μs
+✔ copy android in 66.12ms
+✔ Updating Android plugins in 755.82μs
 [info] Found 2 Capacitor plugins for android:
        @capacitor-community/text-to-speech@5.1.0
        @capacitor/app@6.0.3
-✔ update android in 16.09ms
-[info] Sync finished in 0.107s
+✔ update android in 18.86ms
+[info] Sync finished in 0.096s
 Downloading https://services.gradle.org/distributions/gradle-8.2.1-all.zip
 ..................10%..................20%...................30%..................40%...................50%..................60%..................70%...................80%..................90%...................100%
 
@@ -71,9 +71,9 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 > Task :capacitor-android:preDebugBuild UP-TO-DATE
 > Task :capacitor-app:preBuild UP-TO-DATE
 > Task :capacitor-app:preDebugBuild UP-TO-DATE
-> Task :app:javaPreCompileDebug
 > Task :capacitor-community-text-to-speech:preBuild UP-TO-DATE
 > Task :capacitor-community-text-to-speech:preDebugBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug
 > Task :capacitor-app:writeDebugAarMetadata
 > Task :capacitor-android:writeDebugAarMetadata
 > Task :capacitor-cordova-android-plugins:preBuild UP-TO-DATE
@@ -103,40 +103,41 @@ WARNING: Using flatDir should be avoided because it doesn't support any meta-dat
 > Task :capacitor-android:extractDeepLinksDebug
 > Task :capacitor-app:extractDeepLinksDebug
 > Task :capacitor-community-text-to-speech:extractDeepLinksDebug
-> Task :capacitor-android:processDebugManifest
-> Task :capacitor-community-text-to-speech:processDebugManifest
 > Task :capacitor-app:processDebugManifest
+> Task :capacitor-community-text-to-speech:processDebugManifest
+> Task :capacitor-android:processDebugManifest
 > Task :capacitor-cordova-android-plugins:extractDeepLinksDebug
 > Task :app:parseDebugLocalResources
 > Task :capacitor-cordova-android-plugins:processDebugManifest
 > Task :capacitor-android:compileDebugLibraryResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
+> Task :capacitor-android:parseDebugLocalResources
 > Task :capacitor-app:compileDebugLibraryResources
 > Task :app:processDebugManifestForPackage
 > Task :capacitor-app:parseDebugLocalResources
-> Task :capacitor-android:parseDebugLocalResources
 > Task :capacitor-community-text-to-speech:compileDebugLibraryResources
 > Task :capacitor-community-text-to-speech:parseDebugLocalResources
 > Task :capacitor-cordova-android-plugins:compileDebugLibraryResources
-> Task :capacitor-android:generateDebugRFile
+> Task :capacitor-cordova-android-plugins:parseDebugLocalResources
 > Task :capacitor-community-text-to-speech:generateDebugRFile
 > Task :capacitor-android:javaPreCompileDebug
 > Task :capacitor-app:generateDebugRFile
+> Task :capacitor-android:generateDebugRFile
 > Task :capacitor-app:javaPreCompileDebug
-> Task :capacitor-cordova-android-plugins:parseDebugLocalResources
+> Task :capacitor-cordova-android-plugins:generateDebugRFile
 
 > Task :capacitor-android:compileDebugJavaWithJavac
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 
-> Task :capacitor-cordova-android-plugins:generateDebugRFile
-> Task :capacitor-android:bundleLibCompileToJarDebug
-> Task :capacitor-app:compileDebugJavaWithJavac
-> Task :capacitor-app:bundleLibCompileToJarDebug
 > Task :capacitor-community-text-to-speech:javaPreCompileDebug
 > Task :capacitor-cordova-android-plugins:javaPreCompileDebug
+> Task :capacitor-android:bundleLibCompileToJarDebug
+> Task :app:mergeDebugShaders
 > Task :app:processDebugResources
+> Task :capacitor-app:compileDebugJavaWithJavac
+> Task :capacitor-app:bundleLibCompileToJarDebug
 
 > Task :capacitor-community-text-to-speech:compileDebugJavaWithJavac
 Note: /home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/node_modules/@capacitor-community/text-to-speech/android/src/main/java/com/getcapacitor/community/tts/TextToSpeech.java uses or overrides a deprecated API.
@@ -146,15 +147,14 @@ Note: Recompile with -Xlint:unchecked for details.
 
 > Task :capacitor-community-text-to-speech:bundleLibCompileToJarDebug
 > Task :capacitor-cordova-android-plugins:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:compileDebugShaders NO-SOURCE
 > Task :capacitor-cordova-android-plugins:bundleLibCompileToJarDebug
-> Task :app:mergeDebugShaders
+> Task :app:generateDebugAssets UP-TO-DATE
 
 > Task :app:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-> Task :app:compileDebugShaders NO-SOURCE
-> Task :app:generateDebugAssets UP-TO-DATE
 > Task :capacitor-android:mergeDebugShaders
 > Task :capacitor-android:compileDebugShaders NO-SOURCE
 > Task :capacitor-android:generateDebugAssets UP-TO-DATE
@@ -184,11 +184,11 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :capacitor-app:processDebugJavaRes NO-SOURCE
 > Task :capacitor-community-text-to-speech:processDebugJavaRes NO-SOURCE
 > Task :capacitor-cordova-android-plugins:processDebugJavaRes NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugJavaResource
+> Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugGlobalSynthetics
-> Task :capacitor-community-text-to-speech:bundleLibRuntimeToDirDebug
 > Task :capacitor-app:bundleLibRuntimeToDirDebug
+> Task :capacitor-community-text-to-speech:bundleLibRuntimeToDirDebug
 > Task :capacitor-cordova-android-plugins:bundleLibRuntimeToDirDebug
 > Task :capacitor-android:bundleLibRuntimeToDirDebug
 > Task :app:mergeDebugJniLibFolders
@@ -205,6 +205,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :capacitor-cordova-android-plugins:mergeDebugJniLibFolders
 > Task :capacitor-cordova-android-plugins:mergeDebugNativeLibs NO-SOURCE
 > Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectOnly
+> Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
 > Task :app:mergeDebugNativeLibs NO-SOURCE
 > Task :app:stripDebugDebugSymbols NO-SOURCE
@@ -213,13 +214,15 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:writeDebugSigningConfigVersions
 > Task :capacitor-android:stripDebugDebugSymbols NO-SOURCE
 > Task :capacitor-android:copyDebugJniLibsProjectAndLocalJars
-> Task :app:mergeExtDexDebug
 > Task :capacitor-android:extractDebugAnnotations
 > Task :capacitor-android:extractDeepLinksForAarDebug
 > Task :capacitor-android:mergeDebugGeneratedProguardFiles
 > Task :capacitor-android:mergeDebugConsumerProguardFiles
 > Task :capacitor-android:prepareDebugArtProfile
 > Task :capacitor-android:prepareLintJarForPublish
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
 > Task :capacitor-app:stripDebugDebugSymbols NO-SOURCE
 > Task :capacitor-android:mergeDebugJavaResource
 > Task :capacitor-app:copyDebugJniLibsProjectAndLocalJars
@@ -246,13 +249,10 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :capacitor-community-text-to-speech:prepareLintJarForPublish
 > Task :capacitor-cordova-android-plugins:stripDebugDebugSymbols NO-SOURCE
 > Task :capacitor-community-text-to-speech:mergeDebugJavaResource
+> Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectAndLocalJars
 > Task :capacitor-community-text-to-speech:syncDebugLibJars
 > Task :capacitor-community-text-to-speech:bundleDebugAar
 > Task :capacitor-community-text-to-speech:assembleDebug
-> Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectAndLocalJars
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
 > Task :capacitor-cordova-android-plugins:extractDebugAnnotations
 > Task :capacitor-cordova-android-plugins:extractDeepLinksForAarDebug
 > Task :capacitor-cordova-android-plugins:mergeDebugGeneratedProguardFiles
@@ -263,7 +263,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :capacitor-cordova-android-plugins:syncDebugLibJars
 > Task :capacitor-cordova-android-plugins:bundleDebugAar
 > Task :capacitor-cordova-android-plugins:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798634736272.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798642308394.json
 
-BUILD SUCCESSFUL in 50s
+BUILD SUCCESSFUL in 59s
 138 actionable tasks: 138 executed

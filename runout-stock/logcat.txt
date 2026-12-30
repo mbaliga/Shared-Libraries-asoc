@@ -1,38 +1,44 @@
-12-30 12:47:47.342   558  1008 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:47:47.365   558   577 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:47:47.366   558   577 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:47:47.385  1075  1289 D ImsResolver: maybeAddedImsService, packageName: com.runout.app
-12-30 12:47:48.108   558  1248 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:47:48.126   558   576 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:47:48.156  1563  1823 I A       : GoogleAppWidgets onStartupAfterPackageReplaced
-12-30 12:47:48.324   558  1248 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:47:48.386   558  1248 I AppWidgetServiceImpl: startListening() 0
-12-30 12:47:48.418   558   809 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 12:47:48.429   558  1832 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 12:47:48.445   558  1832 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:47:48.564  1075  1075 D CarrierSvcBindHelper: onPackageModified: com.runout.app
-12-30 12:47:48.642  1075  1289 D ImsResolver: maybeAddedImsService, packageName: com.runout.app
-12-30 12:47:48.715   558  1833 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:47:48.726   558  1835 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 12:47:48.847   558   577 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 12:47:48.879   558  1013 I AppWidgetServiceImpl: startListening() 0
-12-30 12:47:48.880   903   903 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.runout.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
-12-30 12:47:48.883   558  1839 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 12:47:49.012   558  1008 I AppWidgetServiceImpl: getAppWidgetIdsForHost() 0
-12-30 12:47:49.065   558  1839 W system_server: Long monitor contention with owner binder:558_3 (577) at android.content.pm.ParceledListSlice com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile(int, int, java.lang.String)(AppWidgetServiceImpl.java:1992) waiters=1 in android.content.pm.ParceledListSlice com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile(int, int, java.lang.String) for 164ms
-12-30 12:47:49.069   558  1008 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 12:47:49.126  1453  1865 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 12:47:49.358   558  1836 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 12:47:49.387  1453  1865 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 12:47:49.432   558  1487 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:47:49.467   558  2529 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:47:49.480   558   575 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 12:47:49.490   558   573 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~rItgTeMMlTdFq2Thp0pddA==/com.runout.app-qskKmySesWyOEGfJ3kH3oQ==/base.apk' with 1 weak references
-12-30 12:47:49.828   558  1899 I AppWidgetServiceImpl: getAppWidgetIdsForHost() 0
-12-30 12:47:50.026   558   864 D ShortcutService: changing package: com.runout.app userId0
-12-30 12:47:50.026   558   864 D ShortcutService: handlePackageChanged: com.runout.app user=0
-12-30 12:47:50.026   558   864 D ShortcutService: rescanPackageIfNeeded 0@com.runout.app, forceRescan=true , isNewApp=true
-12-30 12:47:50.026   558   864 D ShortcutService: Package com.runout.app has 0 manifest shortcut(s), and 0 share target(s)
-12-30 12:47:50.841   558   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 12:47:51.013   558  1248 I AppsFilter: interaction: PackageSetting{15b992e com.runout.app/10210} -> PackageSetting{a948dcf com.google.android.documentsui/10095} BLOCKED
-12-30 12:47:51.013   558  1877 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 14:54:05.328   553  1007 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:54:05.388  1197  1234 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 14:54:05.392   553  1981 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 14:54:05.401   553  1484 I AppsFilter: interaction: PackageSetting{48df233 com.runout.app/10210} -> PackageSetting{5536306 com.google.android.documentsui/10095} BLOCKED
+12-30 14:54:05.411   553  1981 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:54:05.428   553  1484 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 14:54:05.439  1424  1867 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 14:54:05.519   553   855 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 14:54:05.520   553   855 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10095 package com.google.android.documentsui isStopped false
+12-30 14:54:06.248  1424  1424 I AiAiEcho: AppFetcherImpl onPackageChanged com.runout.app.
+12-30 14:54:06.257  1424  2158 I AiAiEcho: AppIndexer Package:[com.runout.app] UserProfile:[0] Enabled:[true].
+12-30 14:54:06.257  1424  2158 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.runout.app], userId:[0], reason:[package is updated.].
+12-30 14:54:06.270   553  1846 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:54:06.319  1197  1234 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 14:54:06.382   553  1007 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 14:54:06.386   553  1984 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 14:54:06.410   553  1265 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:54:06.477   553  1265 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:54:06.515   553   579 I AppWidgetServiceImpl: Processing of handleUserUnlocked u0 took 1 ms
+12-30 14:54:06.652  1373  1380 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Ag1PzcfX3w4Kd2IWb5LpcA==/com.runout.app-dEe_lCrprjz1Qehw7ZRRFg==/base.apk' with 1 weak references
+12-30 14:54:06.678   553   591 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appwidget.AppWidgetService
+12-30 14:54:06.678   553   591 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-30 14:54:06.816  1197  1205 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Ag1PzcfX3w4Kd2IWb5LpcA==/com.runout.app-dEe_lCrprjz1Qehw7ZRRFg==/base.apk' with 1 weak references
+12-30 14:54:06.840   553   575 I AppWidgetServiceImpl: startListening() 0
+12-30 14:54:06.890   553  1487 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:54:06.893   553  1487 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 14:54:07.471  1197  1234 D SessionCommitReceiver: Removing PromiseIcon for package: com.runout.app, install reason: 0, alreadyAddedPromiseIcon: false
+12-30 14:54:07.515   553  1740 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:54:07.736  1197  1234 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 14:54:07.743   553  1801 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 14:54:07.744   553  1474 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 14:54:07.990   553  1801 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:54:08.013  1197  1234 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 14:54:08.018   553  1801 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 14:54:08.032   553  1486 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 14:54:08.043   553  1981 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:54:08.060   553  1474 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:54:08.170   553  1486 I AppWidgetServiceImpl: startListening() 0
+12-30 14:54:08.173   553   645 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:54:08.173   553   575 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 14:54:08.476  1197  1205 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Ag1PzcfX3w4Kd2IWb5LpcA==/com.runout.app-dEe_lCrprjz1Qehw7ZRRFg==/base.apk' with 1 weak references
+12-30 14:54:08.755  1197  1234 D PackageUpdatedTask: Package updated: mOp=ADD packages=[com.runout.app]
+12-30 14:54:08.876   553  1815 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:54:09.019  1197  1234 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.runout.app]
