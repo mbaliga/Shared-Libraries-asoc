@@ -31,31 +31,23 @@
     {
      "size": "2x1",
      "file": "ApprovedWidgetProvider-2x1-light.png",
-     "faults": [
-      "ellipsis: \"214 \/ 338\"",
-      "ellipsis: \"Approved\"",
-      "outside the widget: widget_label"
-     ],
+     "faults": [],
      "texts": [
       "[says] Approved",
+      "Approved",
       "214 \/ 338",
-      "[says] 214 of 338 glyphs approved",
-      "Approved"
+      "[says] 214 of 338 glyphs approved"
      ]
     },
     {
      "size": "2x2",
      "file": "ApprovedWidgetProvider-2x2-light.png",
-     "faults": [
-      "ellipsis: \"214 \/ 338\"",
-      "ellipsis: \"Approved\"",
-      "outside the widget: widget_label"
-     ],
+     "faults": [],
      "texts": [
       "[says] Approved",
+      "Approved",
       "214 \/ 338",
-      "[says] 214 of 338 glyphs approved",
-      "Approved"
+      "[says] 214 of 338 glyphs approved"
      ]
     },
     {
@@ -91,21 +83,21 @@
     {
      "size": "land1",
      "file": "ApprovedWidgetProvider-land1-light.png",
-     "faults": [
-      "outside the widget: LinearLayout",
-      "cut: \"214 \/ 338\" needs 30dp, has 27dp",
-      "outside the widget: widget_value \"214 of 338 glyphs approved\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Approved",
-      "214 \/ 338",
-      "[says] 214 of 338 glyphs approved",
-      "Approved"
+      "214 of 338 approved"
      ]
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_approved: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "ApprovedWidgetProvider-preview-light.png",
+     "faults": [
+      "ellipsis: \"Approved\"",
+      "outside the widget: TextView",
+      "ellipsis: \"as of 4 Nov, 14:02\"",
+      "small text 8sp: \"as of 4 Nov, 14:02\""
+     ]
     }
    ]
   },
@@ -181,7 +173,11 @@
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #8 in com.asoc.candlepunch:layout\/widget_preview_saved: Binary XML file line #8: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "SavedWidgetProvider-preview-light.png",
+     "faults": [
+      "ellipsis: \"saved 4 Nov, 14:02\"",
+      "small text 8sp: \"saved 4 Nov, 14:02\""
+     ]
     }
    ]
   },
@@ -274,20 +270,17 @@
     {
      "size": "land1",
      "file": "RecentsWidgetProvider-land1-light.png",
-     "faults": [
-      "small target 241x10dp: widget_recent_0 \"Open recent project. 338 glyphs. opened Dec 30, 9:02 AM\"",
-      "cut: \"338 glyphs\" needs 20dp, has 10dp"
-     ],
+     "faults": [],
      "texts": [
       "[says] Recent projects",
-      "Recent",
       "[says] Open recent project. 338 glyphs. opened Dec 30, 9:02 AM",
-      "338 glyphs"
+      "Recent · 338 glyphs"
      ]
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_recents: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "RecentsWidgetProvider-preview-light.png",
+     "faults": []
     }
    ]
   },
@@ -329,26 +322,22 @@
     {
      "size": "2x1",
      "file": "WorkbookWidgetProvider-2x1-light.png",
-     "faults": [
-      "ellipsis: \"Task 4 of 12\"",
-      "ellipsis: \"Control characters\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Workbook",
-      "Task 4 of 12",
+      "Task 4\/12",
+      "[says] Task 4 of 12",
       "Control characters"
      ]
     },
     {
      "size": "2x2",
      "file": "WorkbookWidgetProvider-2x2-light.png",
-     "faults": [
-      "ellipsis: \"Task 4 of 12\"",
-      "ellipsis: \"Control characters\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Workbook",
-      "Task 4 of 12",
+      "Task 4\/12",
+      "[says] Task 4 of 12",
       "Control characters"
      ]
     },
@@ -359,6 +348,7 @@
      "texts": [
       "[says] Workbook",
       "Task 4 of 12",
+      "[says] Task 4 of 12",
       "Control characters"
      ]
     },
@@ -369,6 +359,7 @@
      "texts": [
       "[says] Workbook",
       "Workbook · Early",
+      "[says] Task 4 of 12",
       "Task 4 · Control characters",
       "[says] Task 1, done",
       "[says] Task 2, done",
@@ -395,18 +386,16 @@
     {
      "size": "land1",
      "file": "WorkbookWidgetProvider-land1-light.png",
-     "faults": [
-      "cut: \"Control characters\" needs 20dp, has 8dp"
-     ],
+     "faults": [],
      "texts": [
       "[says] Workbook",
-      "Task 4 of 12",
-      "Control characters"
+      "Task 4 · Control characters"
      ]
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_workbook: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "WorkbookWidgetProvider-preview-light.png",
+     "faults": []
     }
    ]
   },
@@ -424,9 +413,7 @@
     {
      "size": "4x2",
      "file": "LineagesWidgetProvider-4x2-light.png",
-     "faults": [
-      "ellipsis: \"Futura. Circle, triangle, square. The o is a circle, the a is one storey, the stroke is one weight.\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Lineages",
       "Lineages · 8 of 10",
@@ -438,9 +425,7 @@
     {
      "size": "2x1",
      "file": "LineagesWidgetProvider-2x1-light.png",
-     "faults": [
-      "ellipsis: \"1927\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Lineages",
       "Geometric",
@@ -450,9 +435,7 @@
     {
      "size": "2x2",
      "file": "LineagesWidgetProvider-2x2-light.png",
-     "faults": [
-      "ellipsis: \"1927\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Lineages",
       "Geometric",
@@ -496,7 +479,10 @@
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_lineages: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "LineagesWidgetProvider-preview-light.png",
+     "faults": [
+      "ellipsis: \"Bodoni and Didot. Vertical stress, hairline serifs, maximum contrast. Type stops imitating the hand.\""
+     ]
     }
    ]
   },
@@ -514,10 +500,7 @@
     {
      "size": "4x2",
      "file": "ShortcutsWidgetProvider-4x2-light.png",
-     "faults": [
-      "ellipsis: \"Task 4 · Control characters\"",
-      "ellipsis: \"Lineages · Geometric\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Shortcuts",
       "Resume",
@@ -560,10 +543,7 @@
     {
      "size": "4x3",
      "file": "ShortcutsWidgetProvider-4x3-light.png",
-     "faults": [
-      "ellipsis: \"Task 4 · Control characters\"",
-      "ellipsis: \"Lineages · Geometric\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Shortcuts",
       "Resume",
@@ -585,7 +565,8 @@
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #10 in com.asoc.candlepunch:layout\/widget_preview_shortcuts: Binary XML file line #10: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "ShortcutsWidgetProvider-preview-light.png",
+     "faults": []
     }
    ]
   }

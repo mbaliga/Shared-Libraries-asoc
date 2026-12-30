@@ -17,16 +17,15 @@
      "size": "4x2",
      "file": "ApprovedWidgetProvider-4x2-text150.png",
      "faults": [
-      "ellipsis: \"Approved\"",
       "ellipsis: \"Unlocked for editing\"",
-      "ellipsis: \"as of Dec 28, 10:47 PM\""
+      "small text 10sp: \"as of Dec 28, 10:47 PM\""
      ],
      "texts": [
       "[says] Approved",
       "Your font",
+      "Approved",
       "1,204 \/ 2,676",
       "[says] 1,204 of 2,676 glyphs approved",
-      "Approved",
       "Unlocked for editing",
       "118",
       "as of Dec 28, 10:47 PM"
@@ -36,60 +35,55 @@
      "size": "2x1",
      "file": "ApprovedWidgetProvider-2x1-text150.png",
      "faults": [
-      "ellipsis: \"1,204 \/ 2,676\"",
-      "ellipsis: \"Approved\"",
-      "outside the widget: widget_label"
+      "small text 11sp: \"Approved\"",
+      "small text 9sp: \"1,204 \/ 2,676\""
      ],
      "texts": [
       "[says] Approved",
+      "Approved",
       "1,204 \/ 2,676",
-      "[says] 1,204 of 2,676 glyphs approved",
-      "Approved"
+      "[says] 1,204 of 2,676 glyphs approved"
      ]
     },
     {
      "size": "2x2",
      "file": "ApprovedWidgetProvider-2x2-text150.png",
      "faults": [
-      "ellipsis: \"1,204 \/ 2,676\"",
-      "ellipsis: \"Approved\"",
-      "outside the widget: widget_label"
+      "small text 11sp: \"Approved\"",
+      "small text 9sp: \"1,204 \/ 2,676\""
      ],
      "texts": [
       "[says] Approved",
+      "Approved",
       "1,204 \/ 2,676",
-      "[says] 1,204 of 2,676 glyphs approved",
-      "Approved"
+      "[says] 1,204 of 2,676 glyphs approved"
      ]
     },
     {
      "size": "4x1",
      "file": "ApprovedWidgetProvider-4x1-text150.png",
-     "faults": [
-      "ellipsis: \"Approved\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Approved",
-      "1,204 \/ 2,676",
-      "[says] 1,204 of 2,676 glyphs approved",
-      "Approved"
+      "1,204 of 2,676 approved"
      ]
     },
     {
      "size": "4x3",
      "file": "ApprovedWidgetProvider-4x3-text150.png",
      "faults": [
-      "ellipsis: \"Approved\"",
+      "small text 11sp: \"Approved\"",
+      "small text 9sp: \"1,204 \/ 2,676\"",
       "ellipsis: \"Unlocked for editing\"",
       "ellipsis: \"Not yet approved\"",
-      "ellipsis: \"as of Dec 28, 10:47 PM\""
+      "small text 10sp: \"as of Dec 28, 10:47 PM\""
      ],
      "texts": [
       "[says] Approved",
       "Your font",
+      "Approved",
       "1,204 \/ 2,676",
       "[says] 1,204 of 2,676 glyphs approved",
-      "Approved",
       "Approved",
       "1,204",
       "Unlocked for editing",
@@ -102,23 +96,21 @@
     {
      "size": "land1",
      "file": "ApprovedWidgetProvider-land1-text150.png",
-     "faults": [
-      "outside the widget: LinearLayout",
-      "cut: \"1,204 \/ 2,676\" needs 36dp, has 27dp",
-      "outside the widget: widget_value \"1,204 of 2,676 glyphs approved\"",
-      "ellipsis: \"Approved\"",
-      "outside the widget: widget_label"
-     ],
+     "faults": [],
      "texts": [
       "[says] Approved",
-      "1,204 \/ 2,676",
-      "[says] 1,204 of 2,676 glyphs approved",
-      "Approved"
+      "1,204 of 2,676 approved"
      ]
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_approved: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "ApprovedWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Approved\"",
+      "outside the widget: TextView",
+      "cut: \"as of 4 Nov, 14:02\" needs 24dp, has 0dp",
+      "ellipsis: \"as of 4 Nov, 14:02\""
+     ]
     }
    ]
   },
@@ -137,7 +129,7 @@
      "size": "4x2",
      "file": "SavedWidgetProvider-4x2-text150.png",
      "faults": [
-      "ellipsis: \"as of Dec 28, 10:47 PM\""
+      "small text 10sp: \"as of Dec 28, 10:47 PM\""
      ],
      "texts": [
       "[says] Saved",
@@ -149,9 +141,7 @@
     {
      "size": "2x1",
      "file": "SavedWidgetProvider-2x1-text150.png",
-     "faults": [
-      "ellipsis: \"Not confirmed\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Saved",
       "Not confirmed"
@@ -160,9 +150,7 @@
     {
      "size": "2x2",
      "file": "SavedWidgetProvider-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"Not confirmed\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Saved",
       "Not confirmed"
@@ -181,7 +169,7 @@
      "size": "4x3",
      "file": "SavedWidgetProvider-4x3-text150.png",
      "faults": [
-      "ellipsis: \"as of Dec 28, 10:47 PM\""
+      "small text 10sp: \"as of Dec 28, 10:47 PM\""
      ],
      "texts": [
       "[says] Saved",
@@ -194,9 +182,7 @@
     {
      "size": "land1",
      "file": "SavedWidgetProvider-land1-text150.png",
-     "faults": [
-      "cut: \"Not confirmed\" needs 32dp, has 27dp"
-     ],
+     "faults": [],
      "texts": [
       "[says] Saved",
       "Not confirmed"
@@ -204,7 +190,12 @@
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #8 in com.asoc.candlepunch:layout\/widget_preview_saved: Binary XML file line #8: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "SavedWidgetProvider-preview-text150.png",
+     "faults": [
+      "cut: \"saved 4 Nov, 14:02\" needs 11dp, has 5dp",
+      "ellipsis: \"saved 4 Nov, 14:02\"",
+      "small text 5sp: \"saved 4 Nov, 14:02\""
+     ]
     }
    ]
   },
@@ -223,8 +214,7 @@
      "size": "4x2",
      "file": "RecentsWidgetProvider-4x2-text150.png",
      "faults": [
-      "ellipsis: \"Opened Dec 28, 10:40 PM\"",
-      "ellipsis: \"opened Dec 27, 10:47 PM\""
+      "small text 10sp: \"opened Dec 27, 10:47 PM\""
      ],
      "texts": [
       "[says] Recent projects",
@@ -240,7 +230,7 @@
      "size": "2x1",
      "file": "RecentsWidgetProvider-2x1-text150.png",
      "faults": [
-      "ellipsis: \"Opened Dec 28, 10:40 PM\""
+      "small text 11sp: \"Opened Dec 28, 10:40 PM\""
      ],
      "texts": [
       "[says] Recent projects",
@@ -253,7 +243,7 @@
      "size": "2x2",
      "file": "RecentsWidgetProvider-2x2-text150.png",
      "faults": [
-      "ellipsis: \"Opened Dec 28, 10:40 PM\""
+      "small text 11sp: \"Opened Dec 28, 10:40 PM\""
      ],
      "texts": [
       "[says] Recent projects",
@@ -266,7 +256,7 @@
      "size": "4x1",
      "file": "RecentsWidgetProvider-4x1-text150.png",
      "faults": [
-      "ellipsis: \"Opened Dec 28, 10:40 PM\""
+      "small text 11sp: \"Opened Dec 28, 10:40 PM\""
      ],
      "texts": [
       "[says] Recent projects",
@@ -279,8 +269,8 @@
      "size": "4x3",
      "file": "RecentsWidgetProvider-4x3-text150.png",
      "faults": [
-      "ellipsis: \"Opened Dec 28, 10:40 PM\"",
-      "ellipsis: \"opened Dec 27, 10:47 PM\""
+      "small text 11sp: \"Opened Dec 28, 10:40 PM\"",
+      "small text 10sp: \"opened Dec 27, 10:47 PM\""
      ],
      "texts": [
       "[says] Recent projects",
@@ -296,20 +286,20 @@
      "size": "land1",
      "file": "RecentsWidgetProvider-land1-text150.png",
      "faults": [
-      "small target 241x3dp: widget_recent_0 \"Open recent project. Opened Dec 28, 10:40 PM\"",
-      "cut: \"Opened Dec 28, 10:40 PM\" needs 30dp, has 3dp",
-      "ellipsis: \"Opened Dec 28, 10:40 PM\""
+      "small text 10sp: \"Recent · Opened Dec 28, 10:40 PM\""
      ],
      "texts": [
       "[says] Recent projects",
-      "Recent",
       "[says] Open recent project. Opened Dec 28, 10:40 PM",
-      "Opened Dec 28, 10:40 PM"
+      "Recent · Opened Dec 28, 10:40 PM"
      ]
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_recents: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "RecentsWidgetProvider-preview-text150.png",
+     "faults": [
+      "small text 8sp: \"opened 4 Nov, 14:02\""
+     ]
     }
    ]
   },
@@ -328,7 +318,7 @@
      "size": "4x2",
      "file": "WorkbookWidgetProvider-4x2-text150.png",
      "faults": [
-      "ellipsis: \"as of Dec 28, 10:47 PM\""
+      "small text 10sp: \"as of Dec 28, 10:47 PM\""
      ],
      "texts": [
       "[says] Workbook",
@@ -354,12 +344,13 @@
      "size": "2x1",
      "file": "WorkbookWidgetProvider-2x1-text150.png",
      "faults": [
-      "ellipsis: \"Task 10 of 12\"",
-      "ellipsis: \"Extend a script (optional)\""
+      "small text 9sp: \"Task 10\/12\"",
+      "small text 10sp: \"Extend a script (optional)\""
      ],
      "texts": [
       "[says] Workbook",
-      "Task 10 of 12",
+      "Task 10\/12",
+      "[says] Task 10 of 12",
       "Extend a script (optional)"
      ]
     },
@@ -367,12 +358,13 @@
      "size": "2x2",
      "file": "WorkbookWidgetProvider-2x2-text150.png",
      "faults": [
-      "ellipsis: \"Task 10 of 12\"",
-      "ellipsis: \"Extend a script (optional)\""
+      "small text 9sp: \"Task 10\/12\"",
+      "small text 10sp: \"Extend a script (optional)\""
      ],
      "texts": [
       "[says] Workbook",
-      "Task 10 of 12",
+      "Task 10\/12",
+      "[says] Task 10 of 12",
       "Extend a script (optional)"
      ]
     },
@@ -380,11 +372,13 @@
      "size": "4x1",
      "file": "WorkbookWidgetProvider-4x1-text150.png",
      "faults": [
-      "ellipsis: \"Extend a script (optional)\""
+      "small text 9sp: \"Task 10 of 12\"",
+      "small text 10sp: \"Extend a script (optional)\""
      ],
      "texts": [
       "[says] Workbook",
       "Task 10 of 12",
+      "[says] Task 10 of 12",
       "Extend a script (optional)"
      ]
     },
@@ -392,16 +386,14 @@
      "size": "4x3",
      "file": "WorkbookWidgetProvider-4x3-text150.png",
      "faults": [
-      "ellipsis: \"Task 10 · Extend a script (optional)\"",
-      "ellipsis: \"Gate · an anchor on every letter, A to Z and a to z\"",
-      "outside the widget: widget_check_4_mark",
-      "cut: \"2 not measured\" needs 24dp, has 0dp",
-      "cut: \"Scaffold\" needs 24dp, has 0dp",
-      "ellipsis: \"as of Dec 28, 10:47 PM\""
+      "small text 9sp: \"Workbook · Early\"",
+      "small text 10sp: \"Task 10 · Extend a script (optional)\"",
+      "small text 10sp: \"as of Dec 28, 10:47 PM\""
      ],
      "texts": [
       "[says] Workbook",
       "Workbook · Early",
+      "[says] Task 10 of 12",
       "Task 10 · Extend a script (optional)",
       "[says] Task 1, done",
       "[says] Task 2, done",
@@ -416,13 +408,6 @@
       "[says] Task 11, to do",
       "[says] Task 12, to do",
       "9 of 12 done",
-      "Gate · an anchor on every letter, A to Z and a to z",
-      "12 fail",
-      "4 warn",
-      "26 pass",
-      "3 info",
-      "2 not measured",
-      "Scaffold",
       "as of Dec 28, 10:47 PM"
      ]
     },
@@ -430,18 +415,17 @@
      "size": "land1",
      "file": "WorkbookWidgetProvider-land1-text150.png",
      "faults": [
-      "cut: \"Extend a script (optional)\" needs 30dp, has 1dp",
-      "ellipsis: \"Extend a script (optional)\""
+      "small text 10sp: \"Task 10 · Extend a script (optional)\""
      ],
      "texts": [
       "[says] Workbook",
-      "Task 10 of 12",
-      "Extend a script (optional)"
+      "Task 10 · Extend a script (optional)"
      ]
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_workbook: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "WorkbookWidgetProvider-preview-text150.png",
+     "faults": []
     }
    ]
   },
@@ -459,9 +443,7 @@
     {
      "size": "4x2",
      "file": "LineagesWidgetProvider-4x2-text150.png",
-     "faults": [
-      "ellipsis: \"Futura. Circle, triangle, square. The o is a circle, the a is one storey, the stroke is one weight.\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Lineages",
       "Lineages · 8 of 10",
@@ -473,11 +455,7 @@
     {
      "size": "2x1",
      "file": "LineagesWidgetProvider-2x1-text150.png",
-     "faults": [
-      "ellipsis: \"Geometric\"",
-      "ellipsis: \"1927\"",
-      "outside the widget: widget_era"
-     ],
+     "faults": [],
      "texts": [
       "[says] Lineages",
       "Geometric",
@@ -487,11 +465,7 @@
     {
      "size": "2x2",
      "file": "LineagesWidgetProvider-2x2-text150.png",
-     "faults": [
-      "ellipsis: \"Geometric\"",
-      "ellipsis: \"1927\"",
-      "outside the widget: widget_era"
-     ],
+     "faults": [],
      "texts": [
       "[says] Lineages",
       "Geometric",
@@ -511,28 +485,19 @@
     {
      "size": "4x3",
      "file": "LineagesWidgetProvider-4x3-text150.png",
-     "faults": [
-      "ellipsis: \"circular o · single-storey a · monoline\"",
-      "cut: \"Scaffold\" needs 24dp, has 3dp"
-     ],
+     "faults": [],
      "texts": [
       "[says] Lineages",
       "Lineages · 8 of 10",
       "Geometric",
       "1927",
-      "Futura. Circle, triangle, square. The o is a circle, the a is one storey, the stroke is one weight.",
-      "circular o · single-storey a · monoline",
-      "Made with compass and ruler",
-      "Scaffold"
+      "Futura. Circle, triangle, square. The o is a circle, the a is one storey, the stroke is one weight."
      ]
     },
     {
      "size": "land1",
      "file": "LineagesWidgetProvider-land1-text150.png",
-     "faults": [
-      "cut: \"Geometric\" needs 30dp, has 27dp",
-      "outside the widget: widget_era"
-     ],
+     "faults": [],
      "texts": [
       "[says] Lineages",
       "Geometric",
@@ -541,7 +506,10 @@
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_lineages: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "LineagesWidgetProvider-preview-text150.png",
+     "faults": [
+      "ellipsis: \"Bodoni and Didot. Vertical stress, hairline serifs, maximum contrast. Type stops imitating the hand.\""
+     ]
     }
    ]
   },
@@ -560,10 +528,7 @@
      "size": "4x2",
      "file": "ShortcutsWidgetProvider-4x2-text150.png",
      "faults": [
-      "ellipsis: \"Resume\"",
-      "ellipsis: \"Workbook\"",
-      "ellipsis: \"Task 10 · Extend a script (optional)\"",
-      "ellipsis: \"Lineages · Geometric\""
+      "ellipsis: \"Task 10 · Extend a script (optional)\""
      ],
      "texts": [
       "[says] Shortcuts",
@@ -597,8 +562,8 @@
      "size": "4x1",
      "file": "ShortcutsWidgetProvider-4x1-text150.png",
      "faults": [
-      "ellipsis: \"Resume\"",
-      "ellipsis: \"Workbook\""
+      "small text 11sp: \"Resume\"",
+      "small text 8sp: \"Workbook\""
      ],
      "texts": [
       "[says] Shortcuts",
@@ -611,10 +576,7 @@
      "size": "4x3",
      "file": "ShortcutsWidgetProvider-4x3-text150.png",
      "faults": [
-      "ellipsis: \"Resume\"",
-      "ellipsis: \"Workbook\"",
-      "ellipsis: \"Task 10 · Extend a script (optional)\"",
-      "ellipsis: \"Lineages · Geometric\""
+      "ellipsis: \"Task 10 · Extend a script (optional)\""
      ],
      "texts": [
       "[says] Shortcuts",
@@ -637,7 +599,11 @@
     },
     {
      "size": "preview",
-     "error": "android.view.InflateException: Binary XML file line #10 in com.asoc.candlepunch:layout\/widget_preview_shortcuts: Binary XML file line #10: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+     "file": "ShortcutsWidgetProvider-preview-text150.png",
+     "faults": [
+      "small text 11sp: \"Resume\"",
+      "small text 8sp: \"Workbook\""
+     ]
     }
    ]
   }
