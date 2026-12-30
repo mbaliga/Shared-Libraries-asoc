@@ -51,7 +51,8 @@ public final class WidgetKit {
         float text = c.getResources().getConfiguration().fontScale;
         // On a narrow widget "as of" has no place at the top, so it closes the widget instead.
         String closing = f.foot.isEmpty() && w < 190 ? f.asOf : f.foot;
-        String[] figure = f.figure && f.value.isEmpty() ? Face.split(f.title) : null;
+        // On a narrow widget a long number would push its words out, so it stays a title.
+        String[] figure = f.figure && f.value.isEmpty() && (w >= 190 || f.title.length() <= 11) ? Face.split(f.title) : null;
         String value = figure == null ? f.value : figure[0], unit = figure == null ? f.unit : figure[1], title = figure == null ? f.title : "";
         Fit.Has has = new Fit.Has();
         has.value = !value.isEmpty(); has.title = !title.isEmpty(); has.body = !f.body.isEmpty(); has.bar = f.progress >= 0;
