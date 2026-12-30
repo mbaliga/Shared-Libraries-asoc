@@ -138,7 +138,8 @@ public final class WidgetKit {
         RemoteViews v = new RemoteViews(pkg, layout);
         v.setImageViewResource(R.id.wk_pad_icon, p.icon);
         v.setContentDescription(R.id.wk_pad, p.name);
-        if (p.main) v.setInt(R.id.wk_pad, "setBackgroundResource", layout == R.layout.wk_pad_side ? R.drawable.wk_round_main : R.drawable.wk_pad_main);
+        // The round keys carry their disc on the picture; the box around it is only the 48dp a finger needs.
+        if (p.main) { if (layout == R.layout.wk_pad_side) v.setInt(R.id.wk_pad_icon, "setBackgroundResource", R.drawable.wk_round_main); else v.setInt(R.id.wk_pad, "setBackgroundResource", R.drawable.wk_pad_main); }
         if (layout != R.layout.wk_pad_side) {
             text(v, R.id.wk_pad_name, named ? p.name : "");
             if (p.main) {
@@ -234,6 +235,29 @@ public final class WidgetKit {
                 c.sendBroadcast(new Intent(c, k).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE).putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids));
             }
         }
+    }
+
+    /**
+     * Android 15 and later: hand the launcher a live picture of each widget for its widget list, once per app version.
+     * Call off the main thread when the app starts. Older phones use the picture in the info file.
+     */
+    @SafeVarargs
+    public static void offerPreviews(Context c, Class<? extends KitWidget>... kinds) {
+        if (Build.VERSION.SDK_INT < 35) return;
+        try {
+            long version = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).getLongVersionCode();
+            android.content.SharedPreferences p = c.getSharedPreferences("widget_kit_previews", Context.MODE_PRIVATE);
+            if (p.getLong("version", -1) == version) return;
+            AppWidgetManager m = AppWidgetManager.getInstance(c);
+            // By name, so an app that still compiles against an older Android can use this file.
+            java.lang.reflect.Method set = AppWidgetManager.class.getMethod("setWidgetPreview", ComponentName.class, int.class, RemoteViews.class);
+            boolean all = true;
+            for (Class<? extends KitWidget> k : kinds) {
+                Face f = k.getDeclaredConstructor().newInstance().sample(c);
+                if (f != null) all &= Boolean.TRUE.equals(set.invoke(m, new ComponentName(c, k), android.appwidget.AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN, render(c, f, null)));
+            }
+            if (all) p.edit().putLong("version", version).apply();      // the system limits how often this may be called; try again next start
+        } catch (Exception e) { android.util.Log.w("widget-kit", "no live previews", e); }
     }
 
     /** Is any widget of these kinds on a home screen? Ask before doing work only a widget needs. */

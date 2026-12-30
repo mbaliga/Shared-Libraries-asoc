@@ -15,11 +15,13 @@ public final class InboxWidget extends KitWidget {
 
 ## What an app does
 
-1. Take the module (`com.asystemofcells:widget-kit`), or copy `src/main/java` and `src/main/res` into a generated project.
+1. Take the module (`com.asystemofcells:widget-kit`), or copy `src/main/java` and `src/main/res` into a generated project and
+   add `import <your package>.R;` to `WidgetKit.java`.
 2. One class per widget, one `<receiver>` with `APPWIDGET_UPDATE`, one `res/xml/*_info.xml`. Copy the attributes from
    [`docs/info-template.xml`](docs/info-template.xml).
 3. Call `WidgetKit.refresh(context, InboxWidget.class)` when the data changes. There is no timer.
-4. Put its own words in its own string resources. The kit has none.
+4. Return made-up content from `sample`, and call `offerPreviews` when the app starts: the launcher's list then shows the real widget.
+5. Put its own words in its own string resources. The kit has none.
 
 ## What the kit does
 

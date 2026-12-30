@@ -21,6 +21,9 @@ public abstract class KitWidget extends AppWidgetProvider {
     /** Off the main thread. Read only what the app has already stored: a broadcast has about ten seconds. */
     protected abstract Face face(Context c, int widgetId);
 
+    /** The same widget with made-up content, for the launcher's widget list. Null keeps the picture named in the info file. */
+    protected Face sample(Context c) { return null; }
+
     /** What to say when {@link #face} fails. */
     protected abstract Face trouble(Context c);
 
