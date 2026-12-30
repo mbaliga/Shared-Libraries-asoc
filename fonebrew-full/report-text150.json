@@ -1,0 +1,688 @@
+{
+ "count": 6,
+ "tag": "text150",
+ "widgets": [
+  {
+   "widget": "NextUpWidgetProvider",
+   "label": "Next up",
+   "description": "Your open tasks: overdue and due-today first, then the top of your To-do list.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "NextUpWidgetProvider-4x2-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\"",
+      "ellipsis: \"Send the tide tables to the harbour office before the morning ferry leaves\"",
+      "ellipsis: \"Order rope\"",
+      "ellipsis: \"Task from a chat (title hidden here)\""
+     ],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. Send the tide tables to the harbour office before the morning ferry leaves, overdue. Order rope, due soon · doing. Task from a chat (title hidden here), today. as of Wed 1:15 PM. Opens Tasks.",
+      "Next up",
+      "Wed 1:15 PM",
+      "▲",
+      "Send the tide tables to the harbour office before the morning ferry leaves",
+      "overdue",
+      "◐",
+      "Order rope",
+      "due soon · doing",
+      "◌",
+      "Task from a chat (title hidden here)",
+      "today"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "NextUpWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"Send the tide tables to the harbour office before the morning ferry leaves\"",
+      "ellipsis: \"overdue · Wed 1:15 PM\"",
+      "small text 11sp: \"overdue · Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. Send the tide tables to the harbour office before the morning ferry leaves, overdue. as of Wed 1:15 PM. Opens Tasks.",
+      "▲",
+      "Send the tide tables to the harbour office before the morning ferry leaves",
+      "overdue · Wed 1:15 PM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "NextUpWidgetProvider-2x2-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\"",
+      "ellipsis: \"Send the tide tables to the harbour office before the morning ferry leaves\"",
+      "ellipsis: \"Order rope\"",
+      "outside the widget: row2_title",
+      "ellipsis: \"due soon · doing\"",
+      "ellipsis: \"Task from a chat (title hidden here)\""
+     ],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. Send the tide tables to the harbour office before the morning ferry leaves, overdue. Order rope, due soon · doing. Task from a chat (title hidden here), today. as of Wed 1:15 PM. Opens Tasks.",
+      "Next up",
+      "Wed 1:15 PM",
+      "▲",
+      "Send the tide tables to the harbour office before the morning ferry leaves",
+      "overdue",
+      "◐",
+      "Order rope",
+      "due soon · doing",
+      "◌",
+      "Task from a chat (title hidden here)",
+      "today"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "NextUpWidgetProvider-4x1-text150.png",
+     "faults": [
+      "ellipsis: \"Send the tide tables to the harbour office before the morning ferry leaves\""
+     ],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. Send the tide tables to the harbour office before the morning ferry leaves, overdue. as of Wed 1:15 PM. Opens Tasks.",
+      "▲",
+      "Send the tide tables to the harbour office before the morning ferry leaves",
+      "overdue · as of Wed 1:15 PM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "NextUpWidgetProvider-4x3-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\"",
+      "ellipsis: \"Send the tide tables to the harbour office before the morning ferry leaves\"",
+      "ellipsis: \"Order rope\"",
+      "ellipsis: \"Task from a chat (title hidden here)\"",
+      "ellipsis: \"Fix the lamp room timetable page so that two boats can share one quay\""
+     ],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. Send the tide tables to the harbour office before the morning ferry leaves, overdue. Order rope, due soon · doing. Task from a chat (title hidden here), today. Fix the lamp room timetable page so that two boats can share one quay, in 3d · blocked. 7 open · 1 overdue · 2 due within a day. as of Wed 1:15 PM. Opens Tasks.",
+      "Next up",
+      "Wed 1:15 PM",
+      "▲",
+      "Send the tide tables to the harbour office before the morning ferry leaves",
+      "overdue",
+      "◐",
+      "Order rope",
+      "due soon · doing",
+      "◌",
+      "Task from a chat (title hidden here)",
+      "today",
+      "■",
+      "Fix the lamp room timetable page so that two boats can share one quay",
+      "in 3d · blocked",
+      "7 open · 1 overdue · 2 due within a day"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "NextUpWidgetProvider-land1-text150.png",
+     "faults": [
+      "ellipsis: \"Send the tide tables to the harbour office before the morning ferry leaves · overdue\""
+     ],
+     "texts": [
+      "[says] Next up",
+      "[says] Next up. Send the tide tables to the harbour office before the morning ferry leaves, overdue. as of Wed 1:15 PM. Opens Tasks.",
+      "▲",
+      "Send the tide tables to the harbour office before the morning ferry leaves · overdue"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "NextUpWidgetProvider-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "ModelWidgetProvider",
+   "label": "Model",
+   "description": "Whether a model is loading or generating, and which model your chats use, on-device or cloud.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "2x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "ModelWidgetProvider-4x2-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use daryavadi-small-instruct-q4, On-device. as of Wed 1:15 PM. Opens the chat.",
+      "Model",
+      "Wed 1:15 PM",
+      "● Ready",
+      "⌂ daryavadi-small-instruct-q4",
+      "On-device"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "ModelWidgetProvider-2x1-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use daryavadi-small-instruct-q4, On-device. as of Wed 1:15 PM. Opens the chat.",
+      "● Ready",
+      "Wed 1:15 PM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "ModelWidgetProvider-2x2-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\"",
+      "ellipsis: \"⌂ daryavadi-small-instruct-q4\""
+     ],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use daryavadi-small-instruct-q4, On-device. as of Wed 1:15 PM. Opens the chat.",
+      "Model",
+      "Wed 1:15 PM",
+      "● Ready",
+      "⌂ daryavadi-small-instruct-q4",
+      "On-device"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "ModelWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use daryavadi-small-instruct-q4, On-device. as of Wed 1:15 PM. Opens the chat.",
+      "● Ready",
+      "as of Wed 1:15 PM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "ModelWidgetProvider-4x3-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use daryavadi-small-instruct-q4, On-device. 1 model on this phone. None downloading. as of Wed 1:15 PM. Opens the chat.",
+      "Model",
+      "Wed 1:15 PM",
+      "● Ready",
+      "⌂ daryavadi-small-instruct-q4",
+      "On-device",
+      "1 model on this phone",
+      "None downloading"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "ModelWidgetProvider-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Model",
+      "[says] Model. Ready. Chats use daryavadi-small-instruct-q4, On-device. as of Wed 1:15 PM. Opens the chat.",
+      "● Ready"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "ModelWidgetProvider-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "DownloadsWidgetProvider",
+   "label": "Model downloads",
+   "description": "Progress of model downloads in flight, including paused and failed ones.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "DownloadsWidgetProvider-4x2-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. None running.. as of Wed 1:15 PM. Opens Models.",
+      "Model downloads",
+      "Wed 1:15 PM",
+      "None running."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "DownloadsWidgetProvider-2x1-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. No downloads. as of Wed 1:15 PM. Opens Models.",
+      "○ No downloads",
+      "Wed 1:15 PM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "DownloadsWidgetProvider-2x2-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. None running.. as of Wed 1:15 PM. Opens Models.",
+      "Model downloads",
+      "Wed 1:15 PM",
+      "None running."
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "DownloadsWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. No downloads. as of Wed 1:15 PM. Opens Models.",
+      "○ No downloads",
+      "as of Wed 1:15 PM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "DownloadsWidgetProvider-4x3-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. None running.. as of Wed 1:15 PM. Opens Models.",
+      "Model downloads",
+      "Wed 1:15 PM",
+      "None running."
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "DownloadsWidgetProvider-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Model downloads",
+      "[says] Model downloads. No downloads. as of Wed 1:15 PM. Opens Models.",
+      "○ No downloads"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "DownloadsWidgetProvider-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "AgentReviewWidgetProvider",
+   "label": "Agent review",
+   "description": "Changes the coding agent proposed that are waiting for your review. Nothing commits without you.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "AgentReviewWidgetProvider-4x2-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. Nothing to review. Ask in Develop → Agent.. as of Wed 1:15 PM. Opens Develop → Agent.",
+      "Agent review",
+      "Wed 1:15 PM",
+      "○ Nothing to review",
+      "Ask in Develop → Agent."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "AgentReviewWidgetProvider-2x1-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. Nothing to review. as of Wed 1:15 PM. Opens Develop → Agent.",
+      "○ Nothing to review",
+      "Wed 1:15 PM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "AgentReviewWidgetProvider-2x2-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. Nothing to review. Ask in Develop → Agent.. as of Wed 1:15 PM. Opens Develop → Agent.",
+      "Agent review",
+      "Wed 1:15 PM",
+      "○ Nothing to review",
+      "Ask in Develop → Agent."
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "AgentReviewWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. Nothing to review. as of Wed 1:15 PM. Opens Develop → Agent.",
+      "○ Nothing to review",
+      "as of Wed 1:15 PM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "AgentReviewWidgetProvider-4x3-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:15 PM\""
+     ],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. Nothing to review. Ask in Develop → Agent.. as of Wed 1:15 PM. Opens Develop → Agent.",
+      "Agent review",
+      "Wed 1:15 PM",
+      "○ Nothing to review",
+      "Ask in Develop → Agent.",
+      "Open Agent",
+      "[says] Open Agent"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "AgentReviewWidgetProvider-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Agent review",
+      "[says] Agent review. Nothing to review. as of Wed 1:15 PM. Opens Develop → Agent.",
+      "○ Nothing to review"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "AgentReviewWidgetProvider-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "LoopRunsWidgetProvider",
+   "label": "Loop runs",
+   "description": "Your latest loop runs: running, complete, stopped or failed, with their recorded spend.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LoopRunsWidgetProvider-4x2-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:16 PM\"",
+      "ellipsis: \"Check the ferry timetable against the tide tables every mor…\"",
+      "ellipsis: \"Tidy the net shed list\""
+     ],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. Tide report, complete. Check the ferry timetable against the tide tables every mor…, stopped. Tidy the net shed list, stopped. as of Wed 1:16 PM. Opens Loops.",
+      "Loop runs",
+      "Wed 1:16 PM",
+      "✓",
+      "Tide report",
+      "complete",
+      "■",
+      "Check the ferry timetable against the tide tables every mor…",
+      "stopped",
+      "■",
+      "Tidy the net shed list",
+      "stopped"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LoopRunsWidgetProvider-2x1-text150.png",
+     "faults": [
+      "ellipsis: \"complete · Write the summary · Wed 1:16 PM\"",
+      "small text 11sp: \"complete · Write the summary · Wed 1:16 PM\""
+     ],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. Tide report. complete · Write the summary · as of Wed 1:16 PM. Opens Loops.",
+      "✓",
+      "Tide report",
+      "complete · Write the summary · Wed 1:16 PM"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LoopRunsWidgetProvider-2x2-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:16 PM\"",
+      "ellipsis: \"Tide report\"",
+      "outside the widget: row1_title",
+      "ellipsis: \"Check the ferry timetable against the tide tables every mor…\"",
+      "ellipsis: \"Tidy the net shed list\""
+     ],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. Tide report, complete. Check the ferry timetable against the tide tables every mor…, stopped. Tidy the net shed list, stopped. as of Wed 1:16 PM. Opens Loops.",
+      "Loop runs",
+      "Wed 1:16 PM",
+      "✓",
+      "Tide report",
+      "complete",
+      "■",
+      "Check the ferry timetable against the tide tables every mor…",
+      "stopped",
+      "■",
+      "Tidy the net shed list",
+      "stopped"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LoopRunsWidgetProvider-4x1-text150.png",
+     "faults": [
+      "ellipsis: \"complete · Write the summary · as of Wed 1:16 PM\""
+     ],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. Tide report. complete · Write the summary · as of Wed 1:16 PM. Opens Loops.",
+      "✓",
+      "Tide report",
+      "complete · Write the summary · as of Wed 1:16 PM"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LoopRunsWidgetProvider-4x3-text150.png",
+     "faults": [
+      "small text 11sp: \"Wed 1:16 PM\"",
+      "ellipsis: \"Check the ferry timetable against the tide tables every mor…\"",
+      "ellipsis: \"Tidy the net shed list\""
+     ],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. Tide report, complete · USD 0.00. Check the ferry timetable against the tide tables every mor…, stopped · ~USD 12.40 (estimated). Tidy the net shed list, stopped. Unsaved loop, failed · USD 0.03. as of Wed 1:16 PM. Opens Loops.",
+      "Loop runs",
+      "Wed 1:16 PM",
+      "✓",
+      "Tide report",
+      "complete",
+      "■",
+      "Check the ferry timetable against the tide tables every mor…",
+      "stopped",
+      "■",
+      "Tidy the net shed list",
+      "stopped",
+      "✗",
+      "Unsaved loop",
+      "failed",
+      "5 recent runs"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LoopRunsWidgetProvider-land1-text150.png",
+     "faults": [
+      "ellipsis: \"Tide report · complete · Write the summary\""
+     ],
+     "texts": [
+      "[says] Loop runs",
+      "[says] Loop runs. Tide report. complete · Write the summary · as of Wed 1:16 PM. Opens Loops.",
+      "✓",
+      "Tide report · complete · Write the summary"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "LoopRunsWidgetProvider-preview-text150.png",
+     "faults": []
+    }
+   ]
+  },
+  {
+   "widget": "QuickStartWidgetProvider",
+   "label": "Quick start",
+   "description": "Start a new chat, or jump to tasks, the agent, loops, models or your chats.",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x1",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "QuickStartWidgetProvider-4x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "+\nNew chat",
+      "[says] New chat",
+      "✓\nTasks",
+      "[says] Tasks",
+      "‹›\nAgent",
+      "[says] Agent",
+      "↻\nLoops",
+      "[says] Loops",
+      "▤\nModels",
+      "[says] Models",
+      "☰\nChats",
+      "[says] Chats"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "QuickStartWidgetProvider-2x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] New chat",
+      "+  New chat",
+      "[says] New chat"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "QuickStartWidgetProvider-2x2-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] New chat",
+      "+  New chat",
+      "[says] New chat"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "QuickStartWidgetProvider-4x1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "+\nNew chat",
+      "[says] New chat",
+      "✓\nTasks",
+      "[says] Tasks",
+      "‹›\nAgent",
+      "[says] Agent"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "QuickStartWidgetProvider-4x3-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "+\nNew chat",
+      "[says] New chat",
+      "✓\nTasks",
+      "[says] Tasks",
+      "‹›\nAgent",
+      "[says] Agent",
+      "↻\nLoops",
+      "[says] Loops",
+      "▤\nModels",
+      "[says] Models",
+      "☰\nChats",
+      "[says] Chats"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "QuickStartWidgetProvider-land1-text150.png",
+     "faults": [],
+     "texts": [
+      "[says] Quick start",
+      "[says] New chat",
+      "+  New chat",
+      "[says] New chat"
+     ]
+    },
+    {
+     "size": "preview",
+     "file": "QuickStartWidgetProvider-preview-text150.png",
+     "faults": []
+    }
+   ]
+  }
+ ]
+}
