@@ -27,12 +27,14 @@
      "size": "2x1",
      "file": "RunoutWidgets$Mixtape-2x1-text150.png",
      "faults": [
-      "ellipsis: \"Night bus home\""
+      "ellipsis: \"Night bus home\"",
+      "outside the widget: wk_end"
      ],
      "texts": [
       "[says] Mixtape",
       "[says] Mixtape Night bus home. Song 4 of 12",
-      "Night bus home"
+      "Night bus home",
+      "Mixtape"
      ]
     },
     {
@@ -47,13 +49,13 @@
     {
      "size": "4x1",
      "file": "RunoutWidgets$Mixtape-4x1-text150.png",
-     "faults": [
-      "ellipsis: \"Night bus home\""
-     ],
+     "faults": [],
      "texts": [
       "[says] Mixtape",
       "[says] Mixtape Night bus home. Song 4 of 12",
-      "Night bus home"
+      "Night bus home",
+      "Mixtape",
+      "[says] Play"
      ]
     },
     {
@@ -73,7 +75,8 @@
      "texts": [
       "[says] Mixtape",
       "[says] Mixtape Night bus home. Song 4 of 12",
-      "Night bus home"
+      "Night bus home",
+      "[says] Play"
      ]
     }
    ]
@@ -99,44 +102,54 @@
       "Now playing",
       "Paused",
       "Harbour lights",
-      "[says] Previous",
-      "[says] Play"
+      "[says] Play",
+      "[says] Next"
      ]
     },
     {
      "size": "2x1",
      "file": "RunoutWidgets$NowPlaying-2x1-text150.png",
      "faults": [
-      "ellipsis: \"Harbour lights\""
+      "ellipsis: \"Harbour lights\"",
+      "outside the widget: wk_end"
      ],
      "texts": [
       "[says] Now playing",
       "[says] Now playing. Harbour lights. The Daryavadi Trio\nNight bus home. Paused",
-      "Harbour lights"
+      "Harbour lights",
+      "Now playing"
      ]
     },
     {
      "size": "2x2",
      "file": "RunoutWidgets$NowPlaying-2x2-text150.png",
      "faults": [
-      "ellipsis: \"Now playing\""
+      "ellipsis: \"Now playing\"",
+      "ellipsis: \"Harbour lights\""
      ],
      "texts": [
       "[says] Now playing",
       "[says] Now playing. Harbour lights. The Daryavadi Trio\nNight bus home. Paused",
       "Now playing",
       "Harbour lights",
-      "[says] Previous"
+      "[says] Play",
+      "Paused"
      ]
     },
     {
      "size": "4x1",
      "file": "RunoutWidgets$NowPlaying-4x1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Harbour lights\"",
+      "ellipsis: \"Now playing · Paused\""
+     ],
      "texts": [
       "[says] Now playing",
       "[says] Now playing. Harbour lights. The Daryavadi Trio\nNight bus home. Paused",
-      "Harbour lights"
+      "Harbour lights",
+      "Now playing · Paused",
+      "[says] Play",
+      "[says] Next"
      ]
     },
     {
@@ -152,18 +165,22 @@
       "Paused",
       "Harbour lights",
       "The Daryavadi Trio\nNight bus home",
-      "[says] Previous",
-      "[says] Play"
+      "[says] Play",
+      "[says] Next"
      ]
     },
     {
      "size": "land1",
      "file": "RunoutWidgets$NowPlaying-land1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Harbour lights\""
+     ],
      "texts": [
       "[says] Now playing",
       "[says] Now playing. Harbour lights. The Daryavadi Trio\nNight bus home. Paused",
-      "Harbour lights"
+      "Harbour lights",
+      "[says] Play",
+      "[says] Next"
      ]
     }
    ]
@@ -187,25 +204,34 @@
       "[says] Up next",
       "[says] Up next",
       "Up next",
+      "+6 more",
       "Paper boats",
       "Mira Sen",
-      "+7 more"
+      "Ferry at six",
+      "The Daryavadi Trio"
      ]
     },
     {
      "size": "2x1",
      "file": "RunoutWidgets$UpNext-2x1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Paper boats\"",
+      "outside the widget: wk_end"
+     ],
      "texts": [
       "[says] Up next",
-      "[says] Up next"
+      "[says] Up next",
+      "Paper boats",
+      "Up next"
      ]
     },
     {
      "size": "2x2",
      "file": "RunoutWidgets$UpNext-2x2-text150.png",
      "faults": [
-      "ellipsis: \"Paper boats\""
+      "ellipsis: \"Paper boats\"",
+      "ellipsis: \"Ferry at six\"",
+      "ellipsis: \"The Daryavadi Trio\""
      ],
      "texts": [
       "[says] Up next",
@@ -213,16 +239,21 @@
       "Up next",
       "Paper boats",
       "Mira Sen",
-      "+7 more"
+      "Ferry at six",
+      "The Daryavadi Trio"
      ]
     },
     {
      "size": "4x1",
      "file": "RunoutWidgets$UpNext-4x1-text150.png",
-     "faults": [],
+     "faults": [
+      "outside the widget: wk_end"
+     ],
      "texts": [
       "[says] Up next",
-      "[says] Up next"
+      "[says] Up next",
+      "Paper boats",
+      "Up next · +7 more"
      ]
     },
     {
@@ -247,7 +278,9 @@
     {
      "size": "land1",
      "file": "RunoutWidgets$UpNext-land1-text150.png",
-     "faults": [],
+     "faults": [
+      "outside the widget: wk_end"
+     ],
      "texts": [
       "[says] Up next",
       "[says] Up next",
@@ -275,20 +308,29 @@
       "[says] Tapes",
       "[says] Tapes",
       "Tapes",
+      "+3 more",
       "[says] Night bus home, 12 songs, C60",
       "Night bus home",
       "12 songs",
       "C60",
-      "+4 more"
+      "[says] Rain on tin, 9 songs, C46",
+      "Rain on tin",
+      "9 songs",
+      "C46"
      ]
     },
     {
      "size": "2x1",
      "file": "RunoutWidgets$Tapes-2x1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Night bus home\"",
+      "outside the widget: wk_end"
+     ],
      "texts": [
       "[says] Tapes",
-      "[says] Tapes"
+      "[says] Tapes",
+      "Night bus home",
+      "Tapes"
      ]
     },
     {
@@ -296,7 +338,7 @@
      "file": "RunoutWidgets$Tapes-2x2-text150.png",
      "faults": [
       "ellipsis: \"Night bus home\"",
-      "ellipsis: \"12 songs\""
+      "ellipsis: \"Rain on tin\""
      ],
      "texts": [
       "[says] Tapes",
@@ -305,17 +347,22 @@
       "[says] Night bus home, 12 songs, C60",
       "Night bus home",
       "12 songs",
-      "C60",
-      "+4 more"
+      "[says] Rain on tin, 9 songs, C46",
+      "Rain on tin",
+      "9 songs"
      ]
     },
     {
      "size": "4x1",
      "file": "RunoutWidgets$Tapes-4x1-text150.png",
-     "faults": [],
+     "faults": [
+      "outside the widget: wk_end"
+     ],
      "texts": [
       "[says] Tapes",
-      "[says] Tapes"
+      "[says] Tapes",
+      "Night bus home",
+      "Tapes · +4 more"
      ]
     },
     {
@@ -346,7 +393,9 @@
     {
      "size": "land1",
      "file": "RunoutWidgets$Tapes-land1-text150.png",
-     "faults": [],
+     "faults": [
+      "outside the widget: wk_end"
+     ],
      "texts": [
       "[says] Tapes",
       "[says] Tapes",
@@ -374,19 +423,27 @@
       "[says] Stations",
       "[says] Stations",
       "Stations",
+      "+2 more",
       "[says] Harbour FM, jazz, evening",
       "Harbour FM",
       "jazz, evening",
-      "+3 more"
+      "[says] Night shift, ambient",
+      "Night shift",
+      "ambient"
      ]
     },
     {
      "size": "2x1",
      "file": "RunoutWidgets$Stations-2x1-text150.png",
-     "faults": [],
+     "faults": [
+      "ellipsis: \"Harbour FM\"",
+      "outside the widget: wk_end"
+     ],
      "texts": [
       "[says] Stations",
-      "[says] Stations"
+      "[says] Stations",
+      "Harbour FM",
+      "Stations"
      ]
     },
     {
@@ -394,7 +451,8 @@
      "file": "RunoutWidgets$Stations-2x2-text150.png",
      "faults": [
       "ellipsis: \"Harbour FM\"",
-      "ellipsis: \"jazz, evening\""
+      "ellipsis: \"jazz, evening\"",
+      "ellipsis: \"Night shift\""
      ],
      "texts": [
       "[says] Stations",
@@ -403,16 +461,22 @@
       "[says] Harbour FM, jazz, evening",
       "Harbour FM",
       "jazz, evening",
-      "+3 more"
+      "[says] Night shift, ambient",
+      "Night shift",
+      "ambient"
      ]
     },
     {
      "size": "4x1",
      "file": "RunoutWidgets$Stations-4x1-text150.png",
-     "faults": [],
+     "faults": [
+      "outside the widget: wk_end"
+     ],
      "texts": [
       "[says] Stations",
-      "[says] Stations"
+      "[says] Stations",
+      "Harbour FM",
+      "Stations · +3 more"
      ]
     },
     {
@@ -438,7 +502,9 @@
     {
      "size": "land1",
      "file": "RunoutWidgets$Stations-land1-text150.png",
-     "faults": [],
+     "faults": [
+      "outside the widget: wk_end"
+     ],
      "texts": [
       "[says] Stations",
       "[says] Stations",
@@ -467,9 +533,13 @@
       "[says] Runout",
       "Runout",
       "[says] Right now",
+      "Right now",
       "[says] Search",
+      "Search",
       "[says] Tapes",
-      "[says] Radio"
+      "Tapes",
+      "[says] Radio",
+      "Radio"
      ]
     },
     {
@@ -478,7 +548,8 @@
      "faults": [],
      "texts": [
       "[says] Quick start",
-      "[says] Runout"
+      "[says] Runout",
+      "[says] Right now"
      ]
     },
     {
@@ -489,7 +560,10 @@
       "[says] Quick start",
       "[says] Runout",
       "Runout",
-      "[says] Right now"
+      "[says] Right now",
+      "Right now",
+      "[says] Search",
+      "Search"
      ]
     },
     {
@@ -498,7 +572,11 @@
      "faults": [],
      "texts": [
       "[says] Quick start",
-      "[says] Runout"
+      "[says] Runout",
+      "[says] Right now",
+      "[says] Search",
+      "[says] Tapes",
+      "[says] Radio"
      ]
     },
     {
@@ -510,9 +588,13 @@
       "[says] Runout",
       "Runout",
       "[says] Right now",
+      "Right now",
       "[says] Search",
+      "Search",
       "[says] Tapes",
-      "[says] Radio"
+      "Tapes",
+      "[says] Radio",
+      "Radio"
      ]
     },
     {
@@ -522,7 +604,9 @@
      "texts": [
       "[says] Quick start",
       "[says] Runout",
-      "Runout"
+      "Runout",
+      "[says] Right now",
+      "[says] Search"
      ]
     }
    ]
