@@ -28,7 +28,7 @@ jobs:
       - name: Build the test launcher
         working-directory: widget-bench
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" < /dev/null > /dev/null || true
           ./gradlew --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: bench, path: widget-bench/app/build/outputs/apk/debug/app-debug.apk, retention-days: 3 }
@@ -72,8 +72,7 @@ jobs:
         run: |
           mkdir -p "$GITHUB_WORKSPACE/out"
           SM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          (yes | "$SM" --licenses) > /dev/null 2>&1 || true
-          IFS=' ' read -ra P <<< "${{ matrix.sdk }}"; "$SM" "${P[@]}" > /dev/null
+          IFS=' ' read -ra P <<< "${{ matrix.sdk }}"; "$SM" "${P[@]}" < /dev/null > /dev/null
           for n in 1 2 3; do
             if ( set -o pipefail; bash -c '${{ matrix.build }}' 2>&1 | tee "$GITHUB_WORKSPACE/out/build.log" ); then ok=1; break; fi
             sleep $((n * 20))
