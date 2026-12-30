@@ -1,5 +1,3 @@
-Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
-.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 36
@@ -25,14 +23,14 @@ Please add the Kotlin plugin to the common parent project or the root project, t
 If the parent project does not need the plugin, add 'apply false' to the plugin line.
 See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
 The Kotlin plugin was loaded in the following projects: ':app', ':client', ':ledger', ':sample-client', ...
-> Task :core:catalogue:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core:contract:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:preBuild UP-TO-DATE
 > Task :server:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:contract:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:catalogue:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :core:inference-api:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :core:inference-api:processResources NO-SOURCE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :core:mesh:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:manifest:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:mesh:processResources NO-SOURCE
@@ -47,215 +45,211 @@ The Kotlin plugin was loaded in the following projects: ':app', ':client', ':led
 > Task :core:catalogue:processResources
 > Task :ledger:preBuild UP-TO-DATE
 > Task :ledger:preDebugBuild UP-TO-DATE
-> Task :app:generateDebugBuildConfig
-> Task :mesh-android:preBuild UP-TO-DATE
-> Task :mesh-android:preDebugBuild UP-TO-DATE
 > Task :ledger:writeDebugAarMetadata
+> Task :mesh-android:preBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
 > Task :pairing:preBuild UP-TO-DATE
+> Task :mesh-android:preDebugBuild UP-TO-DATE
 > Task :pairing:preDebugBuild UP-TO-DATE
+> Task :pairing:writeDebugAarMetadata
 > Task :mesh-android:writeDebugAarMetadata
 > Task :storage:preBuild UP-TO-DATE
-> Task :storage:preDebugBuild UP-TO-DATE
-> Task :pairing:writeDebugAarMetadata
 > Task :vault:preBuild UP-TO-DATE
+> Task :storage:preDebugBuild UP-TO-DATE
 > Task :vault:preDebugBuild UP-TO-DATE
 > Task :storage:writeDebugAarMetadata
 > Task :vault:writeDebugAarMetadata
-> Task :app:generateDebugResValues
-> Task :ledger:generateDebugResValues
-> Task :ledger:generateDebugResources
-> Task :ledger:packageDebugResources
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :ledger:generateDebugResValues FROM-CACHE
+> Task :ledger:generateDebugResources FROM-CACHE
+> Task :ledger:packageDebugResources FROM-CACHE
 > Task :mesh-android:generateDebugResValues FROM-CACHE
 > Task :mesh-android:generateDebugResources FROM-CACHE
-> Task :mesh-android:packageDebugResources
+> Task :mesh-android:packageDebugResources FROM-CACHE
 > Task :pairing:generateDebugResValues FROM-CACHE
 > Task :pairing:generateDebugResources FROM-CACHE
-> Task :pairing:packageDebugResources
+> Task :pairing:packageDebugResources FROM-CACHE
 > Task :storage:generateDebugResValues FROM-CACHE
 > Task :storage:generateDebugResources FROM-CACHE
-> Task :storage:packageDebugResources
-> Task :vault:generateDebugResValues FROM-CACHE
-> Task :vault:generateDebugResources FROM-CACHE
-> Task :vault:packageDebugResources
-> Task :ledger:extractDeepLinksDebug
-> Task :ledger:processDebugManifest
-> Task :mesh-android:extractDeepLinksDebug FROM-CACHE
-> Task :mesh-android:processDebugManifest
-> Task :pairing:extractDeepLinksDebug FROM-CACHE
-> Task :pairing:processDebugManifest
-> Task :app:checkDebugAarMetadata
-> Task :storage:extractDeepLinksDebug FROM-CACHE
-> Task :storage:processDebugManifest
-> Task :vault:extractDeepLinksDebug FROM-CACHE
-> Task :vault:processDebugManifest
-> Task :app:mapDebugSourceSetPaths
-> Task :app:generateDebugResources
-> Task :ledger:compileDebugLibraryResources
-> Task :ledger:parseDebugLocalResources
-> Task :app:packageDebugResources
-> Task :app:mergeDebugResources
-> Task :ledger:generateDebugRFile
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :app:parseDebugLocalResources
-> Task :mesh-android:compileDebugLibraryResources FROM-CACHE
-> Task :mesh-android:parseDebugLocalResources FROM-CACHE
-> Task :mesh-android:generateDebugRFile
-> Task :pairing:compileDebugLibraryResources FROM-CACHE
-> Task :pairing:parseDebugLocalResources FROM-CACHE
-> Task :pairing:generateDebugRFile
-> Task :storage:compileDebugLibraryResources FROM-CACHE
-> Task :storage:parseDebugLocalResources FROM-CACHE
-> Task :storage:generateDebugRFile
-> Task :vault:compileDebugLibraryResources FROM-CACHE
-> Task :vault:parseDebugLocalResources FROM-CACHE
-> Task :vault:generateDebugRFile
-> Task :ledger:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:processDebugMainManifest
-> Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :ledger:javaPreCompileDebug
+> Task :core:contract:compileKotlin FROM-CACHE
+> Task :core:contract:compileJava NO-SOURCE
+> Task :storage:packageDebugResources FROM-CACHE
 > Task :core:contract:processResources NO-SOURCE
+> Task :core:contract:classes UP-TO-DATE
+> Task :vault:generateDebugResValues FROM-CACHE
+> Task :core:manifest:compileKotlin FROM-CACHE
+> Task :vault:generateDebugResources FROM-CACHE
+> Task :core:manifest:compileJava NO-SOURCE
 > Task :core:manifest:processResources NO-SOURCE
+> Task :core:manifest:classes UP-TO-DATE
+> Task :vault:packageDebugResources FROM-CACHE
+> Task :ledger:extractDeepLinksDebug FROM-CACHE
+> Task :ledger:processDebugManifest FROM-CACHE
+> Task :mesh-android:extractDeepLinksDebug FROM-CACHE
+> Task :core:contract:jar
+> Task :core:manifest:jar
+> Task :mesh-android:processDebugManifest FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :core:inference-api:compileKotlin FROM-CACHE
+> Task :core:inference-api:compileJava NO-SOURCE
+> Task :core:inference-api:classes UP-TO-DATE
+> Task :core:catalogue:compileKotlin FROM-CACHE
+> Task :core:inference-api:jar
+> Task :core:catalogue:compileJava NO-SOURCE
+> Task :core:catalogue:classes
+> Task :pairing:extractDeepLinksDebug FROM-CACHE
+> Task :pairing:processDebugManifest FROM-CACHE
+> Task :storage:extractDeepLinksDebug FROM-CACHE
+> Task :core:catalogue:jar
+> Task :storage:processDebugManifest FROM-CACHE
+> Task :core:routing:compileKotlin FROM-CACHE
+> Task :core:routing:compileJava NO-SOURCE
+> Task :core:routing:classes UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths
+> Task :core:routing:jar
+> Task :engine:jni:compileKotlin FROM-CACHE
+> Task :engine:jni:compileJava NO-SOURCE
+> Task :engine:jni:classes UP-TO-DATE
+> Task :app:generateDebugResources
+> Task :vault:extractDeepLinksDebug FROM-CACHE
+> Task :core:mesh:compileKotlin FROM-CACHE
+> Task :core:mesh:compileJava NO-SOURCE
+> Task :core:mesh:classes UP-TO-DATE
+> Task :vault:processDebugManifest FROM-CACHE
+> Task :ledger:compileDebugLibraryResources FROM-CACHE
+> Task :engine:jni:jar
+> Task :mesh-android:compileDebugLibraryResources FROM-CACHE
+> Task :core:mesh:jar
+> Task :mesh-android:parseDebugLocalResources FROM-CACHE
+> Task :ledger:parseDebugLocalResources FROM-CACHE
+> Task :ledger:generateDebugRFile FROM-CACHE
+> Task :pairing:compileDebugLibraryResources FROM-CACHE
+> Task :mesh-android:generateDebugRFile FROM-CACHE
+> Task :storage:compileDebugLibraryResources FROM-CACHE
+> Task :pairing:parseDebugLocalResources FROM-CACHE
+> Task :pairing:generateDebugRFile FROM-CACHE
+> Task :vault:compileDebugLibraryResources FROM-CACHE
+> Task :storage:parseDebugLocalResources FROM-CACHE
+> Task :vault:parseDebugLocalResources FROM-CACHE
+> Task :storage:generateDebugRFile FROM-CACHE
+> Task :vault:generateDebugRFile FROM-CACHE
+> Task :ledger:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :mesh-android:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :mesh-android:javaPreCompileDebug FROM-CACHE
-> Task :app:processDebugResources
+> Task :ledger:javaPreCompileDebug FROM-CACHE
+> Task :app:packageDebugResources
+> Task :core:mesh-router:compileKotlin FROM-CACHE
+> Task :core:mesh-router:compileJava NO-SOURCE
+> Task :core:mesh-router:classes UP-TO-DATE
+> Task :app:mergeDebugResources
+> Task :core:mesh-router:jar
+> Task :pairing:compileDebugAidl FROM-CACHE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :app:parseDebugLocalResources
 > Task :pairing:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :pairing:javaPreCompileDebug FROM-CACHE
+> Task :ledger:kspDebugKotlin FROM-CACHE
+> Task :pairing:kspDebugKotlin FROM-CACHE
+> Task :server:compileKotlin FROM-CACHE
+> Task :server:compileJava NO-SOURCE
+> Task :server:classes UP-TO-DATE
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :server:jar
 > Task :storage:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :ledger:compileDebugKotlin FROM-CACHE
+> Task :pairing:compileDebugKotlin FROM-CACHE
+> Task :storage:kspDebugKotlin FROM-CACHE
+> Task :pairing:javaPreCompileDebug FROM-CACHE
+> Task :storage:compileDebugKotlin FROM-CACHE
 > Task :storage:javaPreCompileDebug FROM-CACHE
+> Task :ledger:compileDebugJavaWithJavac FROM-CACHE
+> Task :pairing:compileDebugJavaWithJavac FROM-CACHE
+> Task :storage:compileDebugJavaWithJavac FROM-CACHE
+> Task :app:processDebugResources
 > Task :vault:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :vault:javaPreCompileDebug FROM-CACHE
-> Task :pairing:compileDebugAidl
-> Task :app:javaPreCompileDebug
+> Task :ledger:bundleLibCompileToJarDebug
+> Task :pairing:bundleLibCompileToJarDebug
+> Task :storage:bundleLibCompileToJarDebug
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :vault:kspDebugKotlin FROM-CACHE
 > Task :ledger:mergeDebugShaders
+> Task :mesh-android:mergeDebugShaders
 > Task :ledger:compileDebugShaders NO-SOURCE
 > Task :ledger:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugShaders
-> Task :ledger:packageDebugAssets
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :mesh-android:mergeDebugShaders
-> Task :mesh-android:compileDebugShaders NO-SOURCE
-> Task :pairing:mergeDebugShaders
-> Task :mesh-android:generateDebugAssets UP-TO-DATE
-> Task :pairing:compileDebugShaders NO-SOURCE
-> Task :pairing:generateDebugAssets UP-TO-DATE
-> Task :mesh-android:packageDebugAssets
-> Task :pairing:packageDebugAssets
+> Task :ledger:packageDebugAssets
+> Task :vault:compileDebugKotlin FROM-CACHE
 > Task :storage:mergeDebugShaders
+> Task :pairing:mergeDebugShaders
+> Task :vault:javaPreCompileDebug FROM-CACHE
 > Task :storage:compileDebugShaders NO-SOURCE
 > Task :storage:generateDebugAssets UP-TO-DATE
+> Task :pairing:compileDebugShaders NO-SOURCE
+> Task :pairing:generateDebugAssets UP-TO-DATE
+> Task :storage:packageDebugAssets
+> Task :pairing:packageDebugAssets
+> Task :mesh-android:kspDebugKotlin FROM-CACHE
+> Task :vault:compileDebugJavaWithJavac FROM-CACHE
+> Task :vault:bundleLibCompileToJarDebug
 > Task :vault:mergeDebugShaders
 > Task :vault:compileDebugShaders NO-SOURCE
 > Task :vault:generateDebugAssets UP-TO-DATE
-> Task :storage:packageDebugAssets
-> Task :vault:packageDebugAssets
-> Task :app:desugarDebugFileDependencies
-> Task :ledger:mergeDebugJniLibFolders
-> Task :ledger:mergeDebugNativeLibs NO-SOURCE
-> Task :ledger:copyDebugJniLibsProjectOnly
-> Task :mesh-android:mergeDebugJniLibFolders
-> Task :mesh-android:mergeDebugNativeLibs NO-SOURCE
-> Task :mesh-android:copyDebugJniLibsProjectOnly
-> Task :pairing:mergeDebugJniLibFolders
-> Task :pairing:mergeDebugNativeLibs NO-SOURCE
-> Task :pairing:copyDebugJniLibsProjectOnly
-> Task :storage:mergeDebugJniLibFolders
-> Task :storage:mergeDebugNativeLibs NO-SOURCE
-> Task :app:mergeDebugAssets
-> Task :storage:copyDebugJniLibsProjectOnly
-> Task :vault:mergeDebugJniLibFolders
-> Task :vault:mergeDebugNativeLibs NO-SOURCE
-> Task :vault:copyDebugJniLibsProjectOnly
-> Task :app:compressDebugAssets
-> Task :app:mergeDebugJniLibFolders
-> Task :app:checkDebugDuplicateClasses
-> Task :app:validateSigningDebug
-> Task :core:contract:compileKotlin
-> Task :core:manifest:compileKotlin
-> Task :core:contract:compileJava NO-SOURCE
-> Task :core:contract:classes UP-TO-DATE
-> Task :core:contract:jar
-> Task :app:mergeExtDexDebug
-> Task :core:manifest:compileJava NO-SOURCE
-> Task :core:manifest:classes UP-TO-DATE
-> Task :core:manifest:jar
-> Task :core:inference-api:compileKotlin
-> Task :core:inference-api:compileJava NO-SOURCE
-> Task :core:inference-api:classes UP-TO-DATE
-> Task :core:inference-api:jar
-> Task :core:catalogue:compileKotlin
-> Task :core:mesh:compileKotlin
-> Task :ledger:kspDebugKotlin
-> Task :core:catalogue:compileJava NO-SOURCE
-> Task :core:catalogue:classes
-> Task :core:catalogue:jar
-> Task :core:routing:compileKotlin
-> Task :core:routing:compileJava NO-SOURCE
-> Task :core:routing:classes UP-TO-DATE
-> Task :core:routing:jar
-> Task :engine:jni:compileKotlin
-> Task :engine:jni:compileJava NO-SOURCE
-> Task :engine:jni:classes UP-TO-DATE
-> Task :engine:jni:jar
-> Task :pairing:kspDebugKotlin
-> Task :storage:kspDebugKotlin
-> Task :ledger:compileDebugKotlin
-> Task :storage:compileDebugKotlin
-> Task :pairing:compileDebugKotlin
-> Task :core:mesh:compileJava NO-SOURCE
-> Task :core:mesh:classes UP-TO-DATE
-> Task :core:mesh:jar
-> Task :storage:compileDebugJavaWithJavac
-> Task :pairing:compileDebugJavaWithJavac
-> Task :ledger:compileDebugJavaWithJavac
-> Task :storage:bundleLibCompileToJarDebug
-> Task :ledger:bundleLibCompileToJarDebug
-> Task :pairing:bundleLibCompileToJarDebug
-> Task :core:mesh-router:compileKotlin
 > Task :storage:bundleLibRuntimeToJarDebug
-> Task :core:mesh-router:compileJava NO-SOURCE
-> Task :core:mesh-router:classes UP-TO-DATE
-> Task :core:mesh-router:jar
-> Task :vault:kspDebugKotlin
-> Task :vault:compileDebugKotlin
-> Task :vault:compileDebugJavaWithJavac
-> Task :vault:bundleLibCompileToJarDebug
+> Task :vault:packageDebugAssets
 > Task :vault:bundleLibRuntimeToJarDebug
 > Task :pairing:bundleLibRuntimeToJarDebug
+> Task :mesh-android:compileDebugKotlin FROM-CACHE
 > Task :ledger:bundleLibRuntimeToJarDebug
-> Task :mesh-android:kspDebugKotlin
-> Task :server:compileKotlin
-> Task :server:compileJava NO-SOURCE
-> Task :server:classes UP-TO-DATE
-> Task :server:jar
+> Task :app:desugarDebugFileDependencies FROM-CACHE
 > Task :ledger:processDebugJavaRes
 > Task :pairing:processDebugJavaRes
 > Task :storage:processDebugJavaRes
 > Task :vault:processDebugJavaRes
+> Task :mesh-android:compileDebugJavaWithJavac FROM-CACHE
+> Task :mesh-android:compileDebugShaders NO-SOURCE
+> Task :mesh-android:generateDebugAssets UP-TO-DATE
+> Task :mesh-android:packageDebugAssets
+> Task :mesh-android:bundleLibRuntimeToJarDebug
 > Task :storage:bundleLibRuntimeToDirDebug
-
-> Task :mesh-android:compileDebugKotlin
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/mesh-android/src/main/kotlin/xyz/mdhv/asom/mesh/android/AndroidInterfaceProvider.kt:77:39 'val allNetworks: Array<(out) Network!>' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/mesh-android/src/main/kotlin/xyz/mdhv/asom/mesh/android/AndroidInterfaceProvider.kt:102:52 'val allNetworks: Array<(out) Network!>' is deprecated. Deprecated in Java.
-
+> Task :mesh-android:bundleLibCompileToJarDebug
+> Task :mesh-android:processDebugJavaRes
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugAssets
 > Task :vault:bundleLibRuntimeToDirDebug
 > Task :pairing:bundleLibRuntimeToDirDebug
+> Task :mesh-android:bundleLibRuntimeToDirDebug
 > Task :ledger:bundleLibRuntimeToDirDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
+> Task :mesh-android:mergeDebugJniLibFolders
+> Task :ledger:mergeDebugJniLibFolders
+> Task :mesh-android:mergeDebugNativeLibs NO-SOURCE
+> Task :pairing:mergeDebugJniLibFolders
+> Task :ledger:mergeDebugNativeLibs NO-SOURCE
+> Task :pairing:mergeDebugNativeLibs NO-SOURCE
+> Task :mesh-android:copyDebugJniLibsProjectOnly
+> Task :ledger:copyDebugJniLibsProjectOnly
+> Task :pairing:copyDebugJniLibsProjectOnly
+> Task :storage:mergeDebugJniLibFolders
+> Task :vault:mergeDebugJniLibFolders
+> Task :storage:mergeDebugNativeLibs NO-SOURCE
+> Task :storage:copyDebugJniLibsProjectOnly
+> Task :vault:mergeDebugNativeLibs NO-SOURCE
+> Task :vault:copyDebugJniLibsProjectOnly
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:mergeLibDexDebug FROM-CACHE
+> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libimage_processing_util_jni.so, libsurface_util_jni.so.
 
-> Task :mesh-android:compileDebugJavaWithJavac
-> Task :mesh-android:bundleLibCompileToJarDebug
-> Task :mesh-android:bundleLibRuntimeToJarDebug
-> Task :mesh-android:processDebugJavaRes
-> Task :mesh-android:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexDebug
+> Task :app:writeDebugSigningConfigVersions
 
 > Task :app:compileDebugKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/src/main/kotlin/xyz/mdhv/asom/discovery/DiscoveryProvider.kt:47:20 Type argument for reified type parameter 'T' was inferred to the intersection of ['Comparable<*>' & 'Serializable']. Reification of an intersection type results in the common supertype being used. This may lead to subtle issues and an explicit type argument is encouraged. This will become an error in a future release.
@@ -264,15 +258,14 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
 > Task :app:processDebugJavaRes
 > Task :app:mergeProjectDexDebug
 > Task :app:mergeDebugJavaResource
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-w: Detected multiple Kotlin daemon sessions at 
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798638362161.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798639758699.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -282,5 +275,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 10s
-162 actionable tasks: 138 executed, 24 from cache
+BUILD SUCCESSFUL in 42s
+162 actionable tasks: 81 executed, 81 from cache
