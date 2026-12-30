@@ -1,108 +1,102 @@
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 
 > Configure project :composeApp
 Clavis: no release signing configured; release outputs will be unsigned
 
-> Task :composeApp:preBuild UP-TO-DATE
 > Task :shared:preBuild UP-TO-DATE
-> Task :shared:preDebugBuild UP-TO-DATE
+> Task :composeApp:preBuild UP-TO-DATE
 > Task :composeApp:preDebugBuild UP-TO-DATE
+> Task :shared:preDebugBuild UP-TO-DATE
 > Task :composeApp:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :composeApp:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :composeApp:convertXmlValueResourcesForAndroidMain NO-SOURCE
 > Task :composeApp:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
 > Task :composeApp:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
 > Task :composeApp:generateResourceAccessorsForAndroidMain NO-SOURCE
-> Task :composeApp:convertXmlValueResourcesForCommonMain
 > Task :shared:writeDebugAarMetadata
-> Task :shared:generateDebugResValues
-> Task :shared:generateDebugResources
-> Task :shared:packageDebugResources
-> Task :shared:extractDeepLinksDebug
+> Task :composeApp:convertXmlValueResourcesForCommonMain
+> Task :shared:generateDebugResValues FROM-CACHE
+> Task :shared:generateDebugResources FROM-CACHE
+> Task :shared:packageDebugResources FROM-CACHE
+> Task :shared:extractDeepLinksDebug FROM-CACHE
+> Task :shared:processDebugManifest FROM-CACHE
+> Task :shared:compileDebugLibraryResources FROM-CACHE
 > Task :composeApp:copyNonXmlValueResourcesForCommonMain
-> Task :shared:processDebugManifest
 > Task :composeApp:prepareComposeResourcesTaskForCommonMain
 > Task :composeApp:generateResourceAccessorsForCommonMain
 > Task :composeApp:generateActualResourceCollectorsForAndroidMain
-> Task :shared:compileDebugLibraryResources
 > Task :composeApp:generateComposeResClass
 > Task :composeApp:generateExpectResourceCollectorsForCommonMain
 > Task :composeApp:convertXmlValueResourcesForAndroidDebug NO-SOURCE
 > Task :composeApp:copyNonXmlValueResourcesForAndroidDebug NO-SOURCE
 > Task :composeApp:prepareComposeResourcesTaskForAndroidDebug NO-SOURCE
 > Task :composeApp:generateResourceAccessorsForAndroidDebug NO-SOURCE
-> Task :composeApp:checkDebugAarMetadata
-> Task :shared:parseDebugLocalResources
-> Task :composeApp:generateDebugResValues FROM-CACHE
-> Task :shared:generateDebugRFile
+> Task :shared:parseDebugLocalResources FROM-CACHE
+> Task :shared:generateDebugRFile FROM-CACHE
 > Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :composeApp:checkDebugAarMetadata
+> Task :composeApp:generateDebugResValues FROM-CACHE
 > Task :composeApp:mapDebugSourceSetPaths
 > Task :composeApp:generateDebugResources
-> Task :composeApp:mergeDebugResources
+> Task :shared:compileDebugKotlinAndroid FROM-CACHE
+> Task :shared:javaPreCompileDebug FROM-CACHE
+> Task :shared:compileDebugJavaWithJavac NO-SOURCE
+> Task :shared:bundleLibCompileToJarDebug
+> Task :shared:mergeDebugShaders
+> Task :shared:compileDebugShaders NO-SOURCE
+> Task :shared:debugAssetsCopyForAGP NO-SOURCE
+> Task :shared:generateDebugAssets UP-TO-DATE
+> Task :shared:mergeDebugAssets
+> Task :shared:bundleLibRuntimeToJarDebug
+> Task :shared:processDebugJavaRes
+> Task :shared:bundleLibRuntimeToDirDebug
+> Task :shared:mergeDebugJniLibFolders
+> Task :shared:mergeDebugNativeLibs NO-SOURCE
+> Task :shared:copyDebugJniLibsProjectOnly
 > Task :composeApp:packageDebugResources
-> Task :composeApp:parseDebugLocalResources
+> Task :composeApp:mergeDebugResources
 > Task :composeApp:createDebugCompatibleScreenManifests
 > Task :composeApp:extractDeepLinksDebug FROM-CACHE
-> Task :composeApp:processDebugMainManifest
-> Task :composeApp:processDebugManifest
-> Task :composeApp:processDebugManifestForPackage
-> Task :composeApp:processDebugResources
-> Task :shared:javaPreCompileDebug
+> Task :composeApp:parseDebugLocalResources
+> Task :composeApp:processDebugMainManifest FROM-CACHE
+> Task :composeApp:processDebugManifest FROM-CACHE
+> Task :composeApp:processDebugManifestForPackage FROM-CACHE
 > Task :composeApp:javaPreCompileDebug FROM-CACHE
 > Task :composeApp:mergeDebugShaders
 > Task :composeApp:compileDebugShaders NO-SOURCE
 > Task :composeApp:copyDebugComposeResourcesToAndroidAssets
 > Task :composeApp:debugAssetsCopyForAGP NO-SOURCE
 > Task :composeApp:generateDebugAssets UP-TO-DATE
-> Task :shared:mergeDebugShaders
-> Task :shared:compileDebugShaders NO-SOURCE
-> Task :shared:debugAssetsCopyForAGP NO-SOURCE
-> Task :shared:generateDebugAssets UP-TO-DATE
-> Task :shared:mergeDebugAssets
+> Task :composeApp:processDebugResources
 > Task :composeApp:mergeDebugAssets
-> Task :composeApp:compressDebugAssets
-> Task :composeApp:desugarDebugFileDependencies
+> Task :composeApp:compileDebugKotlinAndroid FROM-CACHE
+> Task :composeApp:compileDebugJavaWithJavac NO-SOURCE
+> Task :composeApp:compressDebugAssets FROM-CACHE
+> Task :composeApp:desugarDebugFileDependencies FROM-CACHE
+> Task :composeApp:dexBuilderDebug FROM-CACHE
+> Task :composeApp:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :composeApp:processDebugJavaRes
 > Task :composeApp:checkDebugDuplicateClasses
-> Task :composeApp:mergeExtDexDebug
+> Task :composeApp:mergeExtDexDebug FROM-CACHE
+> Task :composeApp:mergeLibDexDebug FROM-CACHE
+> Task :composeApp:mergeProjectDexDebug FROM-CACHE
 > Task :composeApp:mergeDebugJniLibFolders
-> Task :shared:mergeDebugJniLibFolders
-> Task :shared:mergeDebugNativeLibs NO-SOURCE
-> Task :shared:copyDebugJniLibsProjectOnly
 > Task :composeApp:mergeDebugNativeLibs
 
 > Task :composeApp:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
 
+> Task :composeApp:mergeDebugJavaResource
 > Task :composeApp:validateSigningDebug
 > Task :composeApp:writeDebugAppMetadata
 > Task :composeApp:writeDebugSigningConfigVersions
-
-> Task :shared:compileDebugKotlinAndroid
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared/src/androidMain/kotlin/io/github/mbaliga/clavis/core/state/FileIo.android.kt:11:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared/src/commonMain/kotlin/io/github/mbaliga/clavis/core/state/FileIo.kt:4:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
-
-> Task :shared:compileDebugJavaWithJavac NO-SOURCE
-> Task :shared:bundleLibRuntimeToJarDebug
-> Task :shared:bundleLibCompileToJarDebug
-> Task :shared:processDebugJavaRes
-> Task :shared:bundleLibRuntimeToDirDebug
-> Task :composeApp:mergeLibDexDebug
-
-> Task :composeApp:compileDebugKotlinAndroid
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/composeApp/src/androidMain/kotlin/io/github/mbaliga/clavis/platform/AndroidServices.kt:60:20 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/composeApp/src/commonMain/kotlin/io/github/mbaliga/clavis/ui/screens/settings/SettingsScreen.kt:282:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
-
-> Task :composeApp:compileDebugJavaWithJavac NO-SOURCE
-> Task :composeApp:dexBuilderDebug
-> Task :composeApp:mergeDebugGlobalSynthetics
-> Task :composeApp:processDebugJavaRes
-> Task :composeApp:mergeProjectDexDebug
-> Task :composeApp:mergeDebugJavaResource
 > Task :composeApp:packageDebug
 > Task :composeApp:createDebugApkListingFileRedirect
 > Task :composeApp:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798638426506.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798639435632.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -112,5 +106,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 5s
-62 actionable tasks: 59 executed, 3 from cache
+BUILD SUCCESSFUL in 42s
+62 actionable tasks: 38 executed, 24 from cache
