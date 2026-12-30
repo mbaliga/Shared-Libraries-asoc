@@ -1,44 +1,134 @@
-ty:packageReleaseUnitTestForUnitTest
-> Task :core-quality:generateReleaseUnitTestConfig
-> Task :core-design:preDebugUnitTestBuild UP-TO-DATE
-> Task :core-design:generateDebugUnitTestStubRFile
-
-> Task :core-design:compileDebugUnitTestKotlin
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-design/src/test/kotlin/com/bos/sphere/core/design/TranslationCoverageTest.kt:15:52 Java type mismatch: inferred type is 'kotlin.String?', but 'kotlin.String' was expected.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-design/src/test/kotlin/com/bos/sphere/core/design/W13TranslationDeepScanTest.kt:15:52 Java type mismatch: inferred type is 'kotlin.String?', but 'kotlin.String' was expected.
-
-> Task :core-design:javaPreCompileDebugUnitTest FROM-CACHE
-> Task :core-design:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :feature-homewidgets:compileDebugUnitTestKotlin
-> Task :core-design:processDebugUnitTestJavaRes
-> Task :core-quality:compileReleaseKotlin
-> Task :feature-homewidgets:compileDebugUnitTestJavaWithJavac NO-SOURCE
+rDebug UP-TO-DATE
+> Task :feature-search:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature-search:preBuild UP-TO-DATE
+> Task :feature-search:preDebugBuild UP-TO-DATE
+> Task :feature-search:generateDebugResValues UP-TO-DATE
+> Task :feature-search:generateDebugResources UP-TO-DATE
+> Task :feature-search:packageDebugResources UP-TO-DATE
+> Task :feature-search:parseDebugLocalResources UP-TO-DATE
+> Task :feature-homewidgets:packageDebugResources UP-TO-DATE
+> Task :feature-search:generateDebugRFile UP-TO-DATE
+> Task :feature-search:javaPreCompileDebug UP-TO-DATE
+> Task :feature-homewidgets:parseDebugLocalResources UP-TO-DATE
+> Task :feature-homewidgets:javaPreCompileDebug UP-TO-DATE
+> Task :feature-homewidgets:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature-homewidgets:generateDebugRFile UP-TO-DATE
+> Task :core-launch:compileDebugKotlin UP-TO-DATE
+> Task :core-launch:compileDebugJavaWithJavac NO-SOURCE
+> Task :core-launch:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core-launch:processDebugJavaRes UP-TO-DATE
+> Task :feature-homewidgets:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :core-quality:preDebugUnitTestBuild UP-TO-DATE
+> Task :core-launch:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core-quality:compileDebugLibraryResources UP-TO-DATE
+> Task :core-quality:writeDebugAarMetadata UP-TO-DATE
+> Task :core-quality:generateDebugUnitTestResValues FROM-CACHE
+> Task :core-design:compileDebugKotlin UP-TO-DATE
+> Task :core-design:compileDebugJavaWithJavac NO-SOURCE
+> Task :core-design:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core-design:processDebugJavaRes UP-TO-DATE
+> Task :core-design:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core-quality:mapDebugUnitTestSourceSetPaths
+> Task :feature-search:compileDebugKotlin UP-TO-DATE
+> Task :feature-search:compileDebugJavaWithJavac NO-SOURCE
+> Task :core-quality:generateDebugUnitTestResources FROM-CACHE
+> Task :feature-search:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature-search:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core-quality:checkDebugUnitTestAarMetadata
+> Task :feature-search:processDebugJavaRes UP-TO-DATE
+> Task :core-quality:extractDeepLinksDebug UP-TO-DATE
+> Task :core-quality:processDebugManifest UP-TO-DATE
+> Task :feature-homewidgets:compileDebugKotlin UP-TO-DATE
+> Task :feature-homewidgets:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature-homewidgets:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature-homewidgets:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature-homewidgets:processDebugJavaRes UP-TO-DATE
+> Task :core-quality:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :core-quality:mergeDebugShaders UP-TO-DATE
+> Task :core-quality:compileDebugShaders NO-SOURCE
+> Task :core-quality:generateDebugAssets UP-TO-DATE
+> Task :core-quality:mergeDebugUnitTestResources FROM-CACHE
+> Task :core-quality:generateDebugUnitTestAssets UP-TO-DATE
+> Task :core-quality:packageDebugAssets UP-TO-DATE
+> Task :core-quality:mergeDebugAssets
+> Task :core-quality:mergeDebugUnitTestAssets
+> Task :core-quality:preReleaseBuild UP-TO-DATE
+> Task :core-quality:generateReleaseResValues FROM-CACHE
+> Task :core-quality:generateReleaseResources FROM-CACHE
+> Task :core-quality:packageReleaseResources FROM-CACHE
+> Task :core-quality:parseReleaseLocalResources FROM-CACHE
+> Task :core-quality:generateReleaseRFile FROM-CACHE
+> Task :feature-homewidgets:generateDebugUnitTestStubRFile
+> Task :core-quality:processDebugUnitTestManifest
+> Task :core-quality:compileReleaseKotlin FROM-CACHE
+> Task :core-quality:javaPreCompileRelease FROM-CACHE
 > Task :core-quality:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature-homewidgets:processDebugUnitTestJavaRes
-> Task :core-quality:processReleaseJavaRes
-> Task :core-quality:bundleLibCompileToJarRelease
+
+> Task :core-quality:processDebugUnitTestResources FROM-CACHE
+WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 36
+
+This Android Gradle plugin (8.7.3) was tested up to compileSdk = 35.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compileSdk = 36.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compileSdk = 36 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=36
+to this project's gradle.properties.
+
 > Task :core-quality:bundleLibRuntimeToJarRelease
-
-> Task :feature-homewidgets:testDebugUnitTest
-
-NeedsYouAndPadsTest > padsPerTier FAILED
-    java.lang.AssertionError at NeedsYouAndPadsTest.kt:173
-
-> Task :core-quality:compileDebugUnitTestKotlin
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-quality/src/test/kotlin/com/bos/sphere/core/quality/Repo.kt:8:29 Java type mismatch: inferred type is 'kotlin.String?', but 'kotlin.String' was expected.
-
+> Task :core-quality:packageDebugUnitTestForUnitTest
+> Task :core-quality:generateDebugUnitTestConfig
+> Task :core-quality:robolectricJars
+> Task :core-quality:preReleaseUnitTestBuild UP-TO-DATE
+> Task :core-quality:bundleLibCompileToJarRelease
+> Task :core-quality:compileReleaseLibraryResources FROM-CACHE
+> Task :core-quality:writeReleaseAarMetadata
+> Task :core-quality:generateReleaseUnitTestResValues FROM-CACHE
+> Task :core-quality:checkReleaseUnitTestAarMetadata
+> Task :core-quality:mapReleaseUnitTestSourceSetPaths
+> Task :core-quality:generateReleaseUnitTestResources FROM-CACHE
+> Task :core-quality:extractDeepLinksRelease FROM-CACHE
+> Task :core-quality:processReleaseManifest FROM-CACHE
+> Task :core-quality:compileDebugUnitTestKotlin FROM-CACHE
 > Task :core-quality:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :core-quality:processDebugUnitTestJavaRes
+> Task :core-quality:processReleaseUnitTestManifest
+> Task :core-quality:mergeReleaseUnitTestResources FROM-CACHE
+> Task :core-quality:javaPreCompileReleaseUnitTest FROM-CACHE
+> Task :core-quality:processReleaseUnitTestResources FROM-CACHE
+> Task :core-quality:mergeReleaseShaders
+> Task :core-quality:compileReleaseShaders NO-SOURCE
+> Task :core-quality:generateReleaseAssets UP-TO-DATE
+> Task :core-quality:mergeReleaseAssets
+> Task :core-quality:generateReleaseUnitTestAssets UP-TO-DATE
+> Task :core-quality:packageReleaseAssets
+> Task :core-quality:mergeReleaseUnitTestAssets
+> Task :core-quality:compileReleaseUnitTestKotlin FROM-CACHE
+> Task :core-quality:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :core-quality:packageReleaseUnitTestForUnitTest
+> Task :core-quality:generateReleaseUnitTestConfig
+> Task :core-quality:processReleaseJavaRes
+> Task :core-design:preDebugUnitTestBuild UP-TO-DATE
+> Task :core-design:generateDebugUnitTestStubRFile FROM-CACHE
+> Task :core-quality:processReleaseUnitTestJavaRes
+> Task :core-design:compileDebugUnitTestKotlin FROM-CACHE
+> Task :core-design:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :core-design:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :core-design:processDebugUnitTestJavaRes
 
-> Task :feature-homewidgets:testDebugUnitTest
+> Task :core-quality:testDebugUnitTest
 
-65 tests completed, 1 failed
+CommsRenameAuditTest > CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad FAILED
+    java.lang.StackOverflowError at Pattern.java:4725
 
-> Task :feature-homewidgets:testDebugUnitTest FAILED
-> Task :core-data:preDebugUnitTestBuild UP-TO-DATE
-> Task :core-data:generateDebugUnitTestStubRFile
-
-> Task :core-design:testDebugUnitTest
+> Task :core-design:testDebugUnitTest FAILED
 
 TranslationCoverageTest > CFG_19_everyLiteralUsedInTheSourceExistsInAllEightLanguages FAILED
     java.lang.AssertionError at TranslationCoverageTest.kt:66
@@ -48,22 +138,19 @@ W13TranslationDeepScanTest > CFG_19_everyStringChosenInsideATranslatorCallExists
 
 34 tests completed, 2 failed
 
-> Task :core-design:testDebugUnitTest FAILED
+> Task :core-data:preDebugUnitTestBuild UP-TO-DATE
+> Task :core-data:generateDebugUnitTestStubRFile FROM-CACHE
+
+> Task :core-quality:testReleaseUnitTest
+
+CommsRenameAuditTest > CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad FAILED
+    java.lang.StackOverflowError at Pattern.java:4816
+
+> Task :core-data:compileDebugUnitTestKotlin FROM-CACHE
 > Task :core-data:javaPreCompileDebugUnitTest FROM-CACHE
-> Task :core-capabilities:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core-capabilities:preBuild UP-TO-DATE
-> Task :core-capabilities:preDebugBuild UP-TO-DATE
-> Task :core-capabilities:generateDebugResValues UP-TO-DATE
-> Task :core-capabilities:generateDebugResources UP-TO-DATE
-> Task :core-capabilities:packageDebugResources UP-TO-DATE
-> Task :core-capabilities:parseDebugLocalResources UP-TO-DATE
-> Task :core-capabilities:generateDebugRFile UP-TO-DATE
-> Task :core-capabilities:compileDebugKotlin UP-TO-DATE
-> Task :core-capabilities:javaPreCompileDebug UP-TO-DATE
-> Task :core-capabilities:compileDebugJavaWithJavac NO-SOURCE
-> Task :core-capabilities:bundleLibRuntimeToJarDebug UP-TO-DATE
-> Task :core-capabilities:processDebugJavaRes UP-TO-DATE
-> Task :core-capabilities:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core-data:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :core-data:processDebugUnitTestJavaRes
+> Task :core-data:testDebugUnitTest FROM-CACHE
 > Task :core-catalog:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core-catalog:preBuild UP-TO-DATE
 > Task :core-catalog:preDebugBuild UP-TO-DATE
@@ -78,45 +165,13 @@ W13TranslationDeepScanTest > CFG_19_everyStringChosenInsideATranslatorCallExists
 > Task :core-catalog:bundleLibRuntimeToJarDebug UP-TO-DATE
 > Task :core-catalog:bundleLibCompileToJarDebug UP-TO-DATE
 > Task :core-catalog:preDebugUnitTestBuild UP-TO-DATE
-> Task :core-catalog:generateDebugUnitTestStubRFile
-
-> Task :core-quality:compileReleaseUnitTestKotlin
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-quality/src/test/kotlin/com/bos/sphere/core/quality/Repo.kt:8:29 Java type mismatch: inferred type is 'kotlin.String?', but 'kotlin.String' was expected.
-
-> Task :core-quality:compileReleaseUnitTestJavaWithJavac NO-SOURCE
-> Task :core-quality:processReleaseUnitTestJavaRes
-
-> Task :core-quality:testDebugUnitTest
-
-CommsRenameAuditTest > CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad FAILED
-    java.lang.StackOverflowError at Pattern.java:4921
-
-GrantCallSitesTest > CFG_07_everyGrantRouteIsReachedThroughTheExplanationHook FAILED
-    java.lang.AssertionError at GrantCallSitesTest.kt:27
-
-HomeWspW6AuditTest > WSP_01_appsAreStartedOnlyThroughTheLaunchLayerExceptTheNamedFallbacks FAILED
-    java.lang.AssertionError at HomeWspW6AuditTest.kt:18
-
-> Task :core-catalog:compileDebugUnitTestKotlin
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-catalog/src/test/kotlin/com/bos/sphere/core/catalog/FilesCollectionsW53Test.kt:229:67 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
-
+> Task :core-catalog:generateDebugUnitTestStubRFile FROM-CACHE
+> Task :core-catalog:compileDebugUnitTestKotlin FROM-CACHE
 > Task :core-catalog:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :core-catalog:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :core-catalog:processDebugJavaRes UP-TO-DATE
-
-> Task :core-quality:testReleaseUnitTest
-
-CommsRenameAuditTest > CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad FAILED
-    java.lang.StackOverflowError at Pattern.java:3954
-
-GrantCallSitesTest > CFG_07_everyGrantRouteIsReachedThroughTheExplanationHook FAILED
-    java.lang.AssertionError at GrantCallSitesTest.kt:27
-
-HomeWspW6AuditTest > WSP_01_appsAreStartedOnlyThroughTheLaunchLayerExceptTheNamedFallbacks FAILED
-    java.lang.AssertionError at HomeWspW6AuditTest.kt:18
-
 > Task :core-catalog:processDebugUnitTestJavaRes
-> Task :core-catalog:testDebugUnitTest
+> Task :core-catalog:testDebugUnitTest FROM-CACHE
 > Task :feature-launchpad:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :feature-launchpad:preBuild UP-TO-DATE
 > Task :feature-launchpad:preDebugBuild UP-TO-DATE
@@ -153,21 +208,11 @@ HomeWspW6AuditTest > WSP_01_appsAreStartedOnlyThroughTheLaunchLayerExceptTheName
 > Task :feature-launchpad:extractDeepLinksDebug UP-TO-DATE
 > Task :feature-launchpad:processDebugManifest UP-TO-DATE
 > Task :feature-launchpad:processDebugUnitTestManifest
-> Task :core-data:compileDebugUnitTestKotlin
 > Task :feature-launchpad:processDebugUnitTestResources
-
-> Task :core-data:compileDebugUnitTestKotlin
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-data/src/test/kotlin/com/bos/sphere/core/data/EditCardAuditW13Test.kt:70:59 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.io.File?'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-data/src/test/kotlin/com/bos/sphere/core/data/NotificationHistoryTest.kt:124:30 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.io.File?'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-data/src/test/kotlin/com/bos/sphere/core/data/StateCodecTest.kt:47:37 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'kotlin.Array<(out) CapturedType(*)!>?'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-data/src/test/kotlin/com/bos/sphere/core/data/StateCodecTest.kt:53:25 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'kotlin.Array<(out) CapturedType(*)!>?'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-data/src/test/kotlin/com/bos/sphere/core/data/StudioSchemaW56Test.kt:635:53 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.io.File?'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-data/src/test/kotlin/com/bos/sphere/core/data/TimelineLogTest.kt:98:9 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.io.File?'.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-data/src/test/kotlin/com/bos/sphere/core/data/TimelineLogTest.kt:112:9 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.io.File?'.
-
-> Task :core-data:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :core-data:processDebugUnitTestJavaRes
-> Task :core-data:testDebugUnitTest
+> Task :feature-homewidgets:compileDebugUnitTestKotlin
+> Task :feature-homewidgets:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature-homewidgets:processDebugUnitTestJavaRes
+> Task :feature-homewidgets:testDebugUnitTest
 > Task :feature-launchpad:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :core-data:mergeDebugShaders UP-TO-DATE
 > Task :core-data:compileDebugShaders NO-SOURCE
@@ -193,6 +238,12 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core
 > Task :feature-launchpad:processDebugJavaRes UP-TO-DATE
 > Task :feature-launchpad:robolectricJars
 
+> Task :core-quality:testDebugUnitTest
+
+223 tests completed, 1 failed
+
+> Task :core-quality:testDebugUnitTest FAILED
+
 > Task :feature-launchpad:compileDebugUnitTestKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/feature-launchpad/src/test/kotlin/com/bos/sphere/ui/LaunchpadRailShapeWiringTest.kt:10:29 Java type mismatch: inferred type is 'kotlin.String?', but 'kotlin.String' was expected.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/feature-launchpad/src/test/kotlin/com/bos/sphere/ui/StrGroupsUiLogicTest.kt:83:42 Java type mismatch: inferred type is 'kotlin.String?', but 'kotlin.String' was expected.
@@ -202,32 +253,19 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/feat
 
 > Task :core-quality:testReleaseUnitTest
 
-W13CrossAuditTest > NFR_17_nothingIsLoggedOrPrintedExceptByTheOptInPerformanceMonitor FAILED
-    java.lang.AssertionError at W13CrossAuditTest.kt:22
-
-> Task :core-quality:testDebugUnitTest
-
-W13CrossAuditTest > NFR_17_nothingIsLoggedOrPrintedExceptByTheOptInPerformanceMonitor FAILED
-    java.lang.AssertionError at W13CrossAuditTest.kt:22
-
-> Task :feature-launchpad:testDebugUnitTest
+223 tests completed, 1 failed
 
 > Task :core-quality:testReleaseUnitTest FAILED
+> Task :feature-launchpad:testDebugUnitTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798623938920.json
 
-223 tests completed, 4 failed
-
-> Task :core-quality:testDebugUnitTest FAILED
-
-223 tests completed, 4 failed
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798622343355.json
-
-FAILURE: Build completed with 4 failures.
+FAILURE: Build completed with 3 failures.
 
 1: Task failed with an exception.
 -----------
 * What went wrong:
-Execution failed for task ':feature-homewidgets:testDebugUnitTest'.
-> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/feature-homewidgets/build/reports/tests/testDebugUnitTest/index.html
+Execution failed for task ':core-design:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-design/build/reports/tests/testDebugUnitTest/index.html
 
 * Try:
 > Run with --scan to get full insights.
@@ -236,8 +274,8 @@ Execution failed for task ':feature-homewidgets:testDebugUnitTest'.
 2: Task failed with an exception.
 -----------
 * What went wrong:
-Execution failed for task ':core-design:testDebugUnitTest'.
-> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-design/build/reports/tests/testDebugUnitTest/index.html
+Execution failed for task ':core-quality:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-quality/build/reports/tests/testDebugUnitTest/index.html
 
 * Try:
 > Run with --scan to get full insights.
@@ -253,16 +291,6 @@ Execution failed for task ':core-quality:testReleaseUnitTest'.
 > Run with --scan to get full insights.
 ==============================================================================
 
-4: Task failed with an exception.
------------
-* What went wrong:
-Execution failed for task ':core-quality:testDebugUnitTest'.
-> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-quality/build/reports/tests/testDebugUnitTest/index.html
-
-* Try:
-> Run with --scan to get full insights.
-==============================================================================
-
-BUILD FAILED in 2m 1s
-205 actionable tasks: 66 executed, 17 from cache, 122 up-to-date
+BUILD FAILED in 57s
+215 actionable tasks: 46 executed, 37 from cache, 132 up-to-date
 Configuration cache entry stored.

@@ -48,11 +48,11 @@ widgets on this phone:
   com.runout.app/com.runout.app.RunoutWidgets$UpNext
 placed from a saved home: ['com.runout.app/com.runout.app.RunoutWidgets$NowPlaying', 'com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider', 'com.bos.sphere/com.bos.sphere.feature.homewidgets.BatteryWidget']
 OK    widgets whose ids were lost are bound again: {20: ('com.runout.app/com.runout.app.RunoutWidgets$NowPlaying', ' '), 21: ('com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider', ' '), 22: ('com.bos.sphere/com.bos.sphere.feature.homewidgets.BatteryWidget', ' ')}
-FAIL  each was told its size
-on screen: ['Camera', 'Music', 'Radar', 'All apps', 'Open Comms', 'Glance home', '7 unread. Comms', 'Open Comms', 'Open recents', 'Skip', 'Make it home', 'Liftoff works best as your home app. You can change this later in Android settings.', 'Set as default', 'Next']
+NOTE  Android's own list doesn't print the size a widget was told; the pictures show whether each one fits its place
+on screen: ['Battery', 'Battery 100 percent, Charging, at 9:57\xa0AM. Tap to read it again.', '100%', 'Charging', 'at 9:57\xa0AM', 'Now playing', 'Now playing. Harbour lights. The Daryavadi Trio\nNight bus home. Paused', 'Now playing', 'Paused', 'Harbour lights', 'Previous', 'Play', 'Digital', 'Wed, Dec 30', '9:57', 'Camera', 'Music', 'Radar', 'All apps', 'Comms', 'Open recents']
 sideways: {20: ('com.runout.app/com.runout.app.RunoutWidgets$NowPlaying', ' '), 21: ('com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider', ' '), 22: ('com.bos.sphere/com.bos.sphere.feature.homewidgets.BatteryWidget', ' ')}
 OK    the same widgets after a restart: [20, 21, 22]
-FAIL  a removed app's widget says it is not available
+OK    a removed app's widget says it is not available
 OK    it comes back with its app: {21: ('com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider', ' '), 22: ('com.bos.sphere/com.bos.sphere.feature.homewidgets.BatteryWidget', ' '), 23: ('com.runout.app/com.runout.app.RunoutWidgets$NowPlaying', ' ')}
-FAIL  no '^Widgets$' on screen; there is: Camera | Music | Radar | All apps | Open Comms | Glance home | 7 unread. Comms | Open recents | Skip | Make it home | Liftoff works best as your home app. You can change this later in Android settings. | Set as default | Next
+FAIL  no '^Widgets$' on screen; there is: RunoutWidgets$NowPlaying | Stack with another widget | Resize | Move earlier | Move later | Add to dock | Remove from home
 OK    no crash of Liftoff
