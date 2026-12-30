@@ -1,0 +1,22 @@
+name: web docket-kit
+
+on:
+  push:
+    paths: ["web/docket-kit/**", ".github/workflows/web-docket-kit.yml"]
+  pull_request:
+    paths: ["web/docket-kit/**", ".github/workflows/web-docket-kit.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test
+        working-directory: web/docket-kit

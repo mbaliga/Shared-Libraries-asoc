@@ -1,0 +1,11 @@
+{
+  "name": "@asoc/docket-kit",
+  "version": "1.0.0",
+  "description": "Dependency-free: forms filled from saved answers, answers read off a page, tenders or competitions matched to rules, and dockets that say what they still lack.",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "exports": { ".": "./index.js", "./*.js": "./*.js", "./package.json": "./package.json" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" }
+}
