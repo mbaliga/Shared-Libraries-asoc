@@ -1,65 +1,61 @@
-Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
-.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
-
-Welcome to Gradle 8.14.3!
-
-Here are the highlights of this release:
- - Java 24 support
- - GraalVM Native Image toolchain selection
- - Enhancements to test reporting
- - Build Authoring improvements
-
-For more details see https://docs.gradle.org/8.14.3/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 > Task :app:preBuild UP-TO-DATE
-> Task :hyle-design-system:hyle:preBuild UP-TO-DATE
 > Task :shared-libraries:crash-recovery:preBuild UP-TO-DATE
-> Task :shared-libraries:crash-recovery:preDebugBuild UP-TO-DATE
+> Task :hyle-design-system:hyle:preBuild UP-TO-DATE
 > Task :app:preOfflineDebugBuild UP-TO-DATE
 > Task :hyle-design-system:hyle:preDebugBuild UP-TO-DATE
+> Task :shared-libraries:crash-recovery:preDebugBuild UP-TO-DATE
 > Task :app:mergeOfflineDebugNativeDebugMetadata NO-SOURCE
 > Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :shared-libraries:cell-shell:preBuild UP-TO-DATE
 > Task :shared-libraries:cell-shell:preDebugBuild UP-TO-DATE
 > Task :shared-libraries:crash-recovery:writeDebugAarMetadata
-> Task :hyle-design-system:hyle:generateDebugResValues
-> Task :hyle-design-system:hyle:writeDebugAarMetadata
-> Task :shared-libraries:cell-shell:writeDebugAarMetadata
 > Task :shared-libraries:crash-recovery:generateDebugResValues
+> Task :hyle-design-system:hyle:generateDebugResValues
 > Task :shared-libraries:crash-recovery:generateDebugResources
 > Task :hyle-design-system:hyle:generateDebugResources
 > Task :shared-libraries:crash-recovery:packageDebugResources
 > Task :shared-libraries:cell-shell:generateDebugResValues
 > Task :shared-libraries:cell-shell:generateDebugResources
+> Task :hyle-design-system:hyle:writeDebugAarMetadata
+> Task :shared-libraries:cell-shell:writeDebugAarMetadata
 > Task :shared-libraries:cell-shell:packageDebugResources
 > Task :hyle-design-system:hyle:packageDebugResources
+> Task :hyle-design-system:hyle:extractDeepLinksDebug
 > Task :shared-libraries:crash-recovery:extractDeepLinksDebug
 > Task :shared-libraries:cell-shell:extractDeepLinksDebug
-> Task :hyle-design-system:hyle:extractDeepLinksDebug
-> Task :shared-libraries:crash-recovery:processDebugManifest
-> Task :hyle-design-system:hyle:processDebugManifest
 > Task :shared-libraries:cell-shell:processDebugManifest
-> Task :shared-libraries:crash-recovery:parseDebugLocalResources
+> Task :hyle-design-system:hyle:processDebugManifest
+> Task :shared-libraries:crash-recovery:processDebugManifest
 > Task :hyle-design-system:hyle:parseDebugLocalResources
 > Task :shared-libraries:cell-shell:parseDebugLocalResources
+> Task :shared-libraries:crash-recovery:parseDebugLocalResources
 > Task :shared-libraries:cell-shell:generateDebugRFile
 > Task :shared-libraries:crash-recovery:generateDebugRFile
-> Task :shared-libraries:cell-shell:compileDebugLibraryResources
 > Task :shared-libraries:cell-shell:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-libraries:cell-shell:compileDebugLibraryResources
+> Task :shared-libraries:crash-recovery:compileDebugLibraryResources
 > Task :hyle-design-system:hyle:generateDebugRFile
 > Task :hyle-design-system:hyle:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :hyle-design-system:hyle:compileDebugLibraryResources
-> Task :shared-libraries:crash-recovery:compileDebugLibraryResources
+> Task :shared-libraries:cell-shell:javaPreCompileDebug
 > Task :core:model:jvmProcessResources NO-SOURCE
 > Task :core:formats:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:formats:jvmProcessResources NO-SOURCE
 > Task :core:metadata:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :hyle-design-system:hyle:compileDebugLibraryResources
+> Task :shared-libraries:crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:model:compileKotlinJvm
+> Task :core:model:jvmMainClasses
+> Task :core:model:jvmJar
+> Task :core:metadata:compileKotlinJvm
 > Task :core:metadata:jvmProcessResources NO-SOURCE
+> Task :core:metadata:jvmMainClasses
+> Task :core:metadata:jvmJar
 > Task :core:search:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:search:jvmProcessResources NO-SOURCE
 > Task :core:organize:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-libraries:cell-shell:compileDebugKotlin
 > Task :core:organize:jvmProcessResources NO-SOURCE
 > Task :core:db:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:db:preBuild UP-TO-DATE
@@ -67,88 +63,65 @@ Daemon will be stopped at the end of the build
 > Task :core:db:generateDebugResValues
 > Task :core:db:generateDebugResources
 > Task :core:db:packageDebugResources
-> Task :core:model:compileKotlinJvm
-> Task :core:model:jvmMainClasses
-> Task :core:model:jvmJar
-> Task :core:organize:compileKotlinJvm
-> Task :core:organize:jvmMainClasses
-> Task :core:organize:jvmJar
-> Task :core:db:parseDebugLocalResources
-> Task :core:metadata:compileKotlinJvm
-> Task :core:metadata:jvmMainClasses
-> Task :core:metadata:jvmJar
-> Task :core:index:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core:index:jvmProcessResources NO-SOURCE
-> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:generateOfflineDebugBuildConfig
-> Task :core:db:javaPreCompileDebug
-> Task :app:generateOfflineDebugResValues
-> Task :core:db:writeDebugAarMetadata
-> Task :hyle-design-system:hyle:javaPreCompileDebug
-> Task :shared-libraries:cell-shell:compileDebugKotlin
-> Task :core:db:generateDebugRFile
-> Task :shared-libraries:crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :hyle-design-system:hyle:mergeDebugShaders
-> Task :hyle-design-system:hyle:compileDebugShaders NO-SOURCE
-> Task :hyle-design-system:hyle:generateDebugAssets UP-TO-DATE
-> Task :app:mapOfflineDebugSourceSetPaths
-> Task :hyle-design-system:hyle:mergeDebugAssets
-> Task :shared-libraries:cell-shell:javaPreCompileDebug
-> Task :shared-libraries:cell-shell:compileDebugJavaWithJavac NO-SOURCE
-> Task :core:formats:compileKotlinJvm
-> Task :hyle-design-system:hyle:mergeDebugJniLibFolders
-> Task :hyle-design-system:hyle:mergeDebugNativeLibs NO-SOURCE
-> Task :core:formats:jvmMainClasses
-> Task :hyle-design-system:hyle:copyDebugJniLibsProjectOnly
-> Task :app:checkOfflineDebugAarMetadata
-> Task :shared-libraries:cell-shell:bundleLibCompileToJarDebug
-> Task :shared-libraries:crash-recovery:mergeDebugShaders
-> Task :shared-libraries:crash-recovery:compileDebugShaders NO-SOURCE
-> Task :shared-libraries:crash-recovery:generateDebugAssets UP-TO-DATE
-> Task :shared-libraries:crash-recovery:mergeDebugAssets
 > Task :shared-libraries:crash-recovery:javaPreCompileDebug
-> Task :shared-libraries:cell-shell:mergeDebugShaders
-> Task :shared-libraries:cell-shell:compileDebugShaders NO-SOURCE
-> Task :shared-libraries:cell-shell:generateDebugAssets UP-TO-DATE
-> Task :shared-libraries:cell-shell:mergeDebugAssets
-> Task :core:formats:jvmJar
-> Task :shared-libraries:cell-shell:bundleLibRuntimeToDirDebug
-> Task :hyle-design-system:hyle:compileDebugKotlin
-> Task :shared-libraries:cell-shell:processDebugJavaRes
-> Task :shared-libraries:cell-shell:bundleLibRuntimeToJarDebug
-> Task :shared-libraries:crash-recovery:mergeDebugJniLibFolders
-> Task :shared-libraries:crash-recovery:mergeDebugNativeLibs NO-SOURCE
-> Task :core:search:compileKotlinJvm
-> Task :shared-libraries:crash-recovery:copyDebugJniLibsProjectOnly
-> Task :shared-libraries:cell-shell:mergeDebugJniLibFolders
-> Task :shared-libraries:cell-shell:mergeDebugNativeLibs NO-SOURCE
+> Task :shared-libraries:cell-shell:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:organize:compileKotlinJvm
 
 > Task :shared-libraries:crash-recovery:compileDebugKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecovery.kt:209:70 'val id: Long' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:965:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared-libraries/crash-recovery/src/main/java/com/asystemofcells/crashrecovery/CrashRecoveryActivity.kt:967:136 'fun onBackPressed(): Unit' is deprecated. Deprecated in Java.
 
+> Task :core:organize:jvmMainClasses
+> Task :core:organize:jvmJar
+> Task :shared-libraries:cell-shell:bundleLibCompileToJarDebug
 > Task :shared-libraries:crash-recovery:compileDebugJavaWithJavac NO-SOURCE
-> Task :shared-libraries:cell-shell:copyDebugJniLibsProjectOnly
-> Task :shared-libraries:crash-recovery:bundleLibRuntimeToJarDebug
-> Task :shared-libraries:crash-recovery:bundleLibRuntimeToDirDebug
-> Task :shared-libraries:crash-recovery:processDebugJavaRes
+> Task :core:db:javaPreCompileDebug
+> Task :core:index:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:index:jvmProcessResources NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateOfflineDebugBuildConfig
+> Task :core:db:parseDebugLocalResources
 > Task :shared-libraries:crash-recovery:bundleLibCompileToJarDebug
+> Task :app:generateOfflineDebugResValues
+> Task :core:db:generateDebugRFile
+> Task :core:db:writeDebugAarMetadata
+> Task :core:formats:compileKotlinJvm
+> Task :hyle-design-system:hyle:mergeDebugShaders
+> Task :hyle-design-system:hyle:compileDebugShaders NO-SOURCE
+> Task :hyle-design-system:hyle:generateDebugAssets UP-TO-DATE
+> Task :hyle-design-system:hyle:mergeDebugAssets
+> Task :shared-libraries:crash-recovery:mergeDebugShaders
+> Task :shared-libraries:crash-recovery:compileDebugShaders NO-SOURCE
+> Task :shared-libraries:crash-recovery:generateDebugAssets UP-TO-DATE
+> Task :hyle-design-system:hyle:javaPreCompileDebug
+> Task :hyle-design-system:hyle:mergeDebugJniLibFolders
+> Task :shared-libraries:crash-recovery:mergeDebugAssets
+> Task :hyle-design-system:hyle:mergeDebugNativeLibs NO-SOURCE
+> Task :shared-libraries:cell-shell:mergeDebugShaders
+> Task :shared-libraries:cell-shell:compileDebugShaders NO-SOURCE
+> Task :shared-libraries:cell-shell:generateDebugAssets UP-TO-DATE
+> Task :hyle-design-system:hyle:copyDebugJniLibsProjectOnly
+> Task :shared-libraries:cell-shell:mergeDebugAssets
+> Task :shared-libraries:cell-shell:bundleLibRuntimeToJarDebug
+> Task :shared-libraries:cell-shell:bundleLibRuntimeToDirDebug
+> Task :app:mapOfflineDebugSourceSetPaths
+> Task :core:formats:jvmMainClasses
+> Task :core:formats:jvmJar
+> Task :hyle-design-system:hyle:compileDebugKotlin
+> Task :shared-libraries:crash-recovery:bundleLibRuntimeToJarDebug
+> Task :shared-libraries:crash-recovery:processDebugJavaRes
+> Task :shared-libraries:cell-shell:processDebugJavaRes
+> Task :shared-libraries:crash-recovery:mergeDebugJniLibFolders
+> Task :shared-libraries:crash-recovery:mergeDebugNativeLibs NO-SOURCE
+> Task :shared-libraries:crash-recovery:bundleLibRuntimeToDirDebug
+> Task :shared-libraries:crash-recovery:copyDebugJniLibsProjectOnly
+> Task :shared-libraries:cell-shell:mergeDebugJniLibFolders
+> Task :shared-libraries:cell-shell:mergeDebugNativeLibs NO-SOURCE
+> Task :core:search:compileKotlinJvm
+> Task :shared-libraries:cell-shell:copyDebugJniLibsProjectOnly
 > Task :core:search:jvmMainClasses
 > Task :core:search:jvmJar
-> Task :app:generateOfflineDebugResources
-> Task :app:packageOfflineDebugResources
-> Task :app:mergeOfflineDebugResources
-> Task :app:createOfflineDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksOfflineDebug
-> Task :core:db:extractDeepLinksDebug
-> Task :app:parseOfflineDebugLocalResources
-> Task :core:db:processDebugManifest
-> Task :core:db:compileDebugLibraryResources
-> Task :app:processOfflineDebugMainManifest
-> Task :app:processOfflineDebugManifest
-> Task :app:processOfflineDebugManifestForPackage
-> Task :app:javaPreCompileOfflineDebug
 
 > Task :hyle-design-system:hyle:compileDebugKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Aeon.kt:139:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
@@ -166,11 +139,28 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle-design-system/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:167:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
 
 > Task :hyle-design-system:hyle:compileDebugJavaWithJavac NO-SOURCE
-> Task :hyle-design-system:hyle:bundleLibCompileToJarDebug
+> Task :app:checkOfflineDebugAarMetadata
+> Task :app:generateOfflineDebugResources
 > Task :hyle-design-system:hyle:bundleLibRuntimeToDirDebug
+> Task :hyle-design-system:hyle:bundleLibCompileToJarDebug
 > Task :hyle-design-system:hyle:bundleLibRuntimeToJarDebug
 > Task :hyle-design-system:hyle:processDebugJavaRes
+> Task :app:mergeOfflineDebugResources
+> Task :app:packageOfflineDebugResources
+> Task :app:parseOfflineDebugLocalResources
+> Task :app:createOfflineDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksOfflineDebug
+> Task :core:db:extractDeepLinksDebug
+> Task :core:db:processDebugManifest
+> Task :app:processOfflineDebugMainManifest
+> Task :app:processOfflineDebugManifest
+> Task :app:processOfflineDebugManifestForPackage
+> Task :core:db:compileDebugLibraryResources
+> Task :core:db:kspDebugKotlinAndroid
+> Task :core:db:kspKotlinDesktop
 > Task :app:processOfflineDebugResources
+> Task :core:db:desktopProcessResources NO-SOURCE
+> Task :app:javaPreCompileOfflineDebug
 > Task :app:mergeOfflineDebugShaders
 > Task :app:compileOfflineDebugShaders NO-SOURCE
 > Task :app:generateOfflineDebugAssets UP-TO-DATE
@@ -181,21 +171,23 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle
 > Task :core:db:mergeDebugAssets
 > Task :app:mergeOfflineDebugAssets
 > Task :app:compressOfflineDebugAssets
-> Task :core:db:kspKotlinDesktop
-> Task :core:db:kspDebugKotlinAndroid
-> Task :app:checkOfflineDebugDuplicateClasses
-> Task :core:db:desktopProcessResources NO-SOURCE
 > Task :app:desugarOfflineDebugFileDependencies
-
-> Task :core:db:compileKotlinDesktop
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/build/generated/ksp/desktop/desktopMain/kotlin/com/fotoxplorr/core/db/FotozDatabaseConstructor.kt:5:8 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/build/generated/ksp/desktop/desktopMain/kotlin/com/fotoxplorr/core/db/FotozVectorsDatabaseConstructor.kt:5:8 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/src/commonMain/kotlin/com/fotoxplorr/core/db/FotozDatabase.kt:103:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/src/commonMain/kotlin/com/fotoxplorr/core/db/FotozVectorsDatabase.kt:22:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+> Task :app:mergeOfflineDebugJniLibFolders
+> Task :core:db:mergeDebugJniLibFolders
+> Task :core:db:mergeDebugNativeLibs NO-SOURCE
+> Task :core:db:copyDebugJniLibsProjectOnly
+> Task :app:checkOfflineDebugDuplicateClasses
+> Task :app:validateSigningOfflineDebug
 
 > Task :core:db:compileDebugKotlinAndroid
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/build/generated/ksp/android/androidDebug/kotlin/com/fotoxplorr/core/db/FotozDatabaseConstructor.kt:5:8 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/build/generated/ksp/android/androidDebug/kotlin/com/fotoxplorr/core/db/FotozVectorsDatabaseConstructor.kt:5:8 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/src/commonMain/kotlin/com/fotoxplorr/core/db/FotozDatabase.kt:103:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/src/commonMain/kotlin/com/fotoxplorr/core/db/FotozVectorsDatabase.kt:22:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+
+> Task :core:db:compileKotlinDesktop
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/build/generated/ksp/desktop/desktopMain/kotlin/com/fotoxplorr/core/db/FotozDatabaseConstructor.kt:5:8 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/build/generated/ksp/desktop/desktopMain/kotlin/com/fotoxplorr/core/db/FotozVectorsDatabaseConstructor.kt:5:8 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/src/commonMain/kotlin/com/fotoxplorr/core/db/FotozDatabase.kt:103:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/db/src/commonMain/kotlin/com/fotoxplorr/core/db/FotozVectorsDatabase.kt:22:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. You can use -Xexpect-actual-classes flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
 
@@ -211,15 +203,10 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core
 > Task :core:index:jvmMainClasses
 > Task :core:index:jvmJar
 > Task :core:db:processDebugJavaRes
-> Task :app:mergeOfflineDebugJniLibFolders
-> Task :core:db:mergeDebugJniLibFolders
-> Task :core:db:mergeDebugNativeLibs NO-SOURCE
-> Task :core:db:copyDebugJniLibsProjectOnly
 > Task :app:mergeLibDexOfflineDebug
-> Task :app:mergeOfflineDebugNativeLibs
-> Task :app:validateSigningOfflineDebug
 > Task :app:writeOfflineDebugAppMetadata
 > Task :app:writeOfflineDebugSigningConfigVersions
+> Task :app:mergeOfflineDebugNativeLibs
 
 > Task :app:stripOfflineDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libface_detector_v2_jni.so, libmediapipe_tasks_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsqliteJni.so.
@@ -290,7 +277,7 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/
 > Task :app:packageOfflineDebug
 > Task :app:createOfflineDebugApkListingFileRedirect
 > Task :app:assembleOfflineDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618145765.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798623049181.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -300,5 +287,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 33s
+BUILD SUCCESSFUL in 4m 13s
 129 actionable tasks: 129 executed

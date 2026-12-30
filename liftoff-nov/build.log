@@ -13,112 +13,112 @@ For more details see https://docs.gradle.org/8.11.1/release-notes.html
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 Calculating task graph as no cached configuration is available for tasks: :app:assembleDebug
-> Task :app:preBuild UP-TO-DATE
-> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core-data:preBuild UP-TO-DATE
 > Task :core-design:preBuild UP-TO-DATE
-> Task :core-data:preDebugBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:preDebugBuild UP-TO-DATE
-> Task :core-design:preDebugBuild UP-TO-DATE
+> Task :core-data:preDebugBuild UP-TO-DATE
 > Task :feature-homewidgets:preBuild UP-TO-DATE
 > Task :feature-homewidgets:preDebugBuild UP-TO-DATE
+> Task :core-design:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :feature-pages:preBuild UP-TO-DATE
 > Task :feature-pages:preDebugBuild UP-TO-DATE
-> Task :feature-pages:writeDebugAarMetadata
-> Task :core-data:writeDebugAarMetadata
 > Task :feature-homewidgets:writeDebugAarMetadata
-> Task :feature-search:preBuild UP-TO-DATE
-> Task :feature-widgets:preBuild UP-TO-DATE
-> Task :feature-widgets:preDebugBuild UP-TO-DATE
+> Task :feature-pages:writeDebugAarMetadata
 > Task :core-design:writeDebugAarMetadata
-> Task :shaders:preBuild UP-TO-DATE
-> Task :shaders:preDebugBuild UP-TO-DATE
+> Task :feature-search:preBuild UP-TO-DATE
 > Task :feature-search:preDebugBuild UP-TO-DATE
 > Task :feature-sphere:preBuild UP-TO-DATE
 > Task :feature-sphere:preDebugBuild UP-TO-DATE
-> Task :feature-search:writeDebugAarMetadata
+> Task :feature-widgets:preBuild UP-TO-DATE
+> Task :feature-widgets:preDebugBuild UP-TO-DATE
+> Task :core-data:writeDebugAarMetadata
+> Task :shaders:preBuild UP-TO-DATE
+> Task :shaders:preDebugBuild UP-TO-DATE
 > Task :feature-sphere:writeDebugAarMetadata
-> Task :shaders:writeDebugAarMetadata
 > Task :feature-widgets:writeDebugAarMetadata
-> Task :core-data:generateDebugResValues
-> Task :app:generateDebugResValues
+> Task :shaders:writeDebugAarMetadata
+> Task :feature-search:writeDebugAarMetadata
 > Task :core-design:generateDebugResValues
+> Task :app:generateDebugResValues
+> Task :core-data:generateDebugResValues
 > Task :feature-homewidgets:generateDebugResValues FROM-CACHE
-> Task :core-data:generateDebugResources
 > Task :core-design:generateDebugResources
+> Task :core-data:generateDebugResources FROM-CACHE
 > Task :feature-homewidgets:generateDebugResources
-> Task :core-data:packageDebugResources
 > Task :core-design:packageDebugResources
+> Task :core-data:packageDebugResources
+> Task :feature-pages:generateDebugResValues FROM-CACHE
 > Task :feature-search:generateDebugResValues FROM-CACHE
 > Task :feature-search:generateDebugResources FROM-CACHE
-> Task :feature-pages:generateDebugResValues FROM-CACHE
 > Task :feature-pages:generateDebugResources
 > Task :feature-search:packageDebugResources
 > Task :feature-sphere:generateDebugResValues FROM-CACHE
 > Task :feature-sphere:generateDebugResources FROM-CACHE
 > Task :feature-sphere:packageDebugResources
-> Task :feature-pages:packageDebugResources
 > Task :feature-widgets:generateDebugResValues FROM-CACHE
+> Task :feature-widgets:generateDebugResources
+> Task :feature-pages:packageDebugResources
 > Task :shaders:generateDebugResValues FROM-CACHE
 > Task :shaders:generateDebugResources FROM-CACHE
-> Task :feature-widgets:generateDebugResources
-> Task :feature-homewidgets:packageDebugResources
+> Task :feature-widgets:packageDebugResources
 > Task :shaders:packageDebugResources
 > Task :app:generateDebugResources
 > Task :app:createDebugCompatibleScreenManifests
-> Task :feature-widgets:packageDebugResources
 > Task :app:extractDeepLinksDebug
-> Task :app:packageDebugResources
-> Task :app:parseDebugLocalResources
 > Task :core-data:extractDeepLinksDebug FROM-CACHE
-> Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
-> Task :core-design:extractDeepLinksDebug FROM-CACHE
-> Task :feature-homewidgets:extractDeepLinksDebug FROM-CACHE
+> Task :app:packageDebugResources
+> Task :feature-homewidgets:packageDebugResources
+> Task :app:parseDebugLocalResources
 > Task :core-data:processDebugManifest
-> Task :feature-pages:extractDeepLinksDebug FROM-CACHE
+> Task :core-design:extractDeepLinksDebug FROM-CACHE
 > Task :core-design:processDebugManifest
+> Task :feature-homewidgets:extractDeepLinksDebug FROM-CACHE
+> Task :app:mapDebugSourceSetPaths
 > Task :feature-homewidgets:processDebugManifest
+> Task :app:checkDebugAarMetadata
+> Task :feature-pages:extractDeepLinksDebug FROM-CACHE
 > Task :feature-search:extractDeepLinksDebug FROM-CACHE
 > Task :feature-sphere:extractDeepLinksDebug FROM-CACHE
 > Task :feature-pages:processDebugManifest
-> Task :feature-widgets:extractDeepLinksDebug FROM-CACHE
 > Task :feature-search:processDebugManifest
+> Task :feature-widgets:extractDeepLinksDebug FROM-CACHE
 > Task :shaders:extractDeepLinksDebug FROM-CACHE
 > Task :feature-sphere:processDebugManifest
 > Task :feature-widgets:processDebugManifest
-> Task :shaders:processDebugManifest
 > Task :core-data:parseDebugLocalResources
-> Task :core-data:compileDebugLibraryResources
+> Task :shaders:processDebugManifest
 > Task :core-data:generateDebugRFile
-> Task :core-design:compileDebugLibraryResources FROM-CACHE
+> Task :core-data:compileDebugLibraryResources
+> Task :core-design:compileDebugLibraryResources
 > Task :core-design:parseDebugLocalResources FROM-CACHE
 > Task :core-design:generateDebugRFile
 > Task :app:processDebugMainManifest
 > Task :feature-homewidgets:parseDebugLocalResources
-> Task :app:processDebugManifest
-> Task :feature-homewidgets:generateDebugRFile
-> Task :feature-pages:compileDebugLibraryResources
-> Task :app:processDebugManifestForPackage
-> Task :feature-search:compileDebugLibraryResources FROM-CACHE
 > Task :feature-homewidgets:compileDebugLibraryResources
-> Task :feature-search:parseDebugLocalResources FROM-CACHE
-> Task :feature-sphere:compileDebugLibraryResources FROM-CACHE
-> Task :feature-sphere:parseDebugLocalResources FROM-CACHE
+> Task :feature-pages:compileDebugLibraryResources
+> Task :feature-homewidgets:generateDebugRFile
+> Task :feature-search:compileDebugLibraryResources FROM-CACHE
+> Task :app:processDebugManifest
 > Task :feature-pages:parseDebugLocalResources
+> Task :feature-search:parseDebugLocalResources FROM-CACHE
 > Task :feature-search:generateDebugRFile
+> Task :feature-pages:generateDebugRFile
+> Task :app:processDebugManifestForPackage
+> Task :feature-sphere:parseDebugLocalResources FROM-CACHE
+> Task :feature-sphere:compileDebugLibraryResources FROM-CACHE
 > Task :feature-widgets:compileDebugLibraryResources
 > Task :feature-sphere:generateDebugRFile
-> Task :shaders:compileDebugLibraryResources FROM-CACHE
 > Task :feature-widgets:parseDebugLocalResources
-> Task :feature-pages:generateDebugRFile
-> Task :core-data:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shaders:compileDebugLibraryResources FROM-CACHE
 > Task :shaders:parseDebugLocalResources FROM-CACHE
+> Task :core-data:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :feature-widgets:generateDebugRFile
-> Task :core-data:javaPreCompileDebug
-> Task :core-design:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :shaders:generateDebugRFile
+> Task :core-design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-data:javaPreCompileDebug
 > Task :core-design:javaPreCompileDebug FROM-CACHE
 > Task :feature-homewidgets:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :feature-search:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -174,19 +174,23 @@ Calculating task graph as no cached configuration is available for tasks: :app:a
 > Task :app:compressDebugAssets
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
-> Task :shaders:compileDebugKotlin
-> Task :shaders:compileDebugJavaWithJavac NO-SOURCE
 > Task :core-design:compileDebugKotlin
 > Task :core-design:compileDebugJavaWithJavac NO-SOURCE
-> Task :shaders:bundleLibCompileToJarDebug
-> Task :core-design:bundleLibCompileToJarDebug
 > Task :core-data:compileDebugKotlin
+> Task :shaders:compileDebugKotlin
 > Task :app:mergeExtDexDebug
-> Task :core-data:compileDebugJavaWithJavac NO-SOURCE
+> Task :shaders:compileDebugJavaWithJavac NO-SOURCE
+> Task :core-design:bundleLibCompileToJarDebug
+> Task :shaders:bundleLibCompileToJarDebug
 > Task :shaders:bundleLibRuntimeToJarDebug
-> Task :core-data:bundleLibCompileToJarDebug
+> Task :core-data:compileDebugJavaWithJavac NO-SOURCE
 > Task :core-design:bundleLibRuntimeToJarDebug
 > Task :core-data:bundleLibRuntimeToJarDebug
+> Task :core-data:processDebugJavaRes
+> Task :core-design:processDebugJavaRes
+> Task :shaders:processDebugJavaRes
+> Task :core-data:bundleLibCompileToJarDebug
+> Task :core-design:bundleLibRuntimeToDirDebug
 > Task :feature-search:compileDebugKotlin
 > Task :feature-search:compileDebugJavaWithJavac NO-SOURCE
 > Task :feature-search:bundleLibCompileToJarDebug
@@ -195,43 +199,39 @@ Calculating task graph as no cached configuration is available for tasks: :app:a
 > Task :feature-sphere:bundleLibCompileToJarDebug
 > Task :feature-sphere:bundleLibRuntimeToJarDebug
 > Task :feature-search:bundleLibRuntimeToJarDebug
-> Task :core-data:processDebugJavaRes
-> Task :core-design:processDebugJavaRes
 > Task :feature-search:processDebugJavaRes
 > Task :feature-sphere:processDebugJavaRes
-> Task :shaders:processDebugJavaRes
 > Task :feature-sphere:bundleLibRuntimeToDirDebug
+> Task :feature-homewidgets:compileDebugKotlin
+> Task :feature-homewidgets:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature-homewidgets:bundleLibCompileToJarDebug
+> Task :feature-homewidgets:bundleLibRuntimeToJarDebug
+> Task :feature-homewidgets:processDebugJavaRes
+> Task :feature-homewidgets:bundleLibRuntimeToDirDebug
 > Task :feature-search:bundleLibRuntimeToDirDebug
-> Task :core-design:bundleLibRuntimeToDirDebug
 > Task :core-data:bundleLibRuntimeToDirDebug
 > Task :shaders:bundleLibRuntimeToDirDebug
 > Task :app:mergeDebugJniLibFolders
 > Task :core-data:mergeDebugJniLibFolders
 > Task :core-data:mergeDebugNativeLibs NO-SOURCE
 > Task :core-data:copyDebugJniLibsProjectOnly
-> Task :feature-homewidgets:compileDebugKotlin
 > Task :core-design:mergeDebugJniLibFolders
-> Task :feature-homewidgets:compileDebugJavaWithJavac NO-SOURCE
-> Task :feature-homewidgets:processDebugJavaRes
-> Task :feature-homewidgets:bundleLibCompileToJarDebug
-> Task :feature-homewidgets:bundleLibRuntimeToJarDebug
-> Task :feature-homewidgets:bundleLibRuntimeToDirDebug
-> Task :core-design:mergeDebugNativeLibs NO-SOURCE
-> Task :core-design:copyDebugJniLibsProjectOnly
 > Task :feature-homewidgets:mergeDebugJniLibFolders
+> Task :core-design:mergeDebugNativeLibs NO-SOURCE
 > Task :feature-homewidgets:mergeDebugNativeLibs NO-SOURCE
+> Task :core-design:copyDebugJniLibsProjectOnly
 > Task :feature-homewidgets:copyDebugJniLibsProjectOnly
 > Task :feature-pages:mergeDebugJniLibFolders
-> Task :feature-pages:mergeDebugNativeLibs NO-SOURCE
-> Task :feature-pages:copyDebugJniLibsProjectOnly
 > Task :feature-search:mergeDebugJniLibFolders
 > Task :feature-search:mergeDebugNativeLibs NO-SOURCE
+> Task :feature-pages:mergeDebugNativeLibs NO-SOURCE
+> Task :feature-pages:copyDebugJniLibsProjectOnly
 > Task :feature-search:copyDebugJniLibsProjectOnly
 > Task :feature-sphere:mergeDebugJniLibFolders
-> Task :feature-sphere:mergeDebugNativeLibs NO-SOURCE
-> Task :feature-sphere:copyDebugJniLibsProjectOnly
 > Task :feature-widgets:mergeDebugJniLibFolders
+> Task :feature-sphere:mergeDebugNativeLibs NO-SOURCE
 > Task :feature-widgets:mergeDebugNativeLibs NO-SOURCE
+> Task :feature-sphere:copyDebugJniLibsProjectOnly
 > Task :feature-widgets:copyDebugJniLibsProjectOnly
 > Task :shaders:mergeDebugJniLibFolders
 > Task :shaders:mergeDebugNativeLibs NO-SOURCE
@@ -244,18 +244,18 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
 > Task :app:validateSigningDebug
+> Task :feature-pages:compileDebugKotlin
+> Task :feature-pages:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature-pages:processDebugJavaRes
+> Task :feature-pages:bundleLibCompileToJarDebug
+> Task :feature-pages:bundleLibRuntimeToJarDebug
+> Task :feature-pages:bundleLibRuntimeToDirDebug
 > Task :feature-widgets:compileDebugKotlin
 > Task :feature-widgets:compileDebugJavaWithJavac NO-SOURCE
 > Task :feature-widgets:processDebugJavaRes
 > Task :feature-widgets:bundleLibCompileToJarDebug
 > Task :feature-widgets:bundleLibRuntimeToJarDebug
 > Task :feature-widgets:bundleLibRuntimeToDirDebug
-> Task :feature-pages:compileDebugKotlin
-> Task :feature-pages:compileDebugJavaWithJavac NO-SOURCE
-> Task :feature-pages:processDebugJavaRes
-> Task :feature-pages:bundleLibRuntimeToJarDebug
-> Task :feature-pages:bundleLibCompileToJarDebug
-> Task :feature-pages:bundleLibRuntimeToDirDebug
 > Task :app:mergeLibDexDebug
 > Task :app:compileDebugKotlin
 > Task :app:compileDebugJavaWithJavac NO-SOURCE
@@ -267,8 +267,8 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:packageDebug
 > Task :app:assembleDebug
 > Task :app:createDebugApkListingFileRedirect
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618213200.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798619382451.json
 
-BUILD SUCCESSFUL in 2m 14s
+BUILD SUCCESSFUL in 2m 46s
 187 actionable tasks: 154 executed, 33 from cache
 Configuration cache entry stored.

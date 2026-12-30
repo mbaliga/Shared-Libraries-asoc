@@ -1,0 +1,487 @@
+{
+ "count": 6,
+ "tag": "light",
+ "widgets": [
+  {
+   "widget": "ApprovedWidgetProvider",
+   "label": "Approved",
+   "description": "How many of the open project's glyphs are approved",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "2x1",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "ApprovedWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Approved",
+      "No project open",
+      "Candlepunch reopens your last project when it starts"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "ApprovedWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"No project open\""
+     ],
+     "texts": [
+      "[says] Approved",
+      "No project open"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "ApprovedWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"No project open\""
+     ],
+     "texts": [
+      "[says] Approved",
+      "No project open"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "ApprovedWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Approved",
+      "No project open"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "ApprovedWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Approved",
+      "No project open",
+      "Candlepunch reopens your last project when it starts"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "ApprovedWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Approved",
+      "No project open"
+     ]
+    },
+    {
+     "size": "preview",
+     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_approved: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+    }
+   ]
+  },
+  {
+   "widget": "SavedWidgetProvider",
+   "label": "Saved",
+   "description": "Whether the open project's changes are on disk",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "2x1",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "SavedWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Saved",
+      "No project open",
+      "Candlepunch reopens your last project when it starts"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "SavedWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"No project open\""
+     ],
+     "texts": [
+      "[says] Saved",
+      "No project open"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "SavedWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"No project open\""
+     ],
+     "texts": [
+      "[says] Saved",
+      "No project open"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "SavedWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Saved",
+      "No project open"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "SavedWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Saved",
+      "No project open",
+      "Candlepunch reopens your last project when it starts"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "SavedWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Saved",
+      "No project open"
+     ]
+    },
+    {
+     "size": "preview",
+     "error": "android.view.InflateException: Binary XML file line #8 in com.asoc.candlepunch:layout\/widget_preview_saved: Binary XML file line #8: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+    }
+   ]
+  },
+  {
+   "widget": "RecentsWidgetProvider",
+   "label": "Recent projects",
+   "description": "Your recent projects; tap one to open it",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "RecentsWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent projects",
+      "No projects yet",
+      "Projects you open in Candlepunch show here"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "RecentsWidgetProvider-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent projects",
+      "No projects yet"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "RecentsWidgetProvider-2x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent projects",
+      "No projects yet"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "RecentsWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent projects",
+      "No projects yet"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "RecentsWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent projects",
+      "No projects yet",
+      "Projects you open in Candlepunch show here"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "RecentsWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Recent projects",
+      "No projects yet"
+     ]
+    },
+    {
+     "size": "preview",
+     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_recents: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+    }
+   ]
+  },
+  {
+   "widget": "WorkbookWidgetProvider",
+   "label": "Workbook",
+   "description": "Where the open project stands in the Workbook",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "WorkbookWidgetProvider-4x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Workbook",
+      "No project open",
+      "Candlepunch reopens your last project when it starts"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "WorkbookWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"No project open\""
+     ],
+     "texts": [
+      "[says] Workbook",
+      "No project open"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "WorkbookWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"No project open\""
+     ],
+     "texts": [
+      "[says] Workbook",
+      "No project open"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "WorkbookWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Workbook",
+      "No project open"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "WorkbookWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Workbook",
+      "No project open",
+      "Candlepunch reopens your last project when it starts"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "WorkbookWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Workbook",
+      "No project open"
+     ]
+    },
+    {
+     "size": "preview",
+     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_workbook: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+    }
+   ]
+  },
+  {
+   "widget": "LineagesWidgetProvider",
+   "label": "Lineages",
+   "description": "One era from Learn's Lineages, a different one each day",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x2",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "LineagesWidgetProvider-4x2-light.png",
+     "faults": [
+      "ellipsis: \"Futura. Circle, triangle, square. The o is a circle, the a is one storey, the stroke is one weight.\""
+     ],
+     "texts": [
+      "[says] Lineages",
+      "Lineages · 8 of 10",
+      "Geometric",
+      "1927",
+      "Futura. Circle, triangle, square. The o is a circle, the a is one storey, the stroke is one weight."
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "LineagesWidgetProvider-2x1-light.png",
+     "faults": [
+      "ellipsis: \"1927\""
+     ],
+     "texts": [
+      "[says] Lineages",
+      "Geometric",
+      "1927"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "LineagesWidgetProvider-2x2-light.png",
+     "faults": [
+      "ellipsis: \"1927\""
+     ],
+     "texts": [
+      "[says] Lineages",
+      "Geometric",
+      "1927"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "LineagesWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Lineages",
+      "Geometric",
+      "1927"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "LineagesWidgetProvider-4x3-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Lineages",
+      "Lineages · 8 of 10",
+      "Geometric",
+      "1927",
+      "Futura. Circle, triangle, square. The o is a circle, the a is one storey, the stroke is one weight.",
+      "circular o · single-storey a · monoline",
+      "Made with compass and ruler",
+      "Scaffold"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "LineagesWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Lineages",
+      "Geometric",
+      "1927"
+     ]
+    },
+    {
+     "size": "preview",
+     "error": "android.view.InflateException: Binary XML file line #7 in com.asoc.candlepunch:layout\/widget_preview_lineages: Binary XML file line #7: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+    }
+   ]
+  },
+  {
+   "widget": "ShortcutsWidgetProvider",
+   "label": "Shortcuts",
+   "description": "Resume, the Workbook and Learn, one tap each",
+   "resizeMode": 3,
+   "category": 1,
+   "hasPreviewLayout": true,
+   "hasPreviewImage": true,
+   "updatePeriodMillis": 0,
+   "cells": "4x1",
+   "shots": [
+    {
+     "size": "4x2",
+     "file": "ShortcutsWidgetProvider-4x2-light.png",
+     "faults": [
+      "ellipsis: \"Lineages · Geometric\""
+     ],
+     "texts": [
+      "[says] Shortcuts",
+      "Resume",
+      "Candlepunch",
+      "Workbook",
+      "Latin workbook",
+      "Learn",
+      "Lineages · Geometric"
+     ]
+    },
+    {
+     "size": "2x1",
+     "file": "ShortcutsWidgetProvider-2x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Shortcuts",
+      "Resume"
+     ]
+    },
+    {
+     "size": "2x2",
+     "file": "ShortcutsWidgetProvider-2x2-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Shortcuts",
+      "Resume"
+     ]
+    },
+    {
+     "size": "4x1",
+     "file": "ShortcutsWidgetProvider-4x1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Shortcuts",
+      "Resume",
+      "Workbook",
+      "Learn"
+     ]
+    },
+    {
+     "size": "4x3",
+     "file": "ShortcutsWidgetProvider-4x3-light.png",
+     "faults": [
+      "ellipsis: \"Lineages · Geometric\""
+     ],
+     "texts": [
+      "[says] Shortcuts",
+      "Resume",
+      "Candlepunch",
+      "Workbook",
+      "Latin workbook",
+      "Learn",
+      "Lineages · Geometric"
+     ]
+    },
+    {
+     "size": "land1",
+     "file": "ShortcutsWidgetProvider-land1-light.png",
+     "faults": [],
+     "texts": [
+      "[says] Shortcuts",
+      "Resume"
+     ]
+    },
+    {
+     "size": "preview",
+     "error": "android.view.InflateException: Binary XML file line #10 in com.asoc.candlepunch:layout\/widget_preview_shortcuts: Binary XML file line #10: You must supply a layout_width attribute., theme={InheritanceMap=[id=0x10302e3android:style\/Theme.DeviceDefault.DayNight, id=0x103012bandroid:style\/Theme.DeviceDefault.Light, id=0x1030237android:style\/Theme.Material.Light, id=0x103000candroid:style\/Theme.Light, id=0x1030005android:style\/Theme], Themes=[android:style\/Theme.DeviceDefault.DayNight, forced, android:style\/Theme.DeviceDefault.Light.DarkActionBar, forced]}"
+    }
+   ]
+  }
+ ]
+}

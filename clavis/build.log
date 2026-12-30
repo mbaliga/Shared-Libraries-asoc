@@ -27,8 +27,8 @@ Clavis: no release signing configured; release outputs will be unsigned
 > Task :composeApp:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
 > Task :composeApp:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
 > Task :composeApp:generateResourceAccessorsForAndroidMain NO-SOURCE
-> Task :shared:writeDebugAarMetadata
 > Task :composeApp:convertXmlValueResourcesForCommonMain
+> Task :shared:writeDebugAarMetadata
 > Task :shared:generateDebugResValues
 > Task :shared:generateDebugResources
 > Task :shared:packageDebugResources
@@ -82,8 +82,8 @@ Clavis: no release signing configured; release outputs will be unsigned
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared/src/androidMain/kotlin/io/github/mbaliga/clavis/core/state/FileIo.android.kt:11:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared/src/commonMain/kotlin/io/github/mbaliga/clavis/core/state/FileIo.kt:4:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
 
-> Task :shared:compileDebugJavaWithJavac NO-SOURCE
 > Task :composeApp:mergeExtDexDebug
+> Task :shared:compileDebugJavaWithJavac NO-SOURCE
 > Task :shared:bundleLibCompileToJarDebug
 > Task :shared:bundleLibRuntimeToJarDebug
 > Task :shared:processDebugJavaRes
@@ -115,7 +115,7 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/comp
 > Task :composeApp:packageDebug
 > Task :composeApp:createDebugApkListingFileRedirect
 > Task :composeApp:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618141386.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798619393019.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 

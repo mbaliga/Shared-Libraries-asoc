@@ -29,7 +29,6 @@ Daemon will be stopped at the end of the build
 > Task :llama-native:processDebugNavigationResources
 > Task :app:checkDebugAarMetadata
 > Task :app:processDebugNavigationResources
-> Task :app:compileDebugAidl
 > Task :app:generateDebugResValues
 > Task :app:compileDebugNavigationResources
 > Task :crash-recovery:generateDebugResValues FROM-CACHE
@@ -40,30 +39,32 @@ Daemon will be stopped at the end of the build
 > Task :llama-native:packageDebugResources
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
+> Task :app:compileDebugAidl
 > Task :app:packageDebugResources
-> Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :crash-recovery:extractDeepLinksDebug
 > Task :llama-native:extractDeepLinksDebug FROM-CACHE
-> Task :crash-recovery:compileDebugLibraryResources
 > Task :crash-recovery:processDebugManifest
 > Task :llama-native:processDebugManifest
+> Task :crash-recovery:compileDebugLibraryResources
 > Task :app:parseDebugLocalResources
-> Task :crash-recovery:parseDebugLocalResources
-> Task :llama-native:compileDebugLibraryResources
+> Task :app:mergeDebugResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
+> Task :llama-native:compileDebugLibraryResources
+> Task :crash-recovery:parseDebugLocalResources
 > Task :app:processDebugManifestForPackage
-> Task :crash-recovery:generateDebugRFile
 > Task :crash-recovery:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :llama-native:parseDebugLocalResources
-> Task :llama-native:generateDebugRFile
-> Task :crash-recovery:javaPreCompileDebug
 > Task :llama-native:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :llama-native:javaPreCompileDebug FROM-CACHE
+> Task :crash-recovery:javaPreCompileDebug
+> Task :llama-native:parseDebugLocalResources
+> Task :llama-native:javaPreCompileDebug
 > Task :app:javaPreCompileDebug FROM-CACHE
+> Task :crash-recovery:generateDebugRFile
+> Task :llama-native:generateDebugRFile
 > Task :app:mergeDebugShaders
+> Task :app:processDebugResources
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :crash-recovery:mergeDebugShaders
@@ -74,7 +75,6 @@ Daemon will be stopped at the end of the build
 > Task :llama-native:compileDebugShaders NO-SOURCE
 > Task :llama-native:generateDebugAssets UP-TO-DATE
 > Task :llama-native:mergeDebugAssets
-> Task :app:processDebugResources
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
@@ -95,8 +95,8 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shar
 > Task :llama-native:bundleLibRuntimeToJarDebug
 > Task :crash-recovery:processDebugJavaRes
 > Task :llama-native:processDebugJavaRes
-> Task :llama-native:bundleLibRuntimeToDirDebug
 > Task :crash-recovery:bundleLibRuntimeToDirDebug
+> Task :llama-native:bundleLibRuntimeToDirDebug
 > Task :app:mergeDebugJniLibFolders
 > Task :crash-recovery:mergeDebugJniLibFolders
 > Task :crash-recovery:mergeDebugNativeLibs NO-SOURCE
@@ -220,13 +220,13 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/clac
 > Task :llama-native:mergeDebugNativeLibs
 > Task :llama-native:copyDebugJniLibsProjectOnly
 > Task :app:mergeDebugJavaResource
-> Task :app:mergeDebugNativeLibs
 > Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugNativeLibs
 > Task :app:stripDebugDebugSymbols
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618240829.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798619418773.json
 
-BUILD SUCCESSFUL in 5m 17s
-84 actionable tasks: 79 executed, 5 from cache
+BUILD SUCCESSFUL in 6m 29s
+84 actionable tasks: 80 executed, 4 from cache

@@ -42,7 +42,8 @@
      "size": "2x2",
      "file": "RiverWidgetProvider-2x2-light.png",
      "faults": [
-      "ellipsis: \"Flowed and read, this week\""
+      "ellipsis: \"Flowed and read, this week\"",
+      "ellipsis: \"No sources chosen yet. Tap to choose yours.\""
      ],
      "texts": [
       "[says] Flowed and read, this week",
@@ -79,6 +80,8 @@
      "size": "land1",
      "file": "RiverWidgetProvider-land1-light.png",
      "faults": [
+      "small target 253x35dp: background \"Flowed and read, this week, No sources chosen yet. Tap to choose yours. Open your sources\"",
+      "cut: \"No sources chosen yet. Tap to choose yours.\" needs 19dp, has 6dp",
       "ellipsis: \"No sources chosen yet. Tap to choose yours.\""
      ],
      "texts": [
@@ -135,8 +138,7 @@
      "size": "2x2",
      "file": "HeadlinesWidgetProvider-2x2-light.png",
      "faults": [
-      "ellipsis: \"Headlines from your sources\"",
-      "ellipsis: \"No sources chosen yet. Tap to choose yours.\""
+      "ellipsis: \"Headlines from your sources\""
      ],
      "texts": [
       "[says] Headlines from your sources",
@@ -173,8 +175,6 @@
      "size": "land1",
      "file": "HeadlinesWidgetProvider-land1-light.png",
      "faults": [
-      "small target 253x35dp: background \"Headlines from your sources, No sources chosen yet. Tap to choose yours. Open your sources\"",
-      "cut: \"No sources chosen yet. Tap to choose yours.\" needs 19dp, has 6dp",
       "ellipsis: \"No sources chosen yet. Tap to choose yours.\""
      ],
      "texts": [

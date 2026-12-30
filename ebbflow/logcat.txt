@@ -1,383 +1,400 @@
-12-30 08:16:11.253  1595  1753 I A       : GoogleAppWidgets onStartupAfterPackageReplaced
-12-30 08:16:11.286   561  1805 I AppsFilter: interaction: PackageSetting{217722d xyz.mdhv.ebbflow/10210} -> PackageSetting{c414b73 com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 08:16:11.298   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
-12-30 08:16:11.298   561   867 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
-12-30 08:16:11.698   561  1024 I AppsFilter: interaction: PackageSetting{217722d xyz.mdhv.ebbflow/10210} -> PackageSetting{b18e476 com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 08:16:11.783   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 08:16:11.783   561   867 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
-12-30 08:16:11.800   561   577 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:12.727   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 08:16:12.727   561   867 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10096 package com.google.android.documentsui isStopped false
-12-30 08:16:12.731   561   581 I AppWidgetServiceImpl: Processing of handleUserUnlocked u0 took 0 ms
-12-30 08:16:12.859  1205  1254 D SessionCommitReceiver: Removing PromiseIcon for package: xyz.mdhv.ebbflow, install reason: 0, alreadyAddedPromiseIcon: false
-12-30 08:16:12.909   561   824 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:13.080   561   593 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appwidget.AppWidgetService
-12-30 08:16:13.080   561   593 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appwidget.AppWidgetService took to complete: 0ms
-12-30 08:16:13.100  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:13.100   561  1601 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:13.134   561  2198 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:13.247   561   824 I AppWidgetServiceImpl: deleteHost() 0
-12-30 08:16:13.251   561   824 I AppWidgetServiceImpl: startListening() 0
-12-30 08:16:13.295   561  2198 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:13.296   561  1023 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:13.354  2784  2784 I WidgetBench: xyz.mdhv.ebbflow offers 1
-12-30 08:16:13.366   561  1024 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 08:16:13.789  1087  1087 D CarrierSvcBindHelper: onPackageAdded: xyz.mdhv.ebbflow
-12-30 08:16:13.920  1087  1310 D ImsResolver: maybeAddedImsService, packageName: xyz.mdhv.ebbflow
-12-30 08:16:13.940   561  1601 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 08:16:13.949  1087  1087 D CarrierSvcBindHelper: onPackageModified: xyz.mdhv.ebbflow
-12-30 08:16:14.170   561  1810 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 08:16:14.171   561  1810 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{2:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 08:16:14.171   561  1810 I AppWidgetServiceImpl: Allocated widget id 2 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 08:16:14.173   561  1023 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 08:16:14.184   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package android with widget id: 2
-12-30 08:16:14.200   561  1023 I AppWidgetServiceImpl: Bound widget 2 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}
-12-30 08:16:14.224   561  1810 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 08:16:14.243  1087  1310 D ImsResolver: maybeAddedImsService, packageName: xyz.mdhv.ebbflow
-12-30 08:16:14.258   561  1804 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:14.263   561  1808 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:15.030   561   575 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:15.197   561   882 D ShortcutService: adding package: xyz.mdhv.ebbflow userId0
-12-30 08:16:15.197   561   882 D ShortcutService: handlePackageAdded: xyz.mdhv.ebbflow user=0
-12-30 08:16:15.197   561   882 D ShortcutService: rescanPackageIfNeeded 0@xyz.mdhv.ebbflow, forceRescan=true , isNewApp=true
-12-30 08:16:15.197   561   882 D ShortcutService: Package xyz.mdhv.ebbflow has 0 manifest shortcut(s), and 0 share target(s)
-12-30 08:16:15.520   561   594 I ActivityManager: Start proc 2859:xyz.mdhv.ebbflow/u0a210 for broadcast {xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}
-12-30 08:16:16.394   561  1024 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:16.486  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:16.515   561  2013 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:16.515   561  2013 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:16.790  2859  2859 W ziparchive: Unable to open '/data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.dm': No such file or directory
-12-30 08:16:16.799  2859  2859 W ziparchive: Unable to open '/data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.dm': No such file or directory
-12-30 08:16:16.799   561   882 D ShortcutService: changing package: xyz.mdhv.ebbflow userId0
-12-30 08:16:16.799   561   882 D ShortcutService: handlePackageChanged: xyz.mdhv.ebbflow user=0
-12-30 08:16:16.799   561   882 D ShortcutService: rescanPackageIfNeeded 0@xyz.mdhv.ebbflow, forceRescan=true , isNewApp=true
-12-30 08:16:16.802   561   882 D ShortcutService: Package xyz.mdhv.ebbflow has 0 manifest shortcut(s), and 0 share target(s)
-12-30 08:16:17.375   561  1111 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:17.471  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:17.472   561  1023 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:17.472   561  1808 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:17.600   561  1808 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:17.622  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:17.643   561  1810 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:17.645   561  1808 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:17.658   561   617 I AppsFilter: interaction: PackageSetting{217722d xyz.mdhv.ebbflow/10210} -> PackageSetting{5b65b68 com.google.android.partnersetup/10131} BLOCKED
-12-30 08:16:17.658   561   617 I AppsFilter: interaction: PackageSetting{217722d xyz.mdhv.ebbflow/10210} -> PackageSetting{8eecb81 com.google.android.settings.intelligence/10140} BLOCKED
-12-30 08:16:17.666   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:17.667   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:17.667   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:17.780   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:17.781   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:17.781   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:17.781   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:17.781   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:18.001  1322  2864 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package xyz.mdhv.ebbflow [CONTEXT service_id=258 ]
-12-30 08:16:18.016  1225  2693 I FontLog : Package xyz.mdhv.ebbflow has no metadata [CONTEXT service_id=132 ]
-12-30 08:16:18.504   561   824 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:18.586  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:18.721   561   578 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:18.723   561   824 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:19.012   561   824 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:19.019  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:19.019   561  1024 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:19.019   561  1024 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:19.214  2859  2859 D nativeloader: Configuring clns-7 for other apk /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/lib/x86_64:/data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/xyz.mdhv.ebbflow
-12-30 08:16:19.400   561  1601 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:19.570  1205  1214 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:19.813  1322  1331 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:19.948   561  1752 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:20.005  1517  1517 I AiAiEcho: AppFetcherImplV2 updateApps package:[xyz.mdhv.ebbflow], userId:[0], reason:[package is added.].
-12-30 08:16:20.017  1517  1517 I AiAiEcho: AppFetcherImpl onPackageChanged xyz.mdhv.ebbflow.
-12-30 08:16:20.029  1517  2178 I AiAiEcho: AppIndexer Package:[xyz.mdhv.ebbflow] UserProfile:[0] Enabled:[true].
-12-30 08:16:20.031  1517  2178 I AiAiEcho: AppFetcherImplV2 updateApps package:[xyz.mdhv.ebbflow], userId:[0], reason:[package is updated.].
-12-30 08:16:20.044   561  1812 I AppsFilter: interaction: PackageSetting{e0c0144 com.android.microdroid.empty_payload/10207} -> PackageSetting{ec464fd xyz.mdhv.ebbflow/10210} BLOCKED
-12-30 08:16:20.082   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 08:16:20.082   561   867 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10210 package xyz.mdhv.ebbflow isStopped false
-12-30 08:16:20.088   561   867 W BroadcastLoopers: Found previously unknown looper Thread[AppWidgetServiceImpl,5,main]
-12-30 08:16:20.089   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package null with widget id: 2
-12-30 08:16:20.090   561  1024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:20.094  2784  2784 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/lib/x86_64:/data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-30 08:16:20.248   561  1805 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:20.266   561  3005 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.appwidget.AppWidgetService
-12-30 08:16:20.266   561  3005 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.appwidget.AppWidgetService took to complete: 0ms
-12-30 08:16:20.327   561  1808 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:20.333   561  1812 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 08:16:20.360   561  1805 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:20.361   561  1805 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:20.574  1517  1952 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:20.597   561  1812 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 08:16:20.598   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
-12-30 08:16:21.123  1205  1254 D PackageUpdatedTask: Package updated: mOp=ADD packages=[xyz.mdhv.ebbflow]
-12-30 08:16:21.124   561  1812 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:21.124   561  1812 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:21.145   561   824 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:21.491   561  1808 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:21.507   561  2017 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
-12-30 08:16:21.510  1205  1254 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[xyz.mdhv.ebbflow]
-12-30 08:16:21.522   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
-12-30 08:16:21.646   561   824 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 08:16:21.646   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
-12-30 08:16:21.691   561  2017 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:21.719   561   824 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
-12-30 08:16:21.725   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
-12-30 08:16:21.920   561  1024 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:21.925   561  1752 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:21.938   561  1808 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:21.970   561   824 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
-12-30 08:16:21.971   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
-12-30 08:16:22.703   561   578 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:22.703   561  2017 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:23.194  1517  1529 W ogle.android.as: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 2 weak references
-12-30 08:16:23.557   561   577 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:23.558   561  2016 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:23.843   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:24.100   561  1111 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:24.105   561  1111 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:24.292   561  1111 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 08:16:24.292   561  1111 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{2:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
-12-30 08:16:24.292   561  1111 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{2:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
-12-30 08:16:24.296   561   867 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 08:16:24.321   561  1111 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}
-12-30 08:16:24.321   561  1111 I AppWidgetServiceImpl: Deleted widget id 2 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 08:16:24.329  2784  2784 I WidgetBench: done light
-12-30 08:16:24.466   561   578 I AppWidgetServiceImpl: startListening() 0
-12-30 08:16:26.180   561  1810 I AppWidgetServiceImpl: stopListening() 0
-12-30 08:16:26.180   561  1810 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 08:16:26.199  2859  3226 D ProfileInstaller: Installing profile for xyz.mdhv.ebbflow
-12-30 08:16:26.818   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:27.296   561   824 I AppsFilter: interaction: PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} -> PackageSetting{9d8484b com.google.android.devicelockcontroller/10195} BLOCKED
-12-30 08:16:27.487   561  2198 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 08:16:27.498   561  1805 I AppsFilter: interaction: PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} -> PackageSetting{bc34246 com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 08:16:27.575  1205  1214 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:27.916   561  1024 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 08:16:28.419   561   584 I AppsFilter: interaction: PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} -> PackageSetting{51045fa com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 08:16:28.536   561  1752 I AppWidgetServiceImpl: startListening() 0
-12-30 08:16:28.537   561  1023 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:28.538   561   824 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 08:16:28.580   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:28.580   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
-12-30 08:16:28.580   561   867 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
-12-30 08:16:28.580   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 08:16:28.580   561   867 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
-12-30 08:16:29.082   561   617 I AppsFilter: interaction: PackageSetting{e0c0144 com.android.microdroid.empty_payload/10207} -> PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} BLOCKED
-12-30 08:16:29.643   561  1805 I AppWidgetServiceImpl: deleteHost() 0
-12-30 08:16:29.646   561  1107 I AppWidgetServiceImpl: startListening() 0
-12-30 08:16:29.660   561  1107 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:29.734  3262  3262 I WidgetBench: xyz.mdhv.ebbflow offers 1
-12-30 08:16:29.760   561  1810 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:29.800   561  1810 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 08:16:30.104   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:30.124   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:30.125   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:30.125   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:30.157   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:30.158   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:30.158   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:30.174   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:30.300   561   824 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:30.408  1517  1517 I AiAiEcho: AppFetcherImpl onPackageChanged xyz.mdhv.ebbflow.
-12-30 08:16:30.424  1517  2178 I AiAiEcho: AppIndexer Package:[xyz.mdhv.ebbflow] UserProfile:[0] Enabled:[true].
-12-30 08:16:30.424  1517  2178 I AiAiEcho: AppFetcherImplV2 updateApps package:[xyz.mdhv.ebbflow], userId:[0], reason:[package is updated.].
-12-30 08:16:30.496   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:30.715   561  1752 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 08:16:31.107  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:31.141   561  2017 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:31.149   561  1107 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:31.156   561  2198 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 08:16:31.273   561  1752 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{3:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 08:16:31.274   561  1752 I AppWidgetServiceImpl: Allocated widget id 3 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 08:16:31.274   561  1757 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 08:16:31.275   561  1757 I AppWidgetServiceImpl: Bound widget 3 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}
-12-30 08:16:31.276   561  1752 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 08:16:31.278   561  1752 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:31.282  3262  3262 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/lib/x86_64:/data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-30 08:16:31.314   561  1805 I AppsFilter: interaction: PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} -> PackageSetting{8a7d6ef com.google.android.settings.intelligence/10140} BLOCKED
-12-30 08:16:31.329   561   578 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:31.398   561   578 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:31.410   561  1601 I AppsFilter: interaction: PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} -> PackageSetting{eabd07e com.google.android.settings.intelligence/10140} BLOCKED
-12-30 08:16:31.452   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:31.452   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:31.452   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:31.452   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:31.452   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:31.452   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:31.495   561   882 D ShortcutService: changing package: xyz.mdhv.ebbflow userId0
-12-30 08:16:31.495   561   882 D ShortcutService: handlePackageChanged: xyz.mdhv.ebbflow user=0
-12-30 08:16:31.495   561   882 D ShortcutService: rescanPackageIfNeeded 0@xyz.mdhv.ebbflow, forceRescan=true , isNewApp=true
-12-30 08:16:31.495   561   882 D ShortcutService: Package xyz.mdhv.ebbflow has 0 manifest shortcut(s), and 0 share target(s)
-12-30 08:16:31.734   561  1111 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 08:16:31.752   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 3
-12-30 08:16:31.988   561  1220 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:32.018   561  1601 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
-12-30 08:16:32.066   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 3
-12-30 08:16:32.426  1087  1087 D CarrierSvcBindHelper: onPackageModified: xyz.mdhv.ebbflow
-12-30 08:16:32.954  1087  1310 D ImsResolver: maybeAddedImsService, packageName: xyz.mdhv.ebbflow
-12-30 08:16:33.488  1205  1214 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:33.728   561  2351 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:33.853  1322  1331 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:33.869  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:33.905   561  2198 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:33.907   561  2198 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:33.964   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:34.269   561   575 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:34.307   561  1011 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:34.337   561  1023 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 08:16:34.532  1205  1254 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[xyz.mdhv.ebbflow]
-12-30 08:16:34.661   561   578 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:34.667  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:34.667   561  2351 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:34.667   561   578 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:34.713   561  2351 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:34.728  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:34.732   561  1023 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:34.732   561  1023 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:34.783   561  1601 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:34.806   561   578 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:34.807   561  2351 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 08:16:35.246  1322  1331 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:35.499  1099  1105 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:36.149  1099  1105 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:36.442   561  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:36.971   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 08:16:36.972   561   867 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10135 package com.google.android.apps.messaging isStopped false
-12-30 08:16:36.972   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 08:16:36.972   561   867 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10129 package com.google.android.apps.safetyhub isStopped false
-12-30 08:16:37.308   561  1810 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:37.314   561  1601 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:37.574   561  1810 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:37.591   561  1810 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:37.594   561  1810 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:38.078   561  1107 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:38.078   561  1107 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:38.805   561  1810 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:38.806   561  1810 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:39.546   561  1011 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:39.546   561  1011 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:39.679  1435  1443 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:40.335   561  1810 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:40.336   561   648 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:41.069   561  1011 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 08:16:41.069   561  1011 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{3:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
-12-30 08:16:41.069   561  1011 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{3:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
-12-30 08:16:41.070   561  1011 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}
-12-30 08:16:41.070   561  1011 I AppWidgetServiceImpl: Deleted widget id 3 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 08:16:41.070   561   867 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 08:16:41.074  3262  3262 I WidgetBench: done dark
-12-30 08:16:41.149   561   648 I AppWidgetServiceImpl: startListening() 0
-12-30 08:16:41.779   561  1011 I AppWidgetServiceImpl: stopListening() 0
-12-30 08:16:41.779   561  1011 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 08:16:41.822   561   617 I AppsFilter: interaction: PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} -> PackageSetting{982e76b com.google.android.as/10138} BLOCKED
-12-30 08:16:41.822   561   617 I AppsFilter: interaction: PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} -> PackageSetting{70152c8 com.google.android.rkpdapp/10188} BLOCKED
-12-30 08:16:41.822   561   617 I AppsFilter: interaction: PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} -> PackageSetting{1795f61 com.google.android.settings.intelligence/10140} BLOCKED
-12-30 08:16:42.061  1205  1214 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:42.066   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:42.073   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:42.073   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:42.074   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:42.337   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:42.930   561  1011 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:43.316   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:43.346   561  1812 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 08:16:43.487   561   647 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 08:16:43.494  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:43.494   561  1757 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:43.494   561  1757 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:43.512   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:43.540   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:43.553   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:43.564   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:43.601   561   648 I AppWidgetServiceImpl: startListening() 0
-12-30 08:16:43.616   561  1804 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:43.616   561  1805 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 08:16:43.967   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:43.973   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:44.146   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:44.149   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:44.158   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:44.176   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:44.313   561  2351 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:44.494  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:44.529   561  2351 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:44.530   561  1805 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:44.665   561  1111 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:44.669  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:44.669   561  1808 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:44.669   561  1808 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:45.080   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:45.488  1205  1214 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:45.773   561  1107 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 08:16:45.777   561  1810 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 08:16:45.823  1322  1331 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:45.874   561  2198 I AppWidgetServiceImpl: startListening() 0
-12-30 08:16:45.875   561  1805 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:45.877   561  2198 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 08:16:45.902   561  1808 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:45.909  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:45.909   561  1808 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:45.911   561  1808 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:46.657   561  1810 I AppsFilter: interaction: PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} -> PackageSetting{f11936e com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 08:16:46.661   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
-12-30 08:16:46.661   561   867 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
-12-30 08:16:46.829   561   648 I AppsFilter: interaction: PackageSetting{c1fd228 xyz.mdhv.ebbflow/10210} -> PackageSetting{59f2bef com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 08:16:46.837   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 08:16:46.837   561   867 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
-12-30 08:16:47.900   561  1804 I AppWidgetServiceImpl: deleteHost() 0
-12-30 08:16:47.906   561  1107 I AppWidgetServiceImpl: startListening() 0
-12-30 08:16:47.913   561   648 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:47.914   561  1804 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:47.915   561  1107 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 08:16:47.933  3759  3759 I WidgetBench: xyz.mdhv.ebbflow offers 1
-12-30 08:16:48.834   561  2198 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 08:16:48.834   561  2198 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{4:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 08:16:48.834   561  2198 I AppWidgetServiceImpl: Allocated widget id 4 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 08:16:48.840   561  1011 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 08:16:48.845   561  1011 I AppWidgetServiceImpl: Bound widget 4 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}
-12-30 08:16:48.850   561  1011 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 08:16:48.865   561  1805 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:48.945  3759  3759 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/lib/x86_64:/data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-30 08:16:48.976   561  1804 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 08:16:48.977   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 4
-12-30 08:16:49.105   561   648 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:49.122   561   648 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:49.357   561  1805 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 08:16:49.400   561   648 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:49.435   561  1810 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
-12-30 08:16:49.445   561   867 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 4
-12-30 08:16:49.561  1205  1214 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:49.691  1435  1443 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Kt-2hdmOyxLFAdbkRcDdXQ==/xyz.mdhv.ebbflow-5PUeqFFThf0f_x50Lx4_Mw==/base.apk' with 1 weak references
-12-30 08:16:50.276   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:50.489   561  1808 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:50.502   561   648 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 08:16:50.524   561  2198 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:50.529   561  2198 I AppWidgetServiceImpl: getAppWidgetIds() 0
-12-30 08:16:54.133   561  2351 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:54.255   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:54.256   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:54.265   561   867 D AppWidgetServiceImpl: Trying to notify widget providers changed
-12-30 08:16:54.277   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:54.298   561  1111 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 08:16:54.374  1205  1254 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
-12-30 08:16:54.374   561  1023 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:54.376   561   648 I AppWidgetServiceImpl: getWidgetPreview() 0
-12-30 08:16:55.038   561  2012 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:55.040   561  2012 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:55.875   561  1111 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:55.876   561  1111 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:56.634   561  1804 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:56.635   561  1804 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:57.363   561  1111 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:57.364   561  1111 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:57.828   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:16:58.149   561  1812 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 08:16:58.151   561  1812 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 08:16:58.889   561  1810 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 08:16:58.889   561  1810 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{4:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
-12-30 08:16:58.889   561  1810 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{4:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
-12-30 08:16:58.890   561  1810 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}
-12-30 08:16:58.890   561  1810 I AppWidgetServiceImpl: Deleted widget id 4 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 08:16:58.891   561   867 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 08:16:58.894  3759  3759 I WidgetBench: done text150
-12-30 08:16:58.924   561   578 I AppWidgetServiceImpl: startListening() 0
-12-30 08:16:59.633   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-30 08:17:00.005   561  2198 I AppWidgetServiceImpl: stopListening() 0
-12-30 08:17:00.016   561  2198 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 08:17:00.935   561   867 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:28.328   556  1505 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:28.328   556   850 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10143, cmp:ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.opa.widget.impl.OpaWidgetProvider}}}
+12-30 09:34:28.335   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:28.338   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:28.342   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:28.342   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:28.353   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:28.353   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:28.353   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:28.353   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:28.353   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:28.353   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:28.353   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:28.570  2648  2648 I WidgetBench: xyz.mdhv.ebbflow offers 1
+12-30 09:34:28.640   556   975 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:28.644   556   975 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:28.677   556  1435 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:28.700   556  1749 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:34:28.880   556  1435 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:28.880   556  1435 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:28.891  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:28.892   556  1749 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:28.897   556  1435 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:28.950  1147  1187 D PackageUpdatedTask: Package updated: mOp=ADD packages=[xyz.mdhv.ebbflow]
+12-30 09:34:28.960   556  1749 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:28.967   556  1022 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:28.967   556  1022 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:28.971   556  1022 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:29.160   556   572 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:29.218  1604  1854 I A       : GoogleAppWidgets onStartupAfterPackageReplaced
+12-30 09:34:29.412   556  1434 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:34:29.413   556  1434 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{2:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:34:29.413   556  1434 I AppWidgetServiceImpl: Allocated widget id 2 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:34:29.418   556  1745 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:34:29.441   556   569 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:29.461   556  1745 I AppWidgetServiceImpl: Bound widget 2 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}
+12-30 09:34:29.469   556  1504 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:34:29.472   556  1756 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:29.475  2648  2648 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/lib/x86_64:/data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 09:34:29.546   556  1511 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:29.550   556  1756 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:34:29.563   556  1504 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:34:30.112  1147  1187 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[xyz.mdhv.ebbflow]
+12-30 09:34:30.367  1147  1153 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:30.629   556  1511 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:30.703  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:30.706   556  1745 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:30.747   556  1745 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:30.949   556   590 I ActivityManager: Start proc 2802:xyz.mdhv.ebbflow/u0a210 for broadcast {xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}
+12-30 09:34:31.371   556  1433 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:31.372  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:31.372   556  1433 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:31.372   556  1433 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:31.563  2802  2802 W ziparchive: Unable to open '/data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.dm': No such file or directory
+12-30 09:34:31.563  2802  2802 W ziparchive: Unable to open '/data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.dm': No such file or directory
+12-30 09:34:31.840   556   807 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:32.845  1171  2093 I FontLog : Package xyz.mdhv.ebbflow has no metadata [CONTEXT service_id=132 ]
+12-30 09:34:32.859  1356  2270 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package xyz.mdhv.ebbflow [CONTEXT service_id=258 ]
+12-30 09:34:33.010  2802  2802 D nativeloader: Configuring clns-7 for other apk /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/lib/x86_64:/data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/xyz.mdhv.ebbflow
+12-30 09:34:33.233  1147  1153 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:33.658   556   807 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:33.751   556  1155 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:33.920   556  1745 I AppsFilter: interaction: PackageSetting{97397c4 com.android.microdroid.empty_payload/10207} -> PackageSetting{cbefcf6 xyz.mdhv.ebbflow/10210} BLOCKED
+12-30 09:34:33.955   556  1745 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:33.980   556  1751 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:34:33.982   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 09:34:33.993   556   850 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10210 package xyz.mdhv.ebbflow isStopped false
+12-30 09:34:34.110   556  1751 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:34:34.118   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
+12-30 09:34:34.398   556  1435 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:34.411   556   807 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
+12-30 09:34:34.413   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
+12-30 09:34:34.502   556  1435 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:34.544   556  1751 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
+12-30 09:34:34.559   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
+12-30 09:34:34.734   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 09:34:34.734   556   850 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10096 package com.google.android.documentsui isStopped false
+12-30 09:34:34.746   556   576 I AppWidgetServiceImpl: Widget update scheduled on unlock AppWidgetId{2:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
+12-30 09:34:34.755   556   576 I AppWidgetServiceImpl: Processing of handleUserUnlocked u0 took 6 ms
+12-30 09:34:34.785   556   589 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appwidget.AppWidgetService
+12-30 09:34:34.785   556   589 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-30 09:34:34.893   556  1511 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:34:34.893   556  1511 I AppWidgetServiceImpl: Widget update received AppWidgetId{2:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
+12-30 09:34:34.910   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
+12-30 09:34:34.952   556   807 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:34.961   556  1751 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
+12-30 09:34:34.963   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
+12-30 09:34:36.085  1334  1343 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:36.365  1356  1364 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:37.051   556   613 I AppsFilter: interaction: PackageSetting{97397c4 com.android.microdroid.empty_payload/10207} -> PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} BLOCKED
+12-30 09:34:37.051   556   613 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{a9b9653 com.google.android.rkpdapp/10202} BLOCKED
+12-30 09:34:37.051   556   613 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{33e7b90 com.google.android.partnersetup/10131} BLOCKED
+12-30 09:34:37.051   556   613 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{ca0ac89 com.google.android.settings.intelligence/10142} BLOCKED
+12-30 09:34:37.271   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.272   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:37.272   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:37.284   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.285   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.285   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.285   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.285   556   850 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}
+12-30 09:34:37.287   556   571 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:37.326   556   850 W BroadcastLoopers: Found previously unknown looper Thread[AppWidgetServiceImpl,5,main]
+12-30 09:34:37.327   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:37.327   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:37.327   556   850 D AppWidgetServiceImpl: Trying to notify provider update
+12-30 09:34:37.327   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:37.327   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:37.329   556   573 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:37.372   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.465   556   573 W system_server: Long monitor contention with owner binder:556_1 (571) at android.content.pm.ParceledListSlice com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile(int, int, java.lang.String)(AppWidgetServiceImpl.java:1992) waiters=0 in android.os.Bundle com.android.server.appwidget.AppWidgetServiceImpl.getAppWidgetOptions(java.lang.String, int) for 136ms
+12-30 09:34:37.467   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.467   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.467   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.467   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.467   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.467   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:37.467   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:37.483  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:37.513   556   865 D ShortcutService: changing package: xyz.mdhv.ebbflow userId0
+12-30 09:34:37.513   556   865 D ShortcutService: handlePackageChanged: xyz.mdhv.ebbflow user=0
+12-30 09:34:37.513   556   865 D ShortcutService: rescanPackageIfNeeded 0@xyz.mdhv.ebbflow, forceRescan=true , isNewApp=true
+12-30 09:34:37.514   556   865 D ShortcutService: Package xyz.mdhv.ebbflow has 0 manifest shortcut(s), and 0 share target(s)
+12-30 09:34:37.591   556  1155 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:37.592   556  1155 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:37.594   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.594   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:37.595   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:37.596   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.600   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:37.947   556   807 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:37.976  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:37.991   556  1434 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:37.992   556  1172 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:37.993  1526  1526 I AiAiEcho: AppFetcherImpl onPackageChanged xyz.mdhv.ebbflow.
+12-30 09:34:37.995  1526  2526 I AiAiEcho: AppIndexer Package:[xyz.mdhv.ebbflow] UserProfile:[0] Enabled:[true].
+12-30 09:34:37.996  1526  2526 I AiAiEcho: AppFetcherImplV2 updateApps package:[xyz.mdhv.ebbflow], userId:[0], reason:[package is updated.].
+12-30 09:34:38.009  1048  1048 D CarrierSvcBindHelper: onPackageModified: xyz.mdhv.ebbflow
+12-30 09:34:38.051   556   571 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:38.068  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:38.077   556   975 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:38.091   556  1756 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:38.093  1048  1259 D ImsResolver: maybeAddedImsService, packageName: xyz.mdhv.ebbflow
+12-30 09:34:38.159   556  1749 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{c1b490b com.google.android.devicelockcontroller/10205} BLOCKED
+12-30 09:34:38.175   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:38.189   556  1709 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:38.223  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:38.234   556  1172 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:38.235   556  1172 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:38.246   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:38.321   556  1751 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:38.342  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:38.348   556  1709 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:38.350   556  1709 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:38.493   556   807 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{6f42cfc com.google.android.settings.intelligence/10142} BLOCKED
+12-30 09:34:38.538   556  1756 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{797953a com.google.android.settings.intelligence/10142} BLOCKED
+12-30 09:34:38.551   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:38.551   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:38.552   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:38.581   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:38.581   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:38.581   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:38.643   556  1751 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:34:38.647   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
+12-30 09:34:38.702   556  1744 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:38.713   556   573 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
+12-30 09:34:38.714   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 2
+12-30 09:34:38.746  2802  2802 D WM-RescheduleReceiver: Received intent Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=xyz.mdhv.ebbflow/androidx.work.impl.background.systemalarm.RescheduleReceiver (has extras) }
+12-30 09:34:38.802   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:38.815  1147  1187 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[xyz.mdhv.ebbflow]
+12-30 09:34:38.965   556   569 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:39.079  1356  1364 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:39.086  2802  3318 D ProfileInstaller: Installing profile for xyz.mdhv.ebbflow
+12-30 09:34:39.141   556  1709 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:39.149  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:39.151   556  1756 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:39.151   556  1756 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:39.158   556   572 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:39.158   556   572 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:39.158   556  1505 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:34:39.162   556  1022 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:39.167   556  1022 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:39.201  1147  1153 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:39.696  1070  1085 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:39.919   556  3393 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.appwidget.AppWidgetService
+12-30 09:34:39.919   556  3393 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-30 09:34:39.976  1070  1085 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:40.099   556  1756 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:40.120  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:40.120   556  1756 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:40.122   556  1738 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:40.329   556  1022 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:40.760   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 09:34:40.760   556   850 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10129 package com.google.android.apps.messaging isStopped false
+12-30 09:34:40.760   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 09:34:40.760   556   850 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10133 package com.google.android.apps.safetyhub isStopped false
+12-30 09:34:42.201  1356  1364 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:43.643   556   640 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:43.643   556   640 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:34:43.644   556  1022 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:43.646   556  1022 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:44.414   556  1155 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:44.417   556  1427 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:34:44.562   556  1155 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:45.395   556   640 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:45.395   556   640 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:34:46.118   556   807 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:46.118   556   572 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:34:46.845   556   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:46.846   556  1172 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:34:47.372   556  1172 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:47.374   556  1172 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:47.374   556  1709 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:47.583   556   975 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:47.584   556   975 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:34:47.771   556   613 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{5e11e08 com.google.android.as/10137} BLOCKED
+12-30 09:34:47.771   556   613 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{a3069a1 com.google.android.rkpdapp/10202} BLOCKED
+12-30 09:34:47.772   556   613 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{a5237c6 com.google.android.settings.intelligence/10142} BLOCKED
+12-30 09:34:47.779   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:47.782   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:47.785   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:47.789   556  1511 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:47.796   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:47.804   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:47.807   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:47.824   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:47.824   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:47.827   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:47.828  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:47.828   556  1511 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:47.840   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:47.843   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:47.846   556  1512 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:47.847   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:47.859   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:47.860   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:47.860   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:47.964   556  1512 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:47.968  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:47.968   556  1512 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:47.969   556  1512 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:47.984   556  1172 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:47.985  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:47.985   556   640 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:47.985   556   640 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:48.066  1147  1153 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:48.202  1526  1544 W ogle.android.as: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:48.361   556  1172 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:48.361   556  1172 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:34:48.733  1334  1343 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:49.080   556  1512 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:34:49.080   556  1512 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{2:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
+12-30 09:34:49.080   556  1512 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{2:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
+12-30 09:34:49.080   556  1512 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}
+12-30 09:34:49.080   556  1512 I AppWidgetServiceImpl: Deleted widget id 2 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:34:49.080   556   850 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:34:49.088  2648  2648 I WidgetBench: done light
+12-30 09:34:49.109   556   975 I AppWidgetServiceImpl: startListening() 0
+12-30 09:34:49.401   556   975 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:49.407   556  1172 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{bc2da59 com.google.android.settings.intelligence/10142} BLOCKED
+12-30 09:34:49.430   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:49.430   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:49.430   556   850 D AppWidgetServiceImpl: Trying to notify widget providers changed
+12-30 09:34:49.571  1070  1085 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:50.093   556  1022 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:50.150  1147  1187 W PackageManager: 	at android.appwidget.AppWidgetProviderInfo.loadDescription(AppWidgetProviderInfo.java:484)
+12-30 09:34:50.169   556  1756 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:50.171   556  1709 I AppWidgetServiceImpl: getWidgetPreview() 0
+12-30 09:34:50.844   556  1022 I AppWidgetServiceImpl: stopListening() 0
+12-30 09:34:50.844   556  1022 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:34:51.892   556  1022 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:34:51.900   556  1433 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:34:51.953   556  1427 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{83b884f com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 09:34:52.123   556   573 I AppWidgetServiceImpl: startListening() 0
+12-30 09:34:52.129   556  1435 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:52.142   556   975 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:34:52.415   556  1756 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{be889ec com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 09:34:52.691   556  1511 I AppWidgetServiceImpl: deleteHost() 0
+12-30 09:34:52.691   556  1756 I AppWidgetServiceImpl: startListening() 0
+12-30 09:34:52.695   556  1756 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:52.697   556  1511 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:34:52.703   556  1511 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:34:52.713  3984  3984 I WidgetBench: xyz.mdhv.ebbflow offers 1
+12-30 09:34:53.257   556  1427 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:34:53.529   556  1511 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:34:53.529   556  1511 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{3:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:34:53.529   556  1511 I AppWidgetServiceImpl: Allocated widget id 3 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:34:53.531   556   573 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:34:53.533   556   573 I AppWidgetServiceImpl: Bound widget 3 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}
+12-30 09:34:53.534   556   573 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:34:53.535   556   573 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:53.541  3984  3984 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/lib/x86_64:/data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 09:34:53.566   556  1749 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:34:53.570   556  1427 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:34:53.960   556  1435 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:34:53.978   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 3
+12-30 09:34:54.006   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 09:34:54.006   556   850 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 09:34:54.006   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 09:34:54.006   556   850 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 09:34:54.157   556  1748 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:34:54.178   556  1511 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
+12-30 09:34:54.180   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 3
+12-30 09:34:54.868  1334  1343 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:34:59.402   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:34:59.445   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:35:01.431   556  1744 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:35:01.553   556   572 I AppWidgetServiceImpl: startListening() 0
+12-30 09:35:01.563   556  1214 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:35:01.563   556  1214 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:35:01.621   556  1214 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:35:04.468  1334  1343 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:35:08.586   556  1748 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:08.849   556   655 D ActivityManager: freezing 2802 xyz.mdhv.ebbflow
+12-30 09:35:09.385   556   807 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:09.385   556  1746 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:09.387   556   589 D ActivityManager: sync unfroze 2802 xyz.mdhv.ebbflow for 3
+12-30 09:35:10.100   556  1172 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:10.100   556   807 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:10.349   556   613 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{8c95cee com.google.android.as/10137} BLOCKED
+12-30 09:35:10.356   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:35:10.381   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:35:10.381   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:35:10.814   556  1709 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:10.814   556  1172 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:11.532   556  1172 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:11.535   556  1172 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:12.269   556  1709 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:12.270   556  1709 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:12.984   556  1435 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:35:12.984   556  1435 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{3:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
+12-30 09:35:12.984   556  1435 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{3:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
+12-30 09:35:12.985   556   850 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:35:12.987   556  1435 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}
+12-30 09:35:12.988   556  1435 I AppWidgetServiceImpl: Deleted widget id 3 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:35:12.990  3984  3984 I WidgetBench: done dark
+12-30 09:35:13.026   556  1435 I AppWidgetServiceImpl: startListening() 0
+12-30 09:35:13.871   556   572 I AppWidgetServiceImpl: stopListening() 0
+12-30 09:35:13.871   556   572 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:35:15.314   556   572 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:35:15.324   556  1022 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:35:15.388   556  1022 I AppWidgetServiceImpl: startListening() 0
+12-30 09:35:15.404   556  1022 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:35:15.404   556  1022 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:35:18.279   556  1172 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{e49387b com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 09:35:18.290   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 09:35:18.290   556   850 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 09:35:18.321   556  1435 I AppsFilter: interaction: PackageSetting{ad32642 xyz.mdhv.ebbflow/10210} -> PackageSetting{1393586 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 09:35:18.354   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 09:35:18.355   556   850 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 09:35:19.088   556  1435 I AppWidgetServiceImpl: deleteHost() 0
+12-30 09:35:19.092   556  1435 I AppWidgetServiceImpl: startListening() 0
+12-30 09:35:19.109   556  1435 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:35:19.110   556  1435 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 09:35:19.111   556   573 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 09:35:19.120  4423  4423 I WidgetBench: xyz.mdhv.ebbflow offers 1
+12-30 09:35:19.340   556  1172 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:35:19.927   556  1435 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 09:35:19.928   556  1435 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{4:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 09:35:19.928   556  1435 I AppWidgetServiceImpl: Allocated widget id 4 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:35:19.928   556  1435 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 09:35:19.935   556  1435 I AppWidgetServiceImpl: Bound widget 4 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}
+12-30 09:35:19.936   556  1172 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 09:35:19.941   556  1435 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:19.943  4423  4423 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/lib/x86_64:/data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 09:35:20.009   556  1435 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 09:35:20.010   556  1172 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:20.010   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 4
+12-30 09:35:20.010   556   573 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:20.046   556  1435 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-30 09:35:20.058   556   573 I AppWidgetServiceImpl: updateAppWidgetProvider() 0
+12-30 09:35:20.058   556   850 D AppWidgetServiceImpl: Trying to notify widget update for package xyz.mdhv.ebbflow with widget id: 4
+12-30 09:35:30.065   556   655 D ActivityManager: freezing 2802 xyz.mdhv.ebbflow
+12-30 09:35:32.314  1356  1364 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:35:33.070   556   850 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-30 09:35:35.020   556  1709 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:35.784   556  1746 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:35.785   556  1746 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:35.787   556   589 D ActivityManager: sync unfroze 2802 xyz.mdhv.ebbflow for 3
+12-30 09:35:36.494   556  1709 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:36.494   556  1709 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:37.208   556  1435 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:37.208   556  1435 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:37.919   556  1435 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:37.919   556  1435 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:38.643   556  1746 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 09:35:38.643   556  1746 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 09:35:39.352   556   640 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 09:35:39.352   556   640 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{4:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
+12-30 09:35:39.352   556   640 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{4:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}}
+12-30 09:35:39.352   556   850 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 09:35:39.353   556   640 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{xyz.mdhv.ebbflow/ai.ebbflow.baseline.app.rhythm.LogWidget}}}
+12-30 09:35:39.354   556   640 I AppWidgetServiceImpl: Deleted widget id 4 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:35:39.356  4423  4423 I WidgetBench: done text150
+12-30 09:35:39.389   556  1709 I AppWidgetServiceImpl: startListening() 0
+12-30 09:35:39.452  1334  1343 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lNAXjxrHfLD_yawcjoW68Q==/xyz.mdhv.ebbflow--_99_vmcmOa5lRAiwQJBDQ==/base.apk' with 1 weak references
+12-30 09:35:40.035   556   640 I AppWidgetServiceImpl: stopListening() 0
+12-30 09:35:40.035   556   640 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 09:35:40.832   556  1434 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 09:35:40.838   556  1434 I AppWidgetServiceImpl: setAppWidgetHidden() 0

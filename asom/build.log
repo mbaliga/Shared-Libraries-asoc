@@ -36,12 +36,12 @@ Please add the Kotlin plugin to the common parent project or the root project, t
 If the parent project does not need the plugin, add 'apply false' to the plugin line.
 See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
 The Kotlin plugin was loaded in the following projects: ':app', ':client', ':ledger', ':sample-client', ...
+> Task :core:contract:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:preBuild UP-TO-DATE
 > Task :core:catalogue:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preDebugBuild UP-TO-DATE
 > Task :server:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:inference-api:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :core:contract:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :core:manifest:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:inference-api:processResources NO-SOURCE
@@ -56,25 +56,25 @@ The Kotlin plugin was loaded in the following projects: ':app', ':client', ':led
 > Task :engine:jni:processResources NO-SOURCE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:catalogue:processResources
-> Task :app:generateDebugBuildConfig
 > Task :ledger:preBuild UP-TO-DATE
-> Task :mesh-android:preBuild UP-TO-DATE
 > Task :ledger:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :mesh-android:preBuild UP-TO-DATE
 > Task :mesh-android:preDebugBuild UP-TO-DATE
-> Task :ledger:writeDebugAarMetadata
 > Task :mesh-android:writeDebugAarMetadata
 > Task :pairing:preBuild UP-TO-DATE
+> Task :ledger:writeDebugAarMetadata
 > Task :pairing:preDebugBuild UP-TO-DATE
 > Task :storage:preBuild UP-TO-DATE
 > Task :storage:preDebugBuild UP-TO-DATE
 > Task :pairing:writeDebugAarMetadata
 > Task :vault:preBuild UP-TO-DATE
-> Task :storage:writeDebugAarMetadata
 > Task :vault:preDebugBuild UP-TO-DATE
+> Task :storage:writeDebugAarMetadata
 > Task :app:generateDebugResValues
-> Task :vault:writeDebugAarMetadata
 > Task :ledger:generateDebugResValues
 > Task :ledger:generateDebugResources
+> Task :vault:writeDebugAarMetadata
 > Task :ledger:packageDebugResources
 > Task :mesh-android:generateDebugResValues FROM-CACHE
 > Task :mesh-android:generateDebugResources FROM-CACHE
@@ -165,22 +165,33 @@ The Kotlin plugin was loaded in the following projects: ':app', ':client', ':led
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
-> Task :app:mergeDebugResources
-> Task :core:contract:compileKotlin
-> Task :core:contract:compileJava NO-SOURCE
-> Task :core:contract:classes UP-TO-DATE
-> Task :core:contract:jar
 > Task :app:parseDebugLocalResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 > Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugResources
+> Task :app:mergeDebugJniLibFolders
+> Task :core:contract:compileKotlin
+> Task :core:contract:compileJava NO-SOURCE
+> Task :core:contract:classes UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses
+> Task :core:contract:jar
+> Task :core:manifest:compileKotlin
+> Task :app:validateSigningDebug
 > Task :core:inference-api:compileKotlin
 > Task :core:inference-api:compileJava NO-SOURCE
 > Task :core:inference-api:classes UP-TO-DATE
 > Task :core:inference-api:jar
-> Task :app:processDebugResources
 > Task :core:catalogue:compileKotlin
 > Task :core:catalogue:compileJava NO-SOURCE
 > Task :core:catalogue:classes
@@ -189,7 +200,6 @@ The Kotlin plugin was loaded in the following projects: ':app', ':client', ':led
 > Task :core:routing:compileJava NO-SOURCE
 > Task :core:routing:classes UP-TO-DATE
 > Task :core:routing:jar
-> Task :core:manifest:compileKotlin
 > Task :core:manifest:compileJava NO-SOURCE
 > Task :core:manifest:classes UP-TO-DATE
 > Task :core:manifest:jar
@@ -200,71 +210,62 @@ The Kotlin plugin was loaded in the following projects: ':app', ':client', ':led
 > Task :pairing:kspDebugKotlin
 > Task :storage:kspDebugKotlin
 > Task :ledger:kspDebugKotlin
-> Task :storage:compileDebugKotlin
 > Task :ledger:compileDebugKotlin
+> Task :storage:compileDebugKotlin
 > Task :pairing:compileDebugKotlin
 > Task :core:mesh:compileKotlin
-> Task :core:mesh:compileJava NO-SOURCE
-> Task :core:mesh:classes UP-TO-DATE
 > Task :pairing:compileDebugJavaWithJavac
 > Task :ledger:compileDebugJavaWithJavac
+> Task :ledger:bundleLibCompileToJarDebug
+> Task :pairing:bundleLibCompileToJarDebug
 > Task :storage:compileDebugJavaWithJavac
 > Task :storage:bundleLibCompileToJarDebug
-> Task :pairing:bundleLibCompileToJarDebug
-> Task :ledger:bundleLibCompileToJarDebug
-> Task :core:mesh:jar
-> Task :app:javaPreCompileDebug
-> Task :app:mergeDebugShaders
-> Task :app:compileDebugShaders NO-SOURCE
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
 > Task :storage:bundleLibRuntimeToJarDebug
 > Task :vault:kspDebugKotlin
+> Task :core:mesh:compileJava NO-SOURCE
+> Task :core:mesh:classes UP-TO-DATE
+> Task :core:mesh:jar
 > Task :vault:compileDebugKotlin
 > Task :vault:compileDebugJavaWithJavac
 > Task :vault:bundleLibCompileToJarDebug
 > Task :vault:bundleLibRuntimeToJarDebug
 > Task :pairing:bundleLibRuntimeToJarDebug
 > Task :ledger:bundleLibRuntimeToJarDebug
-> Task :app:desugarDebugFileDependencies
 > Task :ledger:processDebugJavaRes
 > Task :pairing:processDebugJavaRes
 > Task :storage:processDebugJavaRes
 > Task :vault:processDebugJavaRes
 > Task :storage:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugDuplicateClasses
 > Task :core:mesh-router:compileKotlin
 > Task :core:mesh-router:compileJava NO-SOURCE
 > Task :core:mesh-router:classes UP-TO-DATE
 > Task :core:mesh-router:jar
-> Task :app:mergeExtDexDebug
-> Task :server:compileKotlin
 > Task :vault:bundleLibRuntimeToDirDebug
+> Task :app:mergeExtDexDebug
 > Task :pairing:bundleLibRuntimeToDirDebug
+> Task :server:compileKotlin
 > Task :mesh-android:kspDebugKotlin
 > Task :ledger:bundleLibRuntimeToDirDebug
-> Task :app:mergeDebugJniLibFolders
-> Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :server:compileJava NO-SOURCE
-> Task :server:classes UP-TO-DATE
-> Task :server:jar
-> Task :app:mergeDebugNativeLibs
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libimage_processing_util_jni.so, libsurface_util_jni.so.
 
 > Task :mesh-android:compileDebugKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/mesh-android/src/main/kotlin/xyz/mdhv/asom/mesh/android/AndroidInterfaceProvider.kt:77:39 'val allNetworks: Array<(out) Network!>' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/mesh-android/src/main/kotlin/xyz/mdhv/asom/mesh/android/AndroidInterfaceProvider.kt:102:52 'val allNetworks: Array<(out) Network!>' is deprecated. Deprecated in Java.
 
+> Task :server:compileJava NO-SOURCE
+> Task :server:classes UP-TO-DATE
+> Task :server:jar
 > Task :mesh-android:compileDebugJavaWithJavac
 > Task :mesh-android:bundleLibCompileToJarDebug
+> Task :app:mergeDebugNativeLibs
 > Task :mesh-android:bundleLibRuntimeToJarDebug
 > Task :mesh-android:processDebugJavaRes
 > Task :mesh-android:bundleLibRuntimeToDirDebug
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libimage_processing_util_jni.so, libsurface_util_jni.so.
+
 > Task :app:mergeLibDexDebug
 
 > Task :app:compileDebugKotlin
@@ -282,7 +283,7 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 w: Detected multiple Kotlin daemon sessions at 
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618232212.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798619443264.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -292,5 +293,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 20s
+BUILD SUCCESSFUL in 4m 27s
 162 actionable tasks: 138 executed, 24 from cache

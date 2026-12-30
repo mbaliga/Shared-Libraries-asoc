@@ -1,31 +1,18 @@
-Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
-.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
-
-Welcome to Gradle 8.14.3!
-
-Here are the highlights of this release:
- - Java 24 support
- - GraalVM Native Image toolchain selection
- - Enhancements to test reporting
- - Build Authoring improvements
-
-For more details see https://docs.gradle.org/8.14.3/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :core:preBuild UP-TO-DATE
 > Task :androidApp:preBuild UP-TO-DATE
+> Task :core:preBuild UP-TO-DATE
 > Task :ui:preBuild UP-TO-DATE
 > Task :ui:preDebugBuild UP-TO-DATE
-> Task :androidApp:preDebugBuild UP-TO-DATE
 > Task :core:preDebugBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
 > Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :androidApp:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :androidApp:generateDebugResValues
 > Task :ui:generateDebugResValues FROM-CACHE
-> Task :core:generateDebugResValues FROM-CACHE
 > Task :ui:writeDebugAarMetadata
 > Task :core:writeDebugAarMetadata
+> Task :core:generateDebugResValues FROM-CACHE
 > Task :core:generateDebugResources
 > Task :ui:generateDebugResources
 > Task :androidApp:generateDebugResources
@@ -35,8 +22,8 @@ Daemon will be stopped at the end of the build
 > Task :ui:extractDeepLinksDebug
 > Task :core:processDebugManifest
 > Task :ui:processDebugManifest
-> Task :ui:compileDebugLibraryResources
 > Task :core:compileDebugLibraryResources
+> Task :ui:compileDebugLibraryResources
 > Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:javaPreCompileDebug
 > Task :ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -56,11 +43,11 @@ Daemon will be stopped at the end of the build
 > Task :ui:prepareComposeResourcesTaskForAndroidDebug NO-SOURCE
 > Task :ui:generateResourceAccessorsForAndroidDebug SKIPPED
 > Task :ui:javaPreCompileDebug FROM-CACHE
+> Task :core:mergeDebugShaders
 > Task :core:parseDebugLocalResources
 > Task :ui:parseDebugLocalResources
-> Task :core:mergeDebugShaders
-> Task :ui:mergeDebugShaders
 > Task :core:compileDebugShaders NO-SOURCE
+> Task :ui:mergeDebugShaders
 > Task :core:debugAssetsCopyForAGP NO-SOURCE
 > Task :core:generateDebugAssets UP-TO-DATE
 > Task :core:packageDebugAssets
@@ -88,32 +75,31 @@ Daemon will be stopped at the end of the build
 > Task :androidApp:processDebugManifest
 > Task :androidApp:javaPreCompileDebug FROM-CACHE
 > Task :androidApp:mergeDebugShaders
+> Task :androidApp:processDebugManifestForPackage
 > Task :androidApp:compileDebugShaders NO-SOURCE
 > Task :androidApp:generateDebugAssets UP-TO-DATE
 > Task :androidApp:mergeDebugAssets
 > Task :androidApp:compressDebugAssets
 > Task :androidApp:desugarDebugFileDependencies
-> Task :androidApp:processDebugManifestForPackage
-> Task :androidApp:checkDebugDuplicateClasses
 > Task :androidApp:processDebugResources
-
+> Task :androidApp:mergeDebugJniLibFolders
+> Task :androidApp:checkDebugDuplicateClasses
+> Task :androidApp:mergeDebugNativeLibs
 > Task :core:compileDebugKotlinAndroid
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/src/commonMain/kotlin/dev/hnm/workbench/core/device/DeviceDatabase.kt:37:55 This declaration needs opt-in. Its usage should be marked with '@kotlinx.serialization.ExperimentalSerializationApi' or '@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)'
 
 > Task :core:compileDebugJavaWithJavac NO-SOURCE
 > Task :core:processDebugJavaRes
+> Task :core:bundleLibRuntimeToDirDebug
+> Task :core:bundleLibRuntimeToJarDebug
 > Task :core:bundleLibCompileToJarDebug
 > Task :androidApp:mergeExtDexDebug
-> Task :core:bundleLibRuntimeToJarDebug
-> Task :core:bundleLibRuntimeToDirDebug
-> Task :androidApp:mergeDebugJniLibFolders
-> Task :androidApp:mergeDebugNativeLibs
-> Task :androidApp:validateSigningDebug
-> Task :androidApp:writeDebugAppMetadata
 
 > Task :androidApp:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
 
+> Task :androidApp:validateSigningDebug
+> Task :androidApp:writeDebugAppMetadata
 > Task :androidApp:writeDebugSigningConfigVersions
 > Task :ui:compileDebugKotlinAndroid
 > Task :ui:compileDebugJavaWithJavac NO-SOURCE
@@ -136,7 +122,7 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/andr
 > Task :androidApp:packageDebug
 > Task :androidApp:createDebugApkListingFileRedirect
 > Task :androidApp:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618126787.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798623286782.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -146,5 +132,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 57s
+BUILD SUCCESSFUL in 1m 34s
 74 actionable tasks: 69 executed, 5 from cache

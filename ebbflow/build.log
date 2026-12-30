@@ -1,55 +1,48 @@
-Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
-.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
-
-Welcome to Gradle 8.14.3!
-
-Here are the highlights of this release:
- - Java 24 support
- - GraalVM Native Image toolchain selection
- - Enhancements to test reporting
- - Build Authoring improvements
-
-For more details see https://docs.gradle.org/8.14.3/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
 > Task :hyle:hyle:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
 > Task :hyle:hyle:preDebugBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :core-eeg-community:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :hyle:hyle:generateDebugResValues
 > Task :hyle:hyle:writeDebugAarMetadata
-> Task :hyle:hyle:generateDebugResources
-> Task :hyle:hyle:packageDebugResources
-> Task :hyle:hyle:extractDeepLinksDebug
-> Task :hyle:hyle:processDebugManifest
-> Task :hyle:hyle:parseDebugLocalResources
-> Task :hyle:hyle:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :hyle:hyle:javaPreCompileDebug
-> Task :hyle:hyle:generateDebugRFile
-> Task :hyle:hyle:mergeDebugShaders
-> Task :hyle:hyle:compileDebugLibraryResources
+> Task :hyle:hyle:generateDebugResValues FROM-CACHE
+> Task :hyle:hyle:generateDebugResources FROM-CACHE
+> Task :hyle:hyle:packageDebugResources FROM-CACHE
+> Task :hyle:hyle:extractDeepLinksDebug FROM-CACHE
+> Task :hyle:hyle:processDebugManifest FROM-CACHE
+> Task :hyle:hyle:parseDebugLocalResources FROM-CACHE
 > Task :core-eeg-community:processResources NO-SOURCE
 > Task :core-rhythm:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :hyle:hyle:generateDebugRFile FROM-CACHE
+> Task :hyle:hyle:compileDebugLibraryResources FROM-CACHE
+> Task :hyle:hyle:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :hyle:hyle:compileDebugKotlin FROM-CACHE
+> Task :hyle:hyle:javaPreCompileDebug FROM-CACHE
+> Task :hyle:hyle:compileDebugJavaWithJavac NO-SOURCE
+> Task :hyle:hyle:mergeDebugShaders
 > Task :hyle:hyle:compileDebugShaders NO-SOURCE
 > Task :hyle:hyle:generateDebugAssets UP-TO-DATE
 > Task :hyle:hyle:mergeDebugAssets
-> Task :hyle:hyle:mergeDebugJniLibFolders
-> Task :hyle:hyle:mergeDebugNativeLibs NO-SOURCE
-> Task :hyle:hyle:copyDebugJniLibsProjectOnly
+> Task :hyle:hyle:bundleLibCompileToJarDebug
+> Task :hyle:hyle:bundleLibRuntimeToJarDebug
+> Task :hyle:hyle:processDebugJavaRes
 > Task :core-rhythm:jvmProcessResources NO-SOURCE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:generateDebugResValues
+> Task :hyle:hyle:bundleLibRuntimeToDirDebug
+> Task :hyle:hyle:mergeDebugJniLibFolders
+> Task :hyle:hyle:mergeDebugNativeLibs NO-SOURCE
 > Task :app:checkDebugAarMetadata
+> Task :app:generateDebugResValues
+> Task :hyle:hyle:copyDebugJniLibsProjectOnly
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
-> Task :app:packageDebugResources
 > Task :app:mergeDebugResources
+> Task :app:packageDebugResources
+> Task :app:parseDebugLocalResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
-> Task :app:parseDebugLocalResources
 > Task :core-eeg-community:compileKotlin
 > Task :app:processDebugMainManifest
 > Task :core-eeg-community:compileJava NO-SOURCE
@@ -57,6 +50,7 @@ Daemon will be stopped at the end of the build
 > Task :core-eeg-community:jar
 > Task :app:processDebugManifest
 > Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
 > Task :app:javaPreCompileDebug
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
@@ -64,34 +58,11 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:desugarDebugFileDependencies
-> Task :app:processDebugResources
 > Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
 > Task :app:validateSigningDebug
-> Task :hyle:hyle:compileDebugKotlin
 > Task :core-rhythm:compileKotlinJvm
 > Task :app:mergeExtDexDebug
-
-> Task :hyle:hyle:compileDebugKotlin
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Aeon.kt:139:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Aeon.kt:141:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Aeon.kt:143:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Aeon.kt:145:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/HyleColorPicker3D.kt:1514:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:151:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:153:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:155:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:157:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:161:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:163:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:165:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/hyle/hyle/src/main/java/com/asystemofcells/hyle/cells/Segments.kt:167:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
-
-> Task :hyle:hyle:compileDebugJavaWithJavac NO-SOURCE
-> Task :hyle:hyle:bundleLibRuntimeToJarDebug
-> Task :hyle:hyle:processDebugJavaRes
-> Task :hyle:hyle:bundleLibRuntimeToDirDebug
-> Task :hyle:hyle:bundleLibCompileToJarDebug
 > Task :core-rhythm:jvmMainClasses
 > Task :core-rhythm:jvmJar
 > Task :app:mergeDebugNativeLibs
@@ -119,7 +90,7 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/app/
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798618220264.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798623055027.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -129,5 +100,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 8s
-59 actionable tasks: 59 executed
+BUILD SUCCESSFUL in 2m 8s
+59 actionable tasks: 49 executed, 10 from cache
