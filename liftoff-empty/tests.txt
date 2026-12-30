@@ -1,5 +1,5 @@
-app failed 2
-app passed 251
+app failed 1
+app passed 252
 core-catalog passed 301
 core-data passed 808
 core-design failed 2
@@ -11,14 +11,6 @@ feature-homewidgets passed 65
 feature-launchpad passed 9
 
 app TourRecreateSmokeTest.CFG_09_tourSafeModeOffersTheAppsRestoreSnapshotAndCarryOn: java.lang.AssertionError: never happened: the normal home after Carry on
-app EditIntegrateW47AppTest.HOM_12_w47_c5_doneInThePageEditorKeepsTheChanges: java.lang.AssertionError: Failed to inject touch input.
-Reason: Expected exactly '1' node but found '2' nodes that satisfy: (isRoot)
-Nodes found:
-1) Node #51941 at (l=0.0, t=0.0, r=822.0, b=1782.0)px
-Has 1 child
-2) Node #52027 at (l=0.0, t=0.0, r=822.0, b=1782.0)px
-Has 1 child
-
 core-design TranslationCoverageTest.CFG_19_everyLiteralUsedInTheSourceExistsInAllEightLanguages: java.lang.AssertionError: Add these to a core-design L10n table:
 "Mic over keyboard with a headset" (SettingsCategories.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
 "Only while a headset is connected" (SettingsCategories.kt) missing in [es, fr, de, pt, hi, zh, ja, ar]
@@ -35,3 +27,9 @@ core-design W13TranslationDeepScanTest.CFG_19_everyStringChosenInsideATranslator
 "Fixed leaves it to Intensity above. Battery or Signal dims the wallpaper live as it drops, down to a faint minimum \u2014 it never goes fully dark." (Backgroun
 core-quality CommsRenameAuditTest.CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad: java.lang.StackOverflowError
 core-quality CommsRenameAuditTest.CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad: java.lang.StackOverflowError
+again . 1: 0c0d2c7 tests="30" skipped="0" failures="0" tests="7" skipped="0" failures="1"  TourRecreateSmokeTest > CFG_09_tourSafeModeOffersTheAppsRestoreSnapshotAndCarryOn FAILED 
+again . 2: 0c0d2c7 tests="30" skipped="0" failures="0" tests="7" skipped="0" failures="1"  TourRecreateSmokeTest > CFG_09_tourSafeModeOffersTheAppsRestoreSnapshotAndCarryOn FAILED 
+again . 3: 0c0d2c7 tests="30" skipped="0" failures="0" tests="7" skipped="0" failures="1"  TourRecreateSmokeTest > CFG_09_tourSafeModeOffersTheAppsRestoreSnapshotAndCarryOn FAILED 
+again ../base 1: f64d3e0 tests="30" skipped="0" failures="0" tests="7" skipped="0" failures="0"  
+again ../base 2: f64d3e0 tests="30" skipped="0" failures="0" tests="7" skipped="0" failures="0"  
+again ../base 3: f64d3e0 tests="30" skipped="0" failures="0" tests="7" skipped="0" failures="1"  TourRecreateSmokeTest > CFG_09_tourSafeModeOffersTheAppsRestoreSnapshotAndCarryOn FAILED 

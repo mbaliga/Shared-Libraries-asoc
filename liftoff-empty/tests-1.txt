@@ -1,47 +1,47 @@
 TE
+> Task :feature-homewidgets:preDebugBuild UP-TO-DATE
 > Task :feature-homewidgets:generateDebugResValues UP-TO-DATE
-> Task :core-launch:generateDebugRFile UP-TO-DATE
 > Task :feature-homewidgets:generateDebugResources UP-TO-DATE
-> Task :feature-homewidgets:packageDebugResources UP-TO-DATE
-> Task :feature-homewidgets:parseDebugLocalResources UP-TO-DATE
 > Task :core-input:compileDebugKotlin UP-TO-DATE
-> Task :feature-homewidgets:generateDebugRFile UP-TO-DATE
 > Task :core-input:compileDebugJavaWithJavac NO-SOURCE
 > Task :core-input:bundleLibRuntimeToJarDebug UP-TO-DATE
 > Task :core-input:processDebugJavaRes UP-TO-DATE
+> Task :core-input:bundleLibCompileToJarDebug UP-TO-DATE
 > Task :feature-search:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :feature-search:preBuild UP-TO-DATE
 > Task :feature-search:preDebugBuild UP-TO-DATE
 > Task :feature-search:generateDebugResValues UP-TO-DATE
-> Task :core-input:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature-homewidgets:packageDebugResources UP-TO-DATE
 > Task :feature-search:generateDebugResources UP-TO-DATE
+> Task :feature-homewidgets:parseDebugLocalResources UP-TO-DATE
+> Task :feature-homewidgets:generateDebugRFile UP-TO-DATE
+> Task :feature-search:packageDebugResources UP-TO-DATE
 > Task :feature-search:javaPreCompileDebug UP-TO-DATE
 > Task :feature-homewidgets:javaPreCompileDebug UP-TO-DATE
-> Task :feature-homewidgets:preDebugUnitTestBuild UP-TO-DATE
-> Task :feature-search:packageDebugResources UP-TO-DATE
 > Task :feature-search:parseDebugLocalResources UP-TO-DATE
+> Task :feature-homewidgets:preDebugUnitTestBuild UP-TO-DATE
 > Task :feature-search:generateDebugRFile UP-TO-DATE
-> Task :feature-homewidgets:javaPreCompileDebugUnitTest FROM-CACHE
-> Task :core-quality:preDebugUnitTestBuild UP-TO-DATE
-> Task :core-quality:writeDebugAarMetadata UP-TO-DATE
 > Task :core-launch:compileDebugKotlin UP-TO-DATE
-> Task :core-design:compileDebugKotlin UP-TO-DATE
 > Task :core-launch:compileDebugJavaWithJavac NO-SOURCE
-> Task :core-design:compileDebugJavaWithJavac NO-SOURCE
-> Task :feature-homewidgets:generateDebugUnitTestStubRFile FROM-CACHE
-> Task :core-design:bundleLibRuntimeToJarDebug UP-TO-DATE
 > Task :core-launch:bundleLibRuntimeToJarDebug UP-TO-DATE
-> Task :core-design:processDebugJavaRes UP-TO-DATE
-> Task :core-design:bundleLibCompileToJarDebug UP-TO-DATE
 > Task :core-launch:processDebugJavaRes UP-TO-DATE
 > Task :core-launch:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core-quality:preDebugUnitTestBuild UP-TO-DATE
+> Task :core-quality:writeDebugAarMetadata UP-TO-DATE
+> Task :feature-homewidgets:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :core-quality:compileDebugLibraryResources UP-TO-DATE
-> Task :core-quality:extractDeepLinksDebug UP-TO-DATE
 > Task :core-quality:generateDebugUnitTestResValues FROM-CACHE
-> Task :core-quality:processDebugManifest UP-TO-DATE
+> Task :core-design:compileDebugKotlin UP-TO-DATE
+> Task :core-design:compileDebugJavaWithJavac NO-SOURCE
+> Task :core-design:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature-homewidgets:generateDebugUnitTestStubRFile FROM-CACHE
+> Task :core-design:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core-design:processDebugJavaRes UP-TO-DATE
 > Task :core-quality:generateDebugUnitTestResources FROM-CACHE
-> Task :core-quality:checkDebugUnitTestAarMetadata
 > Task :core-quality:mapDebugUnitTestSourceSetPaths
+> Task :core-quality:extractDeepLinksDebug UP-TO-DATE
+> Task :core-quality:checkDebugUnitTestAarMetadata
+> Task :core-quality:processDebugManifest UP-TO-DATE
 > Task :core-quality:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :core-quality:mergeDebugShaders UP-TO-DATE
 > Task :core-quality:compileDebugShaders NO-SOURCE
@@ -49,32 +49,32 @@ TE
 > Task :feature-search:compileDebugKotlin UP-TO-DATE
 > Task :feature-search:compileDebugJavaWithJavac NO-SOURCE
 > Task :feature-search:bundleLibCompileToJarDebug UP-TO-DATE
-> Task :core-quality:mergeDebugUnitTestResources FROM-CACHE
 > Task :core-quality:mergeDebugAssets
 > Task :feature-search:bundleLibRuntimeToJarDebug UP-TO-DATE
-> Task :core-quality:generateDebugUnitTestAssets UP-TO-DATE
-> Task :feature-search:processDebugJavaRes UP-TO-DATE
-> Task :core-quality:packageDebugAssets UP-TO-DATE
 > Task :feature-homewidgets:compileDebugKotlin UP-TO-DATE
 > Task :feature-homewidgets:compileDebugJavaWithJavac NO-SOURCE
-> Task :core-quality:mergeDebugUnitTestAssets
-> Task :feature-homewidgets:bundleLibCompileToJarDebug UP-TO-DATE
 > Task :feature-homewidgets:bundleLibRuntimeToJarDebug UP-TO-DATE
 > Task :feature-homewidgets:processDebugJavaRes UP-TO-DATE
+> Task :feature-homewidgets:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature-search:processDebugJavaRes UP-TO-DATE
+> Task :core-quality:generateDebugUnitTestAssets UP-TO-DATE
+> Task :core-quality:packageDebugAssets UP-TO-DATE
+> Task :core-quality:mergeDebugUnitTestResources FROM-CACHE
+> Task :core-quality:mergeDebugUnitTestAssets
 > Task :core-quality:preReleaseBuild UP-TO-DATE
 > Task :core-quality:generateReleaseResValues FROM-CACHE
 > Task :core-quality:generateReleaseResources FROM-CACHE
 > Task :core-quality:packageReleaseResources FROM-CACHE
 > Task :core-quality:parseReleaseLocalResources FROM-CACHE
-> Task :core-quality:generateReleaseRFile FROM-CACHE
 > Task :feature-homewidgets:compileDebugUnitTestKotlin FROM-CACHE
 > Task :feature-homewidgets:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :core-quality:generateReleaseRFile FROM-CACHE
 > Task :feature-homewidgets:processDebugUnitTestJavaRes
 > Task :core-quality:compileReleaseKotlin FROM-CACHE
 > Task :core-quality:javaPreCompileRelease FROM-CACHE
 > Task :core-quality:compileReleaseJavaWithJavac NO-SOURCE
 > Task :core-quality:processDebugUnitTestManifest
-> Task :core-quality:bundleLibRuntimeToJarRelease
+> Task :feature-homewidgets:testDebugUnitTest FROM-CACHE
 
 > Task :core-quality:processDebugUnitTestResources FROM-CACHE
 WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 36
@@ -94,47 +94,47 @@ To suppress this warning, add/update
     android.suppressUnsupportedCompileSdk=36
 to this project's gradle.properties.
 
-> Task :core-quality:robolectricJars
-> Task :feature-homewidgets:testDebugUnitTest FROM-CACHE
+> Task :core-quality:bundleLibRuntimeToJarRelease
+> Task :core-quality:packageDebugUnitTestForUnitTest
+> Task :core-quality:generateDebugUnitTestConfig
 > Task :core-quality:preReleaseUnitTestBuild UP-TO-DATE
-> Task :core-quality:bundleLibCompileToJarRelease
-> Task :core-quality:compileReleaseLibraryResources FROM-CACHE
 > Task :core-quality:writeReleaseAarMetadata
-> Task :core-quality:generateReleaseUnitTestResValues FROM-CACHE
 > Task :core-quality:checkReleaseUnitTestAarMetadata
+> Task :core-quality:compileReleaseLibraryResources FROM-CACHE
+> Task :core-quality:generateReleaseUnitTestResValues FROM-CACHE
 > Task :core-quality:mapReleaseUnitTestSourceSetPaths
 > Task :core-quality:generateReleaseUnitTestResources FROM-CACHE
+> Task :core-quality:mergeReleaseUnitTestResources FROM-CACHE
 > Task :core-quality:extractDeepLinksRelease FROM-CACHE
+> Task :core-quality:robolectricJars
+> Task :core-quality:bundleLibCompileToJarRelease
 > Task :core-quality:processReleaseManifest FROM-CACHE
-> Task :core-quality:compileDebugUnitTestKotlin FROM-CACHE
-> Task :core-quality:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :core-quality:packageDebugUnitTestForUnitTest
-> Task :core-quality:processDebugUnitTestJavaRes
 > Task :core-quality:javaPreCompileReleaseUnitTest FROM-CACHE
-> Task :core-quality:generateDebugUnitTestConfig
+> Task :core-quality:generateReleaseUnitTestAssets UP-TO-DATE
+> Task :core-quality:processReleaseJavaRes
+> Task :core-design:preDebugUnitTestBuild UP-TO-DATE
+> Task :core-design:generateDebugUnitTestStubRFile FROM-CACHE
 > Task :core-quality:mergeReleaseShaders
 > Task :core-quality:compileReleaseShaders NO-SOURCE
 > Task :core-quality:generateReleaseAssets UP-TO-DATE
-> Task :core-quality:mergeReleaseAssets
-> Task :core-quality:generateReleaseUnitTestAssets UP-TO-DATE
-> Task :core-quality:mergeReleaseUnitTestResources FROM-CACHE
 > Task :core-quality:processReleaseUnitTestManifest
+> Task :core-quality:mergeReleaseAssets
 > Task :core-quality:packageReleaseAssets
-> Task :core-quality:processReleaseJavaRes
-> Task :core-design:preDebugUnitTestBuild UP-TO-DATE
-> Task :core-quality:mergeReleaseUnitTestAssets
 > Task :core-quality:processReleaseUnitTestResources FROM-CACHE
-> Task :core-design:generateDebugUnitTestStubRFile FROM-CACHE
-> Task :core-design:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :core-quality:mergeReleaseUnitTestAssets
 > Task :core-quality:packageReleaseUnitTestForUnitTest
 > Task :core-quality:generateReleaseUnitTestConfig
+> Task :core-design:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :core-data:preDebugUnitTestBuild UP-TO-DATE
-> Task :core-data:generateDebugUnitTestStubRFile FROM-CACHE
 > Task :core-design:compileDebugUnitTestKotlin FROM-CACHE
+> Task :core-quality:compileDebugUnitTestKotlin FROM-CACHE
 > Task :core-design:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :core-quality:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :core-data:generateDebugUnitTestStubRFile FROM-CACHE
+> Task :core-design:processDebugUnitTestJavaRes
+> Task :core-quality:processDebugUnitTestJavaRes
 > Task :core-quality:compileReleaseUnitTestKotlin FROM-CACHE
 > Task :core-quality:compileReleaseUnitTestJavaWithJavac NO-SOURCE
-> Task :core-design:processDebugUnitTestJavaRes
 > Task :core-quality:processReleaseUnitTestJavaRes
 > Task :core-data:compileDebugUnitTestKotlin FROM-CACHE
 > Task :core-data:javaPreCompileDebugUnitTest FROM-CACHE
@@ -199,20 +199,8 @@ to this project's gradle.properties.
 > Task :feature-launchpad:processDebugManifest UP-TO-DATE
 > Task :feature-launchpad:processDebugUnitTestManifest
 > Task :feature-launchpad:processDebugUnitTestResources FROM-CACHE
-
-> Task :core-quality:testDebugUnitTest
-
-CommsRenameAuditTest > CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad FAILED
-    java.lang.StackOverflowError at Pattern.java:4816
-
 > Task :feature-launchpad:compileDebugUnitTestKotlin FROM-CACHE
 > Task :feature-launchpad:javaPreCompileDebugUnitTest FROM-CACHE
-
-> Task :core-quality:testReleaseUnitTest
-
-CommsRenameAuditTest > CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad FAILED
-    java.lang.StackOverflowError at Pattern.java:4816
-
 > Task :feature-launchpad:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :core-data:mergeDebugShaders UP-TO-DATE
 > Task :core-data:compileDebugShaders NO-SOURCE
@@ -238,31 +226,42 @@ CommsRenameAuditTest > CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad FAI
 > Task :feature-launchpad:processDebugJavaRes UP-TO-DATE
 > Task :feature-launchpad:processDebugUnitTestJavaRes
 
+> Task :core-quality:testDebugUnitTest
+
+CommsRenameAuditTest > CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad FAILED
+    java.lang.StackOverflowError at Pattern.java:4847
+
+> Task :feature-launchpad:robolectricJars
+
+> Task :core-quality:testReleaseUnitTest
+
+CommsRenameAuditTest > CMS_01_noUserVisibleStringOrL10nKeyStillSaysLaunchpad FAILED
+    java.lang.StackOverflowError at Pattern.java:4816
+
+> Task :feature-launchpad:testDebugUnitTest FROM-CACHE
+
 > Task :core-design:testDebugUnitTest
 
 TranslationCoverageTest > CFG_19_everyLiteralUsedInTheSourceExistsInAllEightLanguages FAILED
     java.lang.AssertionError at TranslationCoverageTest.kt:66
-
-> Task :feature-launchpad:robolectricJars
-> Task :feature-launchpad:testDebugUnitTest FROM-CACHE
-
-> Task :core-design:testDebugUnitTest FAILED
 
 W13TranslationDeepScanTest > CFG_19_everyStringChosenInsideATranslatorCallExistsInAllEightLanguages FAILED
     java.lang.AssertionError at W13TranslationDeepScanTest.kt:65
 
 34 tests completed, 2 failed
 
-> Task :core-quality:testReleaseUnitTest
+> Task :core-design:testDebugUnitTest FAILED
+
+> Task :core-quality:testDebugUnitTest
 
 223 tests completed, 1 failed
-
-> Task :core-quality:testReleaseUnitTest FAILED
 
 > Task :core-quality:testDebugUnitTest FAILED
 
+> Task :core-quality:testReleaseUnitTest FAILED
+
 223 tests completed, 1 failed
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798627509333.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798628602615.json
 
 FAILURE: Build completed with 3 failures.
 
@@ -279,8 +278,8 @@ Execution failed for task ':core-design:testDebugUnitTest'.
 2: Task failed with an exception.
 -----------
 * What went wrong:
-Execution failed for task ':core-quality:testReleaseUnitTest'.
-> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-quality/build/reports/tests/testReleaseUnitTest/index.html
+Execution failed for task ':core-quality:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-quality/build/reports/tests/testDebugUnitTest/index.html
 
 * Try:
 > Run with --scan to get full insights.
@@ -289,13 +288,13 @@ Execution failed for task ':core-quality:testReleaseUnitTest'.
 3: Task failed with an exception.
 -----------
 * What went wrong:
-Execution failed for task ':core-quality:testDebugUnitTest'.
-> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-quality/build/reports/tests/testDebugUnitTest/index.html
+Execution failed for task ':core-quality:testReleaseUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core-quality/build/reports/tests/testReleaseUnitTest/index.html
 
 * Try:
 > Run with --scan to get full insights.
 ==============================================================================
 
-BUILD FAILED in 53s
+BUILD FAILED in 54s
 215 actionable tasks: 39 executed, 44 from cache, 132 up-to-date
 Configuration cache entry stored.
