@@ -1,0 +1,120 @@
+name: Widget bench
+
+# Builds each app from its own public repository, binds every home screen widget it offers the way a launcher does, and
+# publishes pictures and a fault report to the orphan branch `widget-shots`. Nothing here is released or merged.
+on:
+  push:
+    branches: ["claude/widget-*"]
+    paths: ["widget-bench/**", ".github/workflows/widget-bench.yml"]
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "App names to run, separated by spaces (empty: the ones in widget-bench/run-only.txt, or all)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    outputs:
+      apps: ${{ steps.pick.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the test launcher
+        working-directory: widget-bench
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" > /dev/null || true
+          ./gradlew --no-daemon :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: bench, path: widget-bench/app/build/outputs/apk/debug/app-debug.apk, retention-days: 3 }
+      - id: pick
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, pathlib
+          apps = json.load(open("widget-bench/apps.json"))
+          f = pathlib.Path("widget-bench/run-only.txt")
+          only = (os.environ.get("ONLY") or (f.read_text() if f.exists() else "")).split()
+          print("apps=" + json.dumps([a for a in apps if not only or a["app"] in only]))
+          PY
+
+  app:
+    needs: bench
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.bench.outputs.apps) }}
+    name: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools }
+      - name: Fetch the app
+        run: |
+          git clone -q --depth 1 --branch "${{ matrix.ref }}" "https://github.com/${{ matrix.repo }}" src
+          cd src && git rev-parse HEAD | tee ../ref.txt
+          for s in ${{ matrix.submodules }}; do git submodule update -q --init --depth 1 "$s"; done
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "${{ matrix.java }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - name: Build the app
+        working-directory: src
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          SM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          (yes | "$SM" --licenses) > /dev/null 2>&1 || true
+          IFS=' ' read -ra P <<< "${{ matrix.sdk }}"; "$SM" "${P[@]}" > /dev/null
+          for n in 1 2 3; do
+            if ( set -o pipefail; bash -c '${{ matrix.build }}' 2>&1 | tee "$GITHUB_WORKSPACE/out/build.log" ); then ok=1; break; fi
+            sleep $((n * 20))
+          done
+          tail -c 60000 "$GITHUB_WORKSPACE/out/build.log" > "$GITHUB_WORKSPACE/out/b" && mv "$GITHUB_WORKSPACE/out/b" "$GITHUB_WORKSPACE/out/build.log"
+          [ "${ok:-}" = 1 ]
+          cp $(ls ${{ matrix.apk }} | head -1) "$GITHUB_WORKSPACE/app.apk"
+      - uses: actions/download-artifact@v4
+        with: { name: bench, path: bench }
+      - name: Let the emulator use hardware
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Photograph every widget
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: tools/widget-bench/run.sh app.apk bench/app-debug.apk out tools/widget-bench/seeds/${{ matrix.app }}
+      - if: always()
+        run: cp ref.txt out/ref.txt 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "shots-${{ matrix.app }}", path: out, retention-days: 7, if-no-files-found: ignore }
+
+  publish:
+    needs: app
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # only to push the pictures to the widget-shots branch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "shots-*", path: /tmp/shots }
+      - run: |
+          git config user.name "widget-bench"; git config user.email "widget-bench@users.noreply.github.com"
+          if git fetch --depth 1 origin widget-shots; then git worktree add -f /tmp/w FETCH_HEAD; else git worktree add --detach /tmp/w && (cd /tmp/w && git checkout --orphan widget-shots && git rm -rfq .); fi
+          for d in /tmp/shots/shots-*; do a=$(basename "$d"); a=${a#shots-}; rm -rf "/tmp/w/$a"; mkdir -p "/tmp/w/$a"; cp -r "$d"/. "/tmp/w/$a/"; done
+          cd /tmp/w && git add -A && git commit -qm "Widget pictures from ${GITHUB_SHA::7}" && git push -q origin HEAD:refs/heads/widget-shots
