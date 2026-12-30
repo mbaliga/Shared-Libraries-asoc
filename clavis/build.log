@@ -6,8 +6,8 @@ Clavis: no release signing configured; release outputs will be unsigned
 
 > Task :composeApp:preBuild UP-TO-DATE
 > Task :shared:preBuild UP-TO-DATE
-> Task :composeApp:preDebugBuild UP-TO-DATE
 > Task :shared:preDebugBuild UP-TO-DATE
+> Task :composeApp:preDebugBuild UP-TO-DATE
 > Task :composeApp:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :composeApp:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :composeApp:convertXmlValueResourcesForAndroidMain NO-SOURCE
@@ -18,9 +18,9 @@ Clavis: no release signing configured; release outputs will be unsigned
 > Task :shared:writeDebugAarMetadata
 > Task :shared:generateDebugResValues
 > Task :shared:generateDebugResources
-> Task :composeApp:copyNonXmlValueResourcesForCommonMain
 > Task :shared:packageDebugResources
 > Task :shared:extractDeepLinksDebug
+> Task :composeApp:copyNonXmlValueResourcesForCommonMain
 > Task :composeApp:prepareComposeResourcesTaskForCommonMain
 > Task :shared:processDebugManifest
 > Task :composeApp:generateResourceAccessorsForCommonMain
@@ -33,12 +33,12 @@ Clavis: no release signing configured; release outputs will be unsigned
 > Task :composeApp:generateResourceAccessorsForAndroidDebug NO-SOURCE
 > Task :shared:compileDebugLibraryResources
 > Task :composeApp:checkDebugAarMetadata
-> Task :shared:parseDebugLocalResources
 > Task :composeApp:generateDebugResValues FROM-CACHE
+> Task :shared:parseDebugLocalResources
 > Task :composeApp:mapDebugSourceSetPaths
+> Task :composeApp:generateDebugResources
 > Task :shared:generateDebugRFile
 > Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :composeApp:generateDebugResources
 > Task :composeApp:mergeDebugResources
 > Task :composeApp:packageDebugResources
 > Task :composeApp:parseDebugLocalResources
@@ -83,8 +83,8 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shar
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/shared/src/commonMain/kotlin/io/github/mbaliga/clavis/core/state/FileIo.kt:4:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
 
 > Task :shared:compileDebugJavaWithJavac NO-SOURCE
-> Task :shared:bundleLibRuntimeToJarDebug
 > Task :shared:bundleLibCompileToJarDebug
+> Task :shared:bundleLibRuntimeToJarDebug
 > Task :shared:processDebugJavaRes
 > Task :shared:bundleLibRuntimeToDirDebug
 > Task :composeApp:mergeLibDexDebug
@@ -95,14 +95,14 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/comp
 
 > Task :composeApp:compileDebugJavaWithJavac NO-SOURCE
 > Task :composeApp:dexBuilderDebug
-> Task :composeApp:processDebugJavaRes
 > Task :composeApp:mergeDebugGlobalSynthetics
+> Task :composeApp:processDebugJavaRes
 > Task :composeApp:mergeProjectDexDebug
 > Task :composeApp:mergeDebugJavaResource
 > Task :composeApp:packageDebug
 > Task :composeApp:createDebugApkListingFileRedirect
 > Task :composeApp:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798637336230.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798638408371.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -112,5 +112,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 21s
+BUILD SUCCESSFUL in 1m 18s
 62 actionable tasks: 59 executed, 3 from cache

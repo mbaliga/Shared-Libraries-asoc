@@ -8,8 +8,8 @@ Daemon will be stopped at the end of the build
 > Configure project :composeApp
 Clavis: no release signing configured; release outputs will be unsigned
 
-> Task :shared:preBuild UP-TO-DATE
 > Task :composeApp:preBuild UP-TO-DATE
+> Task :shared:preBuild UP-TO-DATE
 > Task :composeApp:preDebugBuild UP-TO-DATE
 > Task :shared:preDebugBuild UP-TO-DATE
 > Task :composeApp:mergeDebugNativeDebugMetadata NO-SOURCE
@@ -22,13 +22,13 @@ Clavis: no release signing configured; release outputs will be unsigned
 > Task :shared:writeDebugAarMetadata
 > Task :shared:generateDebugResValues FROM-CACHE
 > Task :shared:generateDebugResources FROM-CACHE
+> Task :composeApp:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :composeApp:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
 > Task :shared:packageDebugResources FROM-CACHE
+> Task :composeApp:generateResourceAccessorsForCommonMain UP-TO-DATE
 > Task :shared:extractDeepLinksDebug FROM-CACHE
 > Task :shared:processDebugManifest FROM-CACHE
 > Task :shared:compileDebugLibraryResources FROM-CACHE
-> Task :composeApp:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
-> Task :composeApp:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
-> Task :composeApp:generateResourceAccessorsForCommonMain UP-TO-DATE
 > Task :composeApp:generateActualResourceCollectorsForAndroidMain
 > Task :composeApp:generateComposeResClass UP-TO-DATE
 > Task :composeApp:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
@@ -38,9 +38,9 @@ Clavis: no release signing configured; release outputs will be unsigned
 > Task :composeApp:generateResourceAccessorsForAndroidDebug NO-SOURCE
 > Task :shared:parseDebugLocalResources FROM-CACHE
 > Task :shared:generateDebugRFile FROM-CACHE
-> Task :composeApp:generateDebugResValues FROM-CACHE
-> Task :composeApp:checkDebugAarMetadata
 > Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :composeApp:checkDebugAarMetadata
+> Task :composeApp:generateDebugResValues FROM-CACHE
 > Task :composeApp:mapDebugSourceSetPaths
 > Task :composeApp:generateDebugResources
 > Task :composeApp:mergeDebugResources
@@ -100,12 +100,12 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/comp
 > Task :composeApp:dexBuilderDebug
 > Task :composeApp:mergeDebugGlobalSynthetics FROM-CACHE
 > Task :composeApp:processDebugJavaRes
-> Task :composeApp:mergeProjectDexDebug
 > Task :composeApp:mergeDebugJavaResource
+> Task :composeApp:mergeProjectDexDebug
 > Task :composeApp:packageDebug
 > Task :composeApp:createDebugApkListingFileRedirect
 > Task :composeApp:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798637506072.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798638471092.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -115,5 +115,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 21s
+BUILD SUCCESSFUL in 1m 24s
 62 actionable tasks: 37 executed, 19 from cache, 6 up-to-date
