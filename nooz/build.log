@@ -1,144 +1,128 @@
-Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
-.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
-
-Welcome to Gradle 8.14.3!
-
-Here are the highlights of this release:
- - Java 24 support
- - GraalVM Native Image toolchain selection
- - Enhancements to test reporting
- - Build Authoring improvements
-
-For more details see https://docs.gradle.org/8.14.3/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 Calculating task graph as no cached configuration is available for tasks: :app:assembleFossDebug
-
-> Configure project :
-w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/gradle/i18n/verify-i18n.gradle.kts:91:13: The value 'at + 8' assigned to 'var from: Int defined in Verify_i18n_gradle.VerifyI18nTask.blankPreviews' is never used
-
-> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:preBuild UP-TO-DATE
-> Task :core:data:preBuild UP-TO-DATE
 > Task :app:preFossDebugBuild UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
 > Task :core:data:preDebugBuild UP-TO-DATE
-> Task :app:mergeFossDebugNativeDebugMetadata NO-SOURCE
 > Task :core:model:processResources NO-SOURCE
-> Task :core:design:preBuild UP-TO-DATE
-> Task :core:design:preDebugBuild UP-TO-DATE
+> Task :app:mergeFossDebugNativeDebugMetadata NO-SOURCE
 > Task :core:inference:preBuild UP-TO-DATE
 > Task :core:inference:preFossDebugBuild UP-TO-DATE
-> Task :core:design:writeDebugAarMetadata
-> Task :core:inference:writeFossDebugAarMetadata
+> Task :core:design:preBuild UP-TO-DATE
+> Task :core:design:preDebugBuild UP-TO-DATE
 > Task :core:data:writeDebugAarMetadata
+> Task :core:inference:writeFossDebugAarMetadata
 > Task :feature:lens:preBuild UP-TO-DATE
 > Task :feature:reader:preBuild UP-TO-DATE
 > Task :feature:lens:preFossDebugBuild UP-TO-DATE
 > Task :feature:reader:preFossDebugBuild UP-TO-DATE
+> Task :core:design:writeDebugAarMetadata
 > Task :feature:river:preBuild UP-TO-DATE
 > Task :feature:river:preDebugBuild UP-TO-DATE
 > Task :feature:lens:writeFossDebugAarMetadata
-> Task :feature:reader:writeFossDebugAarMetadata
 > Task :feature:sources:preBuild UP-TO-DATE
 > Task :feature:sources:preDebugBuild UP-TO-DATE
+> Task :feature:reader:writeFossDebugAarMetadata
 > Task :feature:river:writeDebugAarMetadata
-> Task :app:generateFossDebugResValues
 > Task :feature:sources:writeDebugAarMetadata
+> Task :app:generateFossDebugResValues FROM-CACHE
 > Task :core:data:generateDebugResValues FROM-CACHE
 > Task :core:design:generateDebugResValues FROM-CACHE
-> Task :core:data:generateDebugResources
-> Task :core:design:generateDebugResources
-> Task :core:data:packageDebugResources
+> Task :core:data:generateDebugResources FROM-CACHE
+> Task :core:data:packageDebugResources FROM-CACHE
 > Task :core:inference:generateFossDebugResValues FROM-CACHE
-> Task :core:inference:generateFossDebugResources
-> Task :core:inference:packageFossDebugResources
+> Task :core:inference:generateFossDebugResources FROM-CACHE
+> Task :core:design:generateDebugResources FROM-CACHE
+> Task :core:inference:packageFossDebugResources FROM-CACHE
 > Task :feature:lens:generateFossDebugResValues FROM-CACHE
 > Task :feature:lens:generateFossDebugResources FROM-CACHE
-> Task :feature:lens:packageFossDebugResources
+> Task :feature:lens:packageFossDebugResources FROM-CACHE
 > Task :feature:reader:generateFossDebugResValues FROM-CACHE
 > Task :feature:reader:generateFossDebugResources FROM-CACHE
-> Task :feature:reader:packageFossDebugResources
+> Task :feature:reader:packageFossDebugResources FROM-CACHE
+> Task :core:design:packageDebugResources FROM-CACHE
 > Task :feature:river:generateDebugResValues FROM-CACHE
-> Task :feature:river:generateDebugResources FROM-CACHE
-> Task :feature:river:packageDebugResources
 > Task :feature:sources:generateDebugResValues FROM-CACHE
+> Task :feature:river:generateDebugResources FROM-CACHE
 > Task :feature:sources:generateDebugResources FROM-CACHE
-> Task :feature:sources:packageDebugResources
-> Task :app:generateFossDebugResources
-> Task :app:packageFossDebugResources
-> Task :core:design:packageDebugResources
-> Task :app:parseFossDebugLocalResources
+> Task :feature:river:packageDebugResources FROM-CACHE
+> Task :feature:sources:packageDebugResources FROM-CACHE
+> Task :app:generateFossDebugResources FROM-CACHE
 > Task :app:mapFossDebugSourceSetPaths
 > Task :app:checkFossDebugAarMetadata
+> Task :app:packageFossDebugResources FROM-CACHE
 > Task :app:createFossDebugCompatibleScreenManifests
-> Task :core:data:extractDeepLinksDebug
-> Task :app:extractDeepLinksFossDebug
+> Task :app:extractDeepLinksFossDebug FROM-CACHE
+> Task :core:data:extractDeepLinksDebug FROM-CACHE
+> Task :core:data:processDebugManifest FROM-CACHE
 > Task :core:design:extractDeepLinksDebug FROM-CACHE
-> Task :core:data:processDebugManifest
-> Task :core:design:processDebugManifest
+> Task :app:mergeFossDebugResources FROM-CACHE
 > Task :core:inference:extractDeepLinksFossDebug FROM-CACHE
+> Task :app:parseFossDebugLocalResources FROM-CACHE
+> Task :core:design:processDebugManifest FROM-CACHE
+> Task :core:inference:processFossDebugManifest FROM-CACHE
 > Task :feature:lens:extractDeepLinksFossDebug FROM-CACHE
-> Task :feature:lens:processFossDebugManifest
-> Task :core:inference:processFossDebugManifest
+> Task :feature:lens:processFossDebugManifest FROM-CACHE
 > Task :feature:reader:extractDeepLinksFossDebug FROM-CACHE
 > Task :feature:river:extractDeepLinksDebug FROM-CACHE
-> Task :feature:river:processDebugManifest
-> Task :feature:reader:processFossDebugManifest
+> Task :feature:reader:processFossDebugManifest FROM-CACHE
 > Task :feature:sources:extractDeepLinksDebug FROM-CACHE
-> Task :feature:sources:processDebugManifest
-> Task :core:data:compileDebugLibraryResources
-> Task :core:data:parseDebugLocalResources
-> Task :core:data:generateDebugRFile
-> Task :app:processFossDebugMainManifest
-> Task :app:processFossDebugManifest
-> Task :app:processFossDebugManifestForPackage
-> Task :core:design:parseDebugLocalResources
-> Task :core:design:generateDebugRFile
+> Task :feature:river:processDebugManifest FROM-CACHE
+> Task :core:data:compileDebugLibraryResources FROM-CACHE
+> Task :core:data:parseDebugLocalResources FROM-CACHE
+> Task :feature:sources:processDebugManifest FROM-CACHE
+> Task :core:data:generateDebugRFile FROM-CACHE
+> Task :core:design:parseDebugLocalResources FROM-CACHE
+> Task :core:design:generateDebugRFile FROM-CACHE
 > Task :core:inference:compileFossDebugLibraryResources FROM-CACHE
-> Task :core:design:compileDebugLibraryResources
-> Task :feature:lens:compileFossDebugLibraryResources FROM-CACHE
 > Task :core:inference:parseFossDebugLocalResources FROM-CACHE
-> Task :feature:lens:parseFossDebugLocalResources FROM-CACHE
-> Task :feature:lens:generateFossDebugRFile
-> Task :core:inference:generateFossDebugRFile
+> Task :core:design:compileDebugLibraryResources FROM-CACHE
+> Task :core:inference:generateFossDebugRFile FROM-CACHE
+> Task :feature:lens:compileFossDebugLibraryResources FROM-CACHE
 > Task :feature:reader:compileFossDebugLibraryResources FROM-CACHE
-> Task :feature:river:compileDebugLibraryResources FROM-CACHE
+> Task :feature:lens:parseFossDebugLocalResources FROM-CACHE
 > Task :feature:reader:parseFossDebugLocalResources FROM-CACHE
+> Task :feature:lens:generateFossDebugRFile FROM-CACHE
+> Task :feature:river:compileDebugLibraryResources FROM-CACHE
+> Task :feature:reader:generateFossDebugRFile FROM-CACHE
 > Task :feature:river:parseDebugLocalResources FROM-CACHE
-> Task :feature:reader:generateFossDebugRFile
-> Task :feature:river:generateDebugRFile
 > Task :feature:sources:compileDebugLibraryResources FROM-CACHE
-> Task :core:data:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :feature:sources:parseDebugLocalResources FROM-CACHE
-> Task :feature:sources:generateDebugRFile
+> Task :feature:river:generateDebugRFile FROM-CACHE
+> Task :core:data:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:sources:generateDebugRFile FROM-CACHE
 > Task :core:design:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core:design:javaPreCompileDebug
+> Task :core:design:javaPreCompileDebug FROM-CACHE
 > Task :core:inference:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:inference:javaPreCompileFossDebug FROM-CACHE
 > Task :feature:lens:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :feature:lens:javaPreCompileFossDebug FROM-CACHE
+> Task :core:data:javaPreCompileDebug FROM-CACHE
 > Task :feature:reader:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :feature:reader:javaPreCompileFossDebug FROM-CACHE
+> Task :feature:lens:javaPreCompileFossDebug FROM-CACHE
 > Task :feature:river:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :feature:river:javaPreCompileDebug FROM-CACHE
+> Task :feature:reader:javaPreCompileFossDebug FROM-CACHE
 > Task :feature:sources:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:river:javaPreCompileDebug FROM-CACHE
 > Task :feature:sources:javaPreCompileDebug FROM-CACHE
 > Task :app:javaPreCompileFossDebug FROM-CACHE
+> Task :app:processFossDebugMainManifest FROM-CACHE
 > Task :app:mergeFossDebugShaders
-> Task :core:data:javaPreCompileDebug
+> Task :app:processFossDebugManifest FROM-CACHE
+> Task :core:data:mergeDebugShaders
 > Task :app:compileFossDebugShaders NO-SOURCE
 > Task :app:generateFossDebugAssets UP-TO-DATE
-> Task :core:design:mergeDebugShaders
-> Task :core:data:mergeDebugShaders
-> Task :core:design:compileDebugShaders NO-SOURCE
-> Task :core:design:generateDebugAssets UP-TO-DATE
 > Task :core:data:compileDebugShaders NO-SOURCE
 > Task :core:data:generateDebugAssets UP-TO-DATE
+> Task :app:processFossDebugManifestForPackage FROM-CACHE
+> Task :core:design:mergeDebugShaders
+> Task :core:design:compileDebugShaders NO-SOURCE
+> Task :core:design:generateDebugAssets UP-TO-DATE
 > Task :core:design:mergeDebugAssets
-> Task :core:inference:mergeFossDebugShaders
 > Task :core:data:mergeDebugAssets
+> Task :core:inference:mergeFossDebugShaders
 > Task :core:inference:compileFossDebugShaders NO-SOURCE
 > Task :core:inference:generateFossDebugAssets UP-TO-DATE
 > Task :feature:lens:mergeFossDebugShaders
@@ -146,65 +130,32 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/grad
 > Task :feature:lens:generateFossDebugAssets UP-TO-DATE
 > Task :feature:lens:mergeFossDebugAssets
 > Task :core:inference:mergeFossDebugAssets
-> Task :feature:reader:mergeFossDebugShaders
-> Task :feature:reader:compileFossDebugShaders NO-SOURCE
-> Task :feature:reader:generateFossDebugAssets UP-TO-DATE
 > Task :feature:river:mergeDebugShaders
+> Task :feature:reader:mergeFossDebugShaders
 > Task :feature:river:compileDebugShaders NO-SOURCE
 > Task :feature:river:generateDebugAssets UP-TO-DATE
-> Task :feature:reader:mergeFossDebugAssets
+> Task :feature:reader:compileFossDebugShaders NO-SOURCE
+> Task :feature:reader:generateFossDebugAssets UP-TO-DATE
 > Task :feature:river:mergeDebugAssets
+> Task :feature:reader:mergeFossDebugAssets
+> Task :app:processFossDebugResources FROM-CACHE
+> Task :app:desugarFossDebugFileDependencies FROM-CACHE
+> Task :app:mergeFossDebugJniLibFolders
 > Task :feature:sources:mergeDebugShaders
 > Task :feature:sources:compileDebugShaders NO-SOURCE
 > Task :feature:sources:generateDebugAssets UP-TO-DATE
-> Task :app:mergeFossDebugResources
-> Task :feature:sources:mergeDebugAssets
-> Task :app:mergeFossDebugAssets
-> Task :app:compressFossDebugAssets
-> Task :app:desugarFossDebugFileDependencies
-> Task :app:mergeFossDebugJniLibFolders
 > Task :core:data:mergeDebugJniLibFolders
+> Task :feature:sources:mergeDebugAssets
 > Task :core:data:mergeDebugNativeLibs NO-SOURCE
+> Task :app:checkFossDebugDuplicateClasses
 > Task :core:data:copyDebugJniLibsProjectOnly
 > Task :core:design:mergeDebugJniLibFolders
 > Task :core:design:mergeDebugNativeLibs NO-SOURCE
 > Task :core:design:copyDebugJniLibsProjectOnly
 > Task :core:inference:preFullReleaseBuild UP-TO-DATE
-> Task :app:checkFossDebugDuplicateClasses
-> Task :app:processFossDebugResources
-
-> Task :core:inference:configureCMakeRelease[arm64-v8a]
-Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
-License for package CMake 3.22.1 accepted.
-Preparing "Install CMake 3.22.1 v.3.22.1".
-"Install CMake 3.22.1 v.3.22.1" ready.
-Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
-"Install CMake 3.22.1 v.3.22.1" complete.
-"Install CMake 3.22.1 v.3.22.1" finished.
-
-> Task :core:model:compileKotlin
-> Task :app:mergeExtDexFossDebug
+> Task :app:mergeFossDebugAssets
+> Task :app:compressFossDebugAssets FROM-CACHE
 > Task :core:inference:mergeFossDebugJniLibFolders
-> Task :core:model:compileJava NO-SOURCE
-> Task :core:model:classes UP-TO-DATE
-> Task :core:model:jar
-
-> Task :core:inference:configureCMakeRelease[arm64-v8a]
-C/C++: CMAKE_BUILD_TYPE=Release
-
-> Task :core:design:compileDebugKotlin
-> Task :core:design:compileDebugJavaWithJavac NO-SOURCE
-> Task :core:design:bundleLibCompileToJarDebug
-> Task :core:design:bundleLibRuntimeToJarDebug
-> Task :core:data:kspDebugKotlin
-> Task :core:inference:compileFossDebugKotlin
-> Task :core:inference:compileFossDebugJavaWithJavac NO-SOURCE
-> Task :core:inference:bundleLibCompileToJarFossDebug
-> Task :core:inference:bundleLibRuntimeToJarFossDebug
-> Task :core:design:processDebugJavaRes
-> Task :core:inference:processFossDebugJavaRes
-> Task :core:design:bundleLibRuntimeToDirDebug
-> Task :core:inference:bundleLibRuntimeToDirFossDebug
 > Task :feature:lens:mergeFossDebugJniLibFolders
 > Task :feature:lens:mergeFossDebugNativeLibs NO-SOURCE
 > Task :feature:lens:copyFossDebugJniLibsProjectOnly
@@ -220,52 +171,84 @@ C/C++: CMAKE_BUILD_TYPE=Release
 > Task :app:validateSigningFossDebug
 > Task :app:writeFossDebugAppMetadata
 > Task :app:writeFossDebugSigningConfigVersions
+> Task :app:mergeExtDexFossDebug FROM-CACHE
+
+> Task :core:inference:configureCMakeRelease[arm64-v8a]
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+
+> Task :core:model:compileKotlin
+> Task :core:model:compileJava NO-SOURCE
+> Task :core:model:classes UP-TO-DATE
+> Task :core:model:jar
+> Task :core:design:compileDebugKotlin
+> Task :core:design:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:design:bundleLibCompileToJarDebug
+> Task :core:design:bundleLibRuntimeToJarDebug
+> Task :core:design:processDebugJavaRes
+> Task :core:design:bundleLibRuntimeToDirDebug
+> Task :core:data:kspDebugKotlin
+> Task :core:inference:compileFossDebugKotlin
+> Task :core:inference:compileFossDebugJavaWithJavac NO-SOURCE
+> Task :core:inference:processFossDebugJavaRes
+> Task :core:inference:bundleLibCompileToJarFossDebug
+> Task :core:inference:bundleLibRuntimeToJarFossDebug
+> Task :core:inference:bundleLibRuntimeToDirFossDebug
 
 > Task :core:data:compileDebugKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/core/data/src/main/kotlin/xyz/mdhv/riverwip/data/repo/ItemRepository.kt:38:14 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
 
 > Task :core:data:processDebugJavaRes
+
+> Task :core:inference:configureCMakeRelease[arm64-v8a]
+C/C++: CMAKE_BUILD_TYPE=Release
+
 > Task :core:data:compileDebugJavaWithJavac
 > Task :core:data:bundleLibRuntimeToJarDebug
 > Task :core:data:bundleLibCompileToJarDebug
-> Task :core:inference:buildCMakeRelease[arm64-v8a]
+> Task :core:data:bundleLibRuntimeToDirDebug
 > Task :feature:lens:compileFossDebugKotlin
+> Task :feature:lens:processFossDebugJavaRes
 > Task :feature:lens:compileFossDebugJavaWithJavac NO-SOURCE
+> Task :feature:lens:bundleLibRuntimeToJarFossDebug
 > Task :feature:lens:bundleLibCompileToJarFossDebug
+> Task :feature:lens:bundleLibRuntimeToDirFossDebug
 > Task :feature:river:compileDebugKotlin
+> Task :feature:river:processDebugJavaRes
 > Task :feature:river:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:river:bundleLibRuntimeToJarDebug
 > Task :feature:river:bundleLibCompileToJarDebug
+> Task :feature:river:bundleLibRuntimeToDirDebug
 > Task :feature:sources:compileDebugKotlin
 > Task :feature:sources:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:sources:processDebugJavaRes
 > Task :feature:sources:bundleLibCompileToJarDebug
 > Task :feature:sources:bundleLibRuntimeToJarDebug
-> Task :feature:river:bundleLibRuntimeToJarDebug
-> Task :feature:lens:bundleLibRuntimeToJarFossDebug
-> Task :feature:lens:processFossDebugJavaRes
-> Task :feature:river:processDebugJavaRes
-> Task :feature:sources:processDebugJavaRes
 > Task :feature:sources:bundleLibRuntimeToDirDebug
-> Task :feature:river:bundleLibRuntimeToDirDebug
 
 > Task :feature:reader:compileFossDebugKotlin
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/feature/reader/src/main/kotlin/xyz/mdhv/riverwip/feature/reader/ReaderDetailScreen.kt:143:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/feature/reader/src/main/kotlin/xyz/mdhv/riverwip/feature/reader/ReaderDetailScreen.kt:237:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 
 > Task :feature:reader:compileFossDebugJavaWithJavac NO-SOURCE
+> Task :feature:reader:processFossDebugJavaRes
 > Task :feature:reader:bundleLibCompileToJarFossDebug
 > Task :feature:reader:bundleLibRuntimeToJarFossDebug
-> Task :feature:reader:processFossDebugJavaRes
 > Task :feature:reader:bundleLibRuntimeToDirFossDebug
-> Task :feature:lens:bundleLibRuntimeToDirFossDebug
-> Task :core:data:bundleLibRuntimeToDirDebug
+> Task :core:inference:buildCMakeRelease[arm64-v8a]
 > Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugKotlin
 > Task :app:compileFossDebugJavaWithJavac NO-SOURCE
 > Task :app:processFossDebugJavaRes
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeFossDebugGlobalSynthetics
-> Task :app:mergeProjectDexFossDebug
 > Task :app:mergeFossDebugJavaResource
+> Task :app:dexBuilderFossDebug
+> Task :app:mergeFossDebugGlobalSynthetics FROM-CACHE
+> Task :app:mergeProjectDexFossDebug
 > Task :core:inference:mergeFossDebugNativeLibs
 > Task :core:inference:copyFossDebugJniLibsProjectOnly
 > Task :app:mergeFossDebugNativeLibs
@@ -273,7 +256,7 @@ w: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/feat
 > Task :app:packageFossDebug
 > Task :app:assembleFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798639018077.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798640207990.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Shared-Libraries-asoc/Shared-Libraries-asoc/src/build/reports/problems/problems-report.html
 
@@ -283,6 +266,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 43s
-175 actionable tasks: 142 executed, 33 from cache
+BUILD SUCCESSFUL in 3m 22s
+175 actionable tasks: 97 executed, 78 from cache
 Configuration cache entry stored.
