@@ -58,8 +58,8 @@ jobs:
         with: { path: tools }
       - name: Fetch the app
         run: |
-          git clone -q --depth 1 --branch "${{ matrix.ref }}" "https://github.com/${{ matrix.repo }}" src
-          cd src && git rev-parse HEAD | tee ../ref.txt
+          git init -q src && cd src && git remote add origin "https://github.com/${{ matrix.repo }}"
+          git fetch -q --depth 1 origin "${{ matrix.ref }}" && git checkout -q FETCH_HEAD && git rev-parse HEAD | tee ../ref.txt   # a branch or a commit
           for s in ${{ matrix.submodules }}; do git submodule update -q --init --depth 1 "$s"; done
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "${{ matrix.java }}" }
@@ -114,6 +114,8 @@ jobs:
         with: { pattern: "shots-*", path: /tmp/shots }
       - run: |
           git config user.name "widget-bench"; git config user.email "widget-bench@users.noreply.github.com"
+          for try in 1 2 3 4; do rm -rf /tmp/w; git worktree prune
           if git fetch --depth 1 origin widget-shots; then git worktree add -f /tmp/w FETCH_HEAD; else git worktree add --detach /tmp/w && (cd /tmp/w && git checkout --orphan widget-shots && git rm -rfq .); fi
           for d in /tmp/shots/shots-*; do a=$(basename "$d"); a=${a#shots-}; rm -rf "/tmp/w/$a"; mkdir -p "/tmp/w/$a"; cp -r "$d"/. "/tmp/w/$a/"; done
-          cd /tmp/w && git add -A && git commit -qm "Widget pictures from ${GITHUB_SHA::7}" && git push -q origin HEAD:refs/heads/widget-shots
+          ( cd /tmp/w && git add -A && git commit -qm "Widget pictures from ${GITHUB_SHA::7}" && git push -q origin HEAD:refs/heads/widget-shots ) && exit 0
+          sleep $((try * 5)); done; exit 1
