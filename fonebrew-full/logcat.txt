@@ -1,400 +1,400 @@
-12-30 13:47:27.756   564  1606 I AppWidgetServiceImpl: startListening() 0
-12-30 13:47:28.112  1098  1111 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~CmiDGS3oERwyZAeMtgqe0Q==/dev.fonebrew.full-Wgyhvkh_m0x1K7mfQzZ0AA==/base.apk' with 1 weak references
-12-30 13:47:28.234  1188  1201 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~CmiDGS3oERwyZAeMtgqe0Q==/dev.fonebrew.full-Wgyhvkh_m0x1K7mfQzZ0AA==/base.apk' with 1 weak references
-12-30 13:47:28.684   564  1610 I AppWidgetServiceImpl: stopListening() 0
-12-30 13:47:28.684   564  1610 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:47:29.840   564  1854 I AppsFilter: interaction: PackageSetting{aae07db dev.fonebrew.full/10210} -> PackageSetting{b083442 com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 13:47:29.846   564   863 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
-12-30 13:47:29.846   564   863 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
-12-30 13:47:29.897   564   581 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:47:29.952   564  1872 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:47:30.180   564   654 I AppWidgetServiceImpl: startListening() 0
-12-30 13:47:30.181   564  2478 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:47:30.182   564  2147 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 13:47:30.437   564   587 I AppsFilter: interaction: PackageSetting{aae07db dev.fonebrew.full/10210} -> PackageSetting{9168eff com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 13:47:30.443   564   863 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 13:47:30.443   564   863 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
-12-30 13:47:30.938   564  1872 I AppWidgetServiceImpl: deleteHost() 0
-12-30 13:47:30.938   564  1872 I AppWidgetServiceImpl: startListening() 0
-12-30 13:47:30.940   564   654 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:47:30.941   564  1872 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:47:30.960   564  1872 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 13:47:30.963  3846  3846 I WidgetBench: dev.fonebrew.full offers 6
-12-30 13:47:31.308   564   581 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:47:31.770   564   581 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:47:31.770   564   581 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:47:31.771   564   581 I AppWidgetServiceImpl: Allocated widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:47:31.772   564   581 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:47:31.775   564   581 I AppWidgetServiceImpl: Bound widget 8 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}
-12-30 13:47:31.775   564  1524 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:47:31.776   564  1524 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:31.782  3846  3846 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~CmiDGS3oERwyZAeMtgqe0Q==/dev.fonebrew.full-Wgyhvkh_m0x1K7mfQzZ0AA==/lib/x86_64:/data/app/~~CmiDGS3oERwyZAeMtgqe0Q==/dev.fonebrew.full-Wgyhvkh_m0x1K7mfQzZ0AA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-30 13:47:31.787   564  1524 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:31.788   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:47:31.804   564   581 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:47:31.806   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 8
-12-30 13:47:41.811   564   668 D ActivityManager: freezing 2777 dev.fonebrew.full
-12-30 13:47:46.792   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:47.583   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:47.584   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:47:47.585   564   596 D ActivityManager: sync unfroze 2777 dev.fonebrew.full for 3
-12-30 13:47:48.295   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:48.295   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:47:49.015   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:49.016   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:47:49.734   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:49.734   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:47:50.477   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:50.478   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:47:51.924   564   581 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:47:51.924   564   581 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}}
-12-30 13:47:51.924   564   581 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}}
-12-30 13:47:51.925   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:47:51.925   564   581 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}
-12-30 13:47:51.925   564   581 I AppWidgetServiceImpl: Deleted widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:47:51.926   564   581 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:47:51.926   564   581 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:47:51.926   564   581 I AppWidgetServiceImpl: Allocated widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:47:51.926   564   654 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:47:51.927   564   654 I AppWidgetServiceImpl: Bound widget 9 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}
-12-30 13:47:51.927   564   654 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:47:51.927   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:51.929   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:51.930   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:47:51.957   564   654 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:47:51.957   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 9
-12-30 13:47:56.937   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:57.667   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:57.667   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:47:58.378   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:58.378   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:47:59.098   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:59.098   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:47:59.814   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:47:59.815   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:00.555   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:00.555   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:01.984   564   581 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:48:01.984   564   581 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}}
-12-30 13:48:01.984   564   581 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}}
-12-30 13:48:01.984   564   581 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}
-12-30 13:48:01.984   564   581 I AppWidgetServiceImpl: Deleted widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:01.985   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:48:01.985   564   581 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:48:01.985   564   581 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:48:01.985   564   581 I AppWidgetServiceImpl: Allocated widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:01.985   564   581 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:48:01.987   564   581 I AppWidgetServiceImpl: Bound widget 10 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}
-12-30 13:48:01.988   564   654 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:48:01.988   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:01.990   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:01.990   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:01.999   564   654 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:48:02.000   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 10
-12-30 13:48:06.992   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:07.720   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:07.721   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:08.432   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:08.432   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:09.150   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:09.150   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:09.866   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:09.867   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:10.607   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:10.607   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:12.048   564   581 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:48:12.049   564   581 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}}
-12-30 13:48:12.049   564   581 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}}
-12-30 13:48:12.049   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:48:12.049   564   581 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}
-12-30 13:48:12.051   564   581 I AppWidgetServiceImpl: Deleted widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:12.052   564   581 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:48:12.052   564   581 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:48:12.052   564   581 I AppWidgetServiceImpl: Allocated widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:12.052   564   654 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:48:12.053   564   654 I AppWidgetServiceImpl: Bound widget 11 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}
-12-30 13:48:12.054   564   581 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:48:12.054   564   581 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:12.057   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:12.058   564   581 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:12.068   564   654 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:48:12.068   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 11
-12-30 13:48:17.063   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:17.799   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:17.799   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:18.510   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:18.511   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:19.229   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:19.230   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:19.945   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:19.946   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:20.686   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:20.686   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:22.127   564   654 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:48:22.127   564   654 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}}
-12-30 13:48:22.127   564   654 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}}
-12-30 13:48:22.128   564   654 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}
-12-30 13:48:22.128   564   654 I AppWidgetServiceImpl: Deleted widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:22.128   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:48:22.128   564   654 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:48:22.128   564   654 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:48:22.129   564   654 I AppWidgetServiceImpl: Allocated widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:22.129   564   581 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:48:22.130   564   581 I AppWidgetServiceImpl: Bound widget 12 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}
-12-30 13:48:22.131   564   654 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:48:22.131   564  1872 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:22.133   564  1872 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:22.133   564  1872 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:22.206   564  1872 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:48:22.207   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 12
-12-30 13:48:27.138   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:27.869   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:27.870   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:28.581   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:28.581   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:29.300   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:29.301   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:30.016   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:30.017   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:30.761   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:30.761   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:32.202   564   654 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:48:32.202   564   654 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}}
-12-30 13:48:32.202   564   654 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}}
-12-30 13:48:32.202   564   654 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}
-12-30 13:48:32.203   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:48:32.204   564   654 I AppWidgetServiceImpl: Deleted widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:32.205   564   654 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:48:32.205   564   654 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:48:32.205   564   654 I AppWidgetServiceImpl: Allocated widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:32.205   564   654 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:48:32.206   564   654 I AppWidgetServiceImpl: Bound widget 13 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}
-12-30 13:48:32.206   564   654 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:48:32.207   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:32.208   564   654 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:32.208   564   654 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:32.214   564  1872 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:48:32.215   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 13
-12-30 13:48:37.215   564  1872 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:37.946   564  1872 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:37.946   564  1872 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:38.656   564  1872 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:38.656   564  1872 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:39.373   564  1872 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:39.374   564  1872 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:40.092   564  1872 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:40.092   564  1872 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:40.834   564  1872 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:40.834   564  1872 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:42.274   564  1872 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:48:42.274   564  1872 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}}
-12-30 13:48:42.274   564  1872 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}}
-12-30 13:48:42.274   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:48:42.275   564  1872 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}
-12-30 13:48:42.276   564  1872 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:42.285  3846  3846 I WidgetBench: done dark
-12-30 13:48:42.291   564   581 I AppWidgetServiceImpl: startListening() 0
-12-30 13:48:43.233   564   581 I AppWidgetServiceImpl: stopListening() 0
-12-30 13:48:43.233   564   581 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:44.845   564   654 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:48:44.883   564  2147 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:48:44.962   564   654 I AppWidgetServiceImpl: startListening() 0
-12-30 13:48:44.973   564   654 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:48:44.973   564   654 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 13:48:45.319   564  1016 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:48:45.322   564  1016 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:48:45.383   564  1872 I AppWidgetServiceImpl: startListening() 0
-12-30 13:48:45.386   564  2147 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:48:45.386   564  2147 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 13:48:47.822   564  1885 I AppsFilter: interaction: PackageSetting{aae07db dev.fonebrew.full/10210} -> PackageSetting{6b651e7 com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 13:48:47.826   564   863 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
-12-30 13:48:47.826   564   863 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
-12-30 13:48:47.863   564   579 I AppsFilter: interaction: PackageSetting{aae07db dev.fonebrew.full/10210} -> PackageSetting{6c3a62e com.asystemofcells.widgetbench/10209} BLOCKED
-12-30 13:48:47.890   564   863 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
-12-30 13:48:47.890   564   863 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
-12-30 13:48:48.711   564  1608 I AppWidgetServiceImpl: deleteHost() 0
-12-30 13:48:48.711   564  1608 I AppWidgetServiceImpl: startListening() 0
-12-30 13:48:48.713   564  1608 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:48:48.713   564  2147 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
-12-30 13:48:48.723   564  2147 I AppWidgetServiceImpl: notifyProviderInheritance() 0
-12-30 13:48:48.733  4009  4009 I WidgetBench: dev.fonebrew.full offers 6
-12-30 13:48:49.003   564   581 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:48:49.540   564  2147 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:48:49.541   564  2147 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:48:49.541   564  2147 I AppWidgetServiceImpl: Allocated widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:48:49.543   564  2147 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:48:49.544   564  2147 I AppWidgetServiceImpl: Bound widget 14 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}
-12-30 13:48:49.546   564  1608 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:48:49.547   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:49.551  4009  4009 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~CmiDGS3oERwyZAeMtgqe0Q==/dev.fonebrew.full-Wgyhvkh_m0x1K7mfQzZ0AA==/lib/x86_64:/data/app/~~CmiDGS3oERwyZAeMtgqe0Q==/dev.fonebrew.full-Wgyhvkh_m0x1K7mfQzZ0AA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-30 13:48:49.575   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:48:49.576   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:48:49.640   564  1608 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:48:49.654   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 14
-12-30 13:48:59.658   564   668 D ActivityManager: freezing 2777 dev.fonebrew.full
-12-30 13:49:04.592   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:05.397   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:05.397   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:05.399   564   596 D ActivityManager: sync unfroze 2777 dev.fonebrew.full for 3
-12-30 13:49:06.108   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:06.109   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:06.827   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:06.827   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:07.545   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:07.546   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:08.289   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:08.290   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:09.735   564   579 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:49:09.735   564   579 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}}
-12-30 13:49:09.735   564   579 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}}
-12-30 13:49:09.735   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:49:09.736   564   579 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}
-12-30 13:49:09.736   564   579 I AppWidgetServiceImpl: Deleted widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:49:09.736   564  2147 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:49:09.736   564  2147 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:49:09.736   564  2147 I AppWidgetServiceImpl: Allocated widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:49:09.736   564  1608 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:49:09.737   564  1608 I AppWidgetServiceImpl: Bound widget 15 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}
-12-30 13:49:09.737   564  1608 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:49:09.738   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:09.740   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:09.740   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:09.800   564  1608 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:49:09.800   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 15
-12-30 13:49:14.742   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:15.471   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:15.471   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:16.184   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:16.184   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:16.902   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:16.902   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:17.620   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:17.620   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:18.364   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:18.364   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:19.797   564  1608 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:49:19.797   564  1608 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}}
-12-30 13:49:19.797   564  1608 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}}
-12-30 13:49:19.798   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:49:19.798   564  1608 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}
-12-30 13:49:19.798   564  1608 I AppWidgetServiceImpl: Deleted widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:49:19.798   564   579 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:49:19.799   564   579 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:49:19.799   564   579 I AppWidgetServiceImpl: Allocated widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:49:19.800   564  1608 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:49:19.801   564  1608 I AppWidgetServiceImpl: Bound widget 16 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}
-12-30 13:49:19.801   564   579 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:49:19.802   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:19.804   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:19.804   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:19.811   564  1608 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:49:19.812   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 16
-12-30 13:49:24.809   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:25.538   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:25.538   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:26.249   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:26.249   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:26.967   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:26.967   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:27.684   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:27.684   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:28.425   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:28.425   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:29.869   564  1608 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:49:29.869   564  1608 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}}
-12-30 13:49:29.869   564  1608 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}}
-12-30 13:49:29.869   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:49:29.869   564  1608 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}
-12-30 13:49:29.871   564  1608 I AppWidgetServiceImpl: Deleted widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:49:29.871   564  1950 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:49:29.871   564  1950 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:49:29.871   564  1950 I AppWidgetServiceImpl: Allocated widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:49:29.871   564  1608 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:49:29.872   564  1608 I AppWidgetServiceImpl: Bound widget 17 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}
-12-30 13:49:29.874   564   579 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:49:29.874   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:29.876   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:29.877   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:29.883   564   579 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:49:29.883   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 17
-12-30 13:49:34.883   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:35.618   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:35.618   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:36.330   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:36.330   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:37.049   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:37.050   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:37.767   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:37.767   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:38.509   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:38.510   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:39.953   564   579 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:49:39.953   564   579 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}}
-12-30 13:49:39.953   564   579 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}}
-12-30 13:49:39.953   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:49:39.953   564   579 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}
-12-30 13:49:39.953   564   579 I AppWidgetServiceImpl: Deleted widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:49:39.954   564   579 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:49:39.954   564   579 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:49:39.954   564   579 I AppWidgetServiceImpl: Allocated widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:49:39.954   564  1608 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:49:39.956   564  1608 I AppWidgetServiceImpl: Bound widget 18 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}
-12-30 13:49:39.956   564  1608 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:49:39.957   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:39.959   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:39.960   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:40.031   564  1608 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:49:40.031   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 18
-12-30 13:49:44.966   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:45.695   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:45.696   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:46.407   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:46.408   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:47.126   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:47.126   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:47.842   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:47.843   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:48.587   564  1608 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:48.587   564  1608 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:50.031   564  1608 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:49:50.031   564  1608 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}}
-12-30 13:49:50.031   564  1608 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}}
-12-30 13:49:50.031   564  1608 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}
-12-30 13:49:50.031   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:49:50.032   564  1608 I AppWidgetServiceImpl: Deleted widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:49:50.033   564  1608 I AppWidgetServiceImpl: allocateAppWidgetId() 0
-12-30 13:49:50.033   564  1608 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
-12-30 13:49:50.033   564  1608 I AppWidgetServiceImpl: Allocated widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:49:50.034   564  1608 I AppWidgetServiceImpl: bindAppWidgetId() 0
-12-30 13:49:50.034   564  1608 I AppWidgetServiceImpl: Bound widget 19 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}
-12-30 13:49:50.034   564  1608 I AppWidgetServiceImpl: getAppWidgetViews() 0
-12-30 13:49:50.035   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:50.037   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:50.038   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:50.041   564   579 I AppWidgetServiceImpl: updateAppWidgetIds() 0
-12-30 13:49:50.041   564   863 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 19
-12-30 13:49:55.043   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:55.773   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:55.773   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:56.484   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:56.484   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:57.200   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:57.201   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:57.918   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:57.918   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:49:58.660   564   579 I AppWidgetServiceImpl: getAppWidgetOptions() 0
-12-30 13:49:58.661   564   579 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
-12-30 13:50:00.090   564   579 I AppWidgetServiceImpl: deleteAppWidgetId() 0
-12-30 13:50:00.090   564   579 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}}
-12-30 13:50:00.090   564   579 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}}
-12-30 13:50:00.090   564   863 D AppWidgetServiceImpl: Trying to notify widget removed
-12-30 13:50:00.090   564   579 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}
-12-30 13:50:00.091   564   579 I AppWidgetServiceImpl: Deleted widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:50:00.100  4009  4009 I WidgetBench: done text150
-12-30 13:50:00.105   564   579 I AppWidgetServiceImpl: startListening() 0
-12-30 13:50:01.060   564   579 I AppWidgetServiceImpl: stopListening() 0
-12-30 13:50:01.061   564   579 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
-12-30 13:50:01.976   564  1608 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:50:01.980   564  1608 I AppWidgetServiceImpl: setAppWidgetHidden() 0
-12-30 13:50:02.063   564  1606 I AppWidgetServiceImpl: startListening() 0
-12-30 13:50:02.065   564  1950 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:20:04.116   558  2286 I AppWidgetServiceImpl: Deleted widget id 7 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:04.122  3030  3030 I WidgetBench: done light
+12-30 14:20:04.134   558  2286 I AppWidgetServiceImpl: startListening() 0
+12-30 14:20:04.275  1073  1079 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~OqnqnS856AUXIW2uu68xeg==/dev.fonebrew.full-IZktKxrknIsDuU09pfzlMw==/base.apk' with 1 weak references
+12-30 14:20:04.868   558  2286 I AppWidgetServiceImpl: stopListening() 0
+12-30 14:20:04.868   558  2286 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:06.538   558  2275 I AppsFilter: interaction: PackageSetting{b3b8abb dev.fonebrew.full/10210} -> PackageSetting{e655a93 com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 14:20:06.550   558   846 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 14:20:06.550   558   846 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 14:20:06.571   558   574 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:20:06.601   558  2275 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:20:06.664  1224  1239 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~OqnqnS856AUXIW2uu68xeg==/dev.fonebrew.full-IZktKxrknIsDuU09pfzlMw==/base.apk' with 1 weak references
+12-30 14:20:06.775   558  2250 I AppWidgetServiceImpl: startListening() 0
+12-30 14:20:06.776   558  2275 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:20:06.799   558  2250 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 14:20:06.878   558  2250 I AppsFilter: interaction: PackageSetting{b3b8abb dev.fonebrew.full/10210} -> PackageSetting{e6d339f com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 14:20:06.880   558   846 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 14:20:06.880   558   846 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 14:20:06.931   558  2275 I AppWidgetServiceImpl: deleteHost() 0
+12-30 14:20:06.932   558  2275 I AppWidgetServiceImpl: startListening() 0
+12-30 14:20:06.933   558  2275 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:20:06.933   558  2282 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:20:06.936   558  2282 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 14:20:06.938  3924  3924 I WidgetBench: dev.fonebrew.full offers 6
+12-30 14:20:07.743   558  1604 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:20:07.744   558  1604 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:20:07.744   558  1604 I AppWidgetServiceImpl: Allocated widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:07.745   558  1604 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:20:07.745   558  1604 I AppWidgetServiceImpl: Bound widget 8 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}
+12-30 14:20:07.746   558  1604 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:20:07.747   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:07.750  3924  3924 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~OqnqnS856AUXIW2uu68xeg==/dev.fonebrew.full-IZktKxrknIsDuU09pfzlMw==/lib/x86_64:/data/app/~~OqnqnS856AUXIW2uu68xeg==/dev.fonebrew.full-IZktKxrknIsDuU09pfzlMw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 14:20:07.754   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:07.754   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:07.766   558  2275 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:20:07.767   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 8
+12-30 14:20:08.416   558   981 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:20:17.769   558   657 D ActivityManager: freezing 3139 dev.fonebrew.full
+12-30 14:20:22.769   558  2282 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:23.526   558  2282 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:23.526   558  2282 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:23.527   558   589 D ActivityManager: sync unfroze 3139 dev.fonebrew.full for 3
+12-30 14:20:24.236   558  2282 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:24.236   558  2282 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:24.949   558  2282 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:24.949   558  2282 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:25.659   558  2282 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:25.660   558  2282 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:26.386   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:26.387   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:27.814   558  2250 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:20:27.814   558  2250 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}}
+12-30 14:20:27.814   558  2250 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}}
+12-30 14:20:27.815   558  2250 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}
+12-30 14:20:27.815   558  2250 I AppWidgetServiceImpl: Deleted widget id 8 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:27.815   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:20:27.815   558  2250 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:20:27.815   558  2250 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:20:27.815   558  2250 I AppWidgetServiceImpl: Allocated widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:27.816   558  2250 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:20:27.817   558  2250 I AppWidgetServiceImpl: Bound widget 9 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}
+12-30 14:20:27.818   558  2282 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:20:27.818   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:27.819   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:27.820   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:27.829   558  2250 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:20:27.829   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 9
+12-30 14:20:32.824   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:33.542   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:33.542   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:34.249   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:34.249   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:34.961   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:34.962   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:35.671   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:35.672   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:36.396   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:36.396   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:37.814   558  2250 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:20:37.814   558  2250 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}}
+12-30 14:20:37.814   558  2250 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}}
+12-30 14:20:37.814   558  2250 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}
+12-30 14:20:37.814   558  2250 I AppWidgetServiceImpl: Deleted widget id 9 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:37.814   558  2250 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:20:37.814   558  2250 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:20:37.814   558  2250 I AppWidgetServiceImpl: Allocated widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:37.815   558  2250 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:20:37.815   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:20:37.816   558  2250 I AppWidgetServiceImpl: Bound widget 10 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}
+12-30 14:20:37.816   558  1604 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:20:37.816   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:37.817   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:37.818   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:37.820   558  1604 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:20:37.821   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 10
+12-30 14:20:42.823   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:43.540   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:43.540   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:44.247   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:44.247   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:44.958   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:44.958   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:45.668   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:45.668   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:46.392   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:46.392   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:47.819   558  1604 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:20:47.819   558  1604 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}}
+12-30 14:20:47.819   558  1604 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}}
+12-30 14:20:47.819   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:20:47.819   558  1604 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}
+12-30 14:20:47.820   558  1604 I AppWidgetServiceImpl: Deleted widget id 10 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:47.821   558  1604 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:20:47.821   558  1604 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:20:47.821   558  1604 I AppWidgetServiceImpl: Allocated widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:47.821   558  2250 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:20:47.821   558  2250 I AppWidgetServiceImpl: Bound widget 11 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}
+12-30 14:20:47.822   558  1604 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:20:47.822   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:47.823   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:47.823   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:47.828   558  1604 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:20:47.828   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 11
+12-30 14:20:52.828   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:53.546   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:53.546   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:54.254   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:54.254   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:54.966   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:54.967   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:55.677   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:55.678   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:56.402   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:56.402   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:57.826   558  1604 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:20:57.826   558  1604 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}}
+12-30 14:20:57.826   558  1604 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}}
+12-30 14:20:57.826   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:20:57.827   558  1604 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}
+12-30 14:20:57.827   558  1604 I AppWidgetServiceImpl: Deleted widget id 11 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:57.828   558  2250 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:20:57.828   558  2250 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:20:57.828   558  2250 I AppWidgetServiceImpl: Allocated widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:20:57.828   558  2250 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:20:57.830   558  2250 I AppWidgetServiceImpl: Bound widget 12 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}
+12-30 14:20:57.830   558  1604 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:20:57.831   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:57.831   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:20:57.832   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:20:57.879   558  1604 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:20:57.879   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 12
+12-30 14:21:02.836   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:03.555   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:03.556   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:04.263   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:04.263   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:04.974   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:04.974   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:05.685   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:05.685   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:06.410   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:06.410   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:07.835   558  1604 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:21:07.835   558  1604 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}}
+12-30 14:21:07.835   558  1604 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}}
+12-30 14:21:07.835   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:21:07.835   558  1604 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}
+12-30 14:21:07.836   558  1604 I AppWidgetServiceImpl: Deleted widget id 12 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:21:07.837   558  1604 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:21:07.837   558  1604 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:21:07.837   558  1604 I AppWidgetServiceImpl: Allocated widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:21:07.837   558  1604 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:21:07.837   558  1604 I AppWidgetServiceImpl: Bound widget 13 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}
+12-30 14:21:07.838   558  1604 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:21:07.838   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:07.840   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:07.840   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:07.841   558  1604 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:21:07.842   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 13
+12-30 14:21:12.846   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:13.564   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:13.564   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:14.271   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:14.271   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:14.981   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:14.981   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:15.691   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:15.691   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:16.415   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:16.416   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:17.836   558  1604 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:21:17.836   558  1604 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}}
+12-30 14:21:17.836   558  1604 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}}
+12-30 14:21:17.836   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:21:17.837   558  1604 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}
+12-30 14:21:17.838   558  1604 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:21:17.842  3924  3924 I WidgetBench: done dark
+12-30 14:21:17.847   558  2250 I AppWidgetServiceImpl: startListening() 0
+12-30 14:21:18.315   558  1604 I AppWidgetServiceImpl: stopListening() 0
+12-30 14:21:18.315   558  1604 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:21:19.632   558  1604 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:21:19.671   558  1604 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:21:19.710   558  1604 I AppWidgetServiceImpl: startListening() 0
+12-30 14:21:19.713   558  2275 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:21:19.713   558  2275 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 14:21:19.920   558  2273 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:21:19.921   558  2282 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:21:19.992   558  2282 I AppWidgetServiceImpl: startListening() 0
+12-30 14:21:19.993   558  1604 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:21:19.995   558  1604 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 14:21:22.647   558  2275 I AppsFilter: interaction: PackageSetting{b3b8abb dev.fonebrew.full/10210} -> PackageSetting{7be64fd com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 14:21:22.650   558   846 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-30 14:21:22.650   558   846 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped true
+12-30 14:21:22.680   558  2250 I AppsFilter: interaction: PackageSetting{b3b8abb dev.fonebrew.full/10210} -> PackageSetting{67d205b com.asystemofcells.widgetbench/10209} BLOCKED
+12-30 14:21:22.683   558   846 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 14:21:22.683   558   846 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package com.asystemofcells.widgetbench isStopped false
+12-30 14:21:23.079   558  2286 I AppWidgetServiceImpl: deleteHost() 0
+12-30 14:21:23.079   558  2286 I AppWidgetServiceImpl: startListening() 0
+12-30 14:21:23.080   558  2286 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:21:23.084   558  2250 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-30 14:21:23.085   558  2250 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-30 14:21:23.089  4081  4081 I WidgetBench: dev.fonebrew.full offers 6
+12-30 14:21:23.260   558  1936 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:21:23.893   558  2275 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:21:23.893   558  2275 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:21:23.893   558  2275 I AppWidgetServiceImpl: Allocated widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:21:23.894   558  2275 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:21:23.897   558  2275 I AppWidgetServiceImpl: Bound widget 14 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}
+12-30 14:21:23.897   558  2275 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:21:23.898   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:23.900  4081  4081 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~OqnqnS856AUXIW2uu68xeg==/dev.fonebrew.full-IZktKxrknIsDuU09pfzlMw==/lib/x86_64:/data/app/~~OqnqnS856AUXIW2uu68xeg==/dev.fonebrew.full-IZktKxrknIsDuU09pfzlMw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 14:21:23.905   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:23.905   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:23.914   558  2275 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:21:23.914   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 14
+12-30 14:21:33.932   558   657 D ActivityManager: freezing 3139 dev.fonebrew.full
+12-30 14:21:38.921   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:39.680   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:39.680   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:39.681   558   589 D ActivityManager: sync unfroze 3139 dev.fonebrew.full for 3
+12-30 14:21:40.387   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:40.387   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:41.099   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:41.099   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:41.808   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:41.808   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:42.532   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:42.533   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:43.961   558  2275 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:21:43.962   558  2275 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}}
+12-30 14:21:43.962   558  2275 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{14:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}}
+12-30 14:21:43.962   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:21:43.962   558  2275 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.NextUpWidgetProvider}}}
+12-30 14:21:43.962   558  2275 I AppWidgetServiceImpl: Deleted widget id 14 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:21:43.962   558  2275 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:21:43.962   558  2275 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:21:43.962   558  2275 I AppWidgetServiceImpl: Allocated widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:21:43.963   558  2275 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:21:43.963   558  2275 I AppWidgetServiceImpl: Bound widget 15 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}
+12-30 14:21:43.963   558  2275 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:21:43.963   558  2286 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:43.964   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:43.964   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:44.013   558  2275 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:21:44.014   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 15
+12-30 14:21:48.966   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:49.683   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:49.683   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:50.390   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:50.390   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:51.103   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:51.103   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:51.813   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:51.813   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:52.538   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:52.538   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:53.957   558  2275 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:21:53.957   558  2275 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}}
+12-30 14:21:53.957   558  2275 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{15:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}}
+12-30 14:21:53.957   558  2275 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.ModelWidgetProvider}}}
+12-30 14:21:53.957   558  2275 I AppWidgetServiceImpl: Deleted widget id 15 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:21:53.957   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:21:53.958   558  2275 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:21:53.958   558  2275 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:21:53.958   558  2275 I AppWidgetServiceImpl: Allocated widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:21:53.959   558  1604 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:21:53.959   558  1604 I AppWidgetServiceImpl: Bound widget 16 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}
+12-30 14:21:53.960   558  1604 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:21:53.960   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:53.961   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:53.962   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:21:53.965   558  2275 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:21:53.965   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 16
+12-30 14:21:58.967   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:59.684   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:21:59.684   558  2275 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:00.392   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:00.393   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:01.104   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:01.104   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:01.814   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:01.814   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:02.538   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:02.538   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:03.965   558  1604 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:22:03.965   558  1604 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}}
+12-30 14:22:03.965   558  1604 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{16:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}}
+12-30 14:22:03.965   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:22:03.965   558  1604 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.DownloadsWidgetProvider}}}
+12-30 14:22:03.966   558  1604 I AppWidgetServiceImpl: Deleted widget id 16 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:22:03.967   558  1604 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:22:03.967   558  1604 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:22:03.967   558  1604 I AppWidgetServiceImpl: Allocated widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:22:03.967   558  2275 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:22:03.968   558  2275 I AppWidgetServiceImpl: Bound widget 17 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}
+12-30 14:22:03.968   558  1604 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:22:03.969   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:03.971   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:03.971   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:03.974   558  1604 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:22:03.974   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 17
+12-30 14:22:08.977   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:09.695   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:09.696   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:10.403   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:10.404   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:11.115   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:11.115   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:11.826   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:11.827   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:12.551   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:12.552   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:13.977   558  1604 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:22:13.977   558  1604 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}}
+12-30 14:22:13.977   558  1604 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{17:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}}
+12-30 14:22:13.978   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:22:13.978   558  1604 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.AgentReviewWidgetProvider}}}
+12-30 14:22:13.978   558  1604 I AppWidgetServiceImpl: Deleted widget id 17 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:22:13.978   558  1604 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:22:13.978   558  1604 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:22:13.978   558  1604 I AppWidgetServiceImpl: Allocated widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:22:13.979   558  2275 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:22:13.979   558  2275 I AppWidgetServiceImpl: Bound widget 18 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}
+12-30 14:22:13.979   558  2286 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:22:13.979   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:13.981   558  2286 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:13.981   558  2286 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:14.032   558  2286 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:22:14.033   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 18
+12-30 14:22:18.983   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:19.701   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:19.701   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:20.408   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:20.409   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:21.120   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:21.121   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:21.831   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:21.831   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:22.555   558  1604 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:22.555   558  1604 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:23.979   558  1604 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:22:23.979   558  1604 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}}
+12-30 14:22:23.979   558  1604 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{18:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}}
+12-30 14:22:23.979   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:22:23.979   558  1604 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.LoopRunsWidgetProvider}}}
+12-30 14:22:23.979   558  1604 I AppWidgetServiceImpl: Deleted widget id 18 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:22:23.980   558  1604 I AppWidgetServiceImpl: allocateAppWidgetId() 0
+12-30 14:22:23.980   558  1604 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:null}
+12-30 14:22:23.980   558  1604 I AppWidgetServiceImpl: Allocated widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:22:23.981   558  2275 I AppWidgetServiceImpl: bindAppWidgetId() 0
+12-30 14:22:23.981   558  2275 I AppWidgetServiceImpl: Bound widget 19 to provider ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}
+12-30 14:22:23.981   558  2275 I AppWidgetServiceImpl: getAppWidgetViews() 0
+12-30 14:22:23.982   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:23.983   558  2275 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:23.984   558  2286 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:23.988   558  2250 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-30 14:22:23.988   558   846 D AppWidgetServiceImpl: Trying to notify widget update for package dev.fonebrew.full with widget id: 19
+12-30 14:22:28.990   558  2286 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:29.708   558  2286 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:29.708   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:30.416   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:30.416   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:31.126   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:31.126   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:31.836   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:31.837   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:32.560   558  2250 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-30 14:22:32.560   558  2250 I AppWidgetServiceImpl: updateAppWidgetOptions() 0
+12-30 14:22:33.979   558  2250 I AppWidgetServiceImpl: deleteAppWidgetId() 0
+12-30 14:22:33.979   558  2250 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}}
+12-30 14:22:33.979   558  2250 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{19:Host{HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}}:Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}}
+12-30 14:22:33.979   558   846 D AppWidgetServiceImpl: Trying to notify widget removed
+12-30 14:22:33.980   558  2250 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10210, cmp:ComponentInfo{dev.fonebrew.full/dev.fonebrew.widget.QuickStartWidgetProvider}}}
+12-30 14:22:33.980   558  2250 I AppWidgetServiceImpl: Deleted widget id 19 for host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:22:33.986  4081  4081 I WidgetBench: done text150
+12-30 14:22:33.990   558  2250 I AppWidgetServiceImpl: startListening() 0
+12-30 14:22:34.495   558  2286 I AppWidgetServiceImpl: stopListening() 0
+12-30 14:22:34.495   558  2286 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10209, hostId:4242, pkg:com.asystemofcells.widgetbench}
+12-30 14:22:35.895   558  2275 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-30 14:22:35.899   558  1936 I AppWidgetServiceImpl: setAppWidgetHidden() 0
