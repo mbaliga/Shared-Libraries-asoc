@@ -104,3 +104,11 @@ include(":evidence-schema")
 // Platform-neutral cell-shell maths, extracted so non-Android hosts can reuse it. Pure JVM, no
 // android.* imports; :cell-shell does not depend on it yet (see cell-shell-core/MIGRATION.md).
 include(":cell-shell-core")
+
+// The pieces an HR system takes from the migrant-worker welfare platform, with that domain taken out: roles and
+// removal rules, check-in rules, the hash-chained audit log, and the graph of linked records. Pure `kotlin("jvm")`, no
+// dependencies.
+include(":access-core")
+include(":presence-core")
+include(":audit-chain")
+include(":graph-core")
