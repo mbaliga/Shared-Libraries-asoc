@@ -106,7 +106,9 @@ include(":evidence-schema")
 include(":cell-shell-core")
 
 // The pieces an HR system takes from the migrant-worker welfare platform, with that domain taken out: roles and
-// removal rules, check-in rules, and the hash-chained audit log. Pure `kotlin("jvm")`, no dependencies.
+// removal rules, check-in rules, the hash-chained audit log, and the graph of linked records. Pure `kotlin("jvm")`, no
+// dependencies.
 include(":access-core")
 include(":presence-core")
 include(":audit-chain")
+include(":graph-core")

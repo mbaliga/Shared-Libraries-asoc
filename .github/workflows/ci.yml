@@ -82,9 +82,9 @@ jobs:
       - name: Modelbench tests (:modelbench:test)
         run: ./gradlew --no-daemon :modelbench:test
 
-      # Roles and removal, check-in rules, audit chain. Pure JVM.
-      - name: Access, presence and audit tests
-        run: ./gradlew --no-daemon :access-core:test :presence-core:test :audit-chain:test
+      # Roles and removal, check-in rules, audit chain, filtered graph. Pure JVM.
+      - name: Access, presence, audit and graph tests
+        run: ./gradlew --no-daemon :access-core:test :presence-core:test :audit-chain:test :graph-core:test
 
       # Guards the composite-build contract every consumer relies on: the release variant
       # must actually assemble, not just compile under test.

@@ -25,6 +25,7 @@ Cross-app libraries for the constellation. Each module is an independent Maven c
 | `:access-core` | `com.asystemofcells:access-core` | pure JVM | Roles as a reach plus ticked permissions, and removal rules: hiding can be undone, erasing needs different people. |
 | `:presence-core` | `com.asystemofcells:presence-core` | pure JVM | Check-in rules: geofence plus clock, mock-location and travel flags. A flagged check-in is accepted and flagged. |
 | `:audit-chain` | `com.asystemofcells:audit-chain` | pure JVM | Append-only, hash-chained audit entries and their verification. The host stores them. |
+| `:graph-core` | `com.asystemofcells:graph-core` | pure JVM | A graph of linked records, filtered for the viewer before anything walks it: open, locked or absent, with the path behind each answer. |
 | `kmp-conventions/` | n/a | data + harness | The two ruled Kotlin/Compose pin catalogs and a standalone harness. Nothing applies them yet; see its README. |
 | `packaging/` | n/a | templates | Per-OS packaging templates (Linux, Windows, macOS, iOS/iPadOS, Ubuntu Touch) with a lint script (`python3 -I packaging/lint.py`). Templates only: none is known to build an installer. |
 
