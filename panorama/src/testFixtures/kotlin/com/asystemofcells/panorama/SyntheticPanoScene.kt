@@ -17,7 +17,7 @@ import kotlin.math.sin
  * What this does NOT prove: it has no lens distortion, no rolling shutter, no motion blur and none of
  * the structure of real scenes. Passing here is necessary, not sufficient.
  */
-internal object SyntheticPanoScene {
+object SyntheticPanoScene {
 
     /** A float grey canvas, 0..255. */
     class Canvas(val width: Int, val height: Int, val grey: FloatArray) {

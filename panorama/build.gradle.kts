@@ -4,6 +4,8 @@
 // decoded pixels (PanoSource) and a place to draw (PanoCanvas); files, permissions and screens stay in the app.
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    // src/testFixtures: drawn scenes with known answers, shared with hosts that test their own screens and files.
+    `java-test-fixtures`
     `maven-publish`
 }
 
@@ -28,5 +30,6 @@ publishing {
 
 dependencies {
     implementation(libs.kotlinx.coroutines.core)
+    testFixturesImplementation(libs.kotlinx.coroutines.core)
     testImplementation(libs.junit)
 }

@@ -10,7 +10,7 @@ import kotlin.math.hypot
  * photograph) and differ enough that a swapped channel shows. Everything here is a float canvas,
  * so a "photograph" of it and a comparison against it do not add quantisation of their own.
  */
-internal class ColourScene(val red: SyntheticPanoScene.Canvas, val green: SyntheticPanoScene.Canvas, val blue: SyntheticPanoScene.Canvas) {
+class ColourScene(val red: SyntheticPanoScene.Canvas, val green: SyntheticPanoScene.Canvas, val blue: SyntheticPanoScene.Canvas) {
     val width: Int get() = green.width
     val height: Int get() = green.height
 
@@ -105,7 +105,7 @@ internal class ColourScene(val red: SyntheticPanoScene.Canvas, val green: Synthe
 }
 
 /** A [PanoSource] whose pixels come from a function of the size asked for; counts and records its calls. */
-internal class FunctionSource(
+class FunctionSource(
     override val width: Int,
     override val height: Int,
     override val focal: Double,
@@ -122,11 +122,11 @@ internal class FunctionSource(
 }
 
 /** The grey (green channel) of coloured pixels, for the aligner and the exposure solver. */
-internal fun PanoPixels.toGray(): GrayImage =
+fun PanoPixels.toGray(): GrayImage =
     GrayImage(width, height, ByteArray(width * height) { ((argb[it] ushr 8) and 0xFF).toByte() })
 
 /** The error of a drawn canvas against a truth: mean and largest absolute channel difference. */
-internal class Error(val mean: Double, val max: Double, val pixels: Long) {
+class Error(val mean: Double, val max: Double, val pixels: Long) {
     override fun toString() = "mean %.2f max %.1f over %d px".format(mean, max, pixels)
 }
 
@@ -134,7 +134,7 @@ internal class Error(val mean: Double, val max: Double, val pixels: Long) {
  * Compare [canvas] with [expected] (called for a canvas pixel, filling red, green and blue) over
  * [rect], also asserting every pixel there is opaque: a hole inside the crop is a failure.
  */
-internal fun compareToTruth(
+fun compareToTruth(
     canvas: IntArrayCanvas,
     rect: AutoCrop.CropRect,
     columns: (Int) -> Boolean = { true },
@@ -161,14 +161,14 @@ internal fun compareToTruth(
 }
 
 /** A drawn panorama and the plan it was drawn on. */
-internal class Stitched(val plan: PanoGeometry.Plan, val canvas: IntArrayCanvas, val composed: PanoCompositor.Composed)
+class Stitched(val plan: PanoGeometry.Plan, val canvas: IntArrayCanvas, val composed: PanoCompositor.Composed)
 
 /**
  * Plan [sources] at [positions] on a budget of [maxPixels] and draw them on a new canvas, the way the
  * job will: sizes from [PanoCompositor.nativeSizes], the plan from [PanoGeometry.planPlaced].
  * [bandHeight] overrides the plan's, to test that the band size does not matter.
  */
-internal fun stitch(
+fun stitch(
     sources: List<PanoSource>,
     positions: List<PanoPoint>,
     maxPixels: Long = PanoGeometry.DEFAULT_MAX_PIXELS,
