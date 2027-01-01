@@ -104,3 +104,6 @@ include(":evidence-schema")
 // Platform-neutral cell-shell maths, extracted so non-Android hosts can reuse it. Pure JVM, no
 // android.* imports; :cell-shell does not depend on it yet (see cell-shell-core/MIGRATION.md).
 include(":cell-shell-core")
+
+// Sideways panorama stitching in plain Kotlin, moved from Fotoz (owner's yes, 2027-01-01).
+include(":panorama")

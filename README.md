@@ -9,6 +9,7 @@ Cross-app libraries for the constellation. Each module is an independent Maven c
 | Module | Coordinate | Platform | What it is |
 |---|---|---|---|
 | `:search-core` | `com.asystemofcells:search-core` | pure JVM | On-device search: query language, facet evaluation, ranking. No Android, no storage engine, no coroutines. |
+| `:panorama` | `com.asystemofcells:panorama` | pure JVM | Sideways panorama stitching: align, plan, blend, crop. Moved from Fotoz. Tested on drawn scenes only. |
 | `:search-testkit` | `com.asystemofcells:search-testkit` | pure JVM | Conformance fixtures and golden-corpus helpers for anything implementing the search contracts. |
 | `:crash-recovery` | `com.asystemofcells:crash-recovery` | Android library | Capture an uncaught crash to a file; show a recovery screen on the next launch instead of bricking. Zero Hyle dependency. |
 | `:cell-shell` | `com.asystemofcells:cell-shell` | Android library (Compose) | The constellation's shared navigation and motion shell — spatial layout (nav-bar-aware edge zones, optional two-stage bottom room), edge timeline scrubber, shake-to-refresh. |
