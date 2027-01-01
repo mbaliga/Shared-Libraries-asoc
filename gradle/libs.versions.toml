@@ -5,6 +5,8 @@
 agp = "8.9.1"
 kotlin = "2.1.0"
 junit = "4.13.2"
+# For :panorama. The same version Fotoz uses.
+coroutines = "1.10.2"
 # Compose for :cell-shell. The BOM keeps the UI artifacts mutually consistent; consumers
 # bring their own BOM too and Gradle resolves to the higher of the two, which is safe
 # because this module uses only long-stable foundation/animation APIs.
@@ -25,6 +27,7 @@ jsonSchemaValidator = "1.5.1"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
 json-schema-validator = { group = "com.networknt", name = "json-schema-validator", version.ref = "jsonSchemaValidator" }
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
 androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }

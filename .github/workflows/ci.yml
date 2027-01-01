@@ -49,6 +49,9 @@ jobs:
       - name: Search testkit tests (:search-testkit:test)
         run: ./gradlew --no-daemon :search-testkit:test
 
+      - name: Panorama tests (:panorama:test)
+        run: ./gradlew --no-daemon :panorama:test
+
       - name: Evidence schema tests (:evidence-schema:test)
         run: ./gradlew --no-daemon :evidence-schema:test
 
