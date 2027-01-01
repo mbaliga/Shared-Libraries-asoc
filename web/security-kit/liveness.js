@@ -45,6 +45,7 @@ export function createLiveness({ actions = pickActions(), stepTimeoutMs = 8000, 
     state,
     reason,
     action: state === 'running' ? actions[step] : null,
+    armed,
     prompt: state !== 'running' ? '' : armed ? ACTIONS[actions[step]].prompt : 'Look straight at the camera',
   });
   const fail = (why) => { state = 'failed'; reason = why; return view(); };
@@ -57,7 +58,6 @@ export function createLiveness({ actions = pickActions(), stepTimeoutMs = 8000, 
       if (o.faces > 1) return fail('more-than-one-face');
       if (o.atMs - stepStart > stepTimeoutMs) return fail('too-slow');
       if (o.faces !== 1) return o.atMs - lastSeen > lostMs ? fail('face-lost') : view();
-      if (o.atMs - lastSeen > lostMs) return fail('face-lost');
       lastSeen = o.atMs;
       if (!armed) armed = isNeutral(o);
       else if (ACTIONS[actions[step]].done(o)) {

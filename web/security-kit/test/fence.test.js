@@ -6,7 +6,7 @@ import { checkSites, distanceM, judgeLocation } from '../fence.js';
 const v = JSON.parse(readFileSync(new URL('./vectors/location.json', import.meta.url)));
 for (const c of v.cases) {
   test(`location: ${c.name}`, () => {
-    const got = judgeLocation(c.reading, v.sites, { siteId: c.siteId, previous: c.previous, onProblem: c.onProblem, nowMs: v.nowMs });
+    const got = judgeLocation(c.reading, [...v.sites, ...(c.extraSites ?? [])], { siteId: c.siteId, previous: c.previous, onProblem: c.onProblem, nowMs: v.nowMs });
     assert.deepEqual([got.action, got.flags, got.siteId], [c.action, c.flags, c.site]);
   });
 }

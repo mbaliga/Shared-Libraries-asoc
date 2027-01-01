@@ -62,6 +62,7 @@ class KeystoreSealer(private val alias: String = "asoc.security.templates.v1") :
 class PreferencesStore(context: Context, file: String = "asoc_security") : Store {
     private val prefs = context.getSharedPreferences(file, Context.MODE_PRIVATE)
     override fun get(key: String): String? = prefs.getString(key, null)
-    override fun put(key: String, value: String) { prefs.edit().putString(key, value).commit() }
-    override fun remove(key: String) { prefs.edit().remove(key).commit() }
+    override fun put(key: String, value: String) = check(prefs.edit().putString(key, value).commit()) { "Could not save" }
+    override fun remove(key: String) = check(prefs.edit().remove(key).commit()) { "Could not delete" }
+    override fun keys(): Set<String> = prefs.all.keys.toSet()
 }

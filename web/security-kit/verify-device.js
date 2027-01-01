@@ -1,5 +1,7 @@
-// Checks a device-unlock signature. Run this on a server, with a challenge the server made and a public
-// key the server stored at enrolment: that is the one check here that a changed app cannot fake.
+// Checks a device-unlock signature. Run this on a server, with a challenge the server made and a public key the
+// server stored at enrolment. It shows that the enrolled key signed this challenge, no more: the server takes the
+// app's word at enrolment that the key is in hardware and needs an unlock (key attestation is not built). So enrol
+// over a signed-in session you trust.
 // It also runs on the device, where it only guards against mistakes. No dependencies beyond WebCrypto.
 import { b64url, concat, same, unb64, utf8 } from './bytes.js';
 

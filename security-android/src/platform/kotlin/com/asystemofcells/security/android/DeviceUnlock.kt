@@ -20,18 +20,23 @@ import java.security.KeyStore
 import java.security.PrivateKey
 import java.security.Signature
 import java.security.spec.ECGenParameterSpec
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * The phone's own fingerprint, face or screen lock. The app never sees the biometric: it asks the Keystore to
  * sign a challenge, which the Keystore only does after the unlock, and a server checks the signature with the
  * public key from [createKey].
  *
- * From Android 11 the screen lock (PIN, pattern, password) also unlocks the key. Before that only a strong
- * biometric does. Face unlock is offered only where the phone counts it as strong or weak; a key needs strong,
+ * From Android 11 the screen lock (PIN, pattern, password) also unlocks the key, and a fingerprint added later can
+ * use it too: a pass means someone who can unlock this phone. Before that only a strong biometric does, and adding
+ * one makes the key unusable. Face unlock is offered only where the phone counts it as strong or weak; a key needs strong,
  * which many phones' face unlock is not.
  */
 object DeviceUnlock {
     private const val STORE = "AndroidKeyStore"
+
+    /** When the prompt now showing was asked for, or 0. A second request would never get an answer. */
+    private val asking = AtomicLong(0)
 
     private val allowed: Int
         get() = if (Build.VERSION.SDK_INT >= 30) BIOMETRIC_STRONG or DEVICE_CREDENTIAL else BIOMETRIC_STRONG
@@ -86,7 +91,15 @@ object DeviceUnlock {
 
     /** Shows the system prompt and signs [challenge]. The signature is DER. */
     fun sign(activity: FragmentActivity, alias: String, challenge: ByteArray, title: String, result: Signed) {
-        fun refuse(code: String) = result.done(null, code)
+        val now = System.currentTimeMillis()
+        val earlier = asking.get()
+        // A prompt that never answered is given up on after three minutes.
+        if ((earlier != 0L && now - earlier < 180_000) || !asking.compareAndSet(earlier, now)) return result.done(null, "unavailable")
+        fun finish(signature: ByteArray?, code: String?) {
+            asking.set(0)
+            result.done(signature, code)
+        }
+        fun refuse(code: String) = finish(null, code)
         val signature: Signature
         try {
             val key = KeyStore.getInstance(STORE).apply { load(null) }.getKey(alias, null) as? PrivateKey
@@ -105,7 +118,7 @@ object DeviceUnlock {
                     unlocked.update(challenge)
                     unlocked.sign()
                 }.getOrNull()
-                if (made == null) refuse("fail") else result.done(made, null)
+                if (made == null) refuse("fail") else finish(made, null)
             }
 
             override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
@@ -122,6 +135,8 @@ object DeviceUnlock {
         val info = BiometricPrompt.PromptInfo.Builder().setTitle(title).setAllowedAuthenticators(allowed)
         if (Build.VERSION.SDK_INT < 30) info.setNegativeButtonText(activity.getString(android.R.string.cancel))
         activity.runOnUiThread {
+            // With the screen's state already saved, the library drops the request and calls nothing back.
+            if (activity.isFinishing || activity.supportFragmentManager.isStateSaved) return@runOnUiThread refuse("unavailable")
             try {
                 BiometricPrompt(activity, ContextCompat.getMainExecutor(activity), callback)
                     .authenticate(info.build(), BiometricPrompt.CryptoObject(signature))

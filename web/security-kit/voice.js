@@ -7,6 +7,7 @@
 //   record({ seconds }) -> { samples: Float32Array, rate }   (voice-adapters.js)
 //   embed(samples16k)   -> numbers                           (voiceEmbedder below)
 import { melSpectrogram, normaliseVolume, RATE, resample, trimSilence } from './audio.js';
+import { mayEnrol } from './enrol.js';
 import { consistent, matches, MODELS } from './match.js';
 import { embedPiece, PARTIAL, pieceStarts, readWeights } from './voice-model.js';
 
@@ -37,7 +38,7 @@ const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 export const digitsHeard = (text) => (String(text).toLowerCase().match(/\d|zero|one|two|three|four|five|six|seven|eight|nine/g) ?? [])
   .map((d) => (d.length === 1 ? d : WORDS.indexOf(d))).join('');
 
-export function createVoiceCheck({ vault, record, embed, transcribe = null, model = MODELS.voice, maxDistance = model.maxDistance, seconds = 6, minSpeechSeconds = 2.5, onPrompt = () => {} }) {
+export function createVoiceCheck({ vault, record, embed, transcribe = null, authorise = null, transcribeMs = 10_000, model = MODELS.voice, maxDistance = model.maxDistance, seconds = 6, minSpeechSeconds = 2.5, onPrompt = () => {} }) {
   async function take(text) {
     onPrompt(text);
     let heard;
@@ -54,6 +55,8 @@ export function createVoiceCheck({ vault, record, embed, transcribe = null, mode
   return {
     async enrol(subject, { texts = ['Please read: the quick brown fox jumps over the lazy dog near the old river bank.', 'Please read: on a clear morning we walk to the market and buy fresh bread and oranges.', 'Please count slowly from one to twelve.'] } = {}) {
       if (!(await vault.hasConsent(subject, 'voice'))) return { status: 'no-consent' };
+      const refused = await mayEnrol({ vault, subject, kind: 'voice', modelId: model.id, authorise });
+      if (refused) return refused;
       const prints = [];
       for (const text of texts) {
         const got = await take(text);
@@ -74,9 +77,14 @@ export function createVoiceCheck({ vault, record, embed, transcribe = null, mode
       if (!got.ok) return { status: 'unavailable', reason: got.reason };
       let liveness = 'not-checked';
       if (transcribe) {
+        // The app asked for the digits to be checked. If they cannot be, that is not a pass.
+        let timer;
         let text = null;
-        try { text = await transcribe(got.audio, RATE); } catch { /* left as not-checked */ }
-        if (text !== null) liveness = digitsHeard(text).includes(asked.replace(/ /g, '')) ? 'passed' : 'failed';
+        try {
+          text = await Promise.race([transcribe(got.audio, RATE), new Promise((_, no) => { timer = setTimeout(no, transcribeMs); })]);
+        } catch { /* text stays null */ } finally { clearTimeout(timer); }
+        if (typeof text !== 'string') return { status: 'unavailable', reason: 'could-not-check-words', liveness };
+        liveness = digitsHeard(text).includes(asked.replace(/ /g, '')) ? 'passed' : 'failed';
       }
       const ok = liveness !== 'failed' && matches(model, templates, got.print, maxDistance);
       await vault.recordTry(subject, 'voice', ok);

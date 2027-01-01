@@ -5,7 +5,11 @@ import com.asystemofcells.presence.Fix
 import com.asystemofcells.presence.Flag
 import com.asystemofcells.presence.Point
 import com.asystemofcells.presence.Thresholds
+import com.asystemofcells.presence.distanceM
 import com.asystemofcells.presence.flags
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.hypot
 
 enum class Action { ALLOW, FLAG, BLOCK }
 
@@ -14,6 +18,12 @@ data class Site(val id: String, val fence: Fence, val outside: Action = Action.F
     init {
         require(id.isNotEmpty()) { "A site needs an id" }
         require(outside != Action.ALLOW) { "Site $id: outside must flag or block" }
+        fun ok(p: Point) = p.lat.isFinite() && p.lng.isFinite() && kotlin.math.abs(p.lat) <= 90 && kotlin.math.abs(p.lng) <= 180
+        val good = when (fence) {
+            is Fence.Circle -> ok(fence.centre) && fence.radiusM.isFinite() && fence.radiusM > 0
+            is Fence.Polygon -> fence.corners.all(::ok)
+        }
+        require(good) { "Site $id: the fence is not a usable circle or polygon" }
     }
 }
 
@@ -67,8 +77,12 @@ fun judgeLocation(
             } else {
                 if (fix.mockLocation) found += LocationFlag.MOCK_LOCATION
                 if (!fix.accuracyM.isFinite() || fix.accuracyM < 0 || fix.accuracyM > limits.maxAccuracyM) found += LocationFlag.INACCURATE
-                if (nowMillis - fix.deviceAtEpochMillis > limits.maxAgeMillis) found += LocationFlag.STALE
-                at = pool.firstOrNull { Flag.OUTSIDE_FENCE !in flags(fix, it.fence, thresholds = limits.thresholds) }?.id
+                // Too old, or dated ahead of the clock.
+                val age = nowMillis - fix.deviceAtEpochMillis
+                if (age > limits.maxAgeMillis || -age > limits.thresholds.clockSkewMillis) found += LocationFlag.STALE
+                // Of the sites the fix is within reach of, the nearest; ties go to the first listed.
+                at = pool.filter { Flag.OUTSIDE_FENCE !in flags(fix, it.fence, thresholds = limits.thresholds) }
+                    .minByOrNull { metresOutside(it.fence, fix) }?.id
                 if (at == null) found += LocationFlag.OUTSIDE_FENCE
                 // Clock and speed come from presence-core, with no fence so it is not counted twice.
                 val other = flags(fix, fence = null, previous = previous, serverNowEpochMillis = serverNowMillis, thresholds = limits.thresholds)
@@ -81,6 +95,29 @@ fun judgeLocation(
     val soft = setOf(LocationFlag.CLOCK_SKEW, LocationFlag.IMPOSSIBLE_TRAVEL)
     val action = found.map { onProblem[it] ?: if (it in soft) Action.FLAG else strict }.maxOrNull() ?: Action.ALLOW
     return LocationResult(action, found, at)
+}
+
+/** Metres from the fix to the fence, 0 when inside. As metresOutside in fence.js; only used to rank sites. */
+private fun metresOutside(fence: Fence, fix: Fix): Double = when (fence) {
+    is Fence.Circle -> maxOf(0.0, distanceM(fence.centre, Point(fix.lat, fix.lng)) - fence.radiusM)
+    is Fence.Polygon -> {
+        val earth = 6_371_008.8
+        fun rad(d: Double) = d * PI / 180
+        val xy = fence.corners.map { rad(it.lng - fix.lng) * earth * cos(rad(fix.lat)) to rad(it.lat - fix.lat) * earth }
+        var inside = false
+        var nearest = Double.MAX_VALUE
+        for (i in xy.indices) {
+            val (ax, ay) = xy[i]
+            val (bx, by) = xy[(i + 1) % xy.size]
+            if ((ay > 0) != (by > 0) && ax + (0 - ay) / (by - ay) * (bx - ax) > 0) inside = !inside
+            val dx = bx - ax
+            val dy = by - ay
+            val length = dx * dx + dy * dy
+            val t = if (length == 0.0) 0.0 else (-(ax * dx + ay * dy) / length).coerceIn(0.0, 1.0)
+            nearest = minOf(nearest, hypot(ax + t * dx, ay + t * dy))
+        }
+        if (inside) 0.0 else nearest
+    }
 }
 
 /** Convenience for a circle site. */

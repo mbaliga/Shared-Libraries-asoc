@@ -130,6 +130,7 @@ private final class LocationReader: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     private var done: (([String: Any]) -> Void)?
     private var asked = false
+    private var seconds = 10.0
 
     init(high: Bool, done: @escaping ([String: Any]) -> Void) {
         self.done = done
@@ -139,7 +140,9 @@ private final class LocationReader: NSObject, CLLocationManagerDelegate {
     }
 
     func start(timeout: Double) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + timeout) { [weak self] in self?.finish(["error": "timeout"]) }
+        seconds = timeout
+        // A permission prompt nobody answers still ends, but a slow reader is given time.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 120) { [weak self] in self?.finish(["error": "timeout"]) }
         answer()
     }
 
@@ -150,6 +153,7 @@ private final class LocationReader: NSObject, CLLocationManagerDelegate {
         default:
             if !asked {
                 asked = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self] in self?.finish(["error": "timeout"]) }
                 manager.requestLocation()
             }
         }

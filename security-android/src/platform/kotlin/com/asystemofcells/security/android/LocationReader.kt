@@ -33,31 +33,37 @@ object LocationReader {
         val fine = has(context, android.Manifest.permission.ACCESS_FINE_LOCATION)
         if (!fine && !has(context, android.Manifest.permission.ACCESS_COARSE_LOCATION)) return done(Reading.Failed("denied"))
         val manager = context.getSystemService(LocationManager::class.java)
-        val wanted = buildList {
-            if (Build.VERSION.SDK_INT >= 31) add(LocationManager.FUSED_PROVIDER)
-            if (highAccuracy && fine) add(LocationManager.GPS_PROVIDER)
-            add(LocationManager.NETWORK_PROVIDER)
+        // Android 12 has one fused provider. Before that GPS and network are asked together, because GPS alone
+        // often gets nothing indoors.
+        val enabled = { name: String -> runCatching { manager.isProviderEnabled(name) }.getOrDefault(false) }
+        val providers = if (Build.VERSION.SDK_INT >= 31 && enabled(LocationManager.FUSED_PROVIDER)) {
+            listOf(LocationManager.FUSED_PROVIDER)
+        } else {
+            listOfNotNull(LocationManager.GPS_PROVIDER.takeIf { highAccuracy && fine }, LocationManager.NETWORK_PROVIDER).filter(enabled)
         }
-        val provider = wanted.firstOrNull { runCatching { manager.isProviderEnabled(it) }.getOrDefault(false) }
-            ?: return done(Reading.Failed("unavailable"))
+        if (providers.isEmpty()) return done(Reading.Failed("unavailable"))
 
         val cancel = CancellationSignal()
         val main = Handler(Looper.getMainLooper())
         var finished = false
+        var waiting = providers.size
         fun finish(reading: Reading) {
             if (finished) return
             finished = true
+            cancel.cancel()
             done(reading)
         }
-        val giveUp = Runnable {
-            cancel.cancel()
-            finish(Reading.Failed("timeout"))
-        }
+        val giveUp = Runnable { finish(Reading.Failed("timeout")) }
         main.postDelayed(giveUp, timeoutMillis)
         try {
-            LocationManagerCompat.getCurrentLocation(manager, provider, cancel, ContextCompat.getMainExecutor(context)) { location: Location? ->
-                main.removeCallbacks(giveUp)
-                finish(if (location == null) Reading.Failed("unavailable") else Reading.Got(fixOf(location)))
+            for (provider in providers) {
+                LocationManagerCompat.getCurrentLocation(manager, provider, cancel, ContextCompat.getMainExecutor(context)) { location: Location? ->
+                    waiting--
+                    if (location != null || waiting == 0) {
+                        main.removeCallbacks(giveUp)
+                        finish(if (location == null) Reading.Failed("unavailable") else Reading.Got(fixOf(location)))
+                    }
+                }
             }
         } catch (_: SecurityException) {
             main.removeCallbacks(giveUp)

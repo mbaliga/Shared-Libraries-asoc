@@ -48,6 +48,15 @@ export function isInside(fence, fix, options = {}) {
 const finite = (n) => typeof n === 'number' && Number.isFinite(n);
 const okPoint = (p) => p && finite(p.lat) && finite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
 
+export const LOCATION_FLAGS = ['DENIED', 'TIMEOUT', 'UNSUPPORTED', 'UNAVAILABLE', 'MOCK_LOCATION', 'INACCURATE', 'STALE', 'OUTSIDE_FENCE', 'CLOCK_SKEW', 'IMPOSSIBLE_TRAVEL'];
+
+/** A typo here would quietly let people in, so it is an error. */
+export function checkProblems(onProblem = {}) {
+  for (const [flag, action] of Object.entries(onProblem)) {
+    if (!LOCATION_FLAGS.includes(flag) || !['allow', 'flag', 'block'].includes(action)) throw new Error(`onProblem: ${flag}: ${action} is not understood.`);
+  }
+}
+
 /** Throws on a site that could never be matched, so a typo is not silently "outside" or "inside". */
 export function checkSites(sites) {
   if (!Array.isArray(sites) || sites.length === 0) throw new Error('A location rule needs at least one site.');
@@ -77,6 +86,7 @@ export function checkSites(sites) {
  */
 export function judgeLocation(reading, sites, { siteId, previous, serverNowMs, nowMs = Date.now(), onProblem = {}, limits = {} } = {}) {
   checkSites(sites);
+  checkProblems(onProblem);
   const o = { ...DEFAULTS, ...limits };
   const expected = siteId === undefined ? null : sites.find((s) => s.id === siteId);
   if (siteId !== undefined && !expected) throw new Error(`No site ${siteId}.`);
@@ -92,7 +102,8 @@ export function judgeLocation(reading, sites, { siteId, previous, serverNowMs, n
   } else {
     if (fix.mock) flags.push('MOCK_LOCATION');
     if (!finite(fix.accuracyM) || fix.accuracyM < 0 || fix.accuracyM > o.maxAccuracyM) flags.push('INACCURATE');
-    if (!finite(fix.atMs) || nowMs - fix.atMs > o.maxAgeMs) flags.push('STALE');
+    // Too old, or dated ahead of the clock.
+    if (!finite(fix.atMs) || nowMs - fix.atMs > o.maxAgeMs || fix.atMs - nowMs > o.clockSkewMs) flags.push('STALE');
     const ranked = pool.map((s) => ({ s, m: metresOutside(s.fence, fix) })).sort((a, b) => a.m - b.m);
     away = ranked[0].m;
     if (isInside(ranked[0].s.fence, fix, o)) site = ranked[0].s;

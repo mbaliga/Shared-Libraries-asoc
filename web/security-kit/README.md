@@ -4,14 +4,15 @@ An app says which checks it wants. The checks run on the person's own phone or c
 
 | Check | What it proves | What it does not |
 |---|---|---|
-| `device` | The phone's Face ID, fingerprint or screen lock opened a key made for this app, and a server can verify the signature | Which person knows the passcode |
+| `device` | Someone unlocked this phone (Face ID, fingerprint or screen lock) and the key enrolled for this person signed, which a server can verify | Who unlocked it: anyone who knows the passcode, or added their own finger or face, passes |
 | `location` | The phone reported being at one of the allowed sites | That the report is true: a rooted or changed phone can lie |
-| `face` | The camera saw an enrolled face do two random actions | That it was not a good video, deepfake or fake camera |
-| `voice` | The microphone heard a voice close to the enrolled one | That it was not a recording (unless you pass a transcriber) |
+| `face` | The camera saw the enrolled face, without a break, while two random actions were done | That it was not a good video, deepfake or fake camera |
+| `voice` | The microphone heard a voice close to the enrolled one | That it was not a recording. A transcriber that checks the random digits makes a plain replay fail |
 
 **Only a server can make any of this binding.** On the device, a person who can change the app can skip every check.
 The device unlock is the one a server can verify (`verify-device.js`): issue a fresh random challenge, keep the
-public key from enrolment, check the signature. Face, voice and location stay claims the app makes.
+public key from enrolment, check the signature. The server still trusts the enrolment itself, because key
+attestation is not built: enrol only over a sign-in you already trust. Face, voice and location stay claims.
 
 Retina scanning is not here: phone cameras cannot do it. Face ID and fingerprint are used through the device unlock,
 so the app never sees them.
@@ -32,7 +33,7 @@ const record = await security.enrolDevice({ subject: personId, appName: 'IHCM' }
 
 // Each time
 const outcome = await security.runGate(gate, {
-  location: async () => security.judgeLocation(await security.readLocation(), sites),
+  location: () => security.readLocation(),                // the gate judges it against its sites
   device: () => security.unlockDevice(record, { challenge }),   // base64, from the server
   face: () => face.verify(personId, { onPrompt: show }),
   voice: () => voice.verify(personId),
@@ -48,17 +49,19 @@ import * as faceapi from '@vladmandic/face-api';
 
 const detect = await security.mediapipeDetector({ vision, wasmPath: 'models/vision', modelPath: 'models/face_landmarker.task' });
 const embed = await security.faceapiEmbedder({ faceapi, modelPath: 'models/face-api' });
-const face = security.createFaceCheck({ vault, detect, embed, frames: security.cameraFrames(videoElement) });
+const authorise = async () => (await security.unlockDevice(record)).status === 'pass';   // before enrolling again
+const face = security.createFaceCheck({ vault, detect, embed, authorise, frames: security.cameraFrames(videoElement) });
 
 const print = security.voiceEmbedder(await (await fetch('models/voice-model.bin')).arrayBuffer());
-const voice = security.createVoiceCheck({ vault, embed: print, record: security.microphone(), onPrompt: show });
+const voice = security.createVoiceCheck({ vault, authorise, embed: print, record: security.microphone(), onPrompt: show });
 
 // Before either is enrolled: show your notice, get the person's own yes, then
 await vault.grantConsent(personId, 'face', { noticeVersion: '2027-01', purpose: 'Clocking in' });
 await face.enrol(personId, { onPrompt: show });
 
 await vault.withdrawConsent(personId, 'face');   // deletes the template at once
-await vault.erase(personId);                     // everything about them on this device
+await vault.erase(personId);                     // their consent, templates and try counts
+await security.forgetDevice(record);             // the native key. A passkey is removed in password settings
 ```
 
 ## Rules built in
@@ -66,7 +69,8 @@ await vault.erase(personId);                     // everything about them on thi
 - Face and voice are refused in a gate without `device`, unless the app sets `biometricAlone: true`.
 - No template is saved without consent on record. Pictures and recordings are never kept.
 - Templates are AES-GCM sealed under a key the browser will not give out, and tied to person, kind and model.
-- Five wrong tries lock face or voice for 15 minutes. A refused camera or microphone is not a wrong try.
+- Five wrong tries lock face or voice for 15 minutes, by the device's clock. A refused camera is not a wrong try.
+- Someone already enrolled is enrolled again only if `authorise` says yes. Without it, not at all.
 - Anything that cannot show a person is inside a site (denied, vague, old or mocked location) counts as outside.
 - The camera is not opened if the location already blocks or the unlock fails.
 - Give people another way in (`fallback: 'approval'`). Some faces and voices will not match, and some people will say no.

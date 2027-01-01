@@ -52,3 +52,37 @@ test('five wrong tries lock for a while', async () => {
   pass(16 * 60_000);
   assert.equal(await vault.lockedUntil('p1', 'face'), null);
 });
+
+test('a save or a try already under way cannot undo a withdrawal', async () => {
+  for (const race of [
+    (v) => v.save('p', 'face', m, samples),
+    (v) => v.recordTry('p', 'face', true),
+  ]) {
+    const { vault, store } = make();
+    await vault.grantConsent('p', 'face', consent);
+    await vault.save('p', 'face', m, samples);
+    await Promise.allSettled([race(vault), vault.withdrawConsent('p', 'face')]);
+    assert.ok(!(await store.keys()).includes('template:face:p'));
+  }
+});
+test('a left-over template without consent is purged and never revived', async () => {
+  const { vault, store } = make();
+  await vault.grantConsent('p', 'face', consent);
+  await vault.save('p', 'face', m, samples);
+  const record = await store.get('template:face:p');
+  await vault.withdrawConsent('p', 'face');
+  await store.set('template:face:p', record);
+  assert.equal(await vault.purge(), 1);
+  await store.set('template:face:p', record);
+  await vault.grantConsent('p', 'face', consent);
+  assert.equal(await vault.load('p', 'face', m), null);
+});
+test('two vaults on one store settle on one key', async () => {
+  const store = memoryStore();
+  const a = createVault({ store });
+  const b = createVault({ store });
+  await Promise.all(['p1', 'p2'].map((p) => a.grantConsent(p, 'face', consent)));
+  await Promise.all([a.save('p1', 'face', m, samples), b.save('p2', 'face', m, samples)]);
+  const c = createVault({ store });
+  assert.deepEqual([await c.load('p1', 'face', m), await c.load('p2', 'face', m)], [samples, samples]);
+});

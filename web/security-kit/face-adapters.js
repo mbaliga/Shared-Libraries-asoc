@@ -51,6 +51,8 @@ export async function faceapiEmbedder({ faceapi, modelPath }) {
   const chip = document.createElement('canvas');
   chip.width = chip.height = CHIP_SIZE;
   const draw = chip.getContext('2d', { willReadFrequently: true });
+  // The first run sets the model up and takes seconds; do it now, not in front of the camera.
+  await faceapi.nets.faceRecognitionNet.computeFaceDescriptor(chip);
   return async (frame, points) => {
     const t = similarity(points, targets());
     draw.setTransform(1, 0, 0, 1, 0, 0);
@@ -61,21 +63,36 @@ export async function faceapiEmbedder({ faceapi, modelPath }) {
   };
 }
 
-/** The front camera as frames(): stops the camera when the caller stops looking. */
+/** The front camera as frames(): stops it when the caller stops looking, the time is up, or the page is hidden. */
 export function cameraFrames(video, { facingMode = 'user', media = navigator.mediaDevices } = {}) {
-  return async function* frames() {
-    const stream = await media.getUserMedia({ video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+  return async function* frames({ signal } = {}) {
+    const stop = new AbortController();
+    const halted = new Promise((resolve) => stop.signal.addEventListener('abort', () => resolve(null), { once: true }));
+    const halt = () => stop.abort();
+    signal?.addEventListener('abort', halt, { once: true });
+    if (signal?.aborted) halt();
+    const hidden = () => { if (document.hidden) halt(); };
+    document.addEventListener('visibilitychange', hidden);
+    const asked = media.getUserMedia({ video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+    let stream = null;
+    const release = () => stream?.getTracks().forEach((t) => t.stop());
     try {
+      stream = await Promise.race([asked, halted]);
+      // The permission prompt may be answered after we gave up: switch that camera off too.
+      if (!stream) { asked.then((late) => late.getTracks().forEach((t) => t.stop()), () => {}); return; }
+      stop.signal.addEventListener('abort', release, { once: true });
       video.srcObject = stream;
       video.muted = true;
       video.playsInline = true;
-      await video.play();
-      while (stream.getVideoTracks()[0]?.readyState === 'live') {
-        await new Promise((next) => requestAnimationFrame(next));
-        if (video.readyState >= 2) yield video;
+      await Promise.race([video.play(), halted]);
+      while (!stop.signal.aborted && stream.getVideoTracks()[0]?.readyState === 'live') {
+        await new Promise((next) => { const t = setTimeout(next, 200); requestAnimationFrame(() => { clearTimeout(t); next(); }); });
+        if (video.readyState >= 2 && !stop.signal.aborted) yield video;
       }
     } finally {
-      for (const track of stream.getTracks()) track.stop();
+      release();
+      signal?.removeEventListener('abort', halt);
+      document.removeEventListener('visibilitychange', hidden);
       video.srcObject = null;
     }
   };

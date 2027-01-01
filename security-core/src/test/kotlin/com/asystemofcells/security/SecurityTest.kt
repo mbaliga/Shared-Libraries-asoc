@@ -28,12 +28,14 @@ class SecurityTest {
     @Test
     fun `every shared location case gives the same answer as the web module`() {
         val list = vectors.getJSONArray("sites")
-        val sites = (0 until list.length()).map { list.getJSONObject(it) }
-            .map { Site(it.getString("id"), fence(it.getJSONObject("fence")), Action.valueOf(it.getString("outside").uppercase())) }
+        fun site(it: JSONObject) = Site(it.getString("id"), fence(it.getJSONObject("fence")), Action.valueOf(it.getString("outside").uppercase()))
+        val shared = (0 until list.length()).map { site(list.getJSONObject(it)) }
         val cases = vectors.getJSONArray("cases")
         assertTrue(cases.length() > 10)
         for (i in 0 until cases.length()) {
             val c = cases.getJSONObject(i)
+            val extra = c.optJSONArray("extraSites")
+            val sites = shared + (0 until (extra?.length() ?: 0)).map { site(extra!!.getJSONObject(it)) }
             val r = c.getJSONObject("reading")
             val reading = if (r.has("fix")) Reading.Got(fix(r.getJSONObject("fix"))) else Reading.Failed(LocationFlag.valueOf(r.getString("error").uppercase()))
             val softer = c.optJSONObject("onProblem")
@@ -66,6 +68,7 @@ class SecurityTest {
         override fun get(key: String) = map[key]
         override fun put(key: String, value: String) { map[key] = value }
         override fun remove(key: String) { map.remove(key) }
+        override fun keys(): Set<String> = map.keys.toSet()
     }
 
     /** Not encryption: it only checks that the vault binds the context. */
@@ -98,9 +101,23 @@ class SecurityTest {
         assertTrue(vault.lockedUntil("p", Biometric.FACE)!! > t)
         t += 16 * 60_000
         assertNull(vault.lockedUntil("p", Biometric.FACE))
+        vault.save("p", Biometric.FACE, "m", sample)
         vault.withdrawConsent("p", Biometric.FACE)
         assertFalse(vault.hasConsent("p", Biometric.FACE))
         assertNull(vault.load("p", Biometric.FACE, "m"))
+        vault.grantConsent("p", Biometric.FACE, "2", "Sign in")
+        vault.save("p", Biometric.FACE, "m", sample)
+        t += 366 * 86_400_000L
+        assertEquals(2, vault.purge()) // p, and the copy left under q
+        assertNull(vault.load("p", Biometric.FACE, "m"))
+    }
+
+    @Test
+    fun `a site that could match everywhere or nowhere is refused`() {
+        for (radius in listOf(Double.POSITIVE_INFINITY, Double.NaN, -1.0, 0.0)) {
+            assertThrows(IllegalArgumentException::class.java) { circleSite("a", 1.0, 1.0, radius) }
+        }
+        assertThrows(IllegalArgumentException::class.java) { circleSite("a", 91.0, 1.0, 5.0) }
     }
 
     @Test

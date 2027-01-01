@@ -79,3 +79,50 @@ test('the turn direction: nose towards the right of the picture is the person tu
   put(263, 0.7, 0.4); put(362, 0.6, 0.4); put(33, 0.3, 0.4); put(133, 0.4, 0.4); put(2, 0.62, 0.6);
   assert.ok(observe({ faceLandmarks: [marks] }, 640, 480).yaw > 0.24);
 });
+
+test('a photo shown for the match while someone else does the actions is caught', async () => {
+  // The owner's picture at the start and the end; another person's face from the moment an action is asked.
+  let acting = false;
+  const camera = actor(() => (acting ? 2 : 1));
+  const got = await capture({ ...camera, onPrompt: (p) => { camera.onPrompt(p); if (p !== 'Look straight at the camera') acting = true; else if (acting) acting = false; } });
+  assert.deepEqual(got, { ok: false, reason: 'face-changed' });
+});
+test('a face that vanishes or jumps ends the check', async () => {
+  const marks = (x) => [[x + 100, 100], [x + 70, 100], [x, 100], [x + 30, 100], [x + 50, 150]];
+  for (const [change, reason] of [[{ faces: 0, points: null }, 'face-lost'], [{ points: marks(400) }, 'face-jumped']]) {
+    const camera = actor(() => 1);
+    let n = 0;
+    const got = await capture({ ...camera, detect: async () => ({ ...neutral, points: marks(0), ...(++n > 2 ? change : {}) }) });
+    assert.deepEqual(got, { ok: false, reason });
+  }
+});
+test('a camera that never sends a picture does not hang the check', async () => {
+  let stopped = false;
+  const got = await capture({
+    frames: async function* ({ signal }) { await new Promise((done) => signal.addEventListener('abort', done)); stopped = true; },
+    detect: async () => neutral, embed: async () => vector(1), timeoutMs: 30,
+  });
+  assert.deepEqual(got, { ok: false, reason: 'camera-stopped' });
+  assert.equal(stopped, true);
+});
+test('someone already enrolled is not replaced without the device unlock; a lock blocks enrolment', async () => {
+  const vault = createVault({ store: memoryStore(), maxTries: 1 });
+  await vault.grantConsent('p', 'face', { noticeVersion: '1', purpose: 'Sign in' });
+  await vault.save('p', 'face', 'dlib-resnet-v1', [vector(1)]);
+  const camera = actor(() => 2);
+  const parts = { vault, ...camera, captureOptions: { now: camera.now } };
+  assert.deepEqual(await createFaceCheck(parts).enrol('p'), { status: 'fail', reason: 'already-enrolled' });
+  assert.equal((await createFaceCheck({ ...parts, authorise: async () => false }).enrol('p')).status, 'declined');
+  assert.equal((await createFaceCheck({ ...parts, authorise: async () => true }).enrol('p', { onPrompt: camera.onPrompt })).status, 'pass');
+  await vault.recordTry('p', 'face', false);
+  await vault.withdrawConsent('p', 'face');
+  await vault.grantConsent('p', 'face', { noticeVersion: '1', purpose: 'Sign in' });
+  assert.equal((await createFaceCheck(parts).enrol('p')).status, 'locked');
+});
+
+test('a slow phone is not a missing face', async () => {
+  const camera = actor(() => 1);
+  let slow = 0;
+  const got = await capture({ ...camera, now: () => camera.now() + slow, embed: async () => { slow += 2000; return vector(1); }, timeoutMs: 600_000 });
+  assert.equal(got.ok, true);
+});

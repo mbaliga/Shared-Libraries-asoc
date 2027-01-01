@@ -52,7 +52,14 @@ public class AsocSecurityPlugin extends Plugin {
             call.reject("keyId and challenge are needed", "fail");
             return;
         }
-        DeviceUnlock.INSTANCE.sign(getActivity(), "asoc.device." + keyId, Base64.decode(challenge, Base64.DEFAULT),
+        byte[] bytes;
+        try {
+            bytes = Base64.decode(challenge, Base64.DEFAULT);
+        } catch (IllegalArgumentException e) {
+            call.reject("The challenge is not base64", "fail");
+            return;
+        }
+        DeviceUnlock.INSTANCE.sign(getActivity(), "asoc.device." + keyId, bytes,
             call.getString("title", "Confirm it is you"), (signature, code) -> {
                 if (signature != null) {
                     call.resolve(new JSObject().put("signature", Base64.encodeToString(signature, Base64.NO_WRAP)));

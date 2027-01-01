@@ -2,7 +2,7 @@
 //
 // Face and voice can be fooled by a good enough photo, recording or fake camera, so a rule that uses either one
 // must also ask for the device unlock, unless the app says `biometricAlone: true` and accepts that.
-import { checkSites } from './fence.js';
+import { checkProblems, checkSites } from './fence.js';
 
 export const CHECKS = ['location', 'device', 'face', 'voice'];
 
@@ -12,7 +12,10 @@ export function defineGate({ require: all = [], oneOf = [], sites, onProblem, fa
   if (new Set(used).size !== used.length) throw new Error('A check is listed twice.');
   if (used.length === 0) throw new Error('A gate with no checks lets everyone in.');
   if (oneOf.includes('location')) throw new Error('Location cannot be one of a choice; require it.');
-  if (used.includes('location')) checkSites(sites);
+  if (used.includes('location')) {
+    checkSites(sites);
+    checkProblems(onProblem);
+  }
   const camera = used.some((c) => c === 'face' || c === 'voice');
   if (camera && !all.includes('device') && !biometricAlone) {
     throw new Error('Face and voice need the device unlock beside them. Set biometricAlone: true to accept the risk.');
@@ -44,8 +47,9 @@ export function decide(gate, results) {
     if (c === 'location') {
       const r = results.location;
       if (!r) { blocked = failedHard = true; reasons.push('location:not-run'); continue; }
-      reasons.push(...r.flags.map((f) => `location:${f}`));
-      if (r.action === 'block') blocked = failedHard = true;
+      reasons.push(...(r.flags ?? []).map((f) => `location:${f}`));
+      // Anything that does not clearly say allow or flag blocks.
+      if (r.action !== 'allow' && r.action !== 'flag') blocked = failedHard = true;
       if (r.action === 'flag') flagged = true;
     } else if (!passed(c)) {
       blocked = true;

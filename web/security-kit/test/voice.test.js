@@ -48,4 +48,10 @@ test('voice: enrol, match, and the digits when a transcriber is given', async ()
   say = (a) => a;
   who = 1;
   assert.equal((await check.verify('p')).reason, 'no-match');
+  who = 0;
+  for (const broken of [() => null, () => { throw new Error('offline'); }]) {
+    say = broken;
+    assert.deepEqual(await check.verify('p'), { status: 'unavailable', reason: 'could-not-check-words', liveness: 'not-checked' });
+  }
+  assert.deepEqual(await check.enrol('p'), { status: 'fail', reason: 'already-enrolled' });
 });

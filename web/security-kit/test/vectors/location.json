@@ -239,6 +239,49 @@
     "DENIED"
    ],
    "site": null
+  },
+  {
+   "name": "dated a day ahead",
+   "reading": {
+    "fix": {
+     "lat": 17.44,
+     "lng": 78.38,
+     "accuracyM": 10,
+     "atMs": 1800086400000
+    }
+   },
+   "siteId": "office",
+   "action": "flag",
+   "flags": [
+    "STALE"
+   ],
+   "site": "office"
+  },
+  {
+   "name": "two sites within accuracy picks the nearer",
+   "reading": {
+    "fix": {
+     "lat": 17.44,
+     "lng": 78.382,
+     "accuracyM": 80,
+     "atMs": 1800000000000
+    }
+   },
+   "action": "allow",
+   "flags": [],
+   "site": "annexe",
+   "extraSites": [
+    {
+     "id": "annexe",
+     "fence": {
+      "type": "circle",
+      "lat": 17.44,
+      "lng": 78.382,
+      "radiusM": 30
+     },
+     "outside": "flag"
+    }
+   ]
   }
  ]
 }

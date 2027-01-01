@@ -32,6 +32,9 @@ test('assurance says how far the result can be trusted', () => {
   assert.equal(decide(gate, { device: { status: 'pass', serverVerifiable: true } }).assurance, 'server-verifiable');
   assert.equal(decide(gate, { device: pass }).assurance, 'device');
 });
+const here = () => ({ fix: { lat: 1, lng: 1, accuracyM: 5, atMs: Date.now() } });
+const away = () => ({ fix: { lat: 2, lng: 2, accuracyM: 5, atMs: Date.now() } });
+
 test('the camera is not opened when location blocks, or the unlock fails', async () => {
   const opened = [];
   const runners = (location, device) => ({
@@ -40,13 +43,25 @@ test('the camera is not opened when location blocks, or the unlock fails', async
     face: async () => { opened.push('face'); return pass; },
   });
   const gate = defineGate({ require: ['location', 'device', 'face'], sites });
-  await runGate(gate, runners({ action: 'block', flags: ['OUTSIDE_FENCE'] }, pass));
-  await runGate(gate, runners({ action: 'allow', flags: [] }, { status: 'fail' }));
+  await runGate(gate, runners(away(), pass));
+  await runGate(gate, runners(here(), { status: 'fail' }));
   assert.deepEqual(opened, []);
-  assert.equal((await runGate(gate, runners({ action: 'allow', flags: [] }, pass))).decision, 'allow');
+  assert.equal((await runGate(gate, runners(here(), pass))).decision, 'allow');
 });
 test('a runner that throws or is missing never passes', async () => {
   const gate = defineGate({ require: ['location', 'device'], sites });
   assert.equal((await runGate(gate, { location: async () => { throw new Error('x'); } })).decision, 'block');
+  assert.equal((await runGate(gate, {})).decision, 'block');
   assert.equal((await runGate(defineGate({ require: ['device'] }), {})).decision, 'block');
+  // a made-up "already judged" answer is not a reading
+  assert.equal((await runGate(gate, { location: async () => ({ action: 'allow', flags: [] }), device: async () => pass })).decision, 'block');
+  assert.equal(decide(gate, { location: { flags: [] }, device: pass }).decision, 'block');
+});
+test('the gate applies its own onProblem, and a typo is an error', async () => {
+  const soft = [{ ...sites[0], outside: 'flag' }];
+  const mocked = { fix: { ...here().fix, mock: true } };
+  const gate = defineGate({ require: ['location'], sites: soft, onProblem: { MOCK_LOCATION: 'block' } });
+  assert.equal((await runGate(gate, { location: async () => mocked })).decision, 'block');
+  assert.throws(() => defineGate({ require: ['location'], sites, onProblem: { MOCK_LOCATION: 'Block' } }));
+  assert.throws(() => defineGate({ require: ['location'], sites, onProblem: { MOCKED: 'block' } }));
 });
