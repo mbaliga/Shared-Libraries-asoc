@@ -1,0 +1,13 @@
+export * from './fence.js';
+export { readLocation } from './location.js';
+export { defineGate, decide, CHECKS } from './policy.js';
+export { runGate } from './gate.js';
+export { deviceSupport, enrolDevice, unlockDevice } from './device.js';
+export { verifySignature, verifyNative, verifyPasskey } from './verify-device.js';
+export { createVault, indexedDbStore, memoryStore, webCryptoSealer, KINDS } from './vault.js';
+export { MODELS, score, matches, consistent } from './match.js';
+export { createFaceCheck, capture } from './face.js';
+export { mediapipeDetector, faceapiEmbedder, cameraFrames } from './face-adapters.js';
+export { createVoiceCheck, voiceEmbedder } from './voice.js';
+export { microphone } from './voice-adapters.js';
+export { createLiveness, ACTIONS } from './liveness.js';

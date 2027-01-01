@@ -1,0 +1,35 @@
+{
+  "note": "Nothing here is committed to this repo. tools/get-models.sh fetches these and checks each hash.",
+  "models": [
+    {
+      "use": "face: finding the face, its landmarks and expressions",
+      "file": "face_landmarker.task",
+      "from": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "licence": "Apache-2.0 on the model cards of its three parts; Google publishes no single licence line for the bundle"
+    },
+    {
+      "use": "face: the 128-number face template (dlib's ResNet, converted for face-api)",
+      "file": "face_recognition_model.bin and face_recognition_model-weights_manifest.json",
+      "from": "npm @vladmandic/face-api@1.7.15 (MIT), folder model/",
+      "sha256": "b413e420d6840b2775fba32008db6f3cddb07d485967fb42cfcf379c16a8c589",
+      "licence": "dlib's author released the weights to the public domain. Trained on about 3 million faces, including sets collected from the web"
+    },
+    {
+      "use": "voice: the 256-number voice template (Resemblyzer's GE2E encoder)",
+      "file": "voice-model.bin",
+      "from": "PyPI Resemblyzer==0.1.4, turned into plain numbers by tools/export-voice-model.py",
+      "sha256": "9253e3d277d7fee981eaa531e0f33e8d40814679648293925ded325c51f064d3",
+      "licence": "Apache-2.0 (the package). Trained on public speech sets, by the author's account"
+    }
+  ],
+  "code": [
+    { "name": "@mediapipe/tasks-vision", "version": "0.10", "licence": "Apache-2.0" },
+    { "name": "@vladmandic/face-api", "version": "1.7.15", "licence": "MIT" },
+    { "name": "dlib's five-point face template", "in": "align.js", "licence": "BSL-1.0" },
+    { "name": "androidx.biometric", "version": "1.1.0", "licence": "Apache-2.0" }
+  ],
+  "notUsed": [
+    "dlib's 68-point landmark model: its training data bars commercial use"
+  ]
+}

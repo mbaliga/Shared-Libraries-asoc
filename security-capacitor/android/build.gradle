@@ -1,0 +1,25 @@
+// Compiled inside the app's Android project, with the app's Android Gradle plugin (Capacitor 9: AGP 9, which
+// builds Kotlin itself). The Kotlin that does the work is the same source :security-android compiles, so keep
+// security-android/ beside this folder when copying the plugin into an app.
+apply plugin: 'com.android.library'
+
+android {
+    namespace = "com.asystemofcells.security.capacitor"
+    compileSdk = rootProject.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 37
+    defaultConfig {
+        minSdkVersion rootProject.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 26
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    // canonicalFile: npm links this folder into node_modules, and the path beside it is the real one.
+    sourceSets.main.kotlin.srcDir "${projectDir.canonicalFile}/../../security-android/src/platform/kotlin"
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+    implementation "androidx.biometric:biometric:1.1.0"
+    implementation "androidx.core:core:" + (rootProject.hasProperty('androidxCoreVersion') ? rootProject.ext.androidxCoreVersion : '1.19.1')
+    implementation "androidx.fragment:fragment:" + (rootProject.hasProperty('androidxFragmentVersion') ? rootProject.ext.androidxFragmentVersion : '1.9.1')
+}
