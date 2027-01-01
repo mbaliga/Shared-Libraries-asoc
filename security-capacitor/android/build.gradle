@@ -19,6 +19,8 @@ android {
 
 dependencies {
     implementation project(':capacitor-android')
+    // getActivity() is an AppCompatActivity, which the compiler has to be able to see.
+    implementation "androidx.appcompat:appcompat:" + (rootProject.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.8.0')
     implementation "androidx.biometric:biometric:1.1.0"
     implementation "androidx.core:core:" + (rootProject.hasProperty('androidxCoreVersion') ? rootProject.ext.androidxCoreVersion : '1.19.1')
     implementation "androidx.fragment:fragment:" + (rootProject.hasProperty('androidxFragmentVersion') ? rootProject.ext.androidxFragmentVersion : '1.9.1')
