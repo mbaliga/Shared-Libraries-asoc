@@ -78,10 +78,20 @@ they say which photos to retake.
 | `kind` | Options (default) | Extra report fields |
 |---|---|---|
 | `panorama` | `maxWidth` (12000) | `width`, `height` |
-| `photosphere` | `width` (4096; height is half) | `width`, `height`, `coverage` (0 to 1: how much of the sphere the photos saw; the rest is black) |
+| `photosphere` | `width` (4096; height is half) | `width`, `height`, `coverage` (0 to 1: how much of the sphere the photos saw; the rest is black), `disagreementDeg` |
 | `mosaic` | `maxWidth` (12000) | `width`, `height` |
 | `object-model` | `paper` (`a4`), `voxelMm` (1.0), `heightMm` (150) | `dimensionsMm` `[x,y,z]`, `volumeMm3`, `triangles`, `reprojectionPx` |
 | `room-model` | `voxelM` (0.04; coarsened if the space is large) | `dimensionsM` `[x, height, z]`, `triangles`, `voxelM` |
+
+## Taking the photos (for a capture app)
+
+- **A 360 view of a spot is a `photosphere` job**, including a single level turn (the result is then a band, the rest
+  black). `panorama` is for less than a full turn; on a full one it can leave photos out.
+- Rings at 0, +45 and -45 degrees with about 35% overlap work, portrait or landscape. Add one photo straight up and one
+  straight down to close the small holes at the poles.
+- Keep the phone itself in one place and move your body round it. A turn of 30 cm radius still joins on a drawn room,
+  with some doubling, and the report carries a warning.
+- EXIF orientation is honoured. Heading and pitch hints are not read; none are needed.
 
 ## Files
 

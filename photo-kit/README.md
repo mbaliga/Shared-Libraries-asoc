@@ -27,7 +27,7 @@ python3 -m unittest discover -s tests -v                   # a few minutes; ever
 | Kind | Engine | Licence |
 |---|---|---|
 | `panorama`, `mosaic` | OpenCV `Stitcher` | Apache-2.0 |
-| `photosphere` | OpenCV features and bundle adjuster; equirectangular renderer here | Apache-2.0 |
+| `photosphere` | OpenCV feature matching; shared-lens rotation solve and equirectangular renderer here | Apache-2.0 |
 | `object-model` | OpenCV ArUco, calibration and GrabCut; carving and meshing here (numpy) | Apache-2.0 / BSD-3 |
 | `room-model` | Depth fusion and meshing here (numpy), from a phone's AR poses | Apache-2.0 / BSD-3 |
 
@@ -35,7 +35,8 @@ python3 -m unittest discover -s tests -v                   # a few minutes; ever
 
 Tested only on drawn scenes, never on real photographs or a phone.
 
-- Photo sphere: 30 drawn photos of a room, all joined, whole sphere covered.
+- Photo sphere: 30 drawn photos of a room, all joined, whole sphere covered. It still joins with the camera 30 cm in
+  front of a turning body; OpenCV's own ray bundle adjuster, used at first, bent that case badly.
 - Object model: a 70 x 44 x 54 mm part comes out about 73 x 47 x 56, that is 2 to 5 mm too large, because outlines
   from finitely many viewpoints cannot shave every face. Colour smears where two parts of an object meet.
 - Room model: a drawn 5.2 x 4.0 x 2.8 m room with 1 cm depth noise comes out within 5 cm. Real phone depth and

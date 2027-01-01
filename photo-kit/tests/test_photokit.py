@@ -45,6 +45,22 @@ class Stitching(Temporary):
         blur = lambda a: cv2.GaussianBlur(a, (0, 0), 6).ravel()
         self.assertGreater(np.corrcoef(blur(got), blur(truth))[0, 1], 0.93)
 
+    def test_photosphere_survives_a_handheld_turn(self):
+        # Portrait photos, three rings, the camera 30 cm in front of a turning body: as a scanner app takes them.
+        paths = []
+        for i, (yaw, pitch) in enumerate((a * 36, p) for p in (0, 45, -45) for a in range(10)):
+            image = synth.room_photo(yaw, pitch, width=900, height=1200, hfov=55, seed=i, radius=0.3)
+            paths.append(self.write(f"{i:03d}.jpg", image))
+        result = jobs.run("photosphere", paths, self.folder / "out", {"width": 1024})
+        self.assertEqual(result["status"], "done", result)
+        self.assertEqual(result["report"]["skipped"], [])
+        self.assertTrue(any("one spot" in w for w in result["report"]["warnings"]), result["report"])
+        got = cv2.imread(str(self.folder / "out" / "photosphere.jpg"), cv2.IMREAD_GRAYSCALE)
+        truth = cv2.cvtColor(synth.room_colours(sphere.directions(0, 1024, 1024, 512)), cv2.COLOR_BGR2GRAY)
+        seen = got > 0
+        blur = lambda a: cv2.GaussianBlur(a, (0, 0), 3)[seen]
+        self.assertGreater(np.corrcoef(blur(got), blur(truth))[0, 1], 0.75)
+
     def test_panorama_and_a_photo_that_does_not_belong(self):
         paths = [self.write(f"p{i}.jpg", synth.room_photo(yaw, 0, seed=i, hfov=55)) for i, yaw in enumerate((-50, -25, 0, 25, 50))]
         paths.append(self.write("stranger.jpg", synth._wall(99, 900)))

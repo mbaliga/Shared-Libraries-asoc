@@ -76,12 +76,19 @@ def rotation(yaw, pitch, roll=0.0):
     return ry @ rx @ rz
 
 
-def room_photo(yaw, pitch, roll=0.0, width=1200, height=900, hfov=75.0, gain=1.0, seed=0):
+def room_photo(yaw, pitch, roll=0.0, width=1200, height=900, hfov=75.0, gain=1.0, seed=0, radius=0.0):
+    """`radius` (m) holds the camera that far in front of a turning body, as a hand does."""
     f = width / 2 / np.tan(np.radians(hfov) / 2)
     u, v = np.meshgrid(np.arange(width), np.arange(height))
     rays = np.stack([(u - width / 2 + 0.5) / f, (v - height / 2 + 0.5) / f, np.ones_like(u, np.float64)], axis=-1)
     rays /= np.linalg.norm(rays, axis=-1, keepdims=True)
-    image = room_colours(rays @ rotation(yaw, pitch, roll).T).astype(np.float32) * gain
+    rays = rays @ rotation(yaw, pitch, roll).T
+    if radius:
+        eye = rotation(yaw, 0) @ np.array([0.0, 0.0, radius])
+        reach = ((ROOM_HALF * np.sign(rays) - eye) / np.where(rays == 0, 1e-9, rays)).min(axis=-1)
+        hit = eye + rays * reach[..., None]
+        rays = hit / np.linalg.norm(hit, axis=-1, keepdims=True)
+    image = room_colours(rays).astype(np.float32) * gain
     image += np.random.default_rng(seed).normal(0, 1.5, image.shape)
     return np.clip(image, 0, 255).astype(np.uint8)
 

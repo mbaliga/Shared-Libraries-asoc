@@ -1,6 +1,6 @@
 """Photo spheres: overlapping photos from one spot -> a 2:1 equirectangular JPEG.
 
-Camera rotations come from OpenCV's feature matcher and bundle adjuster. The picture itself is rendered here, by
+Matched points come from OpenCV; rotations.py turns them into camera rotations. The picture itself is rendered here, by
 looking up every equirectangular pixel in every photo, which handles the wrap at 180 degrees and the poles.
 
 World axes follow OpenCV: x right, y down, z forward.
@@ -11,6 +11,7 @@ import numpy as np
 
 from .common import PhotoKitError, load_images, shrink, write_jpeg
 from .gpano import add_gpano
+from .rotations import solve as rotations_solve
 
 BANDS = 5
 
@@ -24,13 +25,19 @@ def photosphere(paths, out_dir, options, report):
     if len(loaded) < 3:
         raise PhotoKitError("too-few-photos", "A photo sphere needs at least 3 overlapping photos, usually 20 or more.")
     images = [shrink(image, 2400)[0] for _, image in loaded]
-    cameras, indices = solve_cameras(images)
+    cameras, indices, disagreement = solve_cameras(images)
+    if disagreement > 0.18:
+        report.warnings.append(
+            "The photos were not all taken from one spot, so edges may double or bend, most on things close by. "
+            "Turn the phone about itself, not about your body."
+        )
     for i, (name, _) in enumerate(loaded):
         if i in indices:
             report.used.append(name)
         else:
             report.skip(name, "did not match any neighbouring photo")
     images = [images[i] for i in indices]
+    report.extra["disagreementDeg"] = round(disagreement, 2)
 
     gains = exposure_gains(images, cameras)
     picture, covered = render(images, cameras, gains, width, height)
@@ -51,7 +58,10 @@ def photosphere(paths, out_dir, options, report):
 
 
 def solve_cameras(images):
-    """Returns (cameras, indices): K parts and camera-to-world R for the largest connected set of photos."""
+    """Returns (cameras, indices, disagreement): camera-to-world R and lens for the largest connected set of photos.
+
+    `disagreement` is the median angle, in degrees, by which matched points still miss each other.
+    """
     cv2.setRNGSeed(0)
     finder = cv2.SIFT_create(nfeatures=4000)
     work = [shrink(image, 1200) for image in images]
@@ -63,25 +73,31 @@ def solve_cameras(images):
     indices = largest_component(pairwise, len(images), 1.0)
     if len(indices) < 2:
         raise PhotoKitError("not-enough-overlap", "The photos do not overlap enough. Overlap each with its neighbours by about a third.")
-    if len(indices) < len(images):
-        # Match again on the subset so the indices inside `pairwise` are consistent.
-        features = [cv2.detail.computeImageFeatures2(finder, work[i][0]) for i in indices]
-        pairwise = matcher.apply2(features)
-        matcher.collectGarbage()
 
+    order = {photo: k for k, photo in enumerate(indices)}
+    keypoints = [f.getKeypoints() for f in features]
+    centres = [np.array([image.shape[1] / 2, image.shape[0] / 2]) for image, _ in work]
+    # Points are measured in full-size pixels from each photo's centre, so one focal length fits all.
+    pairs = []
+    for info in pairwise:
+        a, b = info.src_img_idx, info.dst_img_idx
+        if a < b and a in order and b in order and info.confidence > 1.0:
+            kept = [m for m, inlier in zip(info.getMatches(), info.getInliers()) if inlier]
+            if len(kept) >= 6:
+                in_a = (np.array([keypoints[a][m.queryIdx].pt for m in kept]) - centres[a]) / work[a][1]
+                in_b = (np.array([keypoints[b][m.trainIdx].pt for m in kept]) - centres[b]) / work[b][1]
+                pairs.append((order[a], order[b], in_a, in_b, info.confidence))
     failed = PhotoKitError("cannot-align", "The photos could not be lined up. Turn on the spot, and avoid blank walls.")
-    ok, cams = cv2.detail_HomographyBasedEstimator().apply(features, pairwise, None)
-    if not ok:
+    if not pairs:
         raise failed
-    for cam in cams:
-        cam.R = cam.R.astype(np.float32)
-    adjuster = cv2.detail_BundleAdjusterRay()
-    adjuster.setConfThresh(1.0)
-    ok, cams = adjuster.apply(features, pairwise, cams)
-    if not ok:
-        raise failed
+    long_side = max(max(images[i].shape[:2]) for i in indices)
+    guesses = [long_side * k for k in (0.55, 0.65, 0.75, 0.85, 1.0, 1.2, 1.5, 2.0)]
+    ok, estimated = cv2.detail_HomographyBasedEstimator().apply(features, pairwise, None)
+    if ok:
+        guesses.append(float(np.median([estimated[i].focal / work[i][1] for i in indices])))
+    rotations, focal, disagreement = rotations_solve(len(indices), pairs, guesses)
 
-    rotations = [np.array(c.R, dtype=np.float32) for c in cams]
+    rotations = [np.array(r, dtype=np.float32) for r in rotations]
     rotations = cv2.detail.waveCorrect(rotations, cv2.detail.WAVE_CORRECT_HORIZ)
     rotations = [np.array(r, dtype=np.float64) for r in rotations]
     # Wave correction can come out upside down: camera "down" must agree with world "down".
@@ -94,11 +110,11 @@ def solve_cameras(images):
     turn = np.array([[np.cos(yaw), 0, -np.sin(yaw)], [0, 1, 0], [np.sin(yaw), 0, np.cos(yaw)]])
     rotations = [turn @ r for r in rotations]
 
-    cameras = []
-    for cam, r, i in zip(cams, rotations, indices):
-        scale = work[i][1]  # working size / full size
-        cameras.append(dict(f=cam.focal / scale, fy=cam.focal * cam.aspect / scale, cx=cam.ppx / scale, cy=cam.ppy / scale, R=r))
-    return cameras, indices
+    cameras = [
+        dict(f=focal, fy=focal, cx=(images[i].shape[1] - 1) / 2, cy=(images[i].shape[0] - 1) / 2, R=r)
+        for r, i in zip(rotations, indices)
+    ]
+    return cameras, indices, disagreement
 
 
 def largest_component(pairwise, n, threshold):
