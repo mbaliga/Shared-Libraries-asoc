@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asystemofcells.com/schemas/photo-job.v1.schema.json",
+  "title": "photo-job/1",
+  "type": "object",
+  "required": ["schema", "id", "kind", "options", "status", "inputs", "outputs", "report"],
+  "properties": {
+    "schema": { "const": "photo-job/1" },
+    "id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+    "kind": { "enum": ["panorama", "photosphere", "mosaic", "object-model"] },
+    "options": { "type": "object" },
+    "status": { "enum": ["new", "queued", "running", "done", "failed"] },
+    "inputs": { "type": "array", "items": { "type": "string" } },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "mediaType", "role", "bytes"],
+        "properties": {
+          "name": { "type": "string" },
+          "mediaType": { "type": "string" },
+          "role": { "enum": ["image", "equirect", "model"] },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "used": { "type": "array", "items": { "type": "string" } },
+        "skipped": {
+          "type": "array",
+          "items": { "type": "object", "required": ["name", "reason"] }
+        },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": { "code": { "type": "string" }, "message": { "type": "string" } }
+    }
+  }
+}

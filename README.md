@@ -24,6 +24,7 @@ Cross-app libraries for the constellation. Each module is an independent Maven c
 | `:cell-shell-core` | `com.asystemofcells:cell-shell-core` | pure JVM | The platform-neutral maths and state behind `:cell-shell`, for hosts that are not Android. `:cell-shell` does not use it yet. |
 | `kmp-conventions/` | n/a | data + harness | The two ruled Kotlin/Compose pin catalogs and a standalone harness. Nothing applies them yet; see its README. |
 | `packaging/` | n/a | templates | Per-OS packaging templates (Linux, Windows, macOS, iOS/iPadOS, Ubuntu Touch) with a lint script (`python3 -I packaging/lint.py`). Templates only: none is known to build an installer. |
+| [`photo-kit/`](photo-kit/README.md) | n/a | Python server, plus a web client in `web/photo-kit/` | Photos to panoramas, photo spheres, flat mosaics and 3D models on your own machine, behind one job interface (`photo-job/1`). Tested on drawn scenes only. |
 
 CI lanes `desktop-linux.yml`, `desktop-macos.yml` and `desktop-windows.yml` run the pure-JVM tests on hosted VMs. That is CI (hosted VM) evidence, not device evidence.
 
