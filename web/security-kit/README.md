@@ -64,6 +64,15 @@ await vault.erase(personId);                     // their consent, templates and
 await security.forgetDevice(record);             // the native key. A passkey is removed in password settings
 ```
 
+## One call
+
+An app that only wants "may this go ahead?" wraps its gates once and calls `check` (see `app-check.js`):
+
+```js
+const app = security.createAppCheck({ moments: { 'sign-in': signInGate, 'clock-in': gate }, runners });
+const checked = await app.check('clock-in');   // { ok, method, reason, flagged, needsApproval, outcome }
+```
+
 ## Rules built in
 
 - Face and voice are refused in a gate without `device`, unless the app sets `biometricAlone: true`.

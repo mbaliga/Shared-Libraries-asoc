@@ -11,3 +11,4 @@ export { mediapipeDetector, faceapiEmbedder, cameraFrames } from './face-adapter
 export { createVoiceCheck, voiceEmbedder } from './voice.js';
 export { microphone } from './voice-adapters.js';
 export { createLiveness, ACTIONS } from './liveness.js';
+export { createAppCheck, reasonFor } from './app-check.js';
