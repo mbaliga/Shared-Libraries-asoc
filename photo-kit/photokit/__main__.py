@@ -17,8 +17,9 @@ def main(argv=None):
     run.add_argument("photos", nargs="+")
     run.add_argument("--option", action="append", default=[], metavar="KEY=VALUE")
 
-    sheet = commands.add_parser("mat", help="write the printable marker mat as SVG")
+    sheet = commands.add_parser("mat", help="write the printable marker mat to standard output")
     sheet.add_argument("paper", choices=sorted(mat.PAPERS))
+    sheet.add_argument("--format", choices=("pdf", "svg"), default="pdf")
 
     serve = commands.add_parser("serve", help="serve the HTTP interface")
     serve.add_argument("--data", required=True, help="folder for job files")
@@ -36,7 +37,10 @@ def main(argv=None):
         print(json.dumps(result, indent=1))
         return 0 if result["status"] == "done" else 1
     if args.command == "mat":
-        print(mat.svg(args.paper))
+        if args.format == "pdf":
+            sys.stdout.buffer.write(mat.pdf(args.paper))
+        else:
+            print(mat.svg(args.paper))
     elif args.command == "_job":
         jobs.run_stored(args.dir)
     else:

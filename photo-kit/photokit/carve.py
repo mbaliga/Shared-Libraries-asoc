@@ -1,7 +1,9 @@
 """Photos of an object on the marker mat -> a mesh in real millimetres.
 
-The method is shape from silhouette: find each photo's viewpoint from the mat, cut out the object's outline, and
-keep the space that every outline agrees is full. It needs no GPU and no learned model. It cannot see hollows.
+First shape from silhouette: find each photo's viewpoint, cut out the object's outline, and keep the space the
+outlines agree is full. Then multi-view stereo (stereo.py) carves what the photos agree lies deeper, which is what
+recovers hollows and flat faces. Viewpoints come from the printed mat, or, without one, from poses.py. No GPU and no
+learned model.
 """
 
 from pathlib import Path
@@ -10,7 +12,7 @@ import cv2
 import numpy as np
 
 from . import mat as matlib
-from . import mesh
+from . import mesh, poses, stereo
 from .common import PhotoKitError, load_images
 
 MIN_VIEWS = 12
@@ -23,50 +25,50 @@ def object_model(paths, out_dir, options, report):
     paper = str(options.get("paper", "a4")).lower()
     if paper not in matlib.PAPERS:
         raise PhotoKitError("bad-option", "paper must be a4 or a3.")
-    voxel = float(options.get("voxelMm", 1.0))
-    height = float(options.get("heightMm", 150))
+    mode = str(options.get("mat", "auto")).lower()
+    if mode not in ("auto", "yes", "no"):
+        raise PhotoKitError("bad-option", "mat must be auto, yes or no.")
+    voxel = float(options.get("voxelMm", 0.8))
+    height = float(options.get("heightMm", 150 if paper == "a4" else 220))
     if not (0.3 <= voxel <= 5 and 10 <= height <= 500):
         raise PhotoKitError("bad-option", "voxelMm must be 0.3 to 5 and heightMm 10 to 500.")
+    use_stereo = str(options.get("stereo", "true")).lower() not in ("false", "0", "no")
 
     paths = [Path(p) for p in paths]
     mask_paths = {p.name.lower()[: -len(".mask.png")]: p for p in paths if p.name.lower().endswith(".mask.png")}
-    photos = [p for p in paths if not p.name.lower().endswith(".mask.png")]
+    pose_paths = {p.name.lower()[: -len(".pose.json")]: p for p in paths if p.name.lower().endswith(".pose.json")}
+    photos = [p for p in paths if not p.name.lower().endswith((".mask.png", ".pose.json"))]
+    loaded = load_images(photos, report)
+    if len(loaded) < MIN_VIEWS:
+        raise PhotoKitError("too-few-photos", f"At least {MIN_VIEWS} photos around the object are needed.")
 
-    views = find_viewpoints(load_images(photos, report), paper, report)
-    camera = calibrate(views, report)
-    half_x, half_y = matlib.clear_area(paper)
-    box = np.array([[x, y, z] for x in (-half_x, half_x) for y in (-half_y, half_y) for z in (0.0, height)])
-    raster = matlib.raster(paper)
-    for view in views:
-        view["image"] = cv2.undistort(view["image"], camera["K"], camera["dist"])
-        supplied = mask_paths.get(Path(view["name"]).stem.lower())
-        if supplied is not None:
-            mask = cv2.imread(str(supplied), cv2.IMREAD_GRAYSCALE)
-            if mask is None or mask.shape != view["image"].shape[:2]:
-                report.warnings.append(f"The mask for {view['name']} does not match its photo and was ignored.")
-                supplied = None
-            else:
-                view["mask"] = cv2.undistort(mask, camera["K"], camera["dist"]) > 127
-        if supplied is None:
-            view["mask"] = outline(view, camera["K"], paper, raster, box)
-    empty = [v for v in views if v["mask"].sum() < 200]
-    for view in empty:
-        report.skip(view["name"], "no object found against the mat")
-    views = [v for v in views if v["mask"].sum() >= 200]
-    if len(views) < MIN_VIEWS:
-        raise PhotoKitError("too-few-photos", f"Only {len(views)} photos were usable; at least {MIN_VIEWS} are needed.")
-    report.used.extend(v["name"] for v in views)
+    with_mat = mode == "yes" or (mode == "auto" and not pose_paths and mat_in_sight(loaded, paper))
+    if with_mat:
+        scene = from_mat(loaded, mask_paths, paper, height, options, report)
+    else:
+        scene = without_mat(loaded, mask_paths, pose_paths, options, report)
+    views, K, axes_of = scene["views"], scene["K"], scene["box"]
 
-    axes = [np.arange(-half_x + voxel / 2, half_x, voxel), np.arange(-half_y + voxel / 2, half_y, voxel), np.arange(voxel / 2, height, voxel)]
-    if np.prod([len(a) for a in axes]) > MAX_VOXELS:
-        raise PhotoKitError("too-large", "That volume at that detail is too big. Raise voxelMm or lower heightMm.")
-    field = carve(views, camera["K"], axes, voxel)
+    low, high = axes_of
+    axes = [np.arange(lo + voxel / 2, hi, voxel) for lo, hi in zip(low, high)]
+    while np.prod([len(a) for a in axes]) > MAX_VOXELS:
+        voxel *= 1.25
+        axes = [np.arange(lo + voxel / 2, hi, voxel) for lo, hi in zip(low, high)]
+        report.warnings.append(f"The object is large, so detail was reduced to {voxel:.1f} mm.")
+    # Without a mat the outlines are less trustworthy, so one or two bad ones may not carve the object away.
+    forgive = 0 if with_mat else max(1, len(views) // 12)
+    field = carve(views, K, axes, voxel, forgive)
     if not (field > 0).any():
         raise PhotoKitError(
             "no-object", "The outlines do not agree on any solid. Keep the object still, use a plain background, or supply masks."
         )
     if (field[:, :, -1] > 0).any():
         report.warnings.append("The object reaches the top of the measured height. Raise heightMm.")
+    origin = np.array([a[0] for a in axes])
+    if use_stereo:
+        # The outline shape can bulge well above a hollow, so the photos have to be searched some way behind it.
+        behind = 0.8 * float((np.argwhere(field > 0).max(axis=0) - np.argwhere(field > 0).min(axis=0)).min() + 1) * voxel
+        field = stereo.refine(views, K, field, origin, voxel, max(behind, 8.0), report)
 
     vertices, faces = mesh.march(field, [a[0] for a in axes], voxel)
     vertices, faces, parts = mesh.largest_part(vertices, faces)
@@ -74,20 +76,235 @@ def object_model(paths, out_dir, options, report):
         report.warnings.append(f"{parts - 1} small separate pieces were dropped.")
     vertices = mesh.smooth(vertices, faces)
     vertices[:, 2] = np.maximum(vertices[:, 2], 0)
+    colours = paint(views, K, vertices, faces, field, axes, voxel)
 
-    colours = paint(views, camera["K"], vertices, faces, field, axes, voxel)
+    factor, scale_from = scene["factor"], scene["scale"]
+    extent = vertices.max(axis=0) - vertices.min(axis=0)
+    known = None
+    for key, current in (("knownHeightMm", extent[2]), ("knownLongestMm", extent.max())):
+        if options.get(key) is not None:
+            known = float(options[key])
+            if not 1 <= known <= 10000:
+                raise PhotoKitError("bad-option", f"{key} must be 1 to 10000.")
+            factor, scale_from = known / current, key
+    if scale_from == "unknown":
+        factor = 100 / extent.max()
+        report.warnings.append(
+            "The true size is unknown: the longest side was set to 100 mm. Measure one and send knownHeightMm or knownLongestMm."
+        )
+    vertices = vertices * factor
+
     (out_dir / "model.glb").write_bytes(mesh.glb(vertices, faces, colours))
     (out_dir / "model.stl").write_bytes(mesh.stl(vertices, faces))
-
+    report.used.extend(v["name"] for v in views)
     size = vertices.max(axis=0) - vertices.min(axis=0)
     report.extra.update(
         dimensionsMm=[round(float(s), 1) for s in size],
         volumeMm3=round(mesh.volume(vertices, faces)),
         triangles=int(len(faces)),
-        reprojectionPx=round(camera["error"], 2),
+        viewpoints=scene["how"],
+        scaleFrom=scale_from,
     )
-    report.warnings.append("Built from outlines: hollows are filled in, and sizes are good to a few millimetres at best.")
+    report.warnings.append(
+        "Hollows and flat faces are only as good as the surface detail the photos could match; plain, shiny or clear parts stay as their outline."
+    )
     return [("model.glb", "model/gltf-binary", "model"), ("model.stl", "model/stl", "model")]
+
+
+def mat_in_sight(loaded, paper):
+    """Whether the printed mat shows in enough photos to use it."""
+    corners = matlib.layout(paper)
+    seen = 0
+    for _, image in loaded:
+        small = cv2.resize(image, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA) if max(image.shape) > 2000 else image
+        seen += sum(i in corners for i, _ in matlib.detect(cv2.cvtColor(small, cv2.COLOR_BGR2GRAY))) >= 3
+    return seen >= max(MIN_VIEWS, len(loaded) // 2)
+
+
+def supplied_mask(view, mask_paths, K, dist, report):
+    path = mask_paths.get(Path(view["name"]).stem.lower())
+    if path is None:
+        return None
+    mask = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
+    if mask is None or mask.shape != view["image"].shape[:2]:
+        report.warnings.append(f"The mask for {view['name']} does not match its photo and was ignored.")
+        return None
+    return (cv2.undistort(mask, K, dist) if dist is not None else mask) > 127
+
+
+def usable(views, report, why):
+    for view in [v for v in views if v["mask"].sum() < 200]:
+        report.skip(view["name"], why)
+    views = [v for v in views if v["mask"].sum() >= 200]
+    if len(views) < MIN_VIEWS:
+        raise PhotoKitError("too-few-photos", f"Only {len(views)} photos were usable; at least {MIN_VIEWS} are needed.")
+    return views
+
+
+def from_mat(loaded, mask_paths, paper, height, options, report):
+    factor = printed_scale(options, report)
+    views = find_viewpoints(loaded, paper, report)
+    camera = calibrate(views, report)
+    half_x, half_y = matlib.clear_area(paper)
+    box = np.array([[x, y, z] for x in (-half_x, half_x) for y in (-half_y, half_y) for z in (0.0, height)])
+    raster = matlib.raster(paper)
+    for view in views:
+        mask = supplied_mask(view, mask_paths, camera["K"], camera["dist"], report)
+        view["image"] = cv2.undistort(view["image"], camera["K"], camera["dist"])
+        view["mask"] = mask if mask is not None else outline(view, camera["K"], paper, raster, box)
+    views = usable(views, report, "no object found against the mat")
+    report.extra["reprojectionPx"] = round(camera["error"], 2)
+    return dict(
+        views=views, K=camera["K"], box=((-half_x, -half_y, 0.0), (half_x, half_y, height)), factor=factor, scale="mat", how="mat"
+    )
+
+
+def printed_scale(options, report):
+    """How large the mat really came out, from the measured length of its check line."""
+    if options.get("matLineMm") is None:
+        report.warnings.append(
+            f"Sizes assume the mat printed at actual size. Measure its line, and send matLineMm if it is not {matlib.LINE_MM:.0f} mm."
+        )
+        return 1.0
+    line = float(options["matLineMm"])
+    if not 50 <= line <= 200:
+        raise PhotoKitError("bad-option", "matLineMm is the measured length of the mat's line, 50 to 200.")
+    return line / matlib.LINE_MM
+
+
+def without_mat(loaded, mask_paths, pose_paths, options, report):
+    limit = 1600
+    scale = min(1.0, limit / max(max(i.shape[:2]) for _, i in loaded))
+    if scale < 1:
+        loaded = [(n, cv2.resize(i, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)) for n, i in loaded]
+        # Supplied masks and AR lens numbers refer to the full photo.
+    if pose_paths:
+        views, K = poses.from_ar(loaded, pose_paths, report)
+        if len(views) < MIN_VIEWS:
+            raise PhotoKitError("too-few-photos", f"At least {MIN_VIEWS} photos with a pose are needed.")
+        K = K.copy()
+        K[:2] *= scale
+        target = poses.looked_at(views)
+        # The AR world's floor is unknown to us, so the object's base is found from what stands out around the target.
+        points = sparse(views, K, target)
+        low = np.percentile(points[:, 2], 2) if len(points) else target[2] - 100
+        shift = np.array([target[0], target[1], low])
+        for v in views:
+            v["t"] = v["t"] + v["R"] @ shift
+        points = points - shift
+        factor, how, source = 1.0, "ar-poses", "ar-poses"
+    else:
+        views, K, points = poses.from_photos(loaded, report)
+        if len(views) < MIN_VIEWS:
+            raise PhotoKitError("too-few-photos", f"Only {len(views)} photos could be placed; at least {MIN_VIEWS} are needed.")
+        views, points = poses.settle(views, points, report)
+        factor, how, source = 1.0, "photos", "unknown"
+
+    eyes = np.array([-v["R"].T @ v["t"] for v in views])
+    distance = float(np.median(np.linalg.norm(eyes, axis=1)))
+    # The object: detail standing proud of the table, near where the cameras aim.
+    radius = np.hypot(points[:, 0], points[:, 1])
+    proud = points[(points[:, 2] > distance * 0.012) & (radius < distance * 0.35) & (points[:, 2] < distance * 0.8)]
+    proud = standing(proud, cell=distance * 0.025, floor=distance * 0.06)
+    if len(proud) < 20:
+        raise PhotoKitError(
+            "no-object", "Nothing with detail was found standing on the surface. A very plain object needs the mat or masks."
+        )
+    middle = np.median(proud[:, :2], axis=0)
+    spread = np.hypot(*(proud[:, :2] - middle).T)
+    proud = proud[spread <= np.percentile(spread, 97) * 1.2]
+    low, high = proud.min(axis=0), proud.max(axis=0)
+    margin = 0.15 * (high - low).max() + distance * 0.01
+    low, high = low - margin, high + margin
+    low[2] = 0.0
+    for view in views:
+        mask = supplied_mask(view, mask_paths, K, None, report)
+        view["mask"] = mask if mask is not None else cut_out(view, K, proud)
+    views = usable(views, report, "the object could not be told from its surroundings")
+    return dict(views=views, K=K, box=(tuple(low), tuple(high)), factor=factor, scale=source, how=how)
+
+
+def standing(points, cell, floor):
+    """The largest clump of points that reaches down to the table. Floating strays are mismatches, not the object."""
+    if not len(points):
+        return points
+    keys = [tuple(k) for k in np.floor(points / cell).astype(int)]
+    members = {}
+    for i, key in enumerate(keys):
+        members.setdefault(key, []).append(i)
+    best, done = [], set()
+    for start in members:
+        if start in done:
+            continue
+        done.add(start)
+        clump, queue = [], [start]
+        while queue:
+            at = queue.pop()
+            clump += members[at]
+            for d in np.ndindex(3, 3, 3):
+                beside = (at[0] + d[0] - 1, at[1] + d[1] - 1, at[2] + d[2] - 1)
+                if beside in members and beside not in done:
+                    done.add(beside)
+                    queue.append(beside)
+        if len(clump) > len(best) and points[clump, 2].min() < floor:
+            best = clump
+    return points[best]
+
+
+def sparse(views, K, target):
+    """Matched feature points near the target, triangulated from neighbouring posed photos."""
+    finder = cv2.SIFT_create(nfeatures=3000)
+    matcher = cv2.BFMatcher(cv2.NORM_L2)
+    features = [finder.detectAndCompute(cv2.cvtColor(v["image"], cv2.COLOR_BGR2GRAY), None) for v in views]
+    eyes = [-v["R"].T @ v["t"] for v in views]
+    out = []
+    for i, v in enumerate(views):
+        others = sorted((np.linalg.norm(eyes[i] - eyes[j]), j) for j in range(len(views)) if j != i)
+        for _, j in others[:3]:
+            if features[i][1] is None or features[j][1] is None:
+                continue
+            good = [m for m, n in matcher.knnMatch(features[i][1], features[j][1], k=2) if m.distance < 0.75 * n.distance]
+            if not good:
+                continue
+            a = np.float64([features[i][0][m.queryIdx].pt for m in good]).T
+            b = np.float64([features[j][0][m.trainIdx].pt for m in good]).T
+            p = K @ np.column_stack([v["R"], v["t"]])
+            q = K @ np.column_stack([views[j]["R"], views[j]["t"]])
+            x = cv2.triangulatePoints(p, q, a, b)
+            x = (x[:3] / x[3]).T
+            for point, pixel in zip(x, a.T):
+                local = p @ np.append(point, 1)
+                if local[2] > 0 and np.linalg.norm(local[:2] / local[2] - pixel) < 2:
+                    out.append(point)
+    out = np.array(out).reshape(-1, 3)
+    reach = np.median([np.linalg.norm(e - target) for e in eyes])
+    return out[np.linalg.norm(out - target, axis=1) < reach * 0.6]
+
+
+def cut_out(view, K, proud):
+    """The object's mask with no mat to compare against: GrabCut, started from the object's own feature points."""
+    image = view["image"]
+    h, w = image.shape[:2]
+    u, v, z = project(proud, K, view["R"], view["t"])
+    ok = (z > 0) & (u >= 0) & (v >= 0) & (u < w) & (v < h)
+    if ok.sum() < 8:
+        return np.zeros((h, w), bool)
+    scale = min(1.0, CUT_SIDE / max(h, w))
+    size = (round(w * scale), round(h * scale))
+    small = cv2.resize(image, size, interpolation=cv2.INTER_AREA)
+    hull = cv2.convexHull((np.stack([u[ok], v[ok]], axis=1) * scale).astype(np.int32))
+    core = cv2.fillConvexPoly(np.zeros(small.shape[:2], np.uint8), hull, 1)
+    grow = max(9, int(np.sqrt(core.sum()) * 0.25)) | 1
+    reach = cv2.dilate(core, np.ones((grow, grow), np.uint8))
+    shrink = max(5, grow // 2) | 1
+    trimap = np.full(core.shape, cv2.GC_BGD, np.uint8)
+    trimap[reach > 0] = cv2.GC_PR_BGD
+    trimap[core > 0] = cv2.GC_PR_FGD
+    trimap[cv2.erode(core, np.ones((shrink, shrink), np.uint8)) > 0] = cv2.GC_FGD
+    cv2.setRNGSeed(0)
+    cv2.grabCut(small, trimap, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK)
+    cut = biggest_blob(np.isin(trimap, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8))
+    return cv2.resize(cut.astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR) > 0.5
 
 
 def find_viewpoints(loaded, paper, report):
@@ -239,10 +456,13 @@ def sample(image, u, v, border):
     return out.reshape(rows * cols, *out.shape[2:])[:n]
 
 
-def carve(views, K, axes, voxel):
-    """For every voxel, the smallest distance (mm) inside any outline. Positive means all outlines call it solid."""
+def carve(views, K, axes, voxel, forgive=0):
+    """For every voxel, the smallest distance (mm) inside any outline. Positive means the outlines call it solid.
+
+    With `forgive`, that many of the worst outlines are ignored at each voxel.
+    """
     nx, ny, nz = (len(a) for a in axes)
-    field = np.full((nx, ny, nz), np.inf, np.float32)
+    worst = np.full((forgive + 1, nx, ny, nz), np.inf, np.float32)
     seen = np.zeros((nx, ny, nz), np.uint16)
     gx, gy = np.meshgrid(axes[0], axes[1], indexing="ij")
     for view in views:
@@ -256,8 +476,13 @@ def carve(views, K, axes, voxel):
             inside = (depth > 1) & (u >= 0) & (v >= 0) & (u <= w - 1) & (v <= h - 1)
             value = sample(signed, np.where(inside, u, 0), np.where(inside, v, 0), 0) * (depth / K[0, 0])
             value = np.where(inside, value, np.inf).reshape(nx, ny).astype(np.float32)
-            np.minimum(field[:, :, k], value, out=field[:, :, k])
+            # Keep the few smallest values seen so far, in order.
+            for level in range(forgive + 1):
+                lower = np.minimum(worst[level, :, :, k], value)
+                value = np.maximum(worst[level, :, :, k], value)
+                worst[level, :, :, k] = lower
             seen[:, :, k] += inside.reshape(nx, ny)
+    field = worst[forgive]
     field[seen < max(3, len(views) // 3)] = -voxel
     return np.clip(field, -4 * voxel, 4 * voxel)
 

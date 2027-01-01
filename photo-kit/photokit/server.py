@@ -145,10 +145,14 @@ def handler(store, token, allow_origin):
             if not self.authorised():
                 return
             if url.path == "/v1/mat":
-                paper = parse_qs(url.query).get("paper", ["a4"])[0]
-                if paper not in mat.PAPERS:
-                    return self.error(400, "bad-option", "paper must be a4 or a3.")
-                return self.send(200, mat.svg(paper).encode(), "image/svg+xml")
+                query = parse_qs(url.query)
+                paper = query.get("paper", ["a4"])[0]
+                wanted = query.get("format", ["pdf"])[0]
+                if paper not in mat.PAPERS or wanted not in ("pdf", "svg"):
+                    return self.error(400, "bad-option", "paper must be a4 or a3, and format pdf or svg.")
+                if wanted == "svg":
+                    return self.send(200, mat.svg(paper).encode(), "image/svg+xml")
+                return self.send(200, mat.pdf(paper), "application/pdf")
             found = self.job()
             if not found:
                 return

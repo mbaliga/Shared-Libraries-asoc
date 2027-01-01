@@ -10,5 +10,8 @@ const job = await kit.run('photosphere', [...files].map((f) => ({ name: f.name, 
 const picture = await kit.output(job, 'photosphere.jpg');
 ```
 
+`kit.mat('a4')` is the marker mat as a PDF to print. `object-model` also works without it; send
+`{ knownHeightMm }` so the model comes out true to size.
+
 A page on another origin needs the server started with `--allow-origin`. `npm test` runs it against the real server
 (set `PYTHON` to an interpreter that has `photo-kit/requirements.txt`).

@@ -14,7 +14,8 @@ import cv2
 import numpy as np
 
 import synth
-from photokit import gpano, jobs, mat, mesh, sphere
+from photokit import carve, gpano, jobs, mat, mesh, sphere
+from photokit.common import PhotoKitError, Report
 
 
 class Temporary(unittest.TestCase):
@@ -86,24 +87,53 @@ class Stitching(Temporary):
 
 
 class ObjectModel(Temporary):
-    def test_model_has_real_millimetres(self):
-        paths = synth.write_mat_photos(self.folder)
-        result = jobs.run("object-model", paths, self.folder / "out")
+    def build(self, paths, options):
+        result = jobs.run("object-model", paths, self.folder / "out", options)
         self.assertEqual(result["status"], "done", result)
-        for got, true in zip(result["report"]["dimensionsMm"], synth.TRUE_DIMENSIONS):
-            self.assertAlmostEqual(got, true, delta=5)
-        self.assertAlmostEqual(result["report"]["volumeMm3"] / synth.TRUE_VOLUME, 1.0, delta=0.2)
+        stl = (self.folder / "out" / "model.stl").read_bytes()
+        count = struct.unpack("<I", stl[80:84])[0]
+        self.assertEqual(len(stl), 84 + 50 * count)
+        triangle = np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
+        return result["report"], np.frombuffer(stl, triangle, offset=84)["v"].reshape(-1, 3)
+
+    def assert_like_the_gadget(self, report, vertices, within):
+        for got, true in zip(report["dimensionsMm"], synth.TRUE_DIMENSIONS):
+            self.assertAlmostEqual(got, true, delta=within)
+        self.assertAlmostEqual(report["volumeMm3"] / synth.TRUE_VOLUME, 1.0, delta=0.06)
+        # The sunk pocket, which no outline can show: its floor is 14 mm below the top of the box.
+        in_pocket = np.hypot(*(vertices[:, :2] - synth.POCKET_XY).T) < 6
+        self.assertLess(vertices[in_pocket, 2].max(), synth.POCKET_FLOOR + 4)
+
+    def test_on_the_mat_it_has_real_millimetres(self):
+        report, vertices = self.build(synth.write_mat_photos(self.folder), {})
+        self.assertEqual((report["viewpoints"], report["scaleFrom"]), ("mat", "mat"))
+        self.assert_like_the_gadget(report, vertices, within=2)
         glb = (self.folder / "out" / "model.glb").read_bytes()
         magic, version, length = struct.unpack("<4sII", glb[:12])
         self.assertEqual((magic, version, length), (b"glTF", 2, len(glb)))
-        stl = (self.folder / "out" / "model.stl").read_bytes()
-        self.assertEqual(len(stl), 84 + 50 * struct.unpack("<I", stl[80:84])[0])
 
-    def test_without_the_mat_it_says_so(self):
+    def test_without_a_mat_one_measured_height_sets_the_size(self):
+        paths = synth.write_mat_photos(self.folder, shots=synth.mat_shots(16, 14, 6), with_mat=False)
+        report, vertices = self.build(paths, {"knownHeightMm": 54})
+        self.assertEqual((report["viewpoints"], report["scaleFrom"]), ("photos", "knownHeightMm"))
+        self.assert_like_the_gadget(report, vertices, within=3)
+
+    def test_unrelated_photos_fail_with_advice(self):
         paths = [self.write(f"{i:02d}.jpg", synth._wall(i, 600)) for i in range(12)]
         result = jobs.run("object-model", paths, self.folder / "out")
         self.assertEqual(result["status"], "failed")
+        self.assertIn(result["error"]["code"], ("cannot-align", "too-few-photos", "no-table", "no-object"), result)
+        result = jobs.run("object-model", paths, self.folder / "out", {"mat": "yes"})
         self.assertEqual(result["error"]["code"], "too-few-photos")
+
+    def test_a_shrunk_print_is_corrected_from_its_measured_line(self):
+        report = Report()
+        self.assertEqual(carve.printed_scale({"matLineMm": 95}, report), 0.95)
+        self.assertEqual(report.warnings, [])
+        self.assertEqual(carve.printed_scale({}, report), 1.0)
+        self.assertIn("matLineMm", report.warnings[0])
+        with self.assertRaises(PhotoKitError):
+            carve.printed_scale({"matLineMm": 10}, report)
 
 
 class RoomModel(Temporary):
@@ -132,6 +162,16 @@ class Pieces(unittest.TestCase):
             xml.dom.minidom.parseString(mat.svg(paper))
             found = mat.detect(mat.raster(paper))
             self.assertEqual(sorted(i for i, _ in found), sorted(mat.layout(paper)))
+
+    def test_mat_pdf_is_well_formed(self):
+        for paper in mat.PAPERS:
+            data = mat.pdf(paper)
+            self.assertTrue(data.startswith(b"%PDF-1.4"))
+            table = int(data.split(b"startxref\n")[1].split()[0])
+            self.assertTrue(data[table:].startswith(b"xref"))
+            offsets = [int(line.split()[0]) for line in data[table:].split(b"\n")[3:8]]
+            for number, offset in enumerate(offsets, 1):
+                self.assertTrue(data[offset:].startswith(b"%d 0 obj" % number))
 
     def test_sphere_mesh_is_closed_and_the_right_size(self):
         axis = np.arange(-12.0, 12.5, 1.0)

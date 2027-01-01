@@ -119,21 +119,42 @@ def write_sphere_photos(folder, shots=None, **kw):
 # A made-up gadget with known sizes (mm): a 70 x 44 x 24 box with a 26 wide, 30 tall knob on it.
 BOX = (np.array([0.0, 0.0, 12.0]), np.array([35.0, 22.0, 12.0]))
 KNOB_XY, KNOB_R, KNOB_TOP = np.array([14.0, 0.0]), 13.0, 54.0
+# A round pocket sunk into the top of the box: no outline can show it.
+POCKET_XY, POCKET_R, POCKET_FLOOR = np.array([-17.0, 0.0]), 12.0, 10.0
 TRUE_DIMENSIONS = (70.0, 44.0, 54.0)
-TRUE_VOLUME = 70 * 44 * 24 + np.pi * 13**2 * 30
+TRUE_VOLUME = 70 * 44 * 24 + np.pi * 13**2 * 30 - np.pi * 12**2 * 14
+
+
+def value_noise(p, cell, seed):
+    """Smooth random blotches in space, -1..1, about `cell` units across. They never repeat within a scene."""
+    lattice = np.random.default_rng(seed).uniform(-1, 1, 1 << 20)
+    q = p / cell
+    base = np.floor(q).astype(np.int64)
+    t = q - base
+    t = t * t * (3 - 2 * t)
+    out = 0
+    for corner in range(8):
+        d = np.array([corner & 1, corner >> 1 & 1, corner >> 2 & 1])
+        i = base + d
+        mixed = (i[..., 0] * 73856093) ^ (i[..., 1] * 19349663) ^ (i[..., 2] * 83492791)
+        weight = np.prod(np.where(d, t, 1 - t), axis=-1)
+        out = out + weight * lattice[mixed & (len(lattice) - 1)]
+    return out
 
 
 def _gadget(p):
     q = np.abs(p - BOX[0]) - BOX[1]
     box = np.linalg.norm(np.maximum(q, 0), axis=-1) + np.minimum(q.max(axis=-1), 0)
+    pocket = np.maximum(np.linalg.norm(p[..., :2] - POCKET_XY, axis=-1) - POCKET_R, POCKET_FLOOR - p[..., 2])
+    box = np.maximum(box, -pocket)
     r = np.linalg.norm(p[..., :2] - KNOB_XY, axis=-1) - KNOB_R
     z = np.abs(p[..., 2] - (24 + KNOB_TOP) / 2) - (KNOB_TOP - 24) / 2
     knob = np.linalg.norm(np.maximum(np.stack([r, z], -1), 0), axis=-1) + np.minimum(np.maximum(r, z), 0)
     return box, knob
 
 
-def mat_photo(azimuth, elevation, distance=430.0, paper="a4", width=1600, height=1200, seed=0, with_object=True):
-    """A perspective photo of the gadget standing on the mat, on a plain grey table."""
+def mat_photo(azimuth, elevation, distance=430.0, paper="a4", width=1600, height=1200, seed=0, with_object=True, with_mat=True):
+    """A perspective photo of the gadget standing on the mat on a plain grey table, or with no mat on a busy one."""
     az, el = np.radians([azimuth, elevation])
     eye = distance * np.array([np.cos(el) * np.sin(az), -np.cos(el) * np.cos(az), np.sin(el)])
     target = np.array([0.0, 0.0, 15.0])
@@ -141,7 +162,7 @@ def mat_photo(azimuth, elevation, distance=430.0, paper="a4", width=1600, height
     right = np.cross(forward, [0, 0, 1])
     right /= np.linalg.norm(right)
     down = np.cross(forward, right)
-    f = 1500.0
+    f = 1500.0 * width / 1600
     u, v = np.meshgrid(np.arange(width), np.arange(height))
     rays = (u - (width - 1) / 2)[..., None] / f * right + (v - (height - 1) / 2)[..., None] / f * down + forward
     rays /= np.linalg.norm(rays, axis=-1, keepdims=True)
@@ -149,6 +170,13 @@ def mat_photo(azimuth, elevation, distance=430.0, paper="a4", width=1600, height
     rng = np.random.default_rng(seed)
     image = np.zeros((height, width, 3))
     image[:] = (150, 155, 160)  # table, BGR
+    if not with_mat:
+        with np.errstate(divide="ignore", invalid="ignore"):
+            reach = -eye[2] / rays[..., 2]
+        floor = eye + rays * np.where(reach > 0, reach, 0)[..., None]
+        near = (reach > 0) & (np.linalg.norm(floor[..., :2], axis=-1) < 900)
+        grain = value_noise(floor[near] * [1, 6, 1], 24, 11) * 22 + value_noise(floor[near], 4, 12) * 28
+        image[near] = np.array([120, 160, 190]) + grain[:, None]
     # the mat
     page_w, page_h = matlib.PAPERS[paper]
     raster = matlib.raster(paper, 8)
@@ -159,7 +187,8 @@ def mat_photo(azimuth, elevation, distance=430.0, paper="a4", width=1600, height
     mapx = ((hit[..., 0] + page_w / 2) * 8 - 0.5).astype(np.float32)
     mapy = ((page_h / 2 - hit[..., 1]) * 8 - 0.5).astype(np.float32)
     ink = cv2.remap(raster, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    image[on_page] = (ink[on_page] * 0.86 + 20)[:, None]
+    if with_mat:
+        image[on_page] = (ink[on_page] * 0.86 + 20)[:, None]
 
     if with_object:
         depth = np.full(rays.shape[:2], distance - 120.0)
@@ -187,7 +216,7 @@ def mat_photo(azimuth, elevation, distance=430.0, paper="a4", width=1600, height
         light = np.array([0.3, -0.5, 0.8]) / np.linalg.norm([0.3, -0.5, 0.8])
         shade = 0.55 + 0.45 * np.clip(n @ light, 0, 1)
         colour = np.where((knob < box)[:, None], [40, 150, 235], [150, 90, 40])  # orange knob, blue box (BGR)
-        speckle = 12 * np.sin(p[:, 0] / 3.0) * np.sin(p[:, 1] / 3.0) * np.sin(p[:, 2] / 3.0)
+        speckle = value_noise(p, 2.2, 21) * 34 + value_noise(p, 7.0, 22) * 22
         image[index] = colour * shade[:, None] + speckle[:, None]
 
     image = cv2.GaussianBlur(image, (3, 3), 0.6)
@@ -201,12 +230,12 @@ def mat_shots(low=12, middle=12, high=6):
     return [((i + offset) * 360 / count, elevation) for count, elevation, offset in rings for i in range(count)]
 
 
-def write_mat_photos(folder, paper="a4", shots=None):
+def write_mat_photos(folder, paper="a4", shots=None, **kw):
     paths = []
     shots = shots or mat_shots()
     for i, (azimuth, elevation) in enumerate(shots):
         path = folder / f"{i:03d}.jpg"
-        cv2.imwrite(str(path), mat_photo(azimuth, elevation, paper=paper, seed=i), [cv2.IMWRITE_JPEG_QUALITY, 92])
+        cv2.imwrite(str(path), mat_photo(azimuth, elevation, paper=paper, seed=i, **kw), [cv2.IMWRITE_JPEG_QUALITY, 92])
         paths.append(path)
     return paths
 

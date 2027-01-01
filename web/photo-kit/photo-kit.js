@@ -22,8 +22,9 @@ export function photoKit({ baseUrl, token, fetch: fetcher = globalThis.fetch.bin
   const json = async (path, init) => (await call(path, init)).json();
 
   return {
-    /** The printable marker mat for object-model jobs, as SVG text. */
-    mat: async (paper = 'a4') => (await call(`/v1/mat?paper=${encodeURIComponent(paper)}`)).text(),
+    /** The printable marker mat for object-model jobs, as a Blob: a PDF to print, or an SVG. */
+    mat: async (paper = 'a4', format = 'pdf') =>
+      (await call(`/v1/mat?paper=${encodeURIComponent(paper)}&format=${encodeURIComponent(format)}`)).blob(),
 
     /**
      * Uploads the photos, starts the job and waits for it. `photos` is a list of {name, blob}.

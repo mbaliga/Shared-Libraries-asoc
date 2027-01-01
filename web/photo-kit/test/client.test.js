@@ -34,8 +34,11 @@ after(async () => {
 
 const client = (t = token) => photoKit({ baseUrl: `http://127.0.0.1:${port}/`, token: t });
 
-test('the mat is an SVG', async () => {
-  assert.match(await client().mat('a4'), /^<svg /);
+test('the mat comes as a PDF to print, or as an SVG', async () => {
+  const sheet = await client().mat('a4');
+  assert.equal(sheet.type, 'application/pdf');
+  assert.match(await sheet.text(), /^%PDF-1\.4/);
+  assert.match(await (await client().mat('a3', 'svg')).text(), /^<svg /);
 });
 
 test('a wrong token is refused', async () => {
