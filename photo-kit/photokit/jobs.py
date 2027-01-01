@@ -8,18 +8,19 @@ from pathlib import Path
 from . import SCHEMA
 from .common import PhotoKitError, Report
 
-KINDS = ("panorama", "photosphere", "mosaic", "object-model")
+KINDS = ("panorama", "photosphere", "mosaic", "object-model", "room-model")
 
 
 def run(kind, inputs, out_dir, options=None):
     """Returns the finished part of a photo-job/1 object: status, outputs, report and, on failure, error."""
-    from . import carve, flat, sphere
+    from . import carve, flat, room, sphere
 
     engines = {
         "panorama": flat.panorama,
         "mosaic": flat.mosaic,
         "photosphere": sphere.photosphere,
         "object-model": carve.object_model,
+        "room-model": room.room_model,
     }
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

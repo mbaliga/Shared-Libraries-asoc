@@ -13,6 +13,7 @@ Status: draft. The private-server engine in `photokit/` implements it. No on-dev
 | `photosphere` | Overlapping photos in every direction from one spot | `photosphere.jpg` (2:1 equirectangular, GPano XMP) | Fotoz; a room in a smart home twin |
 | `mosaic` | Overlapping photos of a flat thing (painting, page, wall), camera moving across it | `mosaic.jpg` | Fotoz |
 | `object-model` | 12 or more photos around an object standing on the printed marker mat | `model.glb`, `model.stl` | Alloy (reference part); a smart home inventory item |
+| `room-model` | 5 or more frames, each a photo with its depth map and camera pose | `model.glb` | The smart home twin, from a walk-around scan |
 
 ## HTTP (private server)
 
@@ -29,9 +30,25 @@ Every route except `GET /v1/health` needs `Authorization: Bearer <token>`.
 | `GET /v1/jobs/{id}/outputs/{name}` | | the file |
 | `DELETE /v1/jobs/{id}` | | 204; inputs and outputs are removed |
 
-`{name}` matches `[A-Za-z0-9][A-Za-z0-9._-]{0,79}` and ends in `.jpg`, `.jpeg`, `.png` or `.webp`.
+`{name}` matches `[A-Za-z0-9][A-Za-z0-9._-]{0,79}` and ends in `.jpg`, `.jpeg`, `.png`, `.webp` or `.pose.json`.
 For `object-model`, a photo `a.jpg` may come with a mask `a.mask.png` (white = object), for example from a
 subject-lift tool on the phone. A supplied mask is used as is.
+
+## Frames for `room-model`
+
+The capture app (with the phone's AR tracking) supplies three files per frame, sharing one stem:
+
+| File | Holds |
+|---|---|
+| `0001.jpg` | The photo, as the sensor saw it: `K` and the depth map refer to these pixels, so EXIF rotation is ignored. |
+| `0001.depth.png` | 16-bit PNG, distance along the view axis in **millimetres**, 0 where unknown. Any size with the photo's aspect ratio. |
+| `0001.pose.json` | `{"K":[fx,fy,cx,cy],"cameraToWorld":[16 numbers, row-major]}` with `K` in photo pixels. |
+
+World: metres, **Y up**, gravity aligned. Camera: looks along **-Z** with +Y up. That is the ARCore and OpenGL
+convention, so an ARCore camera pose passes through unchanged. All frames of one job share one world.
+
+The engine does not work out where the camera was, and it does not read Wi-Fi, Bluetooth or IR: a scanner keeps those
+on its own side, keyed to the same poses.
 
 ## Job
 
@@ -64,11 +81,12 @@ they say which photos to retake.
 | `photosphere` | `width` (4096; height is half) | `width`, `height`, `coverage` (0 to 1: how much of the sphere the photos saw; the rest is black) |
 | `mosaic` | `maxWidth` (12000) | `width`, `height` |
 | `object-model` | `paper` (`a4`), `voxelMm` (1.0), `heightMm` (150) | `dimensionsMm` `[x,y,z]`, `volumeMm3`, `triangles`, `reprojectionPx` |
+| `room-model` | `voxelM` (0.04; coarsened if the space is large) | `dimensionsM` `[x, height, z]`, `triangles`, `voxelM` |
 
 ## Files
 
-- `model.glb`: glTF 2.0 binary, **metres, Y up**, vertex colours. Origin is the centre of the mat, on its surface.
-  three.js `GLTFLoader` opens it as is.
+- `model.glb`: glTF 2.0 binary, **metres, Y up**, vertex colours. For an object, the origin is the centre of the mat,
+  on its surface; for a room, it is the origin of the scan's world. three.js `GLTFLoader` opens it as is.
 - `model.stl`: binary STL, **millimetres, Z up**, same origin. For CAD and slicers.
 - `photosphere.jpg`: equirectangular with `GPano:ProjectionType`, so a 360 viewer recognises it. The centre
   column is the direction of the first used photo.

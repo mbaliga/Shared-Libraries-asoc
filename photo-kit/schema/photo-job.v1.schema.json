@@ -7,7 +7,7 @@
   "properties": {
     "schema": { "const": "photo-job/1" },
     "id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
-    "kind": { "enum": ["panorama", "photosphere", "mosaic", "object-model"] },
+    "kind": { "enum": ["panorama", "photosphere", "mosaic", "object-model", "room-model"] },
     "options": { "type": "object" },
     "status": { "enum": ["new", "queued", "running", "done", "failed"] },
     "inputs": { "type": "array", "items": { "type": "string" } },

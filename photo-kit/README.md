@@ -1,6 +1,6 @@
 # photo-kit
 
-Photos to panoramas, photo spheres, flat mosaics and 3D models, on your own machine. No network calls, no telemetry,
+Photos to panoramas, photo spheres, flat mosaics and 3D models of objects and rooms, on your own machine. No network calls, no telemetry,
 no cloud, no learned models. The interface every app uses is [`SPEC.md`](SPEC.md) (`photo-job/1`); a browser client is
 in [`../web/photo-kit/`](../web/photo-kit/).
 
@@ -18,6 +18,7 @@ python3 -m unittest discover -s tests -v                   # a few minutes; ever
 - **Panorama and photo sphere:** turn about the phone, not about yourself. Overlap by about a third. Use one zoom
   level. For a sphere: a level ring, a ring tilted up, a ring tilted down, then straight up and down (about 30 photos).
 - **Mosaic:** keep the phone parallel to the flat thing and move it across.
+- **Room model:** comes from a scanner app that records photos, depth and poses (SPEC.md); not taken by hand.
 - **Object model:** print the mat, stand the object in the middle, and leave the mat and object still. Walk round it:
   about 12 photos from low (20 degrees), 12 from half height, 6 from high up. Plain background, soft light.
 
@@ -28,6 +29,7 @@ python3 -m unittest discover -s tests -v                   # a few minutes; ever
 | `panorama`, `mosaic` | OpenCV `Stitcher` | Apache-2.0 |
 | `photosphere` | OpenCV features and bundle adjuster; equirectangular renderer here | Apache-2.0 |
 | `object-model` | OpenCV ArUco, calibration and GrabCut; carving and meshing here (numpy) | Apache-2.0 / BSD-3 |
+| `room-model` | Depth fusion and meshing here (numpy), from a phone's AR poses | Apache-2.0 / BSD-3 |
 
 ## Evidence and limits
 
@@ -36,6 +38,9 @@ Tested only on drawn scenes, never on real photographs or a phone.
 - Photo sphere: 30 drawn photos of a room, all joined, whole sphere covered.
 - Object model: a 70 x 44 x 54 mm part comes out about 73 x 47 x 56, that is 2 to 5 mm too large, because outlines
   from finitely many viewpoints cannot shave every face. Colour smears where two parts of an object meet.
+- Room model: a drawn 5.2 x 4.0 x 2.8 m room with 1 cm depth noise comes out within 5 cm. Real phone depth and
+  tracking drift will be much worse. Places no frame looked at stay open, so a scan must look up and down. The mesh is
+  heavy (about 440,000 triangles for that one room) and is not simplified yet.
 - Real photos will be harder: hand shake, parallax, blank walls, shadows on the mat. The outline step is the part
   most likely to need work; a mask from the phone's subject lift can replace it.
 

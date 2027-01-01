@@ -16,11 +16,11 @@ from urllib.parse import parse_qs, urlsplit
 from . import SCHEMA, jobs, mat
 
 MAX_FILE = 40 * 1024 * 1024
-MAX_FILES = 150
+MAX_FILES = 1500  # a room scan sends a photo, a depth map and a pose per frame
 MAX_JOB = 1536 * 1024 * 1024
 TIMEOUT = 45 * 60
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$")
-SUFFIXES = (".jpg", ".jpeg", ".png", ".webp")
+SUFFIXES = (".jpg", ".jpeg", ".png", ".webp", ".pose.json")
 ROUTE = re.compile(r"^/v1/jobs/([0-9a-f]{32})(?:/(inputs|outputs|start)(?:/([^/]+))?)?$")
 
 
@@ -205,7 +205,7 @@ def handler(store, token, allow_origin):
                 return
             job_id, part, name = found
             if part != "inputs" or not name or not NAME.match(name) or not name.lower().endswith(SUFFIXES):
-                return self.error(400, "bad-name", "Name photos with letters, digits, . _ - and end in .jpg, .png or .webp.")
+                return self.error(400, "bad-name", "Name photos with letters, digits, . _ - and end in .jpg, .png, .webp or .pose.json.")
             data = self.body(MAX_FILE)
             if data is None:
                 return

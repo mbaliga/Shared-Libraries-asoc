@@ -90,6 +90,26 @@ class ObjectModel(Temporary):
         self.assertEqual(result["error"]["code"], "too-few-photos")
 
 
+class RoomModel(Temporary):
+    def test_room_comes_out_at_its_real_size(self):
+        paths = synth.write_scan(self.folder)
+        result = jobs.run("room-model", paths, self.folder / "out")
+        self.assertEqual(result["status"], "done", result)
+        for got, half in zip(result["report"]["dimensionsM"], synth.ROOM_HALF):
+            self.assertAlmostEqual(got, 2 * half, delta=0.15)
+        data = (self.folder / "out" / "model.glb").read_bytes()
+        length = struct.unpack("<I", data[12:16])[0]
+        position = json.loads(data[20 : 20 + length])["accessors"][0]
+        np.testing.assert_allclose(position["min"], -synth.ROOM_HALF, atol=0.1)
+        np.testing.assert_allclose(position["max"], synth.ROOM_HALF, atol=0.1)
+
+    def test_frames_without_depth_are_named(self):
+        paths = [p for p in synth.write_scan(self.folder) if not p.name.startswith("0000.depth")]
+        result = jobs.run("room-model", paths, self.folder / "out", {"voxelM": 0.1})
+        self.assertEqual(result["status"], "done", result)
+        self.assertEqual(result["report"]["skipped"], [{"name": "0000.jpg", "reason": "has no depth or no pose"}])
+
+
 class Pieces(unittest.TestCase):
     def test_mat_is_valid_svg_and_detectable(self):
         for paper in mat.PAPERS:

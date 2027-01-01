@@ -202,3 +202,38 @@ def write_mat_photos(folder, paper="a4", shots=None):
         cv2.imwrite(str(path), mat_photo(azimuth, elevation, paper=paper, seed=i), [cv2.IMWRITE_JPEG_QUALITY, 92])
         paths.append(path)
     return paths
+
+
+# ---------------------------------------------------------------- a walk-around scan of the same room
+
+
+def write_scan(folder, shots=None, width=640, height=480, hfov=70.0, noise=0.01):
+    """Photo, depth and pose per frame, as an AR phone would give them. World is Y up; the room is centred."""
+    f = width / 2 / np.tan(np.radians(hfov) / 2)
+    cx, cy = (width - 1) / 2, (height - 1) / 2
+    shots = shots or [(yaw, pitch, (0.6 * np.sin(np.radians(yaw)), 0.4 * np.cos(np.radians(yaw)))) for yaw in range(0, 360, 30) for pitch in (-40, 0, 40)]
+    rng = np.random.default_rng(3)
+    paths = []
+    u, v = np.meshgrid(np.arange(width), np.arange(height))
+    local = np.stack([(u - cx) / f, (v - cy) / f, np.ones_like(u, np.float64)], axis=-1)  # depth 1 along the view axis
+    for i, (yaw, pitch, (x, z)) in enumerate(shots):
+        r = rotation(yaw, pitch)  # lens -> the room's y-down axes
+        eye = np.array([x, 0.0, z])
+        rays = local @ r.T
+        with np.errstate(divide="ignore"):
+            t = (ROOM_HALF * np.sign(rays) - eye) / np.where(rays == 0, 1e-9, rays)
+        depth = t.min(axis=-1)
+        hit = eye + rays * depth[..., None]
+        image = room_colours(hit / np.linalg.norm(hit, axis=-1, keepdims=True))
+        depth = depth + rng.normal(0, noise, depth.shape)
+        flip = np.diag([1.0, -1.0, -1.0])  # room axes (y down) -> world (y up)
+        matrix = np.eye(4)
+        matrix[:3, :3] = flip @ r @ flip  # camera (y up, -z forward) -> world
+        matrix[:3, 3] = flip @ eye
+        stem = folder / f"{i:04d}"
+        cv2.imwrite(f"{stem}.jpg", image)
+        cv2.imwrite(f"{stem}.depth.png", np.round(depth * 1000).astype(np.uint16))
+        pose = '{"K": [%r, %r, %r, %r], "cameraToWorld": %s}' % (float(f), float(f), cx, cy, [float(a) for a in matrix.ravel()])
+        (folder / f"{i:04d}.pose.json").write_text(pose)
+        paths += [folder / f"{i:04d}.jpg", folder / f"{i:04d}.depth.png", folder / f"{i:04d}.pose.json"]
+    return paths
