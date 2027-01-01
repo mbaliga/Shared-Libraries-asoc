@@ -1,0 +1,287 @@
+{
+ "nowMs": 1800000000000,
+ "sites": [
+  {
+   "id": "office",
+   "fence": {
+    "type": "circle",
+    "lat": 17.44,
+    "lng": 78.38,
+    "radiusM": 150
+   },
+   "outside": "flag"
+  },
+  {
+   "id": "yard",
+   "fence": {
+    "type": "polygon",
+    "corners": [
+     {
+      "lat": 17.5,
+      "lng": 78.4
+     },
+     {
+      "lat": 17.5,
+      "lng": 78.403
+     },
+     {
+      "lat": 17.502,
+      "lng": 78.403
+     },
+     {
+      "lat": 17.502,
+      "lng": 78.4
+     }
+    ]
+   },
+   "outside": "block"
+  }
+ ],
+ "cases": [
+  {
+   "name": "at the office",
+   "reading": {
+    "fix": {
+     "lat": 17.4401,
+     "lng": 78.3801,
+     "accuracyM": 10,
+     "atMs": 1800000000000
+    }
+   },
+   "action": "allow",
+   "flags": [],
+   "site": "office"
+  },
+  {
+   "name": "inside the yard polygon",
+   "reading": {
+    "fix": {
+     "lat": 17.501,
+     "lng": 78.4015,
+     "accuracyM": 10,
+     "atMs": 1800000000000
+    }
+   },
+   "action": "allow",
+   "flags": [],
+   "site": "yard"
+  },
+  {
+   "name": "just past the office edge, within accuracy",
+   "reading": {
+    "fix": {
+     "lat": 17.4415,
+     "lng": 78.38,
+     "accuracyM": 25,
+     "atMs": 1800000000000
+    }
+   },
+   "action": "allow",
+   "flags": [],
+   "site": "office"
+  },
+  {
+   "name": "away from both takes the strictest rule",
+   "reading": {
+    "fix": {
+     "lat": 17.47,
+     "lng": 78.39,
+     "accuracyM": 10,
+     "atMs": 1800000000000
+    }
+   },
+   "action": "block",
+   "flags": [
+    "OUTSIDE_FENCE"
+   ],
+   "site": null
+  },
+  {
+   "name": "away, office expected",
+   "reading": {
+    "fix": {
+     "lat": 17.47,
+     "lng": 78.39,
+     "accuracyM": 10,
+     "atMs": 1800000000000
+    }
+   },
+   "siteId": "office",
+   "action": "flag",
+   "flags": [
+    "OUTSIDE_FENCE"
+   ],
+   "site": null
+  },
+  {
+   "name": "vague fix at the office",
+   "reading": {
+    "fix": {
+     "lat": 17.44,
+     "lng": 78.38,
+     "accuracyM": 900,
+     "atMs": 1800000000000
+    }
+   },
+   "siteId": "office",
+   "action": "flag",
+   "flags": [
+    "INACCURATE"
+   ],
+   "site": "office"
+  },
+  {
+   "name": "vague fix far away is not let in",
+   "reading": {
+    "fix": {
+     "lat": 17.47,
+     "lng": 78.39,
+     "accuracyM": 5000,
+     "atMs": 1800000000000
+    }
+   },
+   "action": "block",
+   "flags": [
+    "INACCURATE",
+    "OUTSIDE_FENCE"
+   ],
+   "site": null
+  },
+  {
+   "name": "mocked fix at the yard",
+   "reading": {
+    "fix": {
+     "lat": 17.501,
+     "lng": 78.4015,
+     "accuracyM": 10,
+     "atMs": 1800000000000,
+     "mock": true
+    }
+   },
+   "action": "block",
+   "flags": [
+    "MOCK_LOCATION"
+   ],
+   "site": "yard"
+  },
+  {
+   "name": "old fix",
+   "reading": {
+    "fix": {
+     "lat": 17.44,
+     "lng": 78.38,
+     "accuracyM": 10,
+     "atMs": 1799999400000
+    }
+   },
+   "siteId": "office",
+   "action": "flag",
+   "flags": [
+    "STALE"
+   ],
+   "site": "office"
+  },
+  {
+   "name": "permission refused",
+   "reading": {
+    "error": "denied"
+   },
+   "action": "block",
+   "flags": [
+    "DENIED"
+   ],
+   "site": null
+  },
+  {
+   "name": "timed out, office expected",
+   "reading": {
+    "error": "timeout"
+   },
+   "siteId": "office",
+   "action": "flag",
+   "flags": [
+    "TIMEOUT"
+   ],
+   "site": null
+  },
+  {
+   "name": "impossible travel only flags",
+   "reading": {
+    "fix": {
+     "lat": 17.501,
+     "lng": 78.4015,
+     "accuracyM": 10,
+     "atMs": 1800000000000
+    }
+   },
+   "previous": {
+    "lat": 19.07,
+    "lng": 72.87,
+    "accuracyM": 10,
+    "atMs": 1799999400000
+   },
+   "action": "flag",
+   "flags": [
+    "IMPOSSIBLE_TRAVEL"
+   ],
+   "site": "yard"
+  },
+  {
+   "name": "an app may soften a refusal",
+   "reading": {
+    "error": "denied"
+   },
+   "onProblem": {
+    "DENIED": "flag"
+   },
+   "action": "flag",
+   "flags": [
+    "DENIED"
+   ],
+   "site": null
+  },
+  {
+   "name": "dated a day ahead",
+   "reading": {
+    "fix": {
+     "lat": 17.44,
+     "lng": 78.38,
+     "accuracyM": 10,
+     "atMs": 1800086400000
+    }
+   },
+   "siteId": "office",
+   "action": "flag",
+   "flags": [
+    "STALE"
+   ],
+   "site": "office"
+  },
+  {
+   "name": "two sites within accuracy picks the nearer",
+   "reading": {
+    "fix": {
+     "lat": 17.44,
+     "lng": 78.382,
+     "accuracyM": 80,
+     "atMs": 1800000000000
+    }
+   },
+   "action": "allow",
+   "flags": [],
+   "site": "annexe",
+   "extraSites": [
+    {
+     "id": "annexe",
+     "fence": {
+      "type": "circle",
+      "lat": 17.44,
+      "lng": 78.382,
+      "radiusM": 30
+     },
+     "outside": "flag"
+    }
+   ]
+  }
+ ]
+}

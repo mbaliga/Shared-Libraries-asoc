@@ -1,0 +1,13 @@
+{
+  "name": "asoc-security",
+  "version": "0.1.0",
+  "description": "Capacitor plugin for web/security-kit: device unlock with a hardware key, and location readings that say if they were mocked.",
+  "private": true,
+  "license": "Apache-2.0",
+  "files": ["android", "ios/Sources", "Package.swift"],
+  "capacitor": {
+    "android": { "src": "android" },
+    "ios": { "src": "ios" }
+  },
+  "peerDependencies": { "@capacitor/core": ">=9.0.0 <10" }
+}

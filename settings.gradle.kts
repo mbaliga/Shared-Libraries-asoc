@@ -112,3 +112,8 @@ include(":access-core")
 include(":presence-core")
 include(":audit-chain")
 include(":graph-core")
+
+// Which checks an app wants (location, device unlock, face, voice), fencing over several sites, consent and sealed
+// templates; and the Android side of it. The web twin is web/security-kit, the Capacitor bridge security-capacitor/.
+include(":security-core")
+include(":security-android")

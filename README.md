@@ -12,6 +12,8 @@ Cross-app libraries for the constellation. Each module is an independent Maven c
 | `:search-testkit` | `com.asystemofcells:search-testkit` | pure JVM | Conformance fixtures and golden-corpus helpers for anything implementing the search contracts. |
 | `:crash-recovery` | `com.asystemofcells:crash-recovery` | Android library | Capture an uncaught crash to a file; show a recovery screen on the next launch instead of bricking. Zero Hyle dependency. |
 | `:cell-shell` | `com.asystemofcells:cell-shell` | Android library (Compose) | The constellation's shared navigation and motion shell — spatial layout (nav-bar-aware edge zones, optional two-stage bottom room), edge timeline scrubber, shake-to-refresh. |
+| `:security-core` | `com.asystemofcells:security-core` | pure JVM | Which checks an app wants (location, device unlock, face, voice), fencing over several sites, consent, sealed templates. Web twin: [`web/security-kit/`](web/security-kit/README.md). |
+| `:security-android` | `com.asystemofcells:security-android` | Android library | Device unlock with a Keystore key, location with the mock flag, a Keystore sealer. Capacitor bridge: [`security-capacitor/`](security-capacitor/README.md). |
 | `:feedback` | `com.asystemofcells:feedback` | Android library | Opt-in feedback for experimental features: a fully user-readable draft, delivered only by a share/mail chooser the user launches. No telemetry, no network, ever. |
 | `:evidence-schema` | `com.asystemofcells:evidence-schema` | pure JVM/resources | Versioned portable JSON schemas for evidence/event exchange across Baseline, Crocodyl, and Ebbflow. |
 | `:diagnostics-core` | `com.asystemofcells:diagnostics-core` | pure JVM | On-device evidence: percentiles, verdicts, invariants, redaction, and Markdown report rendering — the source-agnostic engine every app-type profile shares. |
@@ -55,6 +57,7 @@ should land once rather than be duplicated by a placeholder.
 | Web module | Where | What it is |
 |---|---|---|
 | orrery-kit | [`web/orrery-kit/`](web/orrery-kit/README.md) | `cells`, `sfx`, `rose`, `brands`, `Graph`, `gantt`, `ambience` — plain `<script>` files on `window.ASOC`. |
+| security-kit | [`web/security-kit/`](web/security-kit/README.md) | Location, device unlock, face and voice checks an app can ask for, on the device. |
 | viz-kit | [`web/viz-kit/`](web/viz-kit/README.md) | `ASOC.viz`: thirty-five charts in one ink. |
 | loop-engine | [`web/loop-engine/`](web/loop-engine/README.md) | ES modules, no dependencies: loop definition validation, runner, run state machine, ledger, replay, and the **designer core** (step kinds, drafts, edits with undo, library, one loop file format, compatibility against an app profile; [DESIGNER.md](web/loop-engine/DESIGNER.md)). `npm test` (143 tests). |
 | loop-studio | [`web/loop-studio/`](web/loop-studio/README.md) | ES module + demo: graph editor, inspector, validation and a mock-run panel over loop-engine. |
