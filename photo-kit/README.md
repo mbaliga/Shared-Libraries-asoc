@@ -46,3 +46,11 @@ Tested only on drawn scenes, never on real photographs or a phone.
 - Detailed photogrammetry that sees hollows. The usual open tools need an NVIDIA GPU for the dense step, or are AGPL
   (OpenMVS).
 - Image-to-3D models. If added, they run through the loop engine and come from the shared model catalogue.
+
+## Open choices
+
+| Choice | Suggested | Why it waits |
+|---|---|---|
+| Move Fotoz's pure-Kotlin panorama here, as the start of an on-device engine | owner's call | Relicensing it under Apache-2.0 cannot be taken back. Fotoz's offline build has no internet permission, so it cannot use a server. |
+| Alloy Forge: bring `model.stl` in as a reference body | its own draft, after this one | Forge has no mesh import today, and other Alloy work is paused. |
+| Detailed photogrammetry on the private server | later | The dense step of the usual tools needs an NVIDIA GPU. |
