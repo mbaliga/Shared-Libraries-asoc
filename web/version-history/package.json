@@ -1,0 +1,11 @@
+{
+  "name": "version-history",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Version history for apps that make things: versions, branches and clones kept on the user's device as real Git objects, with an optional connection to a folder, GitHub, a Git server or a bundle file. No dependencies",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": { ".": "./src/index.js", "./panel": "./src/panel.js" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}

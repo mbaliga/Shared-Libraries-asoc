@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Version history demo</title>
+<style>
+:root{color-scheme:light dark;--acc:light-dark(#0a6e52,#6fd6b4)}
+html,body{margin:0;height:100%;overflow:hidden;font:15px/1.4 system-ui,sans-serif;background:Canvas;color:CanvasText}
+svg#page{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#page path{cursor:grab}#page .on{stroke:CanvasText;stroke-width:3}
+header{position:fixed;left:16px;right:16px;top:12px;display:flex;gap:8px;align-items:center}header b{flex:1}
+header button{min-height:44px;padding:0 16px;border:0;border-radius:999px;font:inherit;background:color-mix(in srgb,CanvasText 9%,Canvas);color:inherit;cursor:pointer}
+#say{position:fixed;left:16px;bottom:16px;max-width:60ch}
+</style>
+</head>
+<body>
+<svg id="page" aria-label="The drawing. Press an empty place to add a cell, drag one to move it"></svg>
+<header><b id="title"></b><button id="undo">Undo</button><button id="history">History</button></header>
+<p id="say" role="status">Press an empty place to add a cell. Drag one to move it.</p>
+<script type="module">
+// The smallest app with a history: cells on a page. Modules need http:  python3 -m http.server 8080
+import { createHistory } from './src/panel.js';
+import { rows, lines } from './src/doc.js';
+
+const adapter = {
+  id: 'cells-demo', name: 'Cells', version: 1, words: { one: 'drawing', many: 'drawings', a: 'a drawing' }, sets: {},
+  titleOf: (d) => d.title, withTitle: (d, title) => ({ ...d, title }),
+  owns: (path) => ['drawing.json', 'cells.json'].includes(path),
+  toFiles: (d) => new Map([['drawing.json', lines({ title: d.title })], ['cells.json', rows(d.cells)]]),
+  fromFiles: (files) => ({ ...JSON.parse(files.get('drawing.json')), cells: JSON.parse(files.get('cells.json')) }),
+  model: (d) => ({ drawing: new Map([['', { title: d.title }]]), cells: new Map(d.cells.map((c) => [c.id, c])) }),
+  design: (m) => ({ design: { ...m.drawing.get(''), cells: [...m.cells.values()] } }),
+  /** Two branches each added a cell under one id: theirs gets the next free one. */
+  rename(theirs, set, id, ours, base) { if (set !== 'cells') return null; let n = 1; while ([theirs, ours, base].some((m) => m.cells.has('c' + n))) n++; const c = theirs.cells.get(id); theirs.cells.delete(id); theirs.cells.set('c' + n, { ...c, id: 'c' + n }); return 'c' + n; },
+  describe: (c) => (c.set === 'cells' ? { group: 'Cells', text: `Cell ${c.id.slice(1)} ${c.kind === 'changed' ? 'moved' : c.kind}`, ids: [c.id] } : { group: 'Drawing', text: 'Renamed' }),
+  clash: (c) => ({ text: c.set === 'cells' ? `Cell ${c.id.slice(1)}, ${{ x: 'across', y: 'down' }[c.field] || 'the cell'}` : 'Name', ours: String(c.field ? c.ours : 'Yours'), theirs: String(c.field ? c.theirs : 'Theirs') }),
+};
+
+const $ = (s) => document.querySelector(s), page = $('#page'), say = (t) => { $('#say').textContent = t; };
+const store = { get: () => { try { return JSON.parse(localStorage.getItem('cells-demo')); } catch { return null; } }, set: (d) => { try { localStorage.setItem('cells-demo', JSON.stringify(d)); } catch { /* not kept */ } } };
+let doc = store.get() || { title: 'First drawing', cells: [] }, shown = null, picked = [], undo = [], H = null;
+const CELL = 'M0-34C20-36 35-20 34-1C35 20 19 35-1 34C-21 35-35 19-34 0C-35-21-19-34 0-34Z';
+function draw() { const d = shown || doc; $('#title').textContent = d.title; $('#undo').disabled = !undo.length; page.replaceChildren(...d.cells.map((c) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', CELL); p.setAttribute('transform', `translate(${c.x} ${c.y})`); p.setAttribute('fill', 'var(--acc)'); p.dataset.id = c.id; p.classList.toggle('on', picked.includes(c.id)); return p; })); }
+function change(next, what) { if (H?.looking) return say('You are looking at another version. Go back to now first'); undo.push(doc); doc = next; store.set(doc); draw(); H?.step(what, 'you'); }
+
+let drag = null; page.addEventListener('pointerdown', (e) => {
+  const x = Math.round(e.clientX), y = Math.round(e.clientY), id = e.target.dataset?.id; if (id) { drag = { id, el: e.target, x, y, c: doc.cells.find((c) => c.id === id) }; page.setPointerCapture(e.pointerId); return; }
+  let n = 1; while (doc.cells.some((c) => c.id === 'c' + n)) n++; change({ ...doc, cells: [...doc.cells, { id: 'c' + n, x, y }] }, `Cell ${n} added`);
+});
+page.addEventListener('pointermove', (e) => { if (drag?.c && !shown) drag.el.setAttribute('transform', `translate(${drag.c.x + e.clientX - drag.x} ${drag.c.y + e.clientY - drag.y})`); });
+page.addEventListener('pointerup', (e) => { const g = drag; drag = null; if (!g?.c) return; const x = Math.round(g.c.x + e.clientX - g.x), y = Math.round(g.c.y + e.clientY - g.y); if (x !== g.c.x || y !== g.c.y) change({ ...doc, cells: doc.cells.map((c) => (c.id === g.id ? { ...c, x, y } : c)) }, `Cell ${g.id.slice(1)} moved`); draw(); });
+$('#undo').onclick = () => { if (!undo.length || H?.looking) return; doc = undo.pop(); store.set(doc); draw(); H?.back(); }; $('#history').onclick = () => H?.toggle();
+
+draw();
+H = await createHistory({
+  app: adapter, say, get: () => doc,
+  set: (d) => { doc = d; shown = null; undo = []; store.set(doc); draw(); },
+  show: (d, on) => { shown = on ? d : null; draw(); },
+  select: (ids) => { picked = ids || []; draw(); },
+  save: (name, bytes, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); },
+});
+await H.open(); window.demo = { H, get doc() { return doc; } }; document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

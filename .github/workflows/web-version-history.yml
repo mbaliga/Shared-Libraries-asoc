@@ -1,0 +1,36 @@
+name: Web version history
+
+# web/version-history against Git itself, Git's own server program, a stand-in for GitHub and a real folder, then its demo in the
+# runner's Chrome. No Gradle, no Android SDK. New file only; nothing is uploaded; checkout is pinned by commit SHA.
+# CI (hosted VM) evidence only.
+on:
+  push:
+    branches: [main]
+    paths: ['web/version-history/**', '.github/workflows/web-version-history.yml']
+  pull_request:
+    paths: ['web/version-history/**', '.github/workflows/web-version-history.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-version-history-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web/version-history
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Formats and connections
+        run: npm test
+      - name: The demo in Chrome
+        run: |
+          tools_dir="$RUNNER_TEMP/playwright"
+          npm install --prefix "$tools_dir" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.2
+          PLAYWRIGHT="$tools_dir/node_modules/playwright/index.mjs" CHROME="$(command -v google-chrome)" node test/page.mjs
