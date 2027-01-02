@@ -46,6 +46,9 @@ test('a change made the moment a design is opened, before its history is ready, 
   const h = open(), { s } = h; await s.open(null, false); const before = h.doc; h.doc = { title: 'Site A', scale: 1, notes: [] }; const ready = s.begin(before); h.put({ id: 'n1', at: 1 }); await ready; assert.equal((await s.design(s.tip)).notes.length, 0);
   const a = h.doc; h.doc = { title: 'Site B', scale: 1, notes: [] }; await s.begin(a); assert.deepEqual((await s.designs()).map((d) => d.title).sort(), ['Site A', 'Site B']);
 });
+test('a step made while the last design is still being put away belongs to the new one, whenever it comes', async () => {
+  for (let k = 0; k < 60; k += 3) { const h = open(), { s } = h; await s.open(null, false); const before = h.doc; h.doc = { title: 'Site A', scale: 1, notes: [] }; const ready = s.begin(before); for (let i = 0; i < k; i++) await null; h.put({ id: 'n1', at: 1 }); h.put({ id: 'n2', at: 1 }); s.back(); await ready; assert.deepEqual(s.steps.map((x) => x.text), ['Put n1'], `after ${k}`); assert.deepEqual((await s.designs()).map((d) => d.title), ['Site A'], 'and the untouched one leaves no trace'); }
+});
 test('two windows on one design never write over each other', async () => {
   const store = memoryStore(), a = open(store), id = await a.s.open(); a.put({ id: 'n1', at: 1 }); await a.s.save('A'); const b = open(store, structuredClone(a.doc)); await b.s.open(id); a.put({ id: 'n2', at: 2 }); await a.s.save('From A'); b.put({ id: 'n3', at: 3 }); await b.s.save('From B');
   const refs = (await store.repo(id)).refs; assert.equal(Object.keys(refs).length, 2); assert.equal(b.said.length, 1); assert.deepEqual(await names(a.s), ['From A', 'A', 'Start']); assert.deepEqual(await names(b.s), ['From B', 'A', 'Start']);
